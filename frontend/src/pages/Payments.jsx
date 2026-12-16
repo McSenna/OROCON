@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import api from '../api/axios.js'
 import { Alert } from '../components/Alert.jsx'
 import Button from '../components/Button.jsx'
@@ -43,8 +43,10 @@ export default function Payments() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [searchInput, setSearchInput] = useState('')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
+  const debounceRef = useRef(null)
   const [activeRow, setActiveRow] = useState(null)
   const [paymentRef, setPaymentRef] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -92,7 +94,7 @@ export default function Payments() {
       await load()
     } catch (err) {
       if (err.response?.status === 409) {
-        setError('A receipt has already been issued for this request.')
+        setError(err.response?.data?.message || 'A receipt has already been issued for this request.')
       } else {
         setError(errorMessage(err))
       }
@@ -113,8 +115,12 @@ export default function Payments() {
           <input
             type="text"
             placeholder="Search by name or email…"
-            value={search}
-            onChange={(e) => { setSearch(e.target.value); setPage(1) }}
+            value={searchInput}
+            onChange={(e) => {
+              setSearchInput(e.target.value)
+              clearTimeout(debounceRef.current)
+              debounceRef.current = setTimeout(() => { setSearch(e.target.value); setPage(1) }, 300)
+            }}
             className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
           <select
@@ -126,6 +132,8 @@ export default function Payments() {
             <option value="pending">Pending</option>
             <option value="approved">Approved</option>
             <option value="rejected">Rejected</option>
+            <option value="in_progress">In Progress</option>
+            <option value="ready_for_pickup">Ready for Pickup</option>
             <option value="released">Released</option>
           </select>
         </div>
