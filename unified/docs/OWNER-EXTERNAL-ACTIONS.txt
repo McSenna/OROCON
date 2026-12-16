@@ -1,0 +1,133 @@
+CURRENT ORIGINAL-PLAN RECONCILIATION, 2026-12-04
+Read ORIGINAL-PLAN-RESULTS.txt and ORIGINAL-PLAN-DECISIONS.csv first.
+Prior global engineering-closed claims are superseded; exact missing coding remains OPEN.
+New internal cashier source avoids requiring an external financial service. Local
+retention operator source now exists; D04 and destructive/native acceptance remain
+blocked. New SERVICE-FISCAL-CONFIGURATION.csv collects the actual three-service values.
+No source/provider/fee/notice or execution approval is granted.
+
+--- PRESERVED PRIOR INPUT INVENTORY (new choices above qualify its generic requests) ---
+OROCONNECT -- ONE EXTERNAL ACTION LIST, 2026-12-04
+Status: requested information/decisions, NOT approvals. Production NO-GO.
+Independent source changes are in this unified candidate only. Do not send real
+IDs, faces, passwords, OTPs, signing keys or service credentials in chat/Git.
+
+INSTITUTIONAL SOURCES (barangay data owner + institution technical/security owner)
+1 Authenticity: name the actually available issuer/validation service and operator
+  for EACH accepted issued variant; provide authorized API/protocol, sandbox,
+  auth/TLS, field/QR/signature/revocation/expiry semantics, stable subject IDs,
+  errors, rate/cost limits, lawful processing authority and sharing agreement.
+  If none exists, say so. A photo/OCR/face match cannot supply this determination.
+2 Residency/eligibility: name authoritative masterlist/custodian and access method;
+  approve jurisdiction, effective rules, required evidence, freshness, matching/
+  normalization, namesakes/new/unlisted/moved persons, exceptions and escalation.
+  Specify exact conditions for linking an existing unowned resident record.
+3 Duplicate/fraud: name the complete account/subject lookup scope and stable keys;
+  define duplicate versus retry/correction/namesake, clear/negative/unavailable,
+  conflicts and race handling. An incomplete search must never assert clearance.
+  Why1-3: genuine automatic registration approval requires these facts in addition
+  to genuine liveness/face comparison/OTP/consent, not an administrator checkbox.
+  Exact common request: REGISTRATION-AUTHORITY-SOURCE-REQUEST.txt. Our candidate
+  private-inbox protocol is in TRUSTED-EXCHANGE-CONTRACTS.txt. Obtain the actual
+  producer protocol before writing issuer-specific network adapters; no source
+  or governmental API is invented. Include named approver/version/hash/expiry.
+4 Document eligibility: authorize the corresponding producer to evaluate the
+  approved three-service rules against the server-bound request/context/policy.
+  Supply required source record fields, matching/effective rules and transport.
+  The signed private exchange/admin integration now exists. The producer is absent.
+
+NINE ORIGINAL D02/D04 ITEMS (none approved here; definitions unchanged)
+Reference: ../registration-completion-20261202-r1/OWNER-DECISIONS.txt and original
+Module01A OWNER-DECISIONS.json. Recommended practical choices below are proposals.
+D02.1 Which editions? Owner selects an explicit physical National ID/Postal ID/
+  Driver's License variant list; institutional identity authority validates it.
+  Supply exact issuer/edition/reference/version, or defer that variant.
+D02.2 Which sides/fields/portrait? Institution/layout reviewer supplies reference-
+  backed sides, literal OCR labels/markers/date formats, EXIF/orientation/crop maps
+  and quality criteria. Postal is unresolved. Do not guess sides or card geometry.
+D02.3 What proves profile readiness? Owner names safe blank/synthetic references,
+  hashes and independent reviewer; institution authorizes authenticity/residency/
+  duplicate processors. Supply calibrated detector parameters + report digest for
+  each image_quality profile. Development defaults are NOT approved thresholds.
+  Measured focus/exposure exist. Actual missing-corner/text-rotation recognition
+  is NOT implemented; specify required conditions/fixtures before a document-
+  specific detector extension. Glare/framing hints are not proven glare/cropping.
+D02.4 Did the profile actually pass? Owner/reviewer conducts authorized per-variant
+  parser, portrait, camera/gallery/retake and Android tests after a reviewed build.
+  Remains NOT TESTED; approval words cannot replace observations. AWS guided
+  challenges do not prove the required left/right/blink sequence is supported;
+  obtain the provider's accepted challenge mapping. Unsupported challenge behavior
+  requires an approved compatible native/provider integration, not a fake gesture pass.
+D04.1 What do applicants authorize? Controller/DPO/legal reviewer supplies actual
+  versioned notice text/languages, lawful basis, purposes/refusal/manual alternative,
+  rights/contact, participant/guardian eligibility and provider/region/transfers.
+  Keep upload/OCR, submission, facial capture and facial processing separate.
+D04.2 Who can access evidence/keys? Controller/DPO/security custodian supplies the
+  minimum role/display/export/audit matrix, encrypted storage and key custody/
+  rotation/Windows ACL protocol. Current source encryption is implemented; this
+  does not approve institutional access or operational custody.
+D04.3 How long? Controller/DPO/records/legal authority supplies per-category case
+  trigger,duration,action,grounds,holds and version for originals/portraits/biometrics/
+  notices/audits/rejected/superseded cases. No legal duration is invented here.
+D04.4 Backups/restores? Controller/DPO/backup owner supplies actual copy locations,
+  provider terms, retention/holds, restoration suppression/tombstones and erasure
+  verification. Need real object/reference formats and delete/absence APIs before
+  source-specific provider/backup erasure adapters can be written.
+D04.5 Who executes rights/deletion? Controller/DPO/operations names authorized owner,
+  channel,cadence,holds,proof,failures and escalation/version. Existing local erasure
+  contracts fail closed; they do not assert provider/backup-wide erasure.
+A student/owner feature decision cannot replace institutional processing authority.
+
+DOCUMENT AND FINANCIAL POLICY (barangay service owner + treasurer/records authority)
+5 Approve exactly Business Clearance, Barangay Certification and Certificate of
+  Indigency: required resident fields/supporting evidence/proof codes, separate
+  processing/pickup attendance, representative-specific rules and staff grants.
+  Supply exact fee/waiver schedule with policy reference/version/effective dates;
+  template/signatory artifact hashes; status/print/release rules; handling of old
+  requests without fee/policy snapshots. No historical facts will be reconstructed.
+6 Name the genuine settled-ledger/cashier system and producer owner. Provide
+  actual signed transport/schema/access/keys, immutable transaction namespace,
+  PHP centavo/currency/owner/request/receipt bindings, settlement/waiver semantics,
+  full refund/void references, reversal finality, retries/reconciliation and audit.
+  Existing HMAC inbox/transaction/idempotence/audit/PDF is implemented. Signed
+  facts authenticate an approved producer; they are not invented financial records.
+7 Decide official fiscal receipt authority, legal numbering/series/branches,
+  allocation/reissue/duplicate/gap/void/refund/partial-refund rules and approved
+  print fields/layout/signatories. Current OC identifiers/PDFs are NONFISCAL.
+  Exact source-specific fiscal coding waits for this specification, not a test.
+8 Reporting owner accepts resident-data coverage and stated date/cohort/event-
+  period definitions; appoint scheduling/complaint owner to confirm existing slot,
+  holiday/leave, capacity, response and notification policies. No guessed rules.
+
+EXTERNAL CONFIGURATION (institution IT/security + owner billing authorization)
+9 Trusted backend: approved private HTTPS host/certificate, isolated DB identity,
+  private filesystem/key/ACL custody, reviewed config/artifact pins, assigned
+  reviewers, staff grants and trial participants. No source/credential upload now.
+10 AWS: institution-approved account/region matching the native bridge, server IAM
+  for session creation/result retrieval/face detection/comparison and narrowly
+  scoped temporary native session credentials; accepted SDK artifact, genuine trial
+  consent/participant limit/call budget. Calibration reviewer must supply report,
+  thresholds, false-accept/reject/PAD limits and expiry. No fabricated provider data.
+11 SMTP: institution-approved sender/domain/host, TLS/auth secret custody, allowed
+  destinations, delivery quota/budget, bounce/failure handling and actual reception
+  test. Fake isolated OTP passes do not demonstrate real delivery.
+12 Assistant: approve source text/version/hash/expiry and optional exact HTTPS
+  citation-host allowlist; select provider/model/region/SDK/IAM, terms/privacy and
+  expiring actor/global call budget and source_selection(64 output tokens) versus
+  extractive_answer(512 output tokens) mode. Candidate Bedrock adapter supports
+  source selection and grounded complete-paragraph answering; the core rejects
+  invented/edited model prose. Deterministic fallback is explicitly NON-AI. Genuine
+  AI and usefulness remain unaccepted; a full free-form generator is not supplied.
+  If a generative answering model is institutionally required, provide its grounded
+  answer/safety/evaluation specification; do not relabel extractive selection as that feature.
+
+DEFERRED ACCEPTANCE (owner + independent QA; no execution approval in this file)
+13 Follow CONSOLIDATED-ACCEPTANCE.txt once prerequisites and resources are ready:
+  >=512MiB guarded disposable MariaDB/HTTP and exact owned cleanup; fresh web
+  build/human browser; approved existing Expo project/private free build quota/
+  exact revised upload inventory and signer custody; Android camera/lifecycle/
+  screen/print acceptance; authorized genuine AWS/SMTP/source-positive/negative
+  registration and automatic approval/fresh login; full coordinated release review.
+  Do not repeat RAM polling, consumed labs or retired public reopening attempts.
+  Modules01B-08 are NOT consolidated-accepted. Genuine automatic approval remains
+  mandatory. No production or main-XAMPP change is authorized by this document.

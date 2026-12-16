@@ -1,0 +1,13 @@
+Primary technical references used during preparation:
+https://www.freedesktop.org/software/systemd/man/latest/systemd-run.html
+Transient service, private terminal, --wait/--collect and Type=exec semantics.
+The prepared script does not combine --remain-after-exit with --pty/--wait.
+
+https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+Read-only filesystem restrictions, private temporary space and execution settings.
+
+https://gnupg.org/documentation/manuals/gnupg24/gpgconf.1.html
+Private GPG home, socket location inspection and scoped agent management.
+
+These documents describe mechanisms, not evidence that this package ran on Linux.
+Actual encryption/restore/closure remain NOT TESTED until authorized execution.

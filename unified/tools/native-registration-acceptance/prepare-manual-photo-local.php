@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'||getenv('OROCONNECT_MANUAL_PHOTO_LOCAL_SETUP')!=='1')exit(78);
+require_once __DIR__.'/../../backend/integration/Authorization.php';
+require_once __DIR__.'/../../backend/services/BasicRegistrationLocalRuntime.php';
+$c=Module01AProfile::config();$db=Module01AProfile::db();(new BasicRegistrationLocalRuntime($c))->assertBoundary($db);
+if(($c['production_enabled']??null)!==false||$c['db_port']!==33975)throw new RuntimeException('FICTIONAL_DATABASE_REQUIRED');
+$q=$db->query("SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='registration_intake_revisions' AND COLUMN_NAME='id'");
+$type=strtolower((string)$q->fetchColumn());if(!in_array($type,['bigint(20) unsigned','bigint unsigned'],true))throw new RuntimeException('EXACT_PARENT_COLUMN_TYPE_REQUIRED');
+if((int)$db->query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='registration_intake_manual_photos'")->fetchColumn()!==0)throw new RuntimeException('PRESERVE_EXISTING_MANUAL_PHOTO_SCHEMA');
+$sql=file_get_contents(__DIR__.'/../../backend/migrations/registration-manual-photos.sql');
+if(!is_string($sql)||substr_count($sql,'CREATE TABLE')!==1)throw new RuntimeException('ONE_ADDITIVE_TABLE_REQUIRED');
+foreach(explode('-- @statement',$sql)as $statement)if(trim($statement)!=='')$db->exec($statement);
+$root=Module01AProfile::root();$f=$root.'/fixtures/manual-face-local.png';if(file_exists($f))throw new RuntimeException('PRESERVE_EXISTING_FICTIONAL_PHOTO');
+$im=imagecreatetruecolor(800,800);$white=imagecolorallocate($im,255,255,255);$black=imagecolorallocate($im,0,0,0);$blue=imagecolorallocate($im,20,80,150);
+imagefill($im,0,0,$white);imagestring($im,5,190,35,'TEST DATA / NOT A REAL PERSON',$black);imagestring($im,5,190,65,'FICTIONAL MANUAL PHOTO FIXTURE',$black);
+imageellipse($im,400,330,290,340,$blue);imagefilledellipse($im,350,300,18,18,$black);imagefilledellipse($im,450,300,18,18,$black);imagearc($im,400,365,120,70,0,180,$blue);imagerectangle($im,250,510,550,690,$blue);imagestring($im,5,250,740,'NO BIOMETRIC VERIFICATION',$black);
+if(!imagepng($im,$f))throw new RuntimeException('FIXTURE_WRITE_FAILED');imagedestroy($im);
+$run=getenv('OROCONNECT_MANUAL_PHOTO_RUN');if(!is_string($run)||!preg_match('/^[a-f0-9]{16}$/D',$run))throw new RuntimeException('FRESH_RUN_REQUIRED');
+$last='MANUALPHOTO'.strtr(strtoupper($run),'0123456789','ABCDEFGHIJ');
+$q=$db->prepare("INSERT INTO residents(first_name,last_name,birthdate,record_source,masterlist_status,verification_status) VALUES('ANA',?,'1990-01-23','admin_entry','active','pending')");$q->execute([$last]);
+$fixture=['first_name'=>'ANA','last_name'=>$last,'birthdate'=>'1990-01-23','resident_id'=>(int)$db->lastInsertId(),'email'=>'manual-photo-'.$run.'@fixture.invalid','run'=>$run,'fictional_only'=>true];
+if(file_put_contents($root.'/manual-photo-local/CASE.PRIVATE.json',json_encode($fixture,JSON_THROW_ON_ERROR))===false)throw new RuntimeException('PRIVATE_FIXTURE_RECORD_FAILED');
+echo json_encode(['status'=>'FICTIONAL_MANUAL_PHOTO_SCHEMA_AND_FIXTURE_PREPARED','new_tables'=>1,'new_fictional_masterlist_rows'=>1,'registrations_created'=>0,'production_changed'=>false,'native_tested'=>false]),PHP_EOL;

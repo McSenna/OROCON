@@ -1,0 +1,184 @@
+OROCONNECT -- ORIGINAL REQUIREMENT / ACTUAL FUNCTIONALITY REVIEW, 2026-12-04
+One unified candidate. PARTIAL system implementation; production NO-GO.
+This supersedes the prior broad "source-independent engineering closed" verdict.
+An adapter/fixture/configuration switch is not a working original feature.
+
+SOURCE / CUSTODY
+Verified all2104 accepted entries, manifest
+ae3ac09ea238a24b18718fe659fd87fc6d86ba9229d14f8d27cfaf54d6273f4f.
+Before bytes of every edited existing path are retained in the two original-plan
+archives in docs/checkpoints; every other accepted path is checked unchanged.
+Fresh read-only custody verification PASS:2388 sealed files,24 retained CheckpointB
+files,178 original mobile files,135 prior snapshots, original APK and SDK54 lock.
+Sandbox initially denied a protected read; that UNVERIFIED receipt is retained.
+The separately allowed read-only custody verification succeeded; no approval
+review rejection occurred. Both receipts are in the current verification folder.
+Original source/APK/protected evidence have not been edited. Main XAMPP/production
+have not been connected to, queried or signalled. No current main-DB generation
+or contents claim is made from historical custody evidence.
+
+Available original sources: root docs/audits/defense2-phase0-20261129/AUDIT.txt,
+development/defense2/docs/IMPLEMENTATION-GAPS.csv, IMPLEMENTATION-STRATEGY.txt,
+original Module01A design/owner decisions and the owner's explicit later Module01B
+requirements. The original Compatibility Review conversation itself was not found
+as a separate local export; no missing conversation text is invented. Historical
+module numbers differ from the current01B-08 workstream; original service, finance,
+records, notifications, appointment/complaint and chatbot requirements are retained.
+The updated existing93-row ENGINEERING-REQUIREMENT-CLOSURE.csv is the final table:
+original requirement, actual source/runtime, mock/disabled state, completed work,
+remaining coding, configuration/institutional inputs, acceptance and exact status.
+
+ACTUAL NEW IMPLEMENTATION
+1 Internal cashier option: DocumentCashierExport.php, selected by the existing
+  UnifiedServerAuthority composition when document_ledger.contract is
+  document-cashier-export.v1. Reads a PRIVATE, approval-bound, SHA256-pinned
+  canonical export of an authorized internal cashier ledger. No online payment
+  gateway or third-party financial subscription is necessary for this option.
+  Bounded512KiB/1000records, freshness<=3600s, strict actual types/PHP centavos,
+  owner/request/reference/receipt bindings, unique source transactions, consistent
+  full refund/void relationships, no repeated reversal. A reversed payment cannot
+  create a new receipt. Modified/expired/ambiguous source fails closed.
+  Existing finance transactions, fee snapshots, exactly-once constraints, resident
+  receipt visibility, PDF and release guards are reused. No new financial table.
+  Actual cashier export approval/mapping/refresh and final fiscal policy remain
+  unavailable; this does not create real settlements or official fiscal receipts.
+  Current release guard uses committed local receipt/reversal history: the approved
+  operating protocol must import/reconcile cashier reversals before document release.
+  A pin proves authorized snapshot bytes, not a continuously live cashier database.
+2 Official native KYC entry defect: OroConnectKycModule admitted a non-debug official
+  app with the original signer and release pin; KycCaptureActivity then unconditionally
+  rejected its package. Both now call the SAME kycBuildAdmitted function. Original
+  signer/pin/debug/package checks preserved; Activity memory/handle/deadline/recreation,
+  lifecycle cancellation and FLAG_SECURE checks retained. No provider architecture,
+  dependency, signing or installed APK change. Native compilation/device NOT TESTED.
+3 Local retention operation composition: RegistrationRetentionWorker and the new
+  explicit tools/registration-retention-worker.php wire EXISTING local source-image
+  and review/OCR/KYC-metadata assets into the existing reservation/hold/tombstone/
+  audit engine. Private reviewed genuine-development config, approved retention
+  execution/category/trigger/duration/expiry, designated reviewer/operator capability,
+  actual verified-admin role, private image root and exact DB boundary are required.
+  Recheck policy/actor/scope at each asset boundary. No sweep/scheduler/public route,
+  guessed period or production mode. Actual DB/destructive execution NOT TESTED.
+  Backup/provider-wide erasure remains NOT IMPLEMENTED/NOT ASSERTED.
+
+ACTUAL LIGHTWEIGHT VERIFICATION
+See docs/verification/original-plan-20261204/ and SUMMARY.json.
+-53 cashier artifact/security checks PASS (fictional private files, no DB).
+-17 NEW cashier-to-finance workflow checks PASS, plus66 inherited existing checks;
+ SQLite in memory only. Own receipt, immutable fee, idempotence, refund/void/history,
+ foreign request/owner denial and reversed-record release denial exercised.
+-Existing UnifiedServicesCompletionTest:161 total PASS, includes the same66 base
+ checks and99 intermediate total. Do not sum overlapping totals.
+-28 retention admission/revocation-wrapper checks PASS, NO database driver loaded,
+ NO evidence erased. This is not native deletion/restore acceptance.
+-11 native admission/source+release/recovery checks and10 existing KYC JS flow
+ checks PASS. Three of the11 are source-integration checks, NOT Kotlin execution.
+-Seven changed/new PHP files pass syntax checks. Focused changed JS test lint PASS.
+ Initial lint found an undeclared __dirname in the new test; changed to require.resolve
+ and reran successfully. Initial failure log is preserved. Final LINT.json captures
+ the actual0 exit code and empty stdout/stderr. The seal initially stopped BEFORE
+ table/manifest changes because a successful silent lint had created no Tee log;
+ corrected that evidence lookup and explicitly captured lint status. No application
+ test failed at that stop.
+-235 exact upload/dependency checks PASS: same216 leaves,7,528,547bytes; updated
+ hashes for changed Kotlin source. No upload/archive/EAS/build was performed.
+No aggregate grand total. Previous unchanged PHP/mobile/TS evidence is reused as
+historical evidence, not falsely rerun or recounted as current acceptance.
+
+WHAT IS STILL MISSING -- NOT "JUST CONFIGURATION"
+01B: issued-variant detection/corners/reliable glare/text-orientation classification
+ and exact required left/right/blink integration; actual authoritative authenticity,
+ residency and complete duplicate/fraud producers; real per-variant parser/portrait
+ extensions where current front-side/profile engine cannot represent an approved
+ card. Generic focus/exposure, EXIF normalization and portrait crop are real code,
+ not proof of actual issued-card support or document authenticity.
+AWS genuine PAD/face comparison and SMTP are implemented dispatch paths, default
+ disabled/unconfigured; no genuine execution/threshold calibration/automatic approval
+ acceptance exists. Synthetic automatic activation is not final registration success.
+Local automatic approval/fresh-login/correction code is preserved. The genuine
+ policy currently has no exact left/right/blink proof field; release admission MUST
+ NOT be approved for that mandatory requirement with the current AWS-only bridge.
+02/04: actual machine-verifiable eligibility producer/rules and any nonrepresentable
+ conditional representative requirements; actual approved templates/fees/proof/staff
+ inputs and historical adoption remain unresolved. Signed request transport alone
+ is not a genuine automatic eligibility decision.
+03: actual internal export or external producer admission/refresh/reconciliation;
+ official fiscal allocation/reissue/partial-refund rules and related implementation
+ if those are required. Existing PDFs are explicitly NONFISCAL payment records.
+05/06: implemented aggregates/native protection source still need approved report
+ definitions and native/database/device/visual acceptance. No fabricated population.
+07: backend route, real Bedrock Converse dispatch/extractive grounding and Android
+ screen exist, but provider/corpus/IAM/budget are not enabled; there is NO currently
+ operational genuine AI assistant. A general free-form answer generator is NOT
+ implemented; current intent+exact-paragraph answering may be insufficient for a
+ broader owner-approved conversation scope. Do not silently narrow that decision.
+08: one app/API/client/admin composition exists; integrated operation is unaccepted.
+Privacy: actual provider/storage/backup deletion contracts and restoration suppression
+ remain missing code. Source-image/local metadata execution is not global erasure.
+
+PRACTICAL DECISIONS / SOURCES
+ORIGINAL-PLAN-DECISIONS.csv gives choices, recommendation, costs/unknown costs,
+developer versus institutional authority and exact next information for each item.
+The original nine D02/D04 definitions remain unchanged and unapproved. The single
+SERVICE-FISCAL-CONFIGURATION.csv collects actual values for exactly three services.
+INTERNAL-CASHIER-CONTRACT.txt documents the implemented source and future worker
+boundary; no production-changing command is authorized by these files.
+
+REQUIRED GESTURES -- DOCUMENTED MISMATCH, NO ARCHITECTURE CHANGE
+Original requirement is front-facing camera + guided left/right head movements
+and blinking + genuine PAD + ID/selfie matching. Foundation captureSession/model
+contain that exact sequence; its old acknowledgment buttons are rehearsal only.
+Actual KycCaptureActivity invokes Amplify FaceLivenessDetector. AWS documents moving
+into an oval with optional light challenge, not an exact left/right/blink protocol:
+https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html
+https://docs.aws.amazon.com/rekognition/latest/APIReference/API_Challenge.html
+Feasible supplemental detector: CameraX + on-device ML Kit face tracking/head yaw/
+eye-open probabilities, separate from AWS PAD and comparison. ML Kit is no-cost,
+Android API23+, bundled model increases size about6.9MB. Calibration, camera lifecycle,
+native dependencies/build and physical evaluation would be new engineering. Its
+client landmarks alone are NOT server-verifiable identity/PAD evidence. If gestures
+must themselves be a server-verified approval gate, obtain an evaluated active-PAD
+provider protocol or approve a separate server-verified captured-sequence design
+before changing architecture; no vendor price or assurance is invented.
+https://developers.google.com/ml-kit/vision/face-detection/android
+https://developers.google.com/ml-kit/vision/face-detection/face-detection-concepts
+https://developers.google.com/ml-kit/guides
+
+AUTHORITY: the actual existing ResidentMatchingService/OfficialMasterlistImportService
+use names/purok/source/status for candidate classification. They do NOT prove issuer
+authenticity or eliminate namesakes. An authorized complete masterlist can be a
+practical residency source if its custodian approves jurisdiction/currentness/stable
+identity binding and exceptions. Do not turn possible_match into verified residency.
+For National ID, PSA has a public QR authentication viewer and relying-party eVerify
+onboarding; public browser success is not an authorized automated API/result contract:
+https://verify.philsys.gov.ph/
+https://psa.gov.ph/content/psa-unveils-philsys-check-philid-verification-system
+https://psa.gov.ph/system/files/citizens-charter/5-PSA-2025-Citizens-Charter-Philippine-Identification-System-Registry%20Office-External-Services.pdf
+No equivalent authorized Postal/physical Driver's License machine interface has
+been established here. No government API is assumed or scraped.
+
+ASSISTANT / COST: recommend keeping the existing Bedrock integration and selecting
+a low-cost text model after institution approves sources and region/data transfer.
+Nova Micro is a candidate, not configured/approved. AWS's published launch material
+quotes USD0.035/1M input and0.14/1M output tokens; that is a DATED example, NOT a
+verified current regional quote. Current public pricing tables are dynamic and did
+not expose a confirmable model/region rate here. Owner must obtain the exact rate
+before paid authorization. At those example rates100 requests of2000input+512output
+would be aboutUSD0.014168 for model tokens only; not an estimate of all service costs.
+Use on-demand inference, finite server call quotas; no provisioned capacity needed.
+Current region/model support must use the official model card; do not infer regional
+on-demand availability from a model-copy or batch-support table.
+https://aws.amazon.com/bedrock/pricing/
+https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html
+https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/events/approved/reinvent-2025/reinvent/2024/slides/aim/AIM398-NEW_Practical-generative-AI-using-Amazon-Nova.pdf
+AWS liveness pricing gives a US East exampleUSD0.015/check (20checks=USD0.30 for
+liveness only). Other APIs/storage/tax/region/credits are separate and not authorized:
+https://aws.amazon.com/rekognition/pricing/
+
+NEXT
+Resolve the explicit gesture architecture/assurance decision and D02/D04/source/
+cashier/fiscal choices in the decision sheet, without sending IDs or secrets.
+Further source-specific coding remains OPEN; no declaration of all engineering
+complete. Independently testable work added here is preserved; unchanged workflows
+are not rebuilt. Native MariaDB/HTTP/RAM polling, full browser/device/provider calls,
+Gradle/EAS/APK, deployment and production remain DEFERRED/NO-GO as instructed.

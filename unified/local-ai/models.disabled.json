@@ -1,0 +1,8 @@
+{
+  "schema": "oroconnect.local-vision.v1",
+  "enabled": false,
+  "synthetic_only": true,
+  "yunet": {"path": null, "sha256": null, "license_reviewed": false},
+  "sface": {"path": null, "sha256": null, "license_reviewed": false},
+  "pad": {"enabled": false, "status": "license_and_conversion_evaluation_required"}
+}

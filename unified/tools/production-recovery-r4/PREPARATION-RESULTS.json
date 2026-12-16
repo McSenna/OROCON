@@ -1,0 +1,22 @@
+{
+  "status": "REVIEW_READY_NOT_AUTHORIZED_NOT_EXECUTED",
+  "reason": "Original R3 recovery passphrase confirmed not recoverable by owner",
+  "source_sha256": "00d35f80e312e41c5962fe0131d965fa7252dc8b88420f516975110f66f7c49b",
+  "focused_offline_tests_passed": 8,
+  "bash_syntax_checks_passed": 5,
+  "embedded_python_checks_passed": 2,
+  "exact_python_flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "generator_reproducible": true,
+  "unrelated_functions_and_isolation_unchanged": true,
+  "prior_real_GPG_and_backup_evidence_reused": true,
+  "mandatory_new_Linux_crypto_checks_before_live_records": true,
+  "new_backup_executed": false,
+  "restoration_executed": false,
+  "production_modifications": false,
+  "vps_requests": 0,
+  "credentials_read": false
+}

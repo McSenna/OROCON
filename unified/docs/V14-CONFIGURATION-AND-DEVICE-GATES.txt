@@ -1,0 +1,64 @@
+CURRENT UPDATE — v14 is built,original-signed and owner physically accepted for startup/login/session,tabs,OroBot placement,calendar,camera/gallery. No further build or publication authorized. Basic OCR/manual review is the selected design;see BASIC-REGISTRATION-ACTIVATION-CHECKLIST.txt and REMAINING-PRODUCTION-CONFIGURATION-DECISIONS.txt. The older checklist below is historical prebuild detail;current status is ANDROID-V14-RELEASE-STATUS.json.
+
+OROCONNECT V14 — CONSOLIDATED EXTERNAL REQUIREMENTS
+
+Production R11 and the original signed v13 baseline remain preserved. This
+document grants no new production authority, fee, permission or build approval.
+
+DOCUMENTS — CONFIGURATION REQUIRED FOR ALL THREE SERVICES
+Barangay Business Clearance; Barangay Certification; Certificate of Indigency.
+Each needs the approved requirements and residency/eligibility facts, supporting
+proof codes, policy reference/version/approval digest and validity window,
+automatic-approval conditions and manual exceptions, processing/pickup and
+representative rules, current approved fee or explicit approved free policy,
+template/version/digest and signatory authorization, and named staff/cashier
+permissions. Physical payment and pickup instructions must match that policy.
+
+The existing price editor controls fee versions under server permissions. The
+Document Types catalogue editor does not approve requirements or signatories.
+Requirements and automatic rules come from the private server policy artifact.
+Saving a catalogue description or using synthetic zero-peso fees cannot activate
+production requests. No generic policy editor or financial permission grant is
+being represented as an already implemented authorized feature.
+
+LOCAL DOCUMENT TESTING
+The isolated fictional policy window was renewed after expiry; only expires_at
+changed. Three actual mobile form/API/PHP/MariaDB flows auto-approved under these
+fictional rules and appeared in the normal administrator queue. This establishes
+technical flow, not approved production fees, issuance or cashier acceptance.
+
+REGISTRATION / OCR / KYC — POLICY RESTRICTED
+Required activation decisions remain the approved ordinary/biometric registration
+scope, accepted ID editions and field/portrait maps, consent and notices, trusted
+residency/duplicate sources, encrypted evidence/key custody, least-privilege
+reviewers, retention/withdrawal/backup rules and staff activation criteria.
+See FINAL-CONFIGURATION-CHECKLIST.txt for the detailed single inventory.
+
+Actual isolated registration used the TypeScript client, genuine Tesseract fixture
+extraction, captured local email OTP and PHP/MariaDB intake submission. Pending
+manual review is the expected result. Captured mail is not real Gmail delivery.
+Metadata-only KYC admin access is not facial comparison or account activation.
+Protocol/test-double scores are never genuine YuNet/SFace acceptance. Positive
+genuine facial comparison, manual decision/evidence lifecycle and physical native
+capture still need their separately authorized fixtures and runtime acceptance.
+
+PHYSICAL V14 ACCEPTANCE — AFTER A SEPARATELY AUTHORIZED SINGLE FREE BUILD
+Install as an update; launch, login, background/resume, cold reopen and logout.
+Check all four tabs and large text; Home OroBot access and no form/action overlap.
+Check complaint without photo; Camera permission/cancel/capture; Gallery cancel,
+selection, preview/removal/replacement; JPEG upload and protected admin visibility.
+Use authorized local fictional procedures or legitimate operations, never fake
+production complaints, payments, bookings or identity submissions.
+Check calendar closures/date overrides, compact slots, confirmation and history.
+Reuse APT-00000011 synchronization evidence; do not create a duplicate booking.
+Check documents only when approved production configuration is present; otherwise
+verify the honest early unavailable state. Check notifications and request history.
+Keep real registration/identity restrictions until authorized. Genuine OroBot
+already passed on v13; preserve its resource safeguards and loading/error states.
+
+RELEASE ORDER
+One reviewed v14 source/archive and free-plan build approval, APK signature and
+package verification, physical acceptance, then final website/backend cutover and
+official APK publication. TextBee SMS remains deferred until physical acceptance.
+No paid provider, Firebase billing, EAS retry, migration or production restart is
+authorized by this checklist.

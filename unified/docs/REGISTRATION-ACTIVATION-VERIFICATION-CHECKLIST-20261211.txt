@@ -1,0 +1,100 @@
+OROCONNECT V16 - CURRENT ACTIVATION / BACKUP / ROLLBACK CHECKLIST
+2026-12-11. INACTIVE PREPARATION. PUBLIC R11 REGISTRATION REMAINS RESTRICTED.
+
+REVIEWED COMPONENTS (DO NOT MODIFY THE SEALED PACKETS)
+[ ] Corrected backend/admin R5 manifest verified for the actual cutover:
+    f954374d93325c076292ba2de4cbf0f7b2a61022206d85e50e80c4592dc6e0cd
+[ ] Inactive basic-registration binding R4 verified for the actual cutover:
+    9251ea37881d2b008da64a661a2395c2ab5571c8f2effcbeb53c6f358e7f31d1
+[ ] Original signed v16 retained; no rebuild/uninstall/key replacement.
+    APK11156537e50545bcdd9ad4cd2722bd9581fb854e09aa9394170c82c21825e4b1.
+    Installed Registration restricted state only is confirmed for v16; broader
+    prior physical v14/v15 results remain their own preserved evidence.
+The boxes are pending execution/sign-off, not claims that earlier checks failed.
+Use source/package verification receipts already obtained, rechecking freshness
+only when required by a changed file or the actual authorized cutover.
+
+INSTITUTIONAL DECISIONS - ONE CONTROLLER HANDOFF
+[ ] Six groups reviewed in REGISTRATION-POLICY-RECOMMENDATIONS-20261211.txt.
+    One-page decision: REGISTRATION-OFFICIAL-DECISION-ONE-PAGE-20261211.txt.
+[ ] Actual approver/authority/reference/version/effective/expiry recorded.
+[ ] Five approved artifacts: basic, profiles, notices, masterlist, retention.
+[ ] Named reviewer accounts privately assigned; no blanket admin grants.
+[ ] No fabricated approvals or synthetic OCR profiles installed as real policy.
+[ ] Facial/biometric and automatic identity activation remain disabled.
+[ ] TextBee remains postponed; no SMS requirement blocks Gmail/manual review.
+
+TECHNICAL ACCEPTANCE - PRESERVE EXISTING RESULTS, COMPLETE THE GAPS
+[ ] New native fictional flow executed on available compatible Android hardware.
+    Current emulator below admission guard; USB and Android LAN testing unavailable.
+    Source workspace/offline guards/typecheck are prepared, not native PASS.
+[ ] Native prepared fictional JPEG reviewed and its EXACT digest admitted locally
+    before upload; original fixture hash may differ after native encoding.
+[ ] Camera/Gallery cancel/preview/owned upload -> real Tesseract -> Review OTP.
+[ ] Current native Gmail inbox delivery under a fresh bounded test policy, if
+    needed for the distinct full-native scenario. Earlier genuine delivery PASS
+    is preserved; do not resend it or reuse a consumed one-mail marker.
+[ ] Pending submission, encrypted evidence, assigned admin, Masterlist unique
+    match, reasoned correction/rejection/approval and activation verified.
+[ ] New resident login, native cookie, background and cold-process restoration.
+[ ] Wrong/expired/reused OTP, duplicate/no-match and unassigned reviewer denied.
+[ ] Approved REAL ID profile/quality/parser validated separately; fictional
+    labels and uncalibrated local quality are not production profile acceptance.
+[ ] Basic-scope retention execution/hold/recovery procedure reviewed against the
+    ACTUALLY approved rules. New R5 private operator and canonical intake_metadata
+    guards pass actual isolated MariaDB/file/journal tests. Production private
+    bindings/operator/journal remain uninitialized and disabled;no purge is enabled.
+[ ] Actual Apache identity/source/private-file/DB/Tesseract/Gmail admission and
+    exact signed-v16 compatibility accepted under a separately authorized closed
+    native test procedure. No acceptance boolean is invented to bootstrap it.
+
+PRIVATE CONFIGURATION - PRESERVE / MERGE, NEVER REPLACE WITH A DRAFT
+[ ] Scope basic-ocr-manual-registration; retain existing DB/account credentials,
+    administrator email grant, Gmail secret custody, session keys/cookies,
+    staff compatibility map, upload roots, encryption key and service settings.
+[ ] OROCONNECT_UNIFIED_CONFIG + SHA256; basic execution/approval SHA256; trusted
+    OROCONNECT_BASIC_VHOST binding are set only after approved artifacts and
+    genuine acceptance receipts exist. These are not public client switches.
+[ ] Preserve public registration false until the corresponding release is
+    authorized; do not flip the old core-only flags to bypass its validator.
+[ ] Review basic policy/source/DB/vhost/time/digest bindings as the Apache uid33
+    runtime, preserving observed0400/root0750 custody. CLI syntax is insufficient.
+[ ] Bind and initialize/verify the approved current external recovery journal
+    BEFORE capture admission. HTTP preflight now checks it before ID collection.
+    The separate BASIC_RETENTION execution flag is private-operator-only; it is
+    not an additional applicant/HTTP registration switch or scheduled task grant.
+
+BACKUP / MIGRATION / CUTOVER - NOT EXECUTED
+[ ] Consolidated exact-manifest production release authorization obtained.
+[ ] Current R11 source/vhosts/config/modes and all independent writers identified.
+[ ] Approved exclusive write-free backup window; all writers actually drained.
+[ ] Current encrypted DB/schema/grants + uploads/evidence/keys/PDF artifacts +
+    configuration/session/mail quota/delivery reservations backed up coherently.
+[ ] Ciphertext checksum, private decryption and isolated restoration verified.
+    No backup is restored over the live database as a routine rollback.
+[ ] Exactly three reviewed additive PDF tables compatible at execution time;
+    migration separately approved and one attempt recorded. No reset/reseed/DROP.
+[ ] Stage immutable R5 outside DocumentRoot; preserve R11; do not expose tests,
+    draft policies, local harness, Composer sources or private keys on the web.
+[ ] Apache syntax/private runtime/closed smoke and existing-session checks pass.
+[ ] Existing APT-00000011 and legitimate records used read-only; no fake production
+    residents/bookings/complaints. No policyless document issuance.
+[ ] Open only authorized capabilities. Official APK replacement is separately
+    included in final release authorization and follows physical acceptance.
+
+ROLLBACK / STOP
+Restore the previous R11 source/routing and exact private configuration generation;
+syntax-check/reload Apache only as authorized. Preserve all new legitimate rows,
+new additive tables, evidence/PDF bytes, keys, audit/OTP and provider reservations.
+Disable only newly activated approved workers. Do not kill unrelated services,
+auto-retry uncertain operations, DROP tables or overwrite later writes with an old
+backup. Follow OFFICIAL-COORDINATED-CUTOVER-RUNBOOK-20261211.txt for the full sequence.
+
+PARTICIPATION STILL REQUIRED - CONSOLIDATED
+1. Responsible official/controller: approve/amend the six proposed decision groups
+   and provide actual references, custodians and reviewer assignments privately.
+2. Native test availability: compatible Android/USB access OR adequate isolated
+   emulator resources; then native output admission and the affected acceptance.
+3. After real acceptance: privileged closed staging/runtime verification, current
+   encrypted backup/restore, and ONE exact coordinated production authorization.
+No new APK or additional TextBee test is requested.

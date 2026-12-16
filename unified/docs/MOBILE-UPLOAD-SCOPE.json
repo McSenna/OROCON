@@ -1,0 +1,1165 @@
+{
+  "status": "LOCAL_SCOPE_PREPARED_NOT_UPLOADED",
+  "files": 229,
+  "bytes": 8134138,
+  "expo_owner": "ianjames123",
+  "expo_project": "oroconnect-mobile",
+  "project_id": "611892ec-c705-455a-99dd-8983f07c95ae",
+  "profiles": [
+    "module01b-development",
+    "consolidated-release"
+  ],
+  "release_profile": "FAIL_CLOSED_UNAPPROVED",
+  "apk_identity": "com.oroconnect.mobile.kycdev",
+  "official_identity_preserved": "com.oroconnect.mobile",
+  "genuine_biometrics_enabled": false,
+  "production_signing_keys_included": false,
+  "public_build_access_approved": false,
+  "inventory": [
+    {
+      "path": ".easignore",
+      "bytes": 13322,
+      "sha256": "02025e9d0f7ffffe80870fcf9b9cc14ed930a644f376d1273e42e720db299ece"
+    },
+    {
+      "path": ".npmrc",
+      "bytes": 122,
+      "sha256": "3f676afd93f1eda676554f5d267814f6a79249f07d2c9e87fa7d654b330040ac"
+    },
+    {
+      "path": "App.tsx",
+      "bytes": 859,
+      "sha256": "5e7f4b96b9e5751e13654242eb0cb9d4838124f1156df7cdc74499d4d90ee0ac"
+    },
+    {
+      "path": "android/.gitignore",
+      "bytes": 129,
+      "sha256": "03263c9a1436e264a87c6e0547007488dc980efb2326724b5a85c0835bac34a7"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "bytes": 13014,
+      "sha256": "39e5e506c7c64759249b6815f874d682100087f51bb0ead6012840d5003a9d00"
+    },
+    {
+      "path": "android/app/proguard-rules.pro",
+      "bytes": 562,
+      "sha256": "8bd4d7b69a1d78e8322b459b5e8d48234adce7481df04da34c0140d52ffb367a"
+    },
+    {
+      "path": "android/app/src/debug/AndroidManifest.xml",
+      "bytes": 374,
+      "sha256": "fb1795032c764d975376e1612ab7022058eca2268a45efbe731a47a5d3ac0f60"
+    },
+    {
+      "path": "android/app/src/debugOptimized/AndroidManifest.xml",
+      "bytes": 374,
+      "sha256": "fb1795032c764d975376e1612ab7022058eca2268a45efbe731a47a5d3ac0f60"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "bytes": 2453,
+      "sha256": "5cdfc1b2375dc8ee6cb1e6e0e7e8c0ca8a6a7fdc0037bb7b678f0308a523420f"
+    },
+    {
+      "path": "android/app/src/main/java/com/oroconnect/mobile/kycdev/MainActivity.kt",
+      "bytes": 2640,
+      "sha256": "b4c5548199daea95e348eef1ccf97a9a48149b555c85eb869d8147b2fd66075b"
+    },
+    {
+      "path": "android/app/src/main/java/com/oroconnect/mobile/kycdev/MainApplication.kt",
+      "bytes": 2041,
+      "sha256": "067e6d68dd5c0ad46bb0ea2cc1acd36df09f6fddc8f215d92a45d64baf53d486"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-hdpi/splashscreen_logo.png",
+      "bytes": 94862,
+      "sha256": "b2c3153e42ea8f6ae7529a384e1088f2df50ee9859332d6b762030edeed83ee2"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-mdpi/splashscreen_logo.png",
+      "bytes": 46775,
+      "sha256": "c3a0342cee28c7a4c97581f3212edadc9dbb58f4beaed64657173a34580654b8"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-xhdpi/splashscreen_logo.png",
+      "bytes": 158178,
+      "sha256": "faf951f5e5bbd26b83f7c9da09ebaecb3202f7bc5debd9e42888025a888a9fff"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-xxhdpi/splashscreen_logo.png",
+      "bytes": 323819,
+      "sha256": "d847b5c0b2c41f5c1de1852a77326179c42040d4bdc6d2b898397912c332e6a3"
+    },
+    {
+      "path": "android/app/src/main/res/drawable-xxxhdpi/splashscreen_logo.png",
+      "bytes": 539367,
+      "sha256": "18a20cfa7ef7a547c2a899dcb2801ebf4ab0d4d48bf521adc4f139986d9304e4"
+    },
+    {
+      "path": "android/app/src/main/res/drawable/ic_launcher_background.xml",
+      "bytes": 245,
+      "sha256": "51fca95679d075ddbe2b9fe7ad2efb5ef545c5770a9ad6cafe8bf610c18c67be"
+    },
+    {
+      "path": "android/app/src/main/res/drawable/rn_edit_text_material.xml",
+      "bytes": 1917,
+      "sha256": "738e3aaad53180caba1419a6d5db8465a0742662fe59a4bbaf05f1061cbc3390"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "bytes": 257,
+      "sha256": "03d70962a0beea2bb6ab1a838b015d90da6c33adb045ff85f7b198aca70df08d"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "bytes": 257,
+      "sha256": "03d70962a0beea2bb6ab1a838b015d90da6c33adb045ff85f7b198aca70df08d"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+      "bytes": 2082,
+      "sha256": "a421b0e7ed9d1c646be25b4b2766daa9ba61036a22c5fbbed194cab045577d69"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.webp",
+      "bytes": 8313,
+      "sha256": "7ea91aa42329e5bfe0ad4276da6bdc15ada0730a3031f3aab631ea13c7286854"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp",
+      "bytes": 2854,
+      "sha256": "d98430a5336a22563340028a99e4125a7bb94341bd20e4829cb10e0aa393ade7"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.webp",
+      "bytes": 1088,
+      "sha256": "5c610a8890a6a7b65a191b344c34b165a0e7c69ddf074d49acf8ea93dc827fc4"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.webp",
+      "bytes": 4078,
+      "sha256": "c8c39522d3766be41d44d0a76a472cad2ca995fb8a97943139588be917cfaa68"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp",
+      "bytes": 1602,
+      "sha256": "76d9871f48c866799dd9fd13ebdd3ef578a2e20760eeef96d0dfc36507b2d678"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.webp",
+      "bytes": 3331,
+      "sha256": "af5d3f6e88172ab27e77c89c8970c710e6ca8a82ed2f38a17c827721ff79b2e0"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.webp",
+      "bytes": 13810,
+      "sha256": "18d2c22ea8f5dcc39647afaf4892825529ac61648a9d39bc63b5845142941e07"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp",
+      "bytes": 4425,
+      "sha256": "cd6473d2e15b1d260b5ffbbd7234f9f4bab00c97634286431501c8be947ee02e"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+      "bytes": 6763,
+      "sha256": "adcf7a96c6d15b79805768937f77b22793ba6832528b25426d753afca4a63a91"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.webp",
+      "bytes": 27924,
+      "sha256": "6ef9fa13270f798ac6cda57f5a2832a9ca19688bf78aaf46d930c30c64236f95"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp",
+      "bytes": 8385,
+      "sha256": "3a7b5690133e412d3ccb2029dac504efa99308dc3cf5f5f70b38567759067ca6"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "bytes": 11137,
+      "sha256": "8fe11399ec16add2df73146b7e0b60ac04e1c8a4da7052b73b70b3c76799915a"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp",
+      "bytes": 45810,
+      "sha256": "6e09446169f737a1fdbc09fc6886cde22b949d65e1d62c13a9ec8245c5eafc37"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp",
+      "bytes": 13327,
+      "sha256": "4bb275be2ee8f33fe0beac77105851660fa0c7a47e4834bc49c266f3ab93e245"
+    },
+    {
+      "path": "android/app/src/main/res/values-night/colors.xml",
+      "bytes": 12,
+      "sha256": "c30a9f37e6b34372e1db8c812d64a18719acf7c52c11ff2f7e5e5ed5e05c2072"
+    },
+    {
+      "path": "android/app/src/main/res/values/colors.xml",
+      "bytes": 221,
+      "sha256": "083fe96c835efc2da2a356f8ed416379d8a126eea8f8d00b05c2f4b7be0b0600"
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "bytes": 267,
+      "sha256": "89469bb30794ff428efa3f3cddfcac71b983cc500168018374084c8445c0e5d7"
+    },
+    {
+      "path": "android/app/src/main/res/values/styles.xml",
+      "bytes": 587,
+      "sha256": "d184e1c2e25a2d44a48358fcc4e7ccc007da9bb384f8ac3344a09f0fb5fc7e1f"
+    },
+    {
+      "path": "android/build.gradle",
+      "bytes": 595,
+      "sha256": "b94953ae779cfcf34f553c6e14f6f080dac55595f3ba55475dea758d9592f469"
+    },
+    {
+      "path": "android/gradle.properties",
+      "bytes": 3171,
+      "sha256": "5dd93a494ce8602217455dcb843febddb7940ba8efc05e1d395ad90f89ea371d"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "bytes": 43764,
+      "sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 346,
+      "sha256": "7f29910c7bc1c118fbd0806504e0e5e160b3333ef154d9cda7ff23aae61e8b2d"
+    },
+    {
+      "path": "android/gradlew",
+      "bytes": 8744,
+      "sha256": "ee038d6f6b21501d34c5eac442aad930fd6b82191f9bb00f1780cc101ca14a68"
+    },
+    {
+      "path": "android/gradlew.bat",
+      "bytes": 2937,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    {
+      "path": "android/settings.gradle",
+      "bytes": 1279,
+      "sha256": "116660dcdfea99422746751ba6f781612e42f49d1f0e2df413911c41a0c7d0ac"
+    },
+    {
+      "path": "app.config.js",
+      "bytes": 4547,
+      "sha256": "8f3dfaaec37635962ab35e0344a39937e48cd8f2ffbbcdc300bf72ad50a3c502"
+    },
+    {
+      "path": "app.json",
+      "bytes": 1876,
+      "sha256": "7b2d0ef7aa0377be6b1732d59fd75a914afdda24c5c412424bc31746ba868c8a"
+    },
+    {
+      "path": "assets/android-adaptive-foreground.png",
+      "bytes": 212444,
+      "sha256": "99ffec6bad75f3ecd8fe5090c75dce5a5971c58df0aa8619b54ae4a3b759cfae"
+    },
+    {
+      "path": "assets/images/android-icon-background.png",
+      "bytes": 17549,
+      "sha256": "fb139c2dee362ebf2070e23b96da6fc0d43f8492de38b8af1fd7223e19b5861d"
+    },
+    {
+      "path": "assets/images/android-icon-foreground.png",
+      "bytes": 78796,
+      "sha256": "9e3d0315a33c6799de601dd34cd8bf8cc3a8d16f3bf75592baec2ceb7240b391"
+    },
+    {
+      "path": "assets/images/android-icon-monochrome.png",
+      "bytes": 4140,
+      "sha256": "6371fc2c12e33ad2215a86c281db3d682a81bebe7c957a842c13b8bf00cceb83"
+    },
+    {
+      "path": "assets/images/favicon.png",
+      "bytes": 1129,
+      "sha256": "a4e030697a7571b3e95d31860e4da55d2f98e5e861e2b55e414f45a8556828ba"
+    },
+    {
+      "path": "assets/images/icon.png",
+      "bytes": 393493,
+      "sha256": "119462bb78eb240a65c869fc067ee599639b3cb5a41953f25c07b17d2a8c7e0f"
+    },
+    {
+      "path": "assets/images/partial-react-logo.png",
+      "bytes": 5075,
+      "sha256": "015a72aeb24c1166243ebc185355c9488cc892fbf3aa82f9ae66819a10f3451c"
+    },
+    {
+      "path": "assets/images/react-logo.png",
+      "bytes": 6341,
+      "sha256": "224b7636b15e672801579b5b418077cbc2ca42f0146389062364356b0ecb5c5c"
+    },
+    {
+      "path": "assets/images/react-logo@2x.png",
+      "bytes": 14225,
+      "sha256": "fa600be9ad2f869c7a8dbaffc78bb15af741123e1319c948f0be51753a153cde"
+    },
+    {
+      "path": "assets/images/react-logo@3x.png",
+      "bytes": 21252,
+      "sha256": "cd84e02a5d542a3e71b7fa10a685c1b9fb51db4aff92aca6c0da6461ce17be16"
+    },
+    {
+      "path": "assets/images/splash-icon.png",
+      "bytes": 17547,
+      "sha256": "5f4c0a732b6325bf4071d9124d2ae67e037cb24fcc9c482ef82bea742109a3b8"
+    },
+    {
+      "path": "assets/logo.png",
+      "bytes": 267307,
+      "sha256": "367195321f91b421c29f00432b42a90118cc76553c4832420e9676959b1e90ed"
+    },
+    {
+      "path": "assets/oro-site-logo-transparent.png",
+      "bytes": 1493584,
+      "sha256": "4a02d234a095eee4845b2c81eebcea5a090274dcfa9f66b1ce32812aa97857a0"
+    },
+    {
+      "path": "assets/orobot/avatar-256.png",
+      "bytes": 100254,
+      "sha256": "5deed1ac7c713415e0ba9d9a3af06fe672f173afb4e0a5dd2756103c60dbb362"
+    },
+    {
+      "path": "assets/orobot/icon-128.png",
+      "bytes": 31324,
+      "sha256": "4a0c64673c3ccc0dd8e38cf86193d8938e940d57021978583562938705ab2df0"
+    },
+    {
+      "path": "assets/orobot/welcome-512.png",
+      "bytes": 409446,
+      "sha256": "b991f3607267e2bc75c09fe314ca75c2703ba606f25b48e6e90e00b9e84f2026"
+    },
+    {
+      "path": "assets/welcome-hero-mayon.png",
+      "bytes": 2270780,
+      "sha256": "62242213dc19854fcd587df955b82c71beb32e37fb773aa4287b1f2572f4c09d"
+    },
+    {
+      "path": "babel.config.js",
+      "bytes": 398,
+      "sha256": "fb0dca138837d569b26efa9e22ac251b9e911d27d597c6df8d3e0cf4ff0e1d23"
+    },
+    {
+      "path": "eas.json",
+      "bytes": 2110,
+      "sha256": "c8018a44370d498767ef600ab542d7c4c5b3c7650212b063d59d7047e21b2870"
+    },
+    {
+      "path": "index.js",
+      "bytes": 97,
+      "sha256": "42740eb2f96c014ffb80918488f50549f89a3277a06f61372ae28ca1d29e09ea"
+    },
+    {
+      "path": "metro.config.js",
+      "bytes": 1093,
+      "sha256": "932b5eeefc25f0b25cb18843c687a4df31b7ff134b239887a5adf672fcd45375"
+    },
+    {
+      "path": "modules/oroconnect-kyc/android/build.gradle",
+      "bytes": 1694,
+      "sha256": "9fdfecb72640534c4e9b2a4f761cfe73afebb52d428893340e8276771f50d9fc"
+    },
+    {
+      "path": "modules/oroconnect-kyc/android/src/main/AndroidManifest.xml",
+      "bytes": 401,
+      "sha256": "d2cf1df86ac60bec3cca08042502f03c8c9c88b43e924cdbbd6c5cfc9d63c784"
+    },
+    {
+      "path": "modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/GestureCamera.kt",
+      "bytes": 10917,
+      "sha256": "692040b49e5c27140c3f54f16f0944e8fe652a53a9e07c46d520bc7b4519a327"
+    },
+    {
+      "path": "modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/GestureSequence.java",
+      "bytes": 4701,
+      "sha256": "6197cc04de9dce5cca004e02a656f1327d9f1699b3faf485183f4954001e1a9f"
+    },
+    {
+      "path": "modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/KycCaptureActivity.kt",
+      "bytes": 4011,
+      "sha256": "8398566fb073eab7c26306f1c615a004e94db552025ff8ee2be188e1838c95a7"
+    },
+    {
+      "path": "modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/LocalCaptureFiles.kt",
+      "bytes": 1583,
+      "sha256": "864a7d13af775cba855e853ed2e27fd74e0b89de498184361e037b90d3184d2f"
+    },
+    {
+      "path": "modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt",
+      "bytes": 10590,
+      "sha256": "33343b5350fd7f966445ab3ba66ab58da16afbaee86b3ee81689609317bb9aaa"
+    },
+    {
+      "path": "modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/PaymentPdfPrint.kt",
+      "bytes": 3473,
+      "sha256": "4cb4ceec234ef74ca675e84ef1509f16a785da250d7bdd2683f0a5128f434e10"
+    },
+    {
+      "path": "modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/SensitiveWindow.kt",
+      "bytes": 2156,
+      "sha256": "141a0057f716839d75dbb8775c953248de7cbd5001f9fa210fdce8266902a39c"
+    },
+    {
+      "path": "modules/oroconnect-kyc/expo-module.config.json",
+      "bytes": 126,
+      "sha256": "220613af9331a6bfbb2a8e3085d529b32a22fcf8bb0542d836ce4f39909692fc"
+    },
+    {
+      "path": "modules/oroconnect-kyc/native-build-profile.json",
+      "bytes": 352,
+      "sha256": "b25578da1c874cded59b968c6ee3ff33077989d30006c27e10d9bc4073cd05e0"
+    },
+    {
+      "path": "modules/oroconnect-kyc/package.json",
+      "bytes": 66,
+      "sha256": "f670de3571bde39166fe2015e3e8c82f5e43bd52cd74dd57259da4001434d930"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 485244,
+      "sha256": "3a3a5800492c12fd13926b99e6575c77e1b63ca321ce66299e030b04f4aad15c"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1524,
+      "sha256": "ee9d5ecc6f8792cf5d02a16ca69daff6ac59190c8ef7c13e52d88fa0e1471da7"
+    },
+    {
+      "path": "plugins/withStagingNetworkSecurity.js",
+      "bytes": 1108,
+      "sha256": "19e823f068e26fb720d7cd61b0a5c685a67956a1a8c754a1a5d662815a3a3e1f"
+    },
+    {
+      "path": "src/UnifiedApplication.tsx",
+      "bytes": 678,
+      "sha256": "df5d76293372ed7ac7fc2d71f7c61badd0e6cc52ff8f5184ef60dc27c9c1e0fb"
+    },
+    {
+      "path": "src/components/ActionCard.tsx",
+      "bytes": 1551,
+      "sha256": "9c853ad5bae2bced9964da42aedde37b2d21d2b37ca0e871ddf9a64a5079a677"
+    },
+    {
+      "path": "src/components/AppHeader.tsx",
+      "bytes": 1843,
+      "sha256": "84dd556685da5282a1985e6b6dccb47c3a8b8e30bf6d63d3c45063daade54e51"
+    },
+    {
+      "path": "src/components/AuthenticatedComplaintImage.tsx",
+      "bytes": 3774,
+      "sha256": "9ee848394da4abbee765653a123bf7f34ea6f992c8e6fa618b0650abf2895983"
+    },
+    {
+      "path": "src/components/Card.tsx",
+      "bytes": 399,
+      "sha256": "6315ddb5da8766ac3769d617a74f3358b35db821d82644a9fd376f685e512f62"
+    },
+    {
+      "path": "src/components/EmptyState.tsx",
+      "bytes": 853,
+      "sha256": "eb1dad9e2ef19731230a5c92e5c9e51555ea985d4954c2b43a12d9fca5c904d3"
+    },
+    {
+      "path": "src/components/FormField.tsx",
+      "bytes": 1978,
+      "sha256": "3f2fdaa172997faca1a4e284800c40d18718e34476cb49e6c58284734fac479a"
+    },
+    {
+      "path": "src/components/PrimaryButton.tsx",
+      "bytes": 1484,
+      "sha256": "bee8d66c6a001859854820b3fe0b047615120cf55e3389a6a84ef4da68048a14"
+    },
+    {
+      "path": "src/components/RequestCard.tsx",
+      "bytes": 1829,
+      "sha256": "5b68000a9f982b5564c379a37ef7250113b233ae877a6fefd991abf56305a148"
+    },
+    {
+      "path": "src/components/ScreenHeader.tsx",
+      "bytes": 1242,
+      "sha256": "2b3683cf75b25bebb16ba548fdce0a7fed23f064e5e3c8626206861d38956d34"
+    },
+    {
+      "path": "src/components/StatusBadge.tsx",
+      "bytes": 1395,
+      "sha256": "ec1acb996a547df33b1895269e4851184f71b902d6a7c540eac497644aa52228"
+    },
+    {
+      "path": "src/components/StepIndicator.tsx",
+      "bytes": 2885,
+      "sha256": "3d1aa16317e8e42e637d62c39c756b5095c53b303f27e670e31bbf792460679c"
+    },
+    {
+      "path": "src/components/VerificationStatusCard.tsx",
+      "bytes": 6804,
+      "sha256": "5704d07c5300317a4b8584914f625244d69c41d41c4d69da88d3c13acdea8e7f"
+    },
+    {
+      "path": "src/components/forms/FormNotice.tsx",
+      "bytes": 861,
+      "sha256": "5677c0219e5e58a4a1c2084a6e16a01ac47948ea8a60d4c80249cd0bddfadf9e"
+    },
+    {
+      "path": "src/components/forms/ReviewRow.tsx",
+      "bytes": 786,
+      "sha256": "f448780db8246c8acb8fe7408c3f4f9a43a4666d75eb73b2b4bb8eeabbbea7d4"
+    },
+    {
+      "path": "src/components/profile/ProfilePhotoImage.tsx",
+      "bytes": 2122,
+      "sha256": "e49fb99794049223f199c68f7e1fe976ca0eb3420266f3fbd7b3b1687d577509"
+    },
+    {
+      "path": "src/components/profile/ProfilePhotoSheet.tsx",
+      "bytes": 8019,
+      "sha256": "c381c9f9de2e3b383e625b4e88b20f2072bea7529dcceeda5e751c7fa8510005"
+    },
+    {
+      "path": "src/components/profile/ProfileSection.tsx",
+      "bytes": 2307,
+      "sha256": "29223b3424aa3bfd7d67526d1e8f25542c34ee8291f08b2793ac4d4bcade24e4"
+    },
+    {
+      "path": "src/components/requests/DocumentStatusHistory.tsx",
+      "bytes": 4991,
+      "sha256": "e58cca3458c8ebba70c2894bec0530e501eec6a3dfda619729fa1b07d3760075"
+    },
+    {
+      "path": "src/components/requests/RequestDetailModal.tsx",
+      "bytes": 9249,
+      "sha256": "dfcd5e158e486bbff4ac26f8940a50822ccfe65ade7c9ba10cbbc846ac59437d"
+    },
+    {
+      "path": "src/components/requests/RequestListCard.tsx",
+      "bytes": 2721,
+      "sha256": "921fdb7e797e47d6da90751386f151b1fde78930b66e6d074c6a2322c488bc3e"
+    },
+    {
+      "path": "src/components/requests/RequestsFilterChips.tsx",
+      "bytes": 2341,
+      "sha256": "51164b11a051560398c3a2b39c900d4d371b16121b568dd9c9a04ad9333c82d8"
+    },
+    {
+      "path": "src/components/requests/RequestsSummaryCard.tsx",
+      "bytes": 3139,
+      "sha256": "69cc0df0c3f8f113b667c6e77f3a25af99cfc5474ee7df101f3f40a972d5d9dc"
+    },
+    {
+      "path": "src/components/requests/requestsModel.ts",
+      "bytes": 5220,
+      "sha256": "29a48d37d9815fdff347e00ed986584ccc4cbfbc8eb1fd5afdccdc7ee77dd1f9"
+    },
+    {
+      "path": "src/components/services/AppointmentReschedule.tsx",
+      "bytes": 2908,
+      "sha256": "30fd07b2e54bd6e1b395b5b21d91e6420eef4233623a048dd6e58e631523d08f"
+    },
+    {
+      "path": "src/components/services/DatePickerModal.tsx",
+      "bytes": 13378,
+      "sha256": "75660023253150e01ac4bd3fe5c2409d58f1f753a5726518a2944bd1648f0fde"
+    },
+    {
+      "path": "src/components/services/ServiceActionCard.tsx",
+      "bytes": 1973,
+      "sha256": "281a73565185b660e707311fce78009a254cb213adc96665a509951b927e90cb"
+    },
+    {
+      "path": "src/components/services/ServiceScreenShell.tsx",
+      "bytes": 1917,
+      "sha256": "6f048c7f076eb21ade0147e718a2fb28fbb4414fa5824782b14fd94107bc269f"
+    },
+    {
+      "path": "src/components/ui/EmptyState.tsx",
+      "bytes": 859,
+      "sha256": "752028b0382bb1b0ec9fbe434d5ed2ebf7ba0cfb058fa44c02a2d3de077c351e"
+    },
+    {
+      "path": "src/components/ui/ErrorState.tsx",
+      "bytes": 983,
+      "sha256": "2073c1b5e0613916b14258598dcfbc0e924ebaa1827c8167da32dde9363107eb"
+    },
+    {
+      "path": "src/components/ui/OfflineBanner.tsx",
+      "bytes": 867,
+      "sha256": "1ae9289200a55a6588901ed597f15fb82a569fe088b083aa1fed10f43e6a3a9f"
+    },
+    {
+      "path": "src/components/ui/SkeletonCard.tsx",
+      "bytes": 837,
+      "sha256": "1df8d96723a7b8d28600640f8ef2c0cfc117213eff2060e8da542f30e91353d5"
+    },
+    {
+      "path": "src/config/api.ts",
+      "bytes": 1769,
+      "sha256": "1d697bea2d9cd7544450ca88911abb32836158927a560b2b951f78266e8fc315"
+    },
+    {
+      "path": "src/config/apiResolution.ts",
+      "bytes": 2065,
+      "sha256": "f3659f3401cf4f500e8c0d73971b7e02b771367e27ed4249a8499756bd719cbb"
+    },
+    {
+      "path": "src/config/registrationRelease.ts",
+      "bytes": 1647,
+      "sha256": "9aabc0a6b73f221b7645793aa1fd5b6067474030b8ddad75e3c960d3ce0ba2a5"
+    },
+    {
+      "path": "src/config/unifiedApi.ts",
+      "bytes": 977,
+      "sha256": "786e42d84f1ca0889221e95ef392739cd70f77732a78df260be12ab0b67fbd9e"
+    },
+    {
+      "path": "src/context/AuthContext.tsx",
+      "bytes": 4980,
+      "sha256": "b31ab526f36a8a47c30a73a1532c5e2c9517718d492d8141f320556046e63b77"
+    },
+    {
+      "path": "src/context/RegistrationContext.tsx",
+      "bytes": 2780,
+      "sha256": "197e28c50ec9397ca479fb775a6b27293b654dda4186654c5ba70c36f8e75b10"
+    },
+    {
+      "path": "src/context/VerificationContext.tsx",
+      "bytes": 628,
+      "sha256": "6ad205594e1c0bfc1717172d3588603ec3104959b3d4907e5afbd9d625fad243"
+    },
+    {
+      "path": "src/features/kycFoundation/KycScreen.tsx",
+      "bytes": 10046,
+      "sha256": "cbfb014c84a8e189f6bcb5d0f6b46a32d952ea77a0d4bd764ec652b506dff310"
+    },
+    {
+      "path": "src/features/kycFoundation/SyntheticKycCaptureScreen.tsx",
+      "bytes": 6010,
+      "sha256": "919be2309e4c7cdbe45287c3af1f82050d732b288775702c6e99ab506bd691e0"
+    },
+    {
+      "path": "src/features/kycFoundation/captureSession.ts",
+      "bytes": 4541,
+      "sha256": "b35bfe2f51af897054c411d1975dc0ecd0468262b5d5b89196181fc2d78e884c"
+    },
+    {
+      "path": "src/features/kycFoundation/client.ts",
+      "bytes": 12359,
+      "sha256": "6ee5ac67a8463b79d8a6605267d2a63c39d4d8e26024dc4b40200cd185e2386d"
+    },
+    {
+      "path": "src/features/kycFoundation/localCaptureFlow.ts",
+      "bytes": 4334,
+      "sha256": "b65c78b4ce2159d140876a09621e90c8959756753bbb1da1c5e43361d8bbdeee"
+    },
+    {
+      "path": "src/features/kycFoundation/localGuidedCapture.ts",
+      "bytes": 2123,
+      "sha256": "96aecaa1146b60bc54d3dd5d4412600818ab7208003ee2b3742966ead18e91ff"
+    },
+    {
+      "path": "src/features/kycFoundation/model.ts",
+      "bytes": 7336,
+      "sha256": "3ea347af7bedf694208d71f7a99dccee0eb23c90b1de480f33dc612c5b7ff0b2"
+    },
+    {
+      "path": "src/features/kycFoundation/nativeProvider.ts",
+      "bytes": 3894,
+      "sha256": "c7519ee410776d32fd76e4ac221cb66a3c89b4c0855bc47bef19610a8d6744b2"
+    },
+    {
+      "path": "src/features/module01aIntegration/AuthorizedTrialCapture.tsx",
+      "bytes": 6353,
+      "sha256": "93a235c84a25db70d3e2ac43081cb67710567b2654de825e465c9235570b6bbd"
+    },
+    {
+      "path": "src/features/module01aIntegration/CapturedRegistrationScreen.tsx",
+      "bytes": 4927,
+      "sha256": "af7b14df3cad85589b61a42bc0a925ed717dbb6219c350d044c0a6d65c21899b"
+    },
+    {
+      "path": "src/features/module01aIntegration/IntegrationScreen.tsx",
+      "bytes": 10085,
+      "sha256": "c8c0d8dc9917510def4a3a40f8ad661179be0fe84dca80ab0be4f68dacfa9670"
+    },
+    {
+      "path": "src/features/module01aIntegration/client.ts",
+      "bytes": 25863,
+      "sha256": "c0a44eb22b18b717c17cb1abc2bdc7380f18b501732d2e0c7ca5376f46af8c2c"
+    },
+    {
+      "path": "src/features/orobot/OroBotFloatingButton.tsx",
+      "bytes": 1576,
+      "sha256": "54a306bbeb24233e777476ca77f2b32e74905735fe13e8bdca737794b26775c8"
+    },
+    {
+      "path": "src/features/orobot/OroBotMascot.tsx",
+      "bytes": 3059,
+      "sha256": "c9c0f039ebd57d48747e3a8f7fae17845a3df26f43ab5a7d4fa524e766cbe9e1"
+    },
+    {
+      "path": "src/features/orobot/OroBotScreen.tsx",
+      "bytes": 9438,
+      "sha256": "b66cc7c0e0a2c0e6f9f2edc258fae9b2cee2ce8965e720a58deeaaf682d61bc9"
+    },
+    {
+      "path": "src/features/orobot/contracts.ts",
+      "bytes": 2853,
+      "sha256": "977cbb8c37ae7e4aa7994f9af660e8e152eae54d221ddd4da4b1bea40c06b32d"
+    },
+    {
+      "path": "src/features/payments/paymentPdf.ts",
+      "bytes": 893,
+      "sha256": "953b778e816da49ae219a1430c058a9ef2e8612e8cb64c24e7f4ac2803e2bf06"
+    },
+    {
+      "path": "src/features/registrationIntake/CaptureDraftProvider.tsx",
+      "bytes": 7388,
+      "sha256": "9ce6a8d7a17d9635d426b06a9b2292a6e986eeba5da92e52ba68dd823cdf6ae1"
+    },
+    {
+      "path": "src/features/registrationIntake/IdCaptureReviewScreen.tsx",
+      "bytes": 2095,
+      "sha256": "d2974d397a10994e9ff541ed9ec9bf1bc44d39be4b20cc3df545ac22b5772e00"
+    },
+    {
+      "path": "src/features/registrationIntake/IdCaptureScreen.tsx",
+      "bytes": 5536,
+      "sha256": "05a9f0e21da06a59a6cb82efa94334092381a5d2684e6efb99dca0dfaf607cf9"
+    },
+    {
+      "path": "src/features/registrationIntake/IdSelectionScreen.tsx",
+      "bytes": 1943,
+      "sha256": "5e6e409b77a9b4b24e6a53ce3746456ba8005a4994e1b0238fdfe25baefa6b44"
+    },
+    {
+      "path": "src/features/registrationIntake/captureFiles.ts",
+      "bytes": 7068,
+      "sha256": "1889bd764808b930206af7d1ae03872d06a7816c2e30693514e5fcbad220c26f"
+    },
+    {
+      "path": "src/features/registrationIntake/captureImagePolicy.ts",
+      "bytes": 1773,
+      "sha256": "48e6693f5ac938617e86d3f91efa5123d478c7c631d65e64f64b595e4e789bab"
+    },
+    {
+      "path": "src/features/registrationIntake/captureProfiles.ts",
+      "bytes": 1590,
+      "sha256": "75bfbfbee0aa531278e8cbb8c40b4ff691f92ade9efcf16f169766af7fb58bec"
+    },
+    {
+      "path": "src/features/registrationIntake/captureState.ts",
+      "bytes": 2624,
+      "sha256": "cc57fd2232242d97f961e697fd3b3ad145db431779e91ab7ff72f5324d3a19b1"
+    },
+    {
+      "path": "src/features/registrationIntake/imageQualityFeedback.ts",
+      "bytes": 3206,
+      "sha256": "cef57a50440baa743db64dcc1309983d330800680b43c26d1b2dfa1651472b65"
+    },
+    {
+      "path": "src/features/registrationIntake/review/RegistrationDetailsReviewScreen.tsx",
+      "bytes": 8998,
+      "sha256": "7eff16882cd690f7f69bf6f33556478138dc81b3e4f2e52ef6b80f374292bf1e"
+    },
+    {
+      "path": "src/features/registrationIntake/review/reviewModel.ts",
+      "bytes": 15209,
+      "sha256": "a58b4f989dc28685cfa5bd3ecc0fd0f3ad63a38b118de42dd2e13110481d7cb6"
+    },
+    {
+      "path": "src/features/registrationIntake/review/syntheticReviewFixture.ts",
+      "bytes": 4102,
+      "sha256": "f04f4ad842bf1f0282d5dd9ad43b8697109c15d518bab26b51262e1bf14734ce"
+    },
+    {
+      "path": "src/features/security/SensitiveScreen.tsx",
+      "bytes": 2249,
+      "sha256": "404b5894862aa3f8e39284a4ba9579450429783ae1e44092879ccdc3e5b4d17a"
+    },
+    {
+      "path": "src/features/security/screenProtection.ts",
+      "bytes": 1058,
+      "sha256": "d33fec653686f834815248685fd42100c7d623f6402d34687123ce2494b5dc93"
+    },
+    {
+      "path": "src/hooks/useCachedApi.ts",
+      "bytes": 1240,
+      "sha256": "062f45fdb947fa8b7421f9414fd5ce888a93906d7998c6183bb0a6b9c13cd07b"
+    },
+    {
+      "path": "src/hooks/useRefreshVerification.ts",
+      "bytes": 430,
+      "sha256": "b752a46a1761f8ba2a9db399e804d0a99f3f740cce3e5acee9206bd77d7c026c"
+    },
+    {
+      "path": "src/hooks/useResidentBadges.ts",
+      "bytes": 1976,
+      "sha256": "72b665d4566b28aa4a02f79bab763ea0aba12406d894f781b9901ede9150fe08"
+    },
+    {
+      "path": "src/hooks/useResidentNotifications.ts",
+      "bytes": 2074,
+      "sha256": "1e5f960e7ef3ae8b028b76fe9be01f01ea43d3de9f299f33b60cda8540ecf5ec"
+    },
+    {
+      "path": "src/hooks/useVerificationAccess.ts",
+      "bytes": 1935,
+      "sha256": "8c9cc0f76357e03703b7fedc230588d4176717b3c5c829696ff8a7f80504f80c"
+    },
+    {
+      "path": "src/lib/authenticatedImage.ts",
+      "bytes": 1522,
+      "sha256": "5773bba9e46ea1ae671942684c8c343a513aa3da33f8d9be724ad4d31a673eaf"
+    },
+    {
+      "path": "src/navigation/AppNavigator.tsx",
+      "bytes": 10743,
+      "sha256": "89ec6505e8cf93dc120f7f1819f8314c50df79bc94bcd4c35e5683f61b27314a"
+    },
+    {
+      "path": "src/navigation/ResidentTabNavigator.tsx",
+      "bytes": 10238,
+      "sha256": "cb9c6a2e1de14256e3c1607d4439d6e97394900478b9b0525d5ad91a5edf602d"
+    },
+    {
+      "path": "src/navigation/layout.ts",
+      "bytes": 1003,
+      "sha256": "3ce7da652c4670a52e66fe82541131a9fdc8534382785ec17d99f1fba2a53b2b"
+    },
+    {
+      "path": "src/navigation/types.ts",
+      "bytes": 2850,
+      "sha256": "709a29316b614cf8a6de3c723f81ad80d6e8059b2896119e098358cb7109f7ba"
+    },
+    {
+      "path": "src/screens/AppointmentScreen.tsx",
+      "bytes": 25767,
+      "sha256": "0748d47d2bc4f72a35a01309dd2bbe77e1bf9eb1f818e950130e10f4b5f63a90"
+    },
+    {
+      "path": "src/screens/CameraScreen.tsx",
+      "bytes": 16220,
+      "sha256": "92df9929b84b6a69b89f4a08f204aceaecd9cb63e7e736897303a453c0510c05"
+    },
+    {
+      "path": "src/screens/ChangePasswordScreen.tsx",
+      "bytes": 12240,
+      "sha256": "9be12d14feea5f00367050cf9121780a6f25f181b70aa41333af430acc534f40"
+    },
+    {
+      "path": "src/screens/ComplaintScreen.tsx",
+      "bytes": 22070,
+      "sha256": "911eb4ac66a11bc038350c1ecbbc6cda6072404710b5e767f459bc6dd1c09e45"
+    },
+    {
+      "path": "src/screens/DashboardScreen.tsx",
+      "bytes": 25925,
+      "sha256": "07f34a5bb0d5056212325a9859c1ac5404774c07838720ce920865d280df7464"
+    },
+    {
+      "path": "src/screens/FaceVerificationScreen.tsx",
+      "bytes": 25614,
+      "sha256": "976588f237a9496aa54e04198ab730ce007ee90ee793e38df29d34b025a20cb9"
+    },
+    {
+      "path": "src/screens/HomeScreen.tsx",
+      "bytes": 2027,
+      "sha256": "d5254c87bbfb5f2f51733c99f468a92070a365470936bd89c0f9f39f148af929"
+    },
+    {
+      "path": "src/screens/LivenessCheckScreen.tsx",
+      "bytes": 9045,
+      "sha256": "922f0656fe4d733aa09e3503ef1f84849df8fb3a702e453b85f746c83bc4d4ba"
+    },
+    {
+      "path": "src/screens/LoginScreen.tsx",
+      "bytes": 18961,
+      "sha256": "17852ca324381eeeb4a6eb8923419f33134183df1d69315674d669ebdd4e8b46"
+    },
+    {
+      "path": "src/screens/MyAppointmentsScreen.tsx",
+      "bytes": 11380,
+      "sha256": "dba1e78f49501765a8733260f77e0d4a87eec1610f67cd15e80a16617d690f12"
+    },
+    {
+      "path": "src/screens/MyComplaintsScreen.tsx",
+      "bytes": 9851,
+      "sha256": "4556a5b65449376eff6354366a831dc951c80720131c86f330a25473fde6ee69"
+    },
+    {
+      "path": "src/screens/MyRequestsScreen.tsx",
+      "bytes": 5638,
+      "sha256": "1af4e39551deae02d826a39102d951f458644663e6505cbdd23d1c00e45d6161"
+    },
+    {
+      "path": "src/screens/NotificationsScreen.tsx",
+      "bytes": 3728,
+      "sha256": "c770ca8489bdde4596aa3759542d79a6f8ae488976c5078ea58f8011deebee9c"
+    },
+    {
+      "path": "src/screens/OcrUploadScreen.tsx",
+      "bytes": 28108,
+      "sha256": "553514aa3c35bb8230cfe38588fe9c21aa13aebb7662f3859da835853fd34179"
+    },
+    {
+      "path": "src/screens/PasswordRecoveryScreen.tsx",
+      "bytes": 9295,
+      "sha256": "fce8cfa626eec1a31c290dad037378dddb746f8492b2ede3af55cb2103923282"
+    },
+    {
+      "path": "src/screens/ProfileScreen.tsx",
+      "bytes": 26354,
+      "sha256": "f394e693906e4e54d2aadfce3468bcb57adb8224995ed53d04993cbdf4f276bc"
+    },
+    {
+      "path": "src/screens/RegisterScreen.tsx",
+      "bytes": 107712,
+      "sha256": "0632bd24253977d5dba56c64b1780f0c39cb117daca9925a88bb099f5c0e13bc"
+    },
+    {
+      "path": "src/screens/RegistrationStatusScreen.tsx",
+      "bytes": 5877,
+      "sha256": "ab4019f723198ae7c6a9b0da4e80666dbe5e4693153e45a9c77c4becffb09d7b"
+    },
+    {
+      "path": "src/screens/RequestDocumentScreen.tsx",
+      "bytes": 25287,
+      "sha256": "2704ed83e4e0e695f3cf7abef4c3a380578ded530847335cfd1a6b9812b02cf4"
+    },
+    {
+      "path": "src/screens/RequestsScreen.tsx",
+      "bytes": 10555,
+      "sha256": "22bab64709d530cfcc3f31cabd6c7c2297a3d57edd8b9d2db7596ac27a674e1b"
+    },
+    {
+      "path": "src/screens/ServicesScreen.tsx",
+      "bytes": 4817,
+      "sha256": "819b0529cfa7b3216bcdd9352f606ddfc281662a2712e765c64b0ed440252e13"
+    },
+    {
+      "path": "src/screens/UnifiedServiceScreens.tsx",
+      "bytes": 3422,
+      "sha256": "076ef7fd096b125f890840afb9576b9a6608f16d89766e71502347ebbb82b24c"
+    },
+    {
+      "path": "src/screens/VerificationCenterScreen.tsx",
+      "bytes": 14968,
+      "sha256": "1adf8d5e33b64d1014bc884b0efa027f8f07bc7514ce05f1cb47bd69d18b29f4"
+    },
+    {
+      "path": "src/screens/WelcomeScreen.tsx",
+      "bytes": 11474,
+      "sha256": "b60328ca4931cb641dd1176548c995ed9169a4bcd8cb31554b7b4b282fcf2844"
+    },
+    {
+      "path": "src/services/api.ts",
+      "bytes": 3161,
+      "sha256": "e1d33fe2e5146b89be799c359099ac024896424e869bedd0c28a8cda33ddb08d"
+    },
+    {
+      "path": "src/services/csrf.ts",
+      "bytes": 1619,
+      "sha256": "df7f66564a9b3d170a2d8770f202c9c5e8172037cd5e386dc2cccd6f98836e9c"
+    },
+    {
+      "path": "src/services/faceVerify.ts",
+      "bytes": 3514,
+      "sha256": "38e14944ee43c6522febe56b395e2aa8094a5a51f60b078c5e85aa56627ddeee"
+    },
+    {
+      "path": "src/services/identityImages.ts",
+      "bytes": 2433,
+      "sha256": "41388b3a737199febc6895963e1eb8fa446628defc68404f317a43d5d22d3b1f"
+    },
+    {
+      "path": "src/services/identityUpload.ts",
+      "bytes": 1074,
+      "sha256": "19c4f4d6a134bfad3527d13de711c8cebe1fd85a77475c3f430fe12b3875eacb"
+    },
+    {
+      "path": "src/services/protectedCache.ts",
+      "bytes": 204,
+      "sha256": "0805b39cf6c4c259884961199cccfa7e377128e2e21274d0b53a4bb87f46682c"
+    },
+    {
+      "path": "src/theme/authStyles.ts",
+      "bytes": 1776,
+      "sha256": "0e82dad39402d6200b34647a608962802ef4ed5064a821fbf83781350fd62030"
+    },
+    {
+      "path": "src/theme/colors.ts",
+      "bytes": 1152,
+      "sha256": "a682f2c088e7a351da0a588b374d7d200d1333215f76e21f5dc68566da95aa99"
+    },
+    {
+      "path": "src/theme/forms.ts",
+      "bytes": 2004,
+      "sha256": "ac8259c2c56751003c8b6df1ff2307529b7ab244f345f3f2fca62df20e0fd76b"
+    },
+    {
+      "path": "src/theme/spacing.ts",
+      "bytes": 244,
+      "sha256": "50cdbd2cb410b18d2d4226746b6bba815ef4366fe07fc28a130e43e9b580167a"
+    },
+    {
+      "path": "src/theme/styles.ts",
+      "bytes": 4213,
+      "sha256": "e35940a10bcb59fd1c3f30b1b0bdc4dac59da0c4b77f1b3c650e0e933a4266af"
+    },
+    {
+      "path": "src/theme/surfaces.ts",
+      "bytes": 468,
+      "sha256": "f6ac66e89885e24a6f31fa72fa281558b7bc8f108c39ee2323060a161f1b0fb3"
+    },
+    {
+      "path": "src/theme/typography.ts",
+      "bytes": 684,
+      "sha256": "296e67aee7e447e4da8e39842609318cfef0600d6f9a7e2dfa7541ac381af5db"
+    },
+    {
+      "path": "src/types/appointment.ts",
+      "bytes": 1800,
+      "sha256": "863a8688f9865e421794511fa4e4653c2320e81cf3ab579bdfcad412b0eb39e2"
+    },
+    {
+      "path": "src/types/complaint.ts",
+      "bytes": 1007,
+      "sha256": "3f61f91fc57711bb26951e5c4f8bdbc1b5defd7eafbf5243aca5db9d2d26ac8e"
+    },
+    {
+      "path": "src/types/document.ts",
+      "bytes": 1970,
+      "sha256": "39be9b5d63ef17b36785c17785834d0ea8e34a472b1e1167d6d0fd3a92584e16"
+    },
+    {
+      "path": "src/types/user.ts",
+      "bytes": 1472,
+      "sha256": "481f044345ebc521592f872819a183ac10d278a6321195511a25b9c45c2e1bb8"
+    },
+    {
+      "path": "src/utils/apiFailure.ts",
+      "bytes": 1539,
+      "sha256": "cce9c9a5b5be9a0648523504c666466ced39303c0b35f9ae68852cb9db462a4a"
+    },
+    {
+      "path": "src/utils/appointmentCancellation.ts",
+      "bytes": 1198,
+      "sha256": "325324940d0da28cdc154a3fc788fb160c995afc7620ae912f166ca18dd6f8be"
+    },
+    {
+      "path": "src/utils/appointmentWorkflow.ts",
+      "bytes": 3039,
+      "sha256": "deaa4429e0e652dddfbe1a571138d148feef633ecb297028719117e3f88e6443"
+    },
+    {
+      "path": "src/utils/axiosAlert.ts",
+      "bytes": 1482,
+      "sha256": "22bfe4bc211a21759776dd1fc6136c6c0bdb580d5972a0955d2592e5ddf49f00"
+    },
+    {
+      "path": "src/utils/cachedResource.ts",
+      "bytes": 2610,
+      "sha256": "19a18673e46db9877604c6864f0a4f974ae014f47244539d1041f28be30bfb0a"
+    },
+    {
+      "path": "src/utils/complaintWorkflow.ts",
+      "bytes": 2210,
+      "sha256": "913f69edb3812ad9ea35262ca0c401174ad42fa346dcb05136988271e6b8d9bd"
+    },
+    {
+      "path": "src/utils/dashboardFeed.ts",
+      "bytes": 490,
+      "sha256": "b489db36264c922827254a6c4fdc70cc071cf9afaa0e7de707fbc29b3fb56d9d"
+    },
+    {
+      "path": "src/utils/dashboardStats.ts",
+      "bytes": 2772,
+      "sha256": "be6c669fb350fde4d39f1fd9aee1aa57f42a163228f3547b727e6126e7cda24d"
+    },
+    {
+      "path": "src/utils/documentPurposeWorkflow.ts",
+      "bytes": 1710,
+      "sha256": "85588e6b9ae4df2c8d738c45e5eb6c3a35508a7d9de34ff2f7715ece4be3cdf2"
+    },
+    {
+      "path": "src/utils/documentWorkflow.ts",
+      "bytes": 1290,
+      "sha256": "0ce41e1ad2a10454c434cfe661d7252423299e618abe49c642269bc5165d87c1"
+    },
+    {
+      "path": "src/utils/identityImage.ts",
+      "bytes": 6839,
+      "sha256": "2c9fc295655f2cca4b4439e01e3c79346e9fae7935d50607c512841d4bd0dbb8"
+    },
+    {
+      "path": "src/utils/normalizeUser.ts",
+      "bytes": 2453,
+      "sha256": "b98fbe575ac1261b15c44a78d4d774be2580ffa0a444b873ff961fea0b2f38ec"
+    },
+    {
+      "path": "src/utils/profileAppInfo.ts",
+      "bytes": 1235,
+      "sha256": "d256fa21d1fcdc6dfdbed1986d0ad941cc26ebb9ef0a461b34238d4b8ed6085a"
+    },
+    {
+      "path": "src/utils/profileWorkflow.ts",
+      "bytes": 1306,
+      "sha256": "75f9da2a0b1a7df0354fac952ea84766efb774b44123f6f063262187f220fe7a"
+    },
+    {
+      "path": "src/utils/protectedCache.ts",
+      "bytes": 3053,
+      "sha256": "e93db9b00f9e81ff30a3a534845504ef82dbe57dfb8da1e0e7ba571e2b497ca6"
+    },
+    {
+      "path": "src/utils/registrationNames.ts",
+      "bytes": 321,
+      "sha256": "efbeb3ec2a310c03e75a71b5e8a717a6cb4475cd43a1e9e8c4971008df620157"
+    },
+    {
+      "path": "src/utils/registrationOtpAttempt.ts",
+      "bytes": 2191,
+      "sha256": "d5ce26a3ccd1a3d91400140da9a54367eb3d60705eb994a3c7f6fe1a1c8e5032"
+    },
+    {
+      "path": "src/utils/registrationStatus.ts",
+      "bytes": 2109,
+      "sha256": "37cb8fa4040a4e364cebb8d91ebcb26a4a0a59adf66d0d14600881595d854d7a"
+    },
+    {
+      "path": "src/utils/registrationValidation.ts",
+      "bytes": 1316,
+      "sha256": "d503ff29068fe013b7bf331609c059f7fb92724f2eb8cd7a11a7c92c243f1483"
+    },
+    {
+      "path": "src/utils/residentBadges.ts",
+      "bytes": 2281,
+      "sha256": "90eecd9e2d2f0229310c1f9bb0704fbb7449dbe1ba3fccfd736e705180b460e6"
+    },
+    {
+      "path": "src/utils/residentNotifications.ts",
+      "bytes": 2092,
+      "sha256": "05eca8041990d80502f6b6750a26c3203b08e9d30451c43c55341cdf15398b6d"
+    },
+    {
+      "path": "src/utils/sessionBoundary.ts",
+      "bytes": 624,
+      "sha256": "a08cd042c654bb2c26debfd1a89b741bee7c2993b4310564604783cbc92c2b36"
+    },
+    {
+      "path": "src/utils/verificationPresentation.ts",
+      "bytes": 1804,
+      "sha256": "8c332885d64b787881a39bbacfa72be3d81791f23602c1b4fd2d07350965f1e3"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 293,
+      "sha256": "14fe57fd6611f260aecc343bc17856c3ddc7bf4cca12328a256644c4a89e84f1"
+    }
+  ]
+}

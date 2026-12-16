@@ -1,0 +1,171 @@
+OROCONNECT - CURRENT COORDINATED RELEASE READINESS - 2026-12-11
+STATUS: SIGNED V16 VERIFIED; PHYSICAL ACCEPTANCE PENDING; PRODUCTION HELD
+One existing official website/API/database/package/signing identity. R11 unchanged.
+
+COMPLETED THIS FOLLOW-UP
+Restored original Account/ID/optional Face/Review registration presentation and
+the confirmed OCR cleanup/controller lifetime correction are frozen in code16.
+Gmail OTP remains in Review, bound to reviewed evidence, as explicitly selected.
+Manual staff identity review remains required; facial comparison stays optional.
+550 distinct mobile cases pass; TypeScript and current code16 Hermes pass;662
+actual Expo/native parser/dependency/autolinking/archive checks pass;28 inert
+operator cases pass. The initial full campaign reached465 passes before a memory-
+bounded deadline. Tail88 passes include3 rechecked partial-file cases, deducted.
+Doctor executed all18 checks sequentially:17 pass, one intentional maintained-
+native warning. No warning suppressed, no camera/native folder/dependency removed.
+The parallel Doctor memory stop and earlier local tooling failures are retained.
+
+Corrected a real basic-scope administrator OTP routing defect: production selected
+the localhost fictional inbox adapter. It now uses the existing protected Gmail
+mail service with no capture fallback or 2FA bypass on failure. Five affected
+backend suites pass. Real email was not sent again.
+Production integration no longer requires a test fixture at class load. Fixture
+access is lazy and restricted to isolated-development.12 isolation checks and two
+actual anonymous local policy/capability GETs pass with no new account/transaction.
+Scheduled email now recognizes the admitted basic-registration scope while keeping
+all separate email/private policy/source/expiry/unit safeguards. Four affected
+suites pass. No worker/timer activated. The deployment payload retains the SQL
+metadata file that this validator hashes; that is not SQL execution permission.
+
+CURRENT REVIEW ARTIFACTS
+Android: releases/android-final-v16-20261211-r2
+Manifest SHA256: 93a15842ea6bbf247e330f2a42008546aab48d520ae50c5c31e61a306c708b6a
+Public source archive SHA256: d9a16dfd0248783094b7b7585a478f45b426793ddd5f135e3793a77cd2079bd0
+244 public source files. Original package/project/API/signing identity and v15
+native cookie/resource/camera/dependency baseline remain. Source archive contains
+no credential/private policy/real identity fixture. The authorized code16 build
+state and artifact verification are recorded in the current update below.
+
+Website/backend: releases/official-coordinated-deployment-20261211-r3
+Manifest SHA256: 14ddbe0eea116e160556722204db127e0be1eab6bd944a44a707ab8bca328c18
+Payload SHA256: c3f8b06d2dd92f017eb06ca1f2b811f48069c973cd48619abea8e6a5e8c214ec
+666 runtime/static/dependency/template files, including exact accepted official
+admin assets and three original PDF templates. Test directories, developer tools,
+demo web pages and private data/config are outside the production payload.
+Existing guarded runtime classes remain. Exact archive/closure/bootstrap checks pass.
+Backend remains outside DocumentRoot; existing Apache API rewrite is preserved.
+The coordinated current seal receipt binds these latest manifest revisions.
+Copied historical component references inside the packets identify byte-identical
+pre-canonicalization sources; use this current envelope for release authorization.
+
+RELEASE TOOLING
+Full-manifest verification caught Windows CRLF before any cloud action. Previous
+seals are preserved; current manifests use canonical LF. Every application source,
+source archive and production payload byte remains unchanged by this tooling-only
+revision. The real operator validates the entire final manifest and stops at the
+then-missing separate owner authorization with zero child/cloud calls. That was
+the pre-approval guard test. Owner subsequently approved the exact code16 manifest;
+one separate authorization and one submission are now recorded. The successful
+v15 consumed its earlier ONE approval; code16 consumes its separate ONE approval.
+
+ACCEPTANCE BOUNDARIES
+Existing physical v14/v15 core operation, login/session, photo uploads/admin view,
+APT-00000011 mobile/database/admin, OroBot and the one physically received TextBee
+SMS remain accepted at their recorded scopes. Do not create duplicate production
+bookings/messages or repeat genuine Gmail delivery unnecessarily.
+The18 real restored-form/PHP/Tesseract/MariaDB/admin checks use fictional local
+identity records, substituted native widgets and captured local OTP. Prior genuine
+Gmail acceptance is retained; this is not a fresh physical registration acceptance.
+The production PHP8.3/Tesseract/schema inventory passed. It is CLI/read-only
+compatibility evidence, not actual private Apache registration/SMS dispatch proof.
+Native code16 registration, private service dispatch and final new live admin
+release acceptance remain pending. No current backup/restore/DDL/cutover completed.
+
+ONE CONSOLIDATED PARTICIPATION LIST
+1. Code16 ONE-Free-build approval was received and consumed by one submission.
+   Fresh original signer/project/Free quota/version/active-build guards passed.
+   Monitor that existing build and verify its artifact; do not submit another.
+2. Physical acceptance after its APK is built and signer/checksum verified.
+3. Actual institutional decisions in OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt.
+   They were reported unavailable; no repeated policy question is being asked.
+   Real registration/issuance stays disabled until approved. No fictional fee,
+   template wording, accepted ID, reviewer or evidence retention is official.
+4. Privileged approved private Apache registration/SMS runtime acceptance and
+   bounded notification schedules; preserve Gmail/in-app channels and existing
+   TextBee key/device. No extra SMS without distinct necessary authorization.
+5. Current encrypted backup/isolated restore and ONE exact consolidated production
+   authorization for website/backend/additive migrations/approved configuration/
+   workers/final accepted APK download. See the coordinated cutover runbook.
+
+Production SQL plan remains three additive PDF tables, compatible by the accepted
+read-only inventory. Never repeat historical migrations or reset the database.
+Scheduled-email schema metadata is included for hashing only; its activation still
+needs compatible schema and actual private unit/timer acceptance.
+Rollback restores R11 source/routing and retains new records/PDF tables/artifacts,
+keys and SMS reservations. No automatic DROP, live restore or provider retry.
+No production deployment, public capability activation, APK publication, real
+email or SMS occurred. ONE separately approved code16 EAS build was submitted.
+
+CURRENT AUTHORIZED V16 BUILD UPDATE
+{
+  "build_id": "49fb0b64-597b-469f-b6ca-e5d67d39f6c2",
+  "version_code": 16,
+  "status": "FINISHED",
+  "observed_at": "2026-12-11T05:48:41.853879+00:00",
+  "one_authorized_submission": true,
+  "authorization_consumed": true,
+  "original_signer_fresh_prebuild_check": "PASS",
+  "free_plan_fresh_prebuild_check": "PASS_9_OF_15_BEFORE_SUBMISSION",
+  "unexpected_keystore_creation_reported": false,
+  "source_inventory_sha256": "436f71ba8f596676a43fef3ebae982d948f30146550dfbef064d1db7a399c741",
+  "signed_artifact_verified": true,
+  "physical_code16_acceptance": "PENDING",
+  "automatic_retry": false,
+  "production_changed": false,
+  "apk_sha256": "11156537e50545bcdd9ad4cd2722bd9581fb854e09aa9394170c82c21825e4b1",
+  "apk_bytes": 76354570,
+  "test_download_url": "https://expo.dev/artifacts/eas/bmlGyJDXQg5RvVQJa92lkb1AXL-eUTmaQO4q4FcGKHc.apk",
+  "original_signer_sha256": "f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b"
+}
+
+LATEST REGISTRATION FOLLOW-UP AND TEXTBEE POSTPONEMENT
+See V16-REGISTRATION-ACTIVATION-STATUS-20261211.txt and its JSON evidence.
+Only v16 restricted Registration screen operation is physically confirmed in
+the latest reply. Full native registration is not accepted. TextBee is postponed
+and is not a basic-registration release prerequisite; earlier SMS participation
+items above remain historical until separately resumed. No new build indicated.
+
+CURRENT ACTIVATION PREPARATION - 2026-12-11
+Reviewed inactive packet: releases/registration-activation-v16-20261211-r2.
+Manifest SHA256: 1cb83cbebf096435d068dd8b22f735cf8bf94a5452671c77f52273bcdfafb36a
+The packet15 members and665 source bindings match the existing sealed production
+payload inventory. Five policy drafts remain unapproved;39 actual PHP checks
+confirmed their refusal. All completed app checks are reused rather than rerun.
+Private configuration is prepared as a preserve-existing-values changeset, not a
+replacement secrets file. Actual approval references/paths/receipts remain blank.
+Do not load the drafts or enable a server flag to bypass missing acceptance.
+The owner supplies the actual controller decision or approved document locations
+using DECISIONS-TO-COMPLETE.json and the human approval handoff. No institutional
+approval has been obtained. Native/private runtime and full Android registration
+acceptance remain pending;the existing policy requires actual physical acceptance
+before public admission. Agree a controlled authorized acceptance execution path;
+never mark that gate passed simply to perform its first test.
+Signed v16/backend payload remain unchanged. OTP stays in Review, facial remains
+optional,manual staff activation remains required,and TextBee remains postponed.
+No real email/SMS,build,deployment,public registration or credential copying occurred.
+
+CURRENT EXACT-GATE AUDIT AND STAFF COMPATIBILITY CORRECTION - 2026-12-11
+Read REGISTRATION-GATE-MAP-20261211.txt for exact fields,5 trusted basic variables,
+capability contract,error checks,security/admin/process distinction and actions.
+Current backend review: releases/official-coordinated-deployment-20261211-r4
+Backend manifest459bff8209f81c9465250cb685d125a675f3b6d4a68c290b61fb5b4d3de6a1d4
+Payload5a63c53863a5a97d30220b2d995253c9e8e1f68023cc762d63969d3d639eaf12
+Current inactive activation: releases/registration-activation-v16-20261211-r3
+Activation manifestfd535808a1e6fda517c94ab279404e9f189a104eb2146b79115540bff141c552
+Only2 runtime files differ from prior held backend;664 payload members and signed
+v16 remain unchanged. Existing narrow administrator compatibility would have
+been discarded when switching to basic scope;the affected correction now retains
+it behind actual private-release verification. It does not grant identity-review
+or financial authority or modify an account.5 affected suites PASS;the revised
+payload integrity/closure/bootstrap and inactive source binding pass. Existing
+18-form/API/database/admin and fresh8-check local evidence remain valid at their
+documented scopes;actual native/private registration acceptance remains pending.
+Do not use earlier copied component references inside historical packets to
+authorize a newer release. Use the current manifest references in this update.
+Formal approval records are project release-governance requirements,distinct
+from security checks and not asserted to be inherent Android/Expo/Gmail rules.
+Keep genuine processing permission,OTP/ownership/private evidence/manual review.
+Existing Gmail/admin email grant must be preserved when merging release metadata.
+The physical-preacceptance prerequisite needs actual approved native test evidence;
+signing a policy document cannot substitute for it. No gate was bypassed.
+No APK rebuild,production change,real email or SMS occurred.TextBee is postponed.

@@ -1,0 +1,230 @@
+[
+  {
+    "path": "backend/controllers/UnifiedServicesController.php",
+    "kind": "modified",
+    "before_sha256": "2306b2f09458aff1335430c837f6dbe42d71156e90350e37c3d311d33015faa3",
+    "after_sha256": "2d0fc14ae1fead9eba22dc3ca6c775b631fd03e0099e06a38bc4e1f2e286c94f"
+  },
+  {
+    "path": "backend/services/OroBotConversation.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "8bffba7fd9fa0c0d785327bed1592398540eeb3c7c2966bf11e0e961e0a4b307"
+  },
+  {
+    "path": "backend/services/ServiceAssistant.php",
+    "kind": "modified",
+    "before_sha256": "0ab4920c68d8a5889cdad1f7ee887a365c73ef910ce6cfe399522f754a6b5f40",
+    "after_sha256": "f1391ec1af398c21b9029fa77e486c9f5909b5bedd04ccd923e30f7b47743b17"
+  },
+  {
+    "path": "backend/services/ServiceAssistantRuntime.php",
+    "kind": "modified",
+    "before_sha256": "ef85b237ec53e76b6c8155c0719a605228724ec00edeb4b01671f1c70b6c9e7d",
+    "after_sha256": "48911b335e1f2e99a52bb14a1ab98e4d70c8e92e95c1a9e7b390016313b39115"
+  },
+  {
+    "path": "backend/tests/OroBotConversationTest.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "cf9dd7d6522c176154a2d744a6d1863d9e0c02cccdfdddeaa10c88b8e36f873e"
+  },
+  {
+    "path": "docs/CONSOLIDATED-ACCEPTANCE.txt",
+    "kind": "modified",
+    "before_sha256": "a6b9ca38fc10046b3ffcfa452d2eaa23118c9773cca6d1069f1d4bde813c3f27",
+    "after_sha256": "b363ec825e1f1784ff057d3248819bf2ff1c7269ffc938dc91104e82a2fc50d7"
+  },
+  {
+    "path": "docs/ENGINEERING-REQUIREMENT-CLOSURE.csv",
+    "kind": "modified",
+    "before_sha256": "f7d0628c6c5ba871034fe7ef10f4dcffe7d7ecddbd9bbba755c63a92eefc3a70",
+    "after_sha256": "9054e82af19a4086a703f80002729736afd3740527cdcb28ea54d48d5907a8f9"
+  },
+  {
+    "path": "docs/MASTER-COMPLETION.csv",
+    "kind": "modified",
+    "before_sha256": "1de5359f63223f1da3dc3928fc94d1592c61a394eb3b6d8b2da4b383a58604be",
+    "after_sha256": "70e89bdce4083e1f366a77cd3caaabe427fe6f833f7dd76dfe48413c23bd186c"
+  },
+  {
+    "path": "docs/MASTER-COMPLETION.txt",
+    "kind": "modified",
+    "before_sha256": "9a68287cb797b1d29c02b38f67704af4178c5cc81305d37669e662bfde5a4d67",
+    "after_sha256": "5f22a34b04cba9c89b8968e1f02dab8fd0ae796a9aac602ad8be72f348828f82"
+  },
+  {
+    "path": "docs/MOBILE-UPLOAD-SCOPE.json",
+    "kind": "modified",
+    "before_sha256": "36cab54c7007ae07751354287296c5f537c3e953a7c837197983a32f7f728893",
+    "after_sha256": "5c26005714e80cee5c4a6bac2dcce9ce3ff978f67dab538c64f12ba9cdb26f9d"
+  },
+  {
+    "path": "docs/OROBOT-ACCEPTANCE.csv",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "dd17bb14924a40961d786bb9b748d4e8ce4c381ce3b815522ec7d0cf64c64976"
+  },
+  {
+    "path": "docs/OROBOT-PROVIDER-AND-ACCEPTANCE.txt",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "58ef1c5552488d4bb6485252d28d031a0ccb7522d0536f81df90fb096414fe0b"
+  },
+  {
+    "path": "docs/OROBOT-RESULTS.txt",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "023f6141d3f3d36efa54e948904bd803538f6a14efd7c0d99c3c37ccb561f63e"
+  },
+  {
+    "path": "docs/checkpoints/orobot-before-20261205.zip",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "ce3d960acbc95299a68e5a67cffb585926b5c0c30e89f678d636115d30e1f948"
+  },
+  {
+    "path": "mobile/.easignore",
+    "kind": "modified",
+    "before_sha256": "08bf0e0c633ac49ee656c5d3827bce5147579575f2234c482c55953bb7693d70",
+    "after_sha256": "2a547f4d3cc508f9c45238effa266fb415776ef847275c2069166f17d2035884"
+  },
+  {
+    "path": "mobile/assets/orobot/avatar-256.png",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "5deed1ac7c713415e0ba9d9a3af06fe672f173afb4e0a5dd2756103c60dbb362"
+  },
+  {
+    "path": "mobile/assets/orobot/icon-128.png",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "4a0c64673c3ccc0dd8e38cf86193d8938e940d57021978583562938705ab2df0"
+  },
+  {
+    "path": "mobile/assets/orobot/welcome-512.png",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "b991f3607267e2bc75c09fe314ca75c2703ba606f25b48e6e90e00b9e84f2026"
+  },
+  {
+    "path": "mobile/src/features/orobot/OroBotFloatingButton.tsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "54a306bbeb24233e777476ca77f2b32e74905735fe13e8bdca737794b26775c8"
+  },
+  {
+    "path": "mobile/src/features/orobot/OroBotMascot.tsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "c9c0f039ebd57d48747e3a8f7fae17845a3df26f43ab5a7d4fa524e766cbe9e1"
+  },
+  {
+    "path": "mobile/src/features/orobot/OroBotScreen.tsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "b66cc7c0e0a2c0e6f9f2edc258fae9b2cee2ce8965e720a58deeaaf682d61bc9"
+  },
+  {
+    "path": "mobile/src/features/orobot/contracts.ts",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "977cbb8c37ae7e4aa7994f9af660e8e152eae54d221ddd4da4b1bea40c06b32d"
+  },
+  {
+    "path": "mobile/src/navigation/AppNavigator.tsx",
+    "kind": "modified",
+    "before_sha256": "8642615aea467363b6fcd0d3c57192d64f317968850eee1cc8458844ee34917f",
+    "after_sha256": "19b5db2fcbcdaa08977365b7b432d2fcd0e25559302410ccb925147e1e908ad2"
+  },
+  {
+    "path": "mobile/src/screens/ServicesScreen.tsx",
+    "kind": "modified",
+    "before_sha256": "d02548114fe3f0a21d7a808185b5e3e574613dd5e77f6d3e96e51479a5b84eb5",
+    "after_sha256": "819b0529cfa7b3216bcdd9352f606ddfc281662a2712e765c64b0ed440252e13"
+  },
+  {
+    "path": "mobile/src/screens/UnifiedServiceScreens.tsx",
+    "kind": "modified",
+    "before_sha256": "054ffcad7f50c1f927cd01b2959f1f8114a572bfa0f10561fc5a282c9e99bbbf",
+    "after_sha256": "076ef7fd096b125f890840afb9576b9a6608f16d89766e71502347ebbb82b24c"
+  },
+  {
+    "path": "mobile/tests/assistantConversation.test.cjs",
+    "kind": "modified",
+    "before_sha256": "250cc84398b21bff079eee81039b8471136e22009bed7134a4e128475f469de3",
+    "after_sha256": "82e772aeb5ed57a466f40d3ab1c0c528914d4903def2d58579df1880b0a80ae9"
+  },
+  {
+    "path": "mobile/tests/helpers/orobotHarness.cjs",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "b25e07ea63444c5d407686fc91e0ea11b1d9c0f0d1e2e36a89fda4cc00c8aaa7"
+  },
+  {
+    "path": "mobile/tests/orobot.test.cjs",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "8d9d6bab2aa7f5514b420c662721fe4b13c2e6e64bddbe248c82102517b24a7a"
+  },
+  {
+    "path": "mobile/tests/paymentScreen.test.cjs",
+    "kind": "modified",
+    "before_sha256": "eb08cf1bf9832e5785d0b69be20cdc448efcb24ef6e4953c0c086f3e958affd3",
+    "after_sha256": "77bfe95f908a821fffd3af4e84653be4f9a402845aebf40c8b6a3b59b62e0aff"
+  },
+  {
+    "path": "mobile/tests/registrationIntakeCaptureScreens.test.cjs",
+    "kind": "modified",
+    "before_sha256": "7bf372f34a18deffb9f23dc1fcb1c149d24cf5d261f7fa6a37ed124706f9d414",
+    "after_sha256": "bc2ff411da77ee53ba2e1212a55d2f8ec11e03eb37f7609f35773bd40583f7f3"
+  },
+  {
+    "path": "mobile/tests/residentNotifications.test.cjs",
+    "kind": "modified",
+    "before_sha256": "9d6e6ab73d1ad7b2dd7840457c2d2120d76e4ac312d4bdf4b3378e0460671691",
+    "after_sha256": "1f83d27790e86721d6dcc284c0892768cbd7012b313713df925aecdb50cb9bb4"
+  },
+  {
+    "path": "tools/orobot-assets.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "4268a83ee63192125317b799af2a02c56124bad3d566e91f5bcddf692077670d"
+  },
+  {
+    "path": "tools/orobot-checkpoint.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "87f14c43d1bddd174ddb8194022217302ac1ca081eb733f2d6e6b5975521f96d"
+  },
+  {
+    "path": "tools/orobot-checks.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "ce2a8c8a22a30e97f6d86a3ff0d62a7226dee043f1f637dd70dd951f7690502c"
+  },
+  {
+    "path": "tools/orobot-custody.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "c4e79219c885e9792a70bd37a3041998fbbdd509f9acc941425396fd9ab8cba1"
+  },
+  {
+    "path": "tools/orobot-finalize.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "05768e4a6cf6bff5edf51278982ddfd28fe68bec5ca8cdd2c0cf5c95ed27b8df"
+  },
+  {
+    "path": "tools/orobot-scope-check.cjs",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "1d20942b840954ca42ad48b101f9009358f7a1e37be120bddd87fb036bba69ba"
+  },
+  {
+    "path": "tools/orobot-wire-source.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "b33651395a6e3e27db1ca9c677838bf7175e1f7f650b49a9c6810dcb1555ea8b"
+  }
+]

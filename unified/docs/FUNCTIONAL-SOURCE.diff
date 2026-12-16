@@ -1,0 +1,348 @@
+--- accepted2249/backend/services/DocumentImageQuality.php
++++ unified/backend/services/DocumentImageQuality.php
+@@ -2,12 +2,13 @@
+ declare(strict_types=1);
+ 
+ /** Measured image quality, never authenticity, identity or eligibility.
+- * Operates on bounded downsampled luminance. Glare/framing are explicitly hints;
+- * no unsupported corner detector, text orientation or genuine accuracy claim.
++ * Operates on bounded downsampled luminance. Geometry is a candidate assessment;
++ * profile/calibration controls admission. Glare remains uncertain and Tesseract
++ * text orientation is a separate bounded OCR step. Never genuine ID accuracy.
+  */
+ final class DocumentImageQuality
+ {
+-    public const VERSION='document-quality.v2';
++    public const VERSION='document-quality.v3';
+     public static function developmentPolicy():array
+     {
+         return ['version'=>'provisional-dev-v1','calibrated'=>false,'calibration_sha256'=>null,
+@@ -17,7 +18,7 @@
+     }
+     public static function validatePolicy(array $p,bool $genuine=false):array
+     {
+-        if(array_diff(array_keys($p),[...array_keys(self::developmentPolicy()),'frame_rules'])!==[]
++        if(array_diff(array_keys($p),[...array_keys(self::developmentPolicy()),'frame_rules','perspective_rules'])!==[]
+             ||count(array_diff(array_keys(self::developmentPolicy()),array_keys($p)))!==0||!is_string($p['version']??null)
+             ||!preg_match('/^[A-Za-z0-9._-]{1,64}$/D',$p['version'])||!is_bool($p['calibrated']??null))
+             throw new RuntimeException('INTAKE_QUALITY_POLICY_REQUIRED');
+@@ -37,6 +38,11 @@
+             require_once __DIR__.'/DocumentFrameQuality.php';
+             if(!is_array($p['frame_rules']))throw new RuntimeException('INTAKE_FRAME_POLICY_REQUIRED');
+             DocumentFrameQuality::rules($p['frame_rules']);
++        }
++        if(array_key_exists('perspective_rules',$p)){
++            require_once __DIR__.'/DocumentPerspectiveQuality.php';
++            if(!is_array($p['perspective_rules']))throw new RuntimeException('INTAKE_PERSPECTIVE_POLICY_REQUIRED');
++            DocumentPerspectiveQuality::policy($p['perspective_rules']);
+         }
+         return $p;
+     }
+@@ -99,10 +105,23 @@
+             $metrics['exif_orientation']=$orientation;
+             require_once __DIR__.'/DocumentFrameQuality.php';
+             $frame=DocumentFrameQuality::measure($gray);$metrics['frame_measurements']=$frame;
++            require_once __DIR__.'/DocumentPerspectiveQuality.php';
++            $perspective=DocumentPerspectiveQuality::measure($gray);$metrics['perspective_measurements']=$perspective;
++            if($frame['boundary_candidate']===null&&$perspective['corners']!==null){
++                $points=$perspective['corners'];$xs=array_column($points,0);$ys=array_column($points,1);$area=0;
++                for($i=0;$i<4;$i++)$area+=$points[$i][0]*$points[($i+1)%4][1]-$points[($i+1)%4][0]*$points[$i][1];
++                $frame['boundary_status']='perspective_candidate';$frame['boundary_candidate']=['left'=>min($xs),'top'=>min($ys),'right'=>max($xs),'bottom'=>max($ys),
++                    'area_fraction'=>abs($area)/2,'minimum_margin_fraction'=>min(min($xs),min($ys),1-max($xs),1-max($ys))];
++                $metrics['frame_measurements']=$frame;
++            }
++            if($perspective['status']==='unresolved')$hints[]='corners_unresolved';
++            if($perspective['clipped_edges']!==[])$hints[]='clipped_edges';
++            if(array_key_exists('perspective_rules',$p))$reasons=array_merge($reasons,DocumentPerspectiveQuality::violations($perspective,$p['perspective_rules']));
+             if($frame['boundary_status']==='unresolved')$hints[]='boundary_unresolved';
+             if(array_key_exists('frame_rules',$p)){
+                 // Evaluate aspect AFTER EXIF upright normalization semantics.
+-                $upright=$orientation>=5?($height>=$width?'landscape':'portrait'):$metrics['aspect_orientation'];
++                $upright=$perspective['card_orientation']??$metrics['aspect_orientation'];
++                if($orientation>=5)$upright=$upright==='landscape'?'portrait':'landscape';
+                 $reasons=array_merge($reasons,DocumentFrameQuality::violations($frame,$p['frame_rules'],$upright));
+             }
+             // Aspect is measured; actual card/text rotation and missing corners are unknown.
+--- accepted2249/backend/services/IdentityUploadService.php
++++ unified/backend/services/IdentityUploadService.php
+@@ -115,6 +115,8 @@
+      * This method does not authorize ownership; callers must hold their owned row.
+      */
+     public static function verifiedEvidence(array $row,array $binding,?IdentityEvidenceCipher $cipher=null): string {
++        require_once __DIR__.'/RegistrationRecoveryRuntime.php';
++        RegistrationRecoveryRuntime::assertReadable($row,$binding);
+         // A restored encrypted file must not revive a retained deletion tombstone.
+         // Full database-backup restore still needs the custodian's current external
+         // tombstone journal; restoring an old DB can otherwise lose the tombstone.
+--- accepted2249/backend/services/RegistrationApprovedDocumentParser.php
++++ unified/backend/services/RegistrationApprovedDocumentParser.php
+@@ -20,6 +20,10 @@
+             ||!in_array($s['date_format']??null,['Y-m-d','d/m/Y','m/d/Y','F j, Y','j F Y'],true))throw new RegistrationIntakePersistenceException('INTAKE_APPROVED_LAYOUT_REQUIRED',503);
+         foreach($s['markers']as $v)if(!is_string($v)||strlen($v)<1||strlen($v)>120||preg_match('//u',$v)!==1)throw new RegistrationIntakePersistenceException('INTAKE_APPROVED_LAYOUT_REQUIRED',503);
+         foreach($s['labels']as $label=>$field)if(!is_string($label)||strlen($label)<1||strlen($label)>120||!in_array($field,RegistrationIntakeOcrParser::FIELDS,true))throw new RegistrationIntakePersistenceException('INTAKE_APPROVED_LAYOUT_REQUIRED',503);
++        if(array_key_exists('text_orientation',$s)){
++            require_once __DIR__.'/DocumentTextOrientation.php';if(!is_array($s['text_orientation']))throw new RegistrationIntakePersistenceException('INTAKE_APPROVED_LAYOUT_REQUIRED',503);
++            DocumentTextOrientation::policy($s['text_orientation']);
++        }
+         return $s;
+     }
+     public function parse(string $raw,string $profile,string $type,string $evidence,string $side):array
+--- accepted2249/backend/services/RegistrationIntakeOcr.php
++++ unified/backend/services/RegistrationIntakeOcr.php
+@@ -59,6 +59,12 @@
+             } finally { fclose($file); }
+             if($this->db->inTransaction())throw new LogicException('OCR_TRANSACTION_MUST_BE_RELEASED');
+             $deadline=$start+25.0;
++            $sidePolicy=$this->parser?->profile($revision['profile_id'],$revision['id_type'],$evidence['side']);
++            if(isset($sidePolicy['text_orientation'])){
++                if(!$this->engine instanceof RegistrationOrientationAwareOcrEngine)self::fail('INTAKE_TEXT_ORIENTATION_UNAVAILABLE',503);
++                $orientation=$this->engine->orientation($snapshot,$deadline,$sidePolicy['text_orientation']);
++                if(($orientation['status']??null)!=='accepted')self::fail(($orientation['status']??null)==='retake_required'?'INTAKE_TEXT_ROTATION_RETAKE':'INTAKE_TEXT_ORIENTATION_UNRESOLVED',422);
++            }
+             $raw=$this->engine->extract($snapshot,$deadline);
+             if(microtime(true)>=$deadline)throw new OCRRuntimeException('timeout');
+             $result=$this->parser?$this->parser->parse($raw,$revision['profile_id'],$revision['id_type'],$request->evidence_id,$evidence['side']):RegistrationIntakeOcrParser::parse($raw,$revision['profile_id'],$revision['id_type'],$request->evidence_id,$evidence['side']);
+--- accepted2249/backend/services/RegistrationIntakeOcrEngine.php
++++ unified/backend/services/RegistrationIntakeOcrEngine.php
+@@ -11,7 +11,9 @@
+ /** Reuses the existing no-shell process runner and diagnostic classification.
+  * Preserves stdout privately instead of using legacy guessing/name/date parsing.
+  */
+-final class RegistrationIntakeTesseractEngine implements RegistrationIntakeOcrEngine
++interface RegistrationOrientationAwareOcrEngine extends RegistrationIntakeOcrEngine
++{public function orientation(string $image,float $deadline,array $policy):array;}
++final class RegistrationIntakeTesseractEngine implements RegistrationOrientationAwareOcrEngine
+ {
+     private readonly string $binary;
+     public function __construct(string $binary)
+@@ -30,4 +32,6 @@
+         OCRService::validateRuntimeOutput($r['stdout']);
+         return $r['stdout']; // Never stderr, never logged, original whitespace retained.
+     }
++    public function orientation(string $image,float $deadline,array $policy):array
++    {require_once __DIR__.'/DocumentTextOrientation.php';return DocumentTextOrientation::assess($this->binary,$image,$deadline,$policy);}
+ }
+--- accepted2249/backend/services/RegistrationRetention.php
++++ unified/backend/services/RegistrationRetention.php
+@@ -2,6 +2,7 @@
+ declare(strict_types=1);
+ require_once __DIR__.'/RegistrationIntakeRepository.php';
+ require_once __DIR__.'/IdentityUploadService.php';
++require_once __DIR__.'/RegistrationRecoveryJournal.php';
+ 
+ /** All retention decisions are server policy. No guessed period or implied
+  * approval. External/provider/backup erasure requires its own trusted adapter.
+@@ -41,7 +42,7 @@
+     private readonly RegistrationIntakeRepository $repo;
+     public function __construct(private readonly PDO $db,RegistrationIntakePersistenceData $codec,
+         private readonly Closure $boundary,private readonly Closure $authorize,private readonly array $policy,
+-        private readonly RegistrationRetentionAsset $asset,private readonly Closure $clock,private readonly string $category='source_images')
++        private readonly RegistrationRetentionAsset $asset,private readonly Closure $clock,private readonly string $category='source_images',private readonly ?RegistrationRecoveryJournal $journal=null)
+     {$this->repo=new RegistrationIntakeRepository($db,$codec);}
+     public static function due(array $policy,string $category,int $event,int $now):bool
+     {
+@@ -81,15 +82,20 @@
+         ($this->boundary)($this->db);($this->authorize)($actor,$action,$this->policy);
+         if(!in_array($action,['retention_hold','retention_release','consent_withdrawn'],true))throw new RuntimeException('RETENTION_CONTROL_INVALID');
+         RegistrationIntakePersistenceData::hex($request,32);if($action==='retention_release')RegistrationIntakePersistenceData::hex($hold,32);
+-        return $this->repo->transaction(function()use($actor,$id,$evidence,$request,$action,$hold):array{
++        $result=$this->repo->transaction(function()use($actor,$id,$evidence,$request,$action,$hold):array{
+             [$i,$e]=$this->owned($id,$evidence);$events=$this->events((int)$i['id'],$evidence);
+             if($action==='retention_release'&&!array_filter($events,fn($v)=>$v['action']==='retention_hold'&&$v['body']['hold_id']===$hold))throw new RuntimeException('RETENTION_HOLD_NOT_FOUND');
+             if(array_filter($events,fn($v)=>$v['action']==='retention_deleted'&&($v['body']['category']??null)===$this->category))throw new RuntimeException('RETENTION_ALREADY_DELETED');
++            if($action==='retention_hold')$this->journal?->append('hold',$request,$evidence,RegistrationRecoveryJournal::binding($e),$request);
+             $body=['actor_id'=>$actor,'hold_id'=>$hold??$request];$this->record($i,$e,$action,$request,$body);
+             if($action==='consent_withdrawn'&&(int)$i['current_revision']===(int)$e['revision'])
+                 $this->q("UPDATE registration_intakes SET workflow_state=IF(user_id IS NULL,'expired','admin_review'),updated_at=UTC_TIMESTAMP(6) WHERE id=?",[$i['id']]);
+-            return ['action'=>$action,'recorded'=>true,'evidence_deleted'=>false];
++            return ['action'=>$action,'recorded'=>true,'evidence_deleted'=>false,'recovery_binding'=>RegistrationRecoveryJournal::binding($e)];
+         });
++        // Release is recorded externally only AFTER confirmed DB commit. A crash
++        // before this point conservatively keeps the external preservation hold.
++        if($action==='retention_release')$this->journal?->append('release',$request,$evidence,$result['recovery_binding'],$hold);
++        unset($result['recovery_binding']);return $result;
+     }
+     public function execute(int $actor,string $id,string $evidence,string $request):array
+     {
+--- accepted2249/backend/services/RegistrationRetentionWorker.php
++++ unified/backend/services/RegistrationRetentionWorker.php
+@@ -74,8 +74,11 @@
+             $key=RegistrationRuntimeConfiguration::privateBytes($c['kyc_metadata_key_file']??'',32);
+             $asset=new RegistrationIntakeMetadataAsset($db,$codec,new RegistrationKycEvidenceEnvelope($key,$c['kyc_metadata_key_id']??''),$actor);
+         }
++        require_once __DIR__.'/RegistrationRecoveryRuntime.php';
++        $journal=RegistrationRecoveryRuntime::journal($c);
++        if($category==='source_images')$asset=new RegistrationJournaledRetentionAsset($asset,$journal,$operation);
+         $guarded=new RegistrationRetentionGuardedAsset($asset,static fn()=>$authorize($actor,$action,$a['retention']));
+-        $worker=new RegistrationRetention($db,$codec,$boundary,$authorize,$a['retention'],$guarded,static fn():int=>time(),$category);
++        $worker=new RegistrationRetention($db,$codec,$boundary,$authorize,$a['retention'],$guarded,static fn():int=>time(),$category,$journal);
+         return $action==='erase'?$worker->execute($actor,$intake,$evidence,$operation)
+             :$worker->control($actor,$intake,$evidence,$operation,$action,$hold);
+     }
+--- accepted2249/backend/services/TesseractProcess.php
++++ unified/backend/services/TesseractProcess.php
+@@ -8,14 +8,16 @@
+     private const MAX_TEXT_BYTES = 1_048_576;
+     private const MAX_DIAGNOSTIC_BYTES = 16_384;
+ 
+-    public static function run(string $binary, string $imagePath, bool $fallback, float $deadline): array
++    public static function run(string $binary, string $imagePath, bool $fallback, float $deadline,string $mode='text'): array
+     {
+         if (!function_exists('proc_open') || !function_exists('proc_get_status') || !function_exists('proc_terminate')) {
+             throw new OCRRuntimeException('process_unavailable');
+         }
+         if (microtime(true) >= $deadline) throw new OCRRuntimeException('timeout');
++        if(!in_array($mode,['text','osd'],true)||($mode==='osd'&&$fallback))throw new OCRRuntimeException('process_failed');
+         $command = [$binary, $imagePath, 'stdout'];
+-        if (!$fallback) array_push($command, '--oem', '1', '--psm', '6', '-l', 'eng');
++        if($mode==='osd')array_push($command,'--psm','0','-l','osd');
++        elseif (!$fallback) array_push($command, '--oem', '1', '--psm', '6', '-l', 'eng');
+         // Windows PHP cannot make anonymous proc_open pipes non-blocking.
+         // Private tmpfile handles avoid a blocking read/deadlock on either OS;
+         // PHP removes them on close. Never log paths, stdout or stderr.
+--- accepted2249/backend/services/kyc/RegistrationAuthorityExchange.php
++++ unified/backend/services/kyc/RegistrationAuthorityExchange.php
+@@ -52,6 +52,7 @@
+         if(($result['request_sha256']??null)!==$request['request_sha256']||($result['request_nonce']??null)!==$request['nonce'])throw new RegistrationKycException('KYC_AUTHORITY_REQUEST_BINDING_REQUIRED',503);
+         if($result['authority_verified_at']<$request['issued_at']||$result['authority_expires_at']>$request['expires_at'])throw new RegistrationKycException('KYC_AUTHORITY_REQUEST_BINDING_REQUIRED',503);
+         if(!is_bool($result['duplicate_account_clear']??null))throw new RegistrationKycException('KYC_AUTHORITY_DUPLICATE_RESULT_REQUIRED',503);
++        if(isset($this->sources['local_registry'])){require_once __DIR__.'/RegistrationRegistryImport.php';RegistrationRegistryImport::audit($this->directory,$context,$result);}
+         return $result;
+     }
+ }
+--- accepted2249/backend/services/kyc/RegistrationGenuineRuntime.php
++++ unified/backend/services/kyc/RegistrationGenuineRuntime.php
+@@ -67,6 +67,8 @@
+     public static function dispatcher(PDO $db,array $c,array $a):RegistrationKycHttp
+     {
+         RegistrationRuntimeConfiguration::validate($a,time());
++        require_once __DIR__.'/../RegistrationRecoveryRuntime.php';
++        RegistrationRecoveryRuntime::journal($c)->snapshot(); // before any SDK/provider preparation
+         $scope=new UnifiedRegistrationDatabaseBoundary($c);$scope->verify($db);
+         $cipher=UnifiedDevelopment::identityCipher();
+         $metadata=RegistrationRuntimeConfiguration::privateBytes($c['kyc_metadata_key_file']??'',32);
+@@ -83,7 +85,7 @@
+             if(!class_exists('Aws\\Rekognition\\RekognitionClient')||!class_exists('Aws\\Sts\\StsClient'))throw new RegistrationKycException('KYC_PROVIDER_SDK_UNAVAILABLE',503);
+         }
+         $permit=static function(string $operation)use($c,$a,$quota):void{
+-            RegistrationRuntimeConfiguration::load($c);$quota->reserve('provider',$operation);
++            RegistrationRuntimeConfiguration::load($c);RegistrationRecoveryRuntime::journal($c)->snapshot();$quota->reserve('provider',$operation);
+         };
+         $provider=AwsRekognitionKycProvider::forApprovedServerDeployment($a['trial']['aws_region'],$permit);
+         $issuer=AwsKycTemporaryCredentials::forApprovedRole($a['trial']['aws_region'],$a['trial']['aws_native_role_arn'],$permit);
+--- accepted2249/backend/services/kyc/RegistrationRuntimeConfiguration.php
++++ unified/backend/services/kyc/RegistrationRuntimeConfiguration.php
+@@ -117,6 +117,10 @@
+         foreach($variants as $id=>$p){
+             require_once __DIR__.'/../DocumentImageQuality.php';
+             DocumentImageQuality::validatePolicy($p['image_quality']??[],true);
++            if(($p['image_quality']['frame_rules']['require_boundary']??null)!==true
++                ||($p['image_quality']['perspective_rules']['require_four_corners']??null)!==true
++                ||($p['image_quality']['perspective_rules']['reject_clipped_edges']??null)!==true)
++                throw new RegistrationKycException('KYC_CALIBRATED_COMPLETE_FRAME_POLICY_REQUIRED',503);
+             if(!is_string($id)||!preg_match('/^[A-Za-z0-9._-]{1,64}$/D',$id)||str_starts_with($id,'synthetic-')
+                 ||!in_array($p['id_type']??null,['national_id','postal_id','drivers_license'],true)
+                 ||($p['layout_approved']??null)!==true||($p['quality_calibrated']??null)!==true
+--- accepted2249/backend/tests/DocumentFrameQualityTest.php
++++ unified/backend/tests/DocumentFrameQualityTest.php
+@@ -26,7 +26,7 @@
+ for($y=100;$y<400;$y+=30)imagestring($i,4,100,$y,'FICTIONAL QUALITY ONLY',0x222222);
+ ob_start();imagepng($i);$bytes=ob_get_clean();imagedestroy($i);
+ $p=DocumentImageQuality::developmentPolicy();$p['frame_rules']=$rules;$out=DocumentImageQuality::measure($bytes,$p);
+-$check($out['detector']==='document-quality.v2');$check(isset($out['metrics']['frame_measurements']));
++$check($out['detector']==='document-quality.v3');$check(isset($out['metrics']['frame_measurements']));
+ $check(!in_array('boundary_unresolved',$out['reasons'],true));
+ $p['frame_rules']['orientation']='portrait';$check(in_array('profile_orientation',DocumentImageQuality::measure($bytes,$p)['reasons'],true));
+ echo json_encode(['status'=>'PASS','checks'=>$checks,'fixtures'=>'generated pixels','accuracy'=>'NOT CALIBRATED','issued_IDs'=>0]),PHP_EOL;
+--- accepted2249/backend/tests/RegistrationCompletionTest.php
++++ unified/backend/tests/RegistrationCompletionTest.php
+@@ -22,6 +22,10 @@
+                  'back'=>['markers'=>['FICTIONAL REVERSE'],'labels'=>['Residence'=>'address'],'date_format'=>'d/m/Y']]];
+ require_once __DIR__.'/../services/DocumentImageQuality.php';
+ $variant['image_quality']=array_replace(DocumentImageQuality::developmentPolicy(),['calibrated'=>true,'calibration_sha256'=>hash('sha256','FICTIONAL NOT CALIBRATION')]);
++$variant['image_quality']['frame_rules']=['require_boundary'=>true,'min_margin_fraction'=>.02,'min_area_fraction'=>.1,
++    'max_clipped_component_fraction'=>.95,'min_edge_density'=>.001,'orientation'=>'landscape'];
++$variant['image_quality']['perspective_rules']=['require_four_corners'=>true,'reject_clipped_edges'=>true,'max_perspective_ratio'=>2,
++    'min_corner_angle'=>40,'max_skew_degrees'=>20]; // FICTIONAL TEST PARAMETERS, not approved card calibration.
+ $a['profiles']['variants']=['fictional-test-layout'=>$variant];
+ $a['sources']+=['transport'=>'private-inbox-v1','automated_processor_authorized'=>true,'request_ttl_seconds'=>120,'expires_at'=>$now+600,
+     'issuers'=>['fictional-authority'=>['approved'=>true,'verification_key_file'=>'C:/unavailable-fictional.key','approval_sha256'=>str_repeat('e',64)]]];
+--- accepted2249/backend/tests/RegistrationRegistryProducerTest.php
++++ unified/backend/tests/RegistrationRegistryProducerTest.php
+@@ -2,6 +2,7 @@
+ declare(strict_types=1);
+ require_once __DIR__.'/../services/kyc/RegistrationRegistryProducer.php';
+ require_once __DIR__.'/../services/kyc/RegistrationAuthorityExchange.php';
++require_once __DIR__.'/../services/kyc/RegistrationRegistryImport.php';
+ $n=0;$check=function(bool $v)use(&$n){$n++;if(!$v)throw new RuntimeException('REGISTRY_CHECK_'.$n);};
+ $deny=function(callable $f)use($check){try{$f();}catch(Throwable){$check(true);return;}$check(false);};
+ $now=time();$dir=sys_get_temp_dir().DIRECTORY_SEPARATOR.'oro-registry-synthetic-'.bin2hex(random_bytes(8));
+@@ -67,17 +68,28 @@
+     $source['local_registry']=$lastPolicy;
+     $exchange=new RegistrationAuthorityExchange($dir,$source,$pin);
+     $result=$exchange->resolve($context,$now);$owned[]=$dir.DIRECTORY_SEPARATOR.$digest.'.result.json';
++    $owned[]=$dir.DIRECTORY_SEPARATOR.$digest.'.use.json';$check(is_file(end($owned)));
+     $check($result['duplicate_account_clear']===true&&$result['resident_link_id']===40);
+     $check($result['request_sha256']===$digest&&$result['request_nonce']===$request['nonce']);
+-    $firstHash=hash_file('sha256',end($owned));$check($exchange->resolve($context,$now)===$result);
+-    $check(hash_file('sha256',end($owned))===$firstHash); // immutable replay
++    $firstHash=hash_file('sha256',$dir.DIRECTORY_SEPARATOR.$digest.'.result.json');$check($exchange->resolve($context,$now)===$result);
++    $check(hash_file('sha256',$dir.DIRECTORY_SEPARATOR.$digest.'.result.json')===$firstHash); // immutable replay
++    $check($exchange->resolve($context+['internal_transient_context'=>'CHANGED NONAUTHORITATIVE METADATA'],$now)===$result);
+     $next=array_replace($context,['revision'=>2]);$nextResult=$exchange->resolve($next,$now+1);
+     $check(!$nextResult['document_authenticity_passed']&&!$nextResult['duplicate_account_clear']);
+     $nextDigest=RegistrationRegistryProducer::requestDigest($next,$pin);
+     $owned[]=$dir.DIRECTORY_SEPARATOR.$nextDigest.'.request.json';$owned[]=$dir.DIRECTORY_SEPARATOR.$nextDigest.'.result.json';
++    $owned[]=$dir.DIRECTORY_SEPARATOR.$nextDigest.'.use.json';
+     $check(hash_file('sha256',$dir.DIRECTORY_SEPARATOR.$digest.'.result.json')===$firstHash);
++    // Actual immutable import and signed sanitized receipt, fictional source only.
++    $imports=$dir.DIRECTORY_SEPARATOR.'imports';mkdir($imports,0700);$incoming=$lastPolicy['snapshot_file'];$importPolicy=$lastPolicy;
++    $importPolicy['snapshot_file']=$imports.DIRECTORY_SEPARATOR.$importPolicy['snapshot_sha256'].'.snapshot.json';
++    $importOp=str_repeat('3',32);$import=RegistrationRegistryImport::import($importPolicy,$incoming,$imports,$key,1,$importOp,false);
++    $owned[]=$importPolicy['snapshot_file'];$owned[]=$imports.DIRECTORY_SEPARATOR.$importOp.'.import.json';
++    $check($import['status']==='REGISTRY_IMPORT_VERIFIED');$check($import['counts']===['documents'=>1,'persons'=>1,'accounts'=>1]);
++    $check((new RegistrationRegistryProducer($importPolicy,false))->evaluate($context,$now)['document_authenticity_passed']);
++    $deniedImport=fn()=>RegistrationRegistryImport::import($importPolicy,$incoming,$imports,$key,1,$importOp,false);$deny($deniedImport);
+     // A tampered private snapshot must fail, even if its JSON would otherwise pass.
+     $raw=file_get_contents($owned[0]);file_put_contents($owned[0],$raw.' ');$deny(fn()=>$p->evaluate($context,$now));
+     echo json_encode(['status'=>'PASS','checks'=>$n,'fixture'=>'fictional snapshot determinations, not genuine issuer proof',
+         'publication'=>'actual HMAC file exchange; fictional fixture only; not genuine authorization','network_calls'=>0,'database_calls'=>0]),PHP_EOL;
+-}finally{foreach($owned as $path)if(is_file($path))unlink($path);rmdir($dir);}
++}finally{foreach($owned as $path)if(is_file($path))unlink($path);if(isset($imports)&&is_dir($imports))rmdir($imports);rmdir($dir);}
+--- accepted2249/backend/tests/TesseractProcessTest.php
++++ unified/backend/tests/TesseractProcessTest.php
+@@ -40,6 +40,10 @@
+     $check($s->command===['/synthetic/bin with spaces/tesseract','/synthetic/id with spaces.jpg','stdout','--oem','1','--psm','6','-l','eng'] && $s->options===['bypass_shell'=>true],'fixed argv safely preserves spaced paths without shell');
+     $check($s->closed===1 && $s->terminated===0 && !array_filter($s->pipes,'is_resource'),'successful child and every pipe drained/closed');
+     $s=$reset(); $run(true); $check(count($s->command)===3,'fallback has fixed default argv');
++    $s=$reset(); OroConnectTesseractProcessTest\TesseractProcess::run('/synthetic/tesseract','/synthetic/image.png',false,.025,'osd');
++    $check($s->command===['/synthetic/tesseract','/synthetic/image.png','stdout','--psm','0','-l','osd'],'OSD uses only reviewed fixed argv');
++    $s=$reset();try{OroConnectTesseractProcessTest\TesseractProcess::run('/synthetic/tesseract','/synthetic/image.png',false,.025,'../arbitrary');$check(false,'unknown OSD mode accepted');}
++    catch(OCRRuntimeException $e){$check($e->category==='process_failed'&&$s->command===[],'unknown mode refused before process start');}
+     foreach (['unavailable'=>'process_unavailable','start'=>'process_unavailable','temp'=>'process_unavailable','partial-temp'=>'process_unavailable','status'=>'process_failed','timeout'=>'timeout','stdout'=>'output_limit','stderr'=>'output_limit'] as $fault=>$category) {
+         $s=$reset($fault);
+         if ($fault==='stdout') $s->stdout=str_repeat('x',1_048_577);
+--- accepted2249/mobile/src/features/registrationIntake/imageQualityFeedback.ts
++++ unified/mobile/src/features/registrationIntake/imageQualityFeedback.ts
+@@ -14,6 +14,13 @@
+     INTAKE_QUALITY_CLIPPED_HIGHLIGHT: 'Strong clipped highlights may hide information. Change the lighting angle and retake.',
+     INTAKE_QUALITY_READABILITY_UNCERTAIN: 'Text detail is insufficient for the selected profile. Focus and retake at the required resolution.',
+     INTAKE_QUALITY_PROFILE_ORIENTATION: 'Rotate the document to the orientation required by the selected profile and retake.',
++    INTAKE_QUALITY_CORNERS_UNRESOLVED: 'Show all four document corners against a plain contrasting background and retake.',
++    INTAKE_QUALITY_CLIPPED_EDGES: 'An edge may be cut off. Leave space around the complete document and retake.',
++    INTAKE_QUALITY_PERSPECTIVE_DISTORTION: 'Hold the camera parallel to the document and retake without tilting.',
++    INTAKE_QUALITY_DOCUMENT_SKEW: 'Align the document with the capture guide and retake.',
++    INTAKE_TEXT_ROTATION_RETAKE: 'Rotate the document so its text is upright and retake.',
++    INTAKE_TEXT_ORIENTATION_UNRESOLVED: 'Text orientation could not be established. Improve text clarity and retake.',
++    INTAKE_TEXT_ORIENTATION_UNAVAILABLE: 'Text assessment is unavailable. Stop and reconcile this attempt.',
+   };
+   return messages[code] ?? code;
+ }
+@@ -22,5 +29,6 @@
+   const hints = (report as { review_hints?: unknown }).review_hints;
+   if (!Array.isArray(hints)) return [];
+   return [hints.includes('possible_reflection') ? 'Check for reflections; retake if they obscure any text.' : '',
+-    hints.includes('framing_unconfirmed') || hints.includes('boundary_unresolved') ? 'Framing is unconfirmed. Check all document edges; recapture if anything is missing.' : ''].filter(Boolean);
++    hints.includes('framing_unconfirmed') || hints.includes('boundary_unresolved') || hints.includes('corners_unresolved') ? 'Framing is unconfirmed. Check all document edges; recapture if anything is missing.' : '',
++    hints.includes('clipped_edges') ? 'An edge may be clipped. Leave a clear margin around the whole document.' : ''].filter(Boolean);
+ }

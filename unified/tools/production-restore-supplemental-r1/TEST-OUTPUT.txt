@@ -1,0 +1,11 @@
+Recorded from completed local tool runs; unchanged checks were not rerun to create
+this record. No VPS requests, database connections, private input or real records.
+
+python -I -S -B test_restore_only.py -v
+Ran 18 tests in 0.753s
+OK
+Exit code: 0
+
+python -I -S -B validate_package.py
+{"status":"SUPPLEMENTAL_RESTORE_OFFLINE_PACKAGE_PASS","bash_syntax_checks":4,"embedded_python_checks":2,"source_hash_prefix_execution_only":true,"command_generation_reproducible":true,"worker_sha256":"ad5647e71ada5e98e148d43f2b8e2ba832b477730119e1812ff3579dbce7113d","vps_requests":0,"database_connections":0,"credentials_read":false}
+Exit code: 0

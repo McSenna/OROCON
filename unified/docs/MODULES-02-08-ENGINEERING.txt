@@ -1,0 +1,163 @@
+2026-12-04 CURRENT UPDATE: use ENGINEERING-FIRST-RESULTS.txt, MASTER-COMPLETION.csv
+and ENGINEERING-REQUIREMENT-CLOSURE.csv. The following older checkpoint is retained
+as history; it is not current source/build or acceptance approval.
+
+UNIFIED CANDIDATE -- REGISTRATION CONTINUATION / MODULES 02-08
+2026-12-03. Engineering checkpoint; NOT independent acceptance or release approval.
+
+LATEST VERIFICATION UPDATE
+See verification/NATIVE-RESOURCE-SESSION-20261203-2305.json. Official RAM checks
+366/393/468/427 MiB all stopped at the unchanged 512 MiB gate, exit78. Native
+database/HTTP NOT RUN; no disposable service or launch attempt created. Main
+XAMPP process identity/generation remained the same; no database connection made.
+Focused SQLite suite now PASS160 (11 new successful-void/reversal guards), offline
+resource/console guards PASS6, changed test/native PHP syntax PASS3. Native source
+coverage now additionally prepares two original payments, refund/void transactions,
+five owned HTTP receipt states and exact issued/reversed/net analytics. Those
+native additions remain NOT RUN. No application business logic was changed here.
+This update supersedes older resource/count descriptions below; earlier logs remain.
+
+REGISTRATION
+The accepted 1813-entry checkpoint was verified and preserved before edits in
+checkpoints/unified-1813-20261203.zip. Registration source/business rules were
+not rebuilt. Genuine automatic account approval remains a mandatory final gate.
+Obtain the exact approved source specification described in
+REGISTRATION-AUTHORITY-SOURCE-REQUEST.txt from the institution, not a presumed
+government API. The authority exchange is implemented; the real document,
+residency/eligibility and duplicate/fraud producer needs those inputs and access.
+D02 variants/sides/acceptance, D04 purpose/retention/backup/legal authority,
+approved provider/SMTP/participant configuration, calibration and physical genuine
+automatic approval/fresh-login acceptance remain outstanding. No student/test
+signature establishes document authenticity, residency, or genuine liveness.
+
+INDEPENDENT MODULE ENGINEERING COMPLETED THIS CHECKPOINT
+02/03/04: The live controller previously constructed its authority with a literal
+null ledger. UnifiedServerAuthority::fromConfiguration now installs the reviewed
+DocumentLedgerInbox only from admitted private server configuration. Missing
+configuration still denies settlement. The transport authenticates bounded signed
+facts, preserves original receipt binding on reversal, and never treats an input
+reference or paid Boolean as evidence. Actual institutional producer is external.
+Finance and document actor checks now require a VERIFIED account even for admin
+roles. Receipt lists/PDF reads require both current user AND resident binding;
+admin financial-history access remains. Stale requester outcomes do not display
+as current verification after a binding changes. Old financial records retained.
+Admin finance blocks synchronous duplicate submission and further mutations in
+the mounted view after an uncertain response. Read-only reconciliation stays
+available. This is not a durable cross-tab/outage reconciliation protocol: before
+another session/action, staff must reconcile the original request/payment/operation
+against authoritative records; never interpret a refreshed page as proof of rollback.
+05: Aggregates now also reject pending/rejected/suspended administrators.
+06: Existing secure-window/focus/lifecycle implementation retained; no native
+compilation or physical screenshot/recording PASS inferred from source tests.
+07: Approved-guide ingestion now bounds corpus/keyword work and rejects malformed
+service/keyword/UTF-8 source shapes without disclosing config. Existing approved-
+fact provider interface retained. No provider selected or paid call authorized;
+the fallback remains honestly labelled guidance, not a generative-AI claim.
+08: Existing native campaign extended in place, not a second lab or release:
+exclusive nine-statement finance migration in its verified fresh disposable DB;
+all three canonical service transactions, exact fee snapshots, requester checks,
+missing-payment release denial, signed synthetic settlement/waiver, exactly-once
+receipt, ready/released history, direct analytics and owned HTTP finance reads.
+Legacy fictional seed accounts are distinct from synthetic registration approval;
+no fabricated genuine biometrics are attached to new accounts to pass document tests.
+
+TRUSTED FINANCIAL SOURCE CONTRACT -- IMPLEMENTED TRANSPORT, NOT APPROVED POLICY
+Private runtime config key document_ledger is absent by default. When configured:
+contract=document-ledger-inbox.v1, approved=true, named approval_reference,
+approval_sha256 (64 lowercase hex), issuer (1..80 safe identifier), synthetic_only
+(true ONLY in isolated-development, false in genuine/official admitted runtime),
+directory (canonical private directory outside htdocs), key_file (private 32 bytes),
+max_age_seconds (institution-approved 1..3600, not a retention duration).
+The existing private runtime config pin/admission applies; no HTTP config setter.
+Keys must be delivered privately, never Git/mobile/chat. Production is not enabled.
+
+An approved automated cashier/ledger producer writes an exclusive immutable file
+<SHA256(reference)>.json in that private inbox. It must validate real settlement/
+waiver/reversal at the actual authorized source; this adapter never invents it.
+Envelope ordered keys: payload (exact JSON string), hmac_sha256 (HMAC-SHA256 over
+those exact payload bytes). Both envelope and payload must be canonical JSON using
+JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE, no whitespace, no duplicate keys.
+Payload ORDERED keys:
+ contract=document-ledger-fact.v1; issuer; approval_sha256; synthetic_only;
+ reference; kind=payment|waiver|refund|void; request_id (positive integer);
+ owner_user_id (positive integer/null); resident_id (positive integer/null);
+ amount_centavos (integer 0..2147483647); currency=PHP; state=settled;
+ receipt_id (null for payment/waiver; exact 32hex original for refund/void);
+ source_evidence_sha256 (64hex source evidence provenance);
+ issued_at; expires_at (server UTC integer seconds, within approved max age).
+Waiver must be zero; payment must be positive. No partial reversal is implied.
+Future/expired/over-age/malformed/tampered/cross-environment facts fail closed.
+Service additionally binds exact request/owner/resident/amount/kind/receipt.
+Receipt evidence_sha256 binds the COMPLETE signed payload; the private producer
+must preserve original source evidence and envelopes under approved records policy.
+Existing receipt idempotency/unique references prevent duplicate issuance. Missing
+or invalid source results must not be repaired/re-signed into PASS by an operator.
+
+ACTUAL VERIFICATION
+First run: docs/verification/modules-completion-20261203-184429-6ef344.
+- SQLite synthetic suite PASS: 149 checks, including 50 new (99 prior reused in run).
+- Finance transaction guards PASS 6; document transaction guards PASS 4;
+  create-locking inert-PDO checks PASS 79; status-history checks PASS 33.
+- Changed PHP syntax PASS 8 at that point; later two native helper files also linted.
+- Browser run TIMEOUT; one unrelated AdminSelection case failed in incomplete
+  parallel run. Preserve this result; it is not a completed full-admin PASS.
+- Default production-mode build FAIL: expected missing explicit HTTPS endpoint.
+  Corrected test invocation uses documented isolated unified mode, not weaker guards.
+Focused rerun: docs/verification/modules-completion-20261203-220433-3d8bac.
+- Mounted finance/registration/endpoint tests PASS 11/11, changed lint PASS,
+  isolated unified admin Vite build PASS. Does not supersede an uncompleted broad
+  AdminSelection suite or constitute human-browser/device acceptance.
+- Offline native resource/console guards PASS 6; two new/changed native PHP
+  helper files syntax PASS. Native migration/HTTP/service cases NOT TESTED until
+  the actual guarded campaign runs. Parsing is not native acceptance.
+Serial completion of the original incomplete selection run: 8/8 AdminSelection
+tests PASS (see admin-selection.txt in the later modules-completion report).
+The configured 19 admin tests therefore PASS across two serial runs, not one
+parallel run. Preserve the original timeout/failure; no application fix was made
+for that unrelated selection test, and its original interrupted cause is unproven.
+Unchanged 437/437 mobile checkpoint, TypeScript/lint/Metro-Hermes evidence carried
+forward by source hash, not unnecessarily rerun. Export is not an installable APK.
+
+NATIVE EXECUTION BOUNDARY
+One initial read-only memory check observed 427 MiB, below required 512 MiB:
+BLOCKED_NOT_STARTED; no service, DB, HTTP or old lab was started. No threshold
+weakened, no XAMPP or unrelated application stopped. Use the current final native
+preflight report for any later observation; never infer current available RAM
+from an earlier value. --check-only starts nothing and consumes no lab attempt.
+Final recorded preflight: 394 MiB available, exit 78, BLOCKED_NOT_STARTED.
+Read-only process grouping then showed Code ~845 MiB working set (14 processes),
+Chrome ~134 MiB (13), Edge ~74 MiB (11). Working sets include shared memory and
+do not equal reclaimable RAM. Owner may save work and manually close UNUSED
+editor/browser windows, keeping the active Codex/terminal and XAMPP intact.
+Do not stop svchost, Memory Compression, antivirus or other system services.
+No application was closed by the agent. Recheck available RAM before execution;
+the existing guard must pass at that time. No further automated polling was done.
+Execution additionally requires an interactive owner Windows console for existing
+graceful process-group cleanup. If that environment cannot be provided by the
+tool runner, use the existing owner command in CONSOLIDATED-ACCEPTANCE.txt; do
+not bypass isatty, inject an old lab, force-kill, or substitute a remote command.
+
+REMAINING CONSOLIDATED GATES
+02: Actual approved fees/waivers, historical cutover, purpose/eligibility rules,
+    current official templates/signatories and operational issuance acceptance.
+03: Actual authorized cashier/source producer, records/official-receipt policy,
+    native concurrency, PDF/device print/download/refund acceptance. Current
+    printable record explicitly is NOT an official tax receipt.
+04: Named staff/designations/requester policy and operational review acceptance.
+05: Approved cohort/metric definitions, native performance and human dashboard.
+06: Official native build and physical secure-window lifecycle acceptance.
+07: Approved source corpus; selected approved provider/adapter and genuine tests
+    if generative AI is required. No unknown provider/service enabled here.
+08: Complete current native campaign; consolidated real browser/Android tests,
+    appointments/complaints/old-account regressions, genuine auto-approval and
+    coordinated deployment/rollback acceptance. Automated serial passes do not
+    substitute for human browser or device observations.
+
+ONE SOURCE / ONE APP / ONE EXPO PROJECT
+development/defense2/unified remains the active candidate. Existing Expo project
+ianjames123/oroconnect-mobile, project ID 611892ec-c705-455a-99dd-8983f07c95ae,
+unchanged; no cloud upload/build, settings change, quota consumption or charge.
+Original official package/signing/APK retained. Current mobile source/dependencies
+unchanged here. Exact final source/build handoff must precede the later separately
+approved integrated APK build. Native/device/provider/external tests remain real
+acceptance tasks. Production and genuine activation remain NO-GO.

@@ -1,0 +1,68 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 35s /usr/bin/python3 -I -S -B - <<'ORO_MAINTENANCE_READ_ONLY'
+from pathlib import Path
+import ast,hashlib,json,os,re,stat,subprocess
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ROOT_HOST_REQUIRED')
+    root=Path('/root/oroconnect-backups/official-cutover-20261209-r1')
+    gate=Path('/var/lib/oroconnect-release-window-20261209-r1')
+    def require(value,code):
+        if not value:raise RuntimeError(code)
+    def trusted(path,pin=None,mode=None):
+        s=path.lstat()
+        require(path.resolve()==path and stat.S_ISREG(s.st_mode) and s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022 and s.st_size<=4194304,'ROOT_FILE_CUSTODY_STOP')
+        if mode is not None:require(stat.S_IMODE(s.st_mode)==mode,'FILE_MODE_STOP')
+        raw=path.read_bytes()
+        if pin:require(hashlib.sha256(raw).hexdigest()==pin,'SOURCE_PIN_STOP')
+        return raw
+    s=root.lstat();require(root.resolve()==root and stat.S_ISDIR(s.st_mode) and s.st_uid==0 and stat.S_IMODE(s.st_mode)==0o700,'PRIVATE_ROOT_STOP')
+    manifest=trusted(root/'REVIEW-SHA256SUMS.txt','3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e',0o400)
+    pins={}
+    for line in manifest.decode().splitlines():
+        pin,name=line.split('  ',1);require(re.fullmatch('[A-Za-z0-9_.-]+',name) is not None,'MEMBER_NAME_STOP');pins[name]=pin
+        trusted(root/name,pin,0o400)
+    def services():
+        result={}
+        for name in ('apache2.service','mariadb.service'):
+            p=subprocess.run(['/usr/bin/systemctl','show',name,'--property=Id,ActiveState,SubState,InvocationID,MainPID','--no-pager'],capture_output=True,text=True,timeout=4,check=True)
+            result[name]=dict(line.split('=',1) for line in p.stdout.splitlines() if '=' in line)
+        return result
+    before=services()
+    def metadata(path):
+        if not os.path.lexists(path):return {'present':False}
+        s=path.lstat()
+        return {'present':True,'uid':s.st_uid,'gid':s.st_gid,'mode':oct(stat.S_IMODE(s.st_mode)),'directory':stat.S_ISDIR(s.st_mode),'regular':stat.S_ISREG(s.st_mode),'symlink':stat.S_ISLNK(s.st_mode),'canonical':path.resolve()==path}
+    # Extract only the pinned pure text transformation; no cutover entry point runs.
+    tree=ast.parse(trusted(root/'release_ops.py',pins['release_ops.py'],0o400))
+    functions=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='maintenance_text']
+    require(len(functions)==1,'PURE_TRANSFORM_REQUIRED')
+    scope={'require':require,'GATE':gate,'re':re}
+    exec(compile(ast.Module(body=functions,type_ignores=[]),'PINNED_PURE_TRANSFORM','exec'),scope)
+    vhosts=[]
+    original={'oroconnect.conf':'5d270c935614065d23c13a90794c828bd94f422d1bf1532766b2e002879cb28e','oroconnect-ssl.conf':'3d6e5f86ab669ea135782b0a16c279566b518425b4b603f0df8b06b119efa42c'}
+    for name,pin in original.items():
+        saved=trusted(root/(name+'.before'),pin,0o600)
+        expected=scope['maintenance_text'](saved.decode()).encode()
+        current=trusted(Path('/etc/apache2/sites-available')/name)
+        vhosts.append({'name':name,'sha256':hashlib.sha256(current).hexdigest(),'matches_reviewed_maintenance':current==expected,'matches_original':current==saved})
+    probe="import json,os; p='/var/lib/oroconnect-release-window-20261209-r1/active';\ntry:\n s=os.stat(p); print(json.dumps({'active_marker_stat_succeeded':True,'regular':__import__('stat').S_ISREG(s.st_mode)}))\nexcept OSError as e:\n print(json.dumps({'active_marker_stat_succeeded':False,'errno':e.errno,'error_class':type(e).__name__}))"
+    worker=subprocess.run(['/usr/sbin/runuser','-u','www-data','--','/usr/bin/python3','-I','-S','-B','-c',probe],capture_output=True,text=True,timeout=5)
+    require(worker.returncode==0 and len(worker.stdout)<=4096,'APACHE_UID_PROBE_STOP')
+    apache_access=json.loads(worker.stdout)
+    http=subprocess.run(['/usr/bin/curl','--silent','--show-error','--head','--noproxy','*','--resolve','oroconnect.tech:443:127.0.0.1','--connect-timeout','3','--max-time','8','--output','/dev/null','--write-out','%{http_code}','https://oroconnect.tech/'],capture_output=True,text=True,timeout=10)
+    status=http.stdout.strip();require(re.fullmatch('[0-9]{3}',status) is not None,'HTTPS_STATUS_METADATA_STOP')
+    records={name:metadata(root/name)['present'] for name in ('WINDOW-ATTEMPT.json','WRITE-WINDOW.json','WINDOW-RESULT.json','MIGRATION-LAUNCH.json','MIGRATION-RESULT.json','SWITCH-ATTEMPT.json','OPEN-ATTEMPT.json')}
+    final=Path('/root/oroconnect-backups/official-final-backup-20261209-r1')
+    final_records={name:metadata(final/name)['present'] for name in ('worker.py','BACKUP-ATTEMPT.json','BACKUP-RESULT.json','BACKUP-CLOSURE.json','database.sql.gz.gpg','application.tar.gz.gpg')}
+    after=services()
+    print(json.dumps({'status':'CUTOVER_MAINTENANCE_DIAGNOSTIC_READ_ONLY','gate_paths':{str(p):metadata(p) for p in (gate.parent,gate,gate/'active',gate/'loopback-tests')},'apache_uid_access':apache_access,'vhosts':vhosts,'local_https_root_head':{'exit_code':http.returncode,'status':status,'tls_verification_disabled':False},'cutover_records_present':records,'final_backup_directory':metadata(final),'final_backup_records_present':final_records,'services':after,'service_generations_unchanged_during_diagnostic':before==after,'database_connections':0,'configuration_changed':False,'files_changed':0,'services_started':False,'backup_retried':False},separators=(',',':')))
+except Exception as e:
+    code=str(e) if re.fullmatch('[A-Z0-9_]{1,120}',str(e)) else type(e).__name__
+    print(json.dumps({'status':'READ_ONLY_STOP','code':code,'files_changed':0,'backup_retried':False}));raise SystemExit(1)
+ORO_MAINTENANCE_READ_ONLY
+then oro_diagnostic_exit=0; else oro_diagnostic_exit=$?; fi
+printf 'CUTOVER_MAINTENANCE_DIAGNOSTIC_EXIT_CODE=%s\n' "$oro_diagnostic_exit"
+exit "$oro_diagnostic_exit"
+)

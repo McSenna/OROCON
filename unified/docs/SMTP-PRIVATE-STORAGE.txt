@@ -1,0 +1,79 @@
+SMTP REPLACEMENT -- OWNER-OPERATED HIDDEN INPUT -- 2026-12-06
+Owner reports replacement entry "OroConnect SMTP Secure", created12:25PM.
+No password is recorded here. No provider-side validity/revocation was checked.
+
+APPROVED PREPARATION / STORAGE SCOPE
+One helper stores the owner-entered replacement outside htdocs; it does not load
+or change the existing local credentials, bind a runtime, start a database, send
+email, enable SMTP/AWS, activate an account or contact production. Old credential
+revocation and existing-consumer configuration switches remain separate actions.
+
+HELPER
+tools/store-smtp-secret.ps1
+SHA256 6222287af4410bce29cc210bf3c3989b7accc393d563afb063201132b9a0716f
+Requires normal Windows PowerShell5.1 in the existing USER Windows profile.
+Current destination was absent at preflight; the helper checks again on execution.
+Destination:
+C:/Users/USER/AppData/Local/oroconnect-unified-registration-mail/smtp-app-password.txt
+
+OWNER EXECUTION -- WINDOWS POWERSHELL, NOT VPS BASH
+Run the following single line. It verifies the helper pin before execution and
+captures the child process exit code immediately. RemoteSigned applies to this
+child process only; it changes no machine/user execution-policy configuration.
+Do not circumvent an execution-policy or other guard failure.
+
+& { $p='C:\xampp\htdocs\oroconnect\development\defense2\unified\tools\store-smtp-secret.ps1'; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '6222287af4410bce29cc210bf3c3989b7accc393d563afb063201132b9a0716f') { throw 'STOP: storage helper hash mismatch' }; & powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p; $r=$LASTEXITCODE; Write-Output ('SMTP_STORAGE_EXIT_CODE='+$r); if ($r -ne 0) { throw 'STOP: preserve partial state; do not rerun' } }
+
+Only type/paste the NEW app password at the two hidden Read-Host prompts. Never
+enter it as a PowerShell command, chat message, file argument or VS Code selection.
+Google grouping spaces are removed;16ASCII alphanumeric bytes must match exactly.
+This validates input shape/confirmation, NOT Gmail authentication. No password,
+credential hash or OTP is printed. Clear clipboard afterward if used for entry.
+
+Required successful output:
+PRIVATE_SMTP_PASSWORD_STORED_ACL_VERIFIED_NO_EMAIL
+SMTP_AUTHENTICATION_NOT_TESTED
+SMTP_STORAGE_EXIT_CODE=0
+Report ONLY these markers/exit code. Do not Get-Content, cat, type, screenshot or
+paste the password file. Do not delete/recreate the destination after an error.
+If interrupted, an existing destination or STOP/nonzero appears: preserve all
+partial state and request read-only metadata inspection; do not retry.
+
+PRIVATE STORAGE MODEL
+Rejects unexpected profile, existing destination and reparse-point ancestors.
+Creates a new directory and protects its DACL for the current Windows user only;
+checks ownership instead of taking ownership. Writes no secret before this check.
+Uses FileMode.CreateNew, no overwrite, FileShare.None, exactly16bytes/no newline,
+flushes to disk, protects and verifies file owner/DACL plus final size.
+Hidden SecureString inputs and temporary byte/BSTR buffers are disposed/cleared.
+No secret is exported to command arguments, environment, transcript or log.
+The existing PHP adapter reads raw private bytes: this is permission-protected
+plaintext, not a new encrypted format. Same-user software or an administrator
+with sufficient privileges may still access it. Do not upload/back it up casually.
+
+PREPARATION VERIFICATION
+Syntax PASS;12 synthetic checks PASS; final check-only PASS/exit0.
+Checks cover16-byte conversion, grouping spaces, too-short/long/invalid/control/
+Unicode input refusal, restrictive directory/file ACLs, refusal to overwrite an
+existing file, rejection of additional Everyone access and ordinary path checks.
+The first synthetic fixture was accidentally17characters and was correctly refused;
+it was corrected to16characters. An initial ACL implementation attempted to set
+ownership and was refused by Windows. It was corrected to require existing owner
+identity and change only the new item's DACL; final checks passed without elevation.
+Tests used fictional bytes and disposable workspace fixtures, all removed.
+Hidden interactive real-secret entry is owner-operated and NOT YET EXECUTED.
+No actual secret file, provider call, SMTP authentication or email was produced
+during preparation. The accepted3155-entry manifest was not rewritten.
+
+NEXT -- EMAIL TEST REMAINS NOT AUTHORIZED
+After storage, independently verify only path/owner/ACL/length metadata, then
+review exact private configuration admission and any remaining test-harness/runtime
+blockers. Do not send just because a file exists. Existing integration requires
+reviewed genuine-runtime gates; no synthetic-to-genuine bypass is introduced.
+The proposed test remains ONE delivery to oroconnect.services@gmail.com, existing
+Gmail sender/STARTTLS587, no automatic resend/retry, no account activation and no
+genuine ID/biometric processing. Code lifetime remains600s, maximum5incorrect
+attempts, cooldown60s; secure proof binding/single-use remain unchanged.
+SMTP acceptance and actual inbox arrival must be observed separately. Password
+storage is not OTP delivery, OTP verification or complete registration acceptance.
+Provide exact test commands for separate owner approval BEFORE any genuine send.

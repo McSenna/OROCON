@@ -1,0 +1,85 @@
+R6 SAVED RECEIPTS -- RESOURCE CANCELLATION, NOT A REPORTED APP EXCEPTION
+2026-12-07. Original attempt consumed. No retry or cleanup repeat.
+
+SOURCE / BINDING
+Owner transcript attachmentc45646e4-1fb4-4681-8411-138482a7102f parsed as JSON;
+garbled shell echoes were not executed. Original attachment preserved unchanged.
+Lab:e5eb6c9c58d2a67a
+Invocation:7c25676684de411bae00f8d301aeb3a0
+Source:532e1912fdeec5c9c94e76bb39ab705fbb7b728374eeb2e2214748c755f7302f
+Attempt/result/campaign/custody bindings match. All1205sealed R6 members unchanged.
+
+ACTUAL STOP
+Guardian safe_reason:SUSTAINED_HOST_PRESSURE. It monitors /proc/stat, every2s,
+and stops at3consecutive hot intervals. Hot means measured busy>=80%, OR I/O wait
+>=10%, OR CPU steal>=10%. Existing code/thresholds were unchanged in R6.
+Initial and last CPU counters are not retained as a sample history. The exact
+historical subtype/percentages and responsible processes cannot be recovered
+from final cumulative counters alone. Do not assert CPU saturation rather than
+I/O wait or steal, or claim a particular production process caused the event.
+This saved code is a monitored resource cancellation; no underlying PHP KYC
+exception was recorded and no new application correction is justified by it.
+The guardian terminates only its identified driver, whose signal handler raises
+Cancelled and executes finally. Generic OtherError/redacted driver detail is
+consistent with that cancellation and is not proof of a second app failure.
+
+PROGRESS / LIMITS
+17scenario checks PASS,0FAIL before interruption: DB initialization/seed counts,
+CSRF/policy/draft, owned multipart, replay/foreign denial, real OCR and cached
+extraction, review/CSRF, destination mismatch rejection and fake OTP request200.
+The stored HTTP422 INTAKE_OTP_DESTINATION_MISMATCH is the EXPECTED negative test,
+whose assertion passed. Last HTTP response is the correct OTP request200 success.
+It is not the campaign's failure reason. Fake OTP verification/submission and
+prepare-attempt were not reached this attempt. R5's separate27HTTP results remain
+valid history; do not relabel them as R6 execution or count them twice.
+failed_step php-681c986e024a is the last started CLI counts process, exit0. No
+prepare-attempt worker or cli_failure exists. That label is not a failing PHP code.
+R6 counts passed after its new private-storage context admission, but actual
+KYC factory/start/assessment/races remain NOT TESTED by this live run.
+
+RESOURCE / CLOSURE EVIDENCE
+Peak281976832bytes, no OOM/max/high events, host_swap0, available7018917888bytes.
+This was not an insufficient-memory admission, memory-cap breach or OOM failure.
+mysqladmin_exit_code0,owned_processes_absenttrue,cleanup_errorsempty, both private
+ports closed with kernel TIME_WAIT-only evidence; unit_closedtrue, root custody
+handoff and production service generations unchanged. Separate cleanup receipts
+absent because normal automatic cleanup completed. No compensation is indicated.
+These are reconciled saved receipts, not a new live production DB/health query.
+
+NEXT SAFE STEP
+Observe current host busy/I/O-wait/steal fractions for10intervals of2seconds,
+available memory/swap and read-only production generation metadata. Require same
+80%/10%/10%/3interval rules, >=4GiB admission and existing memory reserve. No model,
+DB, HTTP or test process startup, config change or evidence rewrite. The metadata
+probe cannot diagnose the historical trigger subtype or authorize another run.
+Do not stop production jobs, lower thresholds or restart the consumed R6 lab.
+If a quiet resource window exists, a separate reviewed fresh campaign identity
+is required; no registration-code rewrite or successful benchmark repeat.
+For future approved attempts, preserve per-interval safe pressure metrics to
+distinguish the three stop conditions. Do not change their thresholds or timing.
+
+OWNER-SUPPLIED RESOURCE OBSERVATION -- RECEIVED2026-12-08
+Guarded read-only probe exit0.10intervals,2seconds each; no hot interval and no
+consecutive-pressure streak. Maximum busy0.25%,I/O wait0.25%,steal0.5%.
+Minimum available7190454272bytes(6.697GiB),host swap0,production generations
+unchanged and R6 unit closed. Files changed0,services/models/DB connections0.
+Original attachment3c6c1b0c-cf68-4465-a761-2f712149fae3 preserved; actual JSON saved
+under R6/OWNER-SUPPLIED-HOST-PRESSURE.json with attachment hash. No measurement
+timestamp was retained; observation is not an assurance of a later quiet window.
+It does not recover the historical trigger subtype and confers no new attempt.
+
+FRESH REVIEW PREPARED -- NOT UPLOADED/STARTED
+verification/linux-native-pressure-evidence-20261208-r7. Three fresh identity
+changes plus bounded numerical pressure history in guardian. No changes to
+common.hot/resources functions, thresholds/timing, PHP worker, HTTP scenario,
+backend/mobile source, SQL or dependencies.38local tests PASS, including the
+actual guardian main() with mocked counters/worker/release:busy/I/O/steal each
+still stop at3intervals; cold interval resets; normal completion does not invent
+pressure or retry; final metrics retain the actual triggering resource snapshot.
+No model/Gmail/native database benchmark was repeated. Original R6 stays consumed.
+
+OTHER RELEASE GATES
+Gmail/vision/Qwen engine results preserved. Real confined application model
+services, approved demo HTTPS route/configuration, full registration Gmail OTP,
+reviewed standalone EAS build and physical Android still require acceptance.
+D02/D04/genuine biometric authorization and production NO-GO remain unchanged.

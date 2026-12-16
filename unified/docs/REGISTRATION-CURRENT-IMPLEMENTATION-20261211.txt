@@ -1,0 +1,273 @@
+OROCONNECT - CURRENT REGISTRATION IMPLEMENTATION AND ACCEPTANCE
+2026-12-11, Asia/Manila. Production R11 unchanged; signed v16 preserved.
+
+CURRENT VERIFIED CODE17 HANDOFF - SUPERSEDES HISTORICAL BUILD STATUS BELOW
+LATEST OWNER RESULT: R6 fresh encrypted backup AND isolated restore PASS,
+V17_NEW_PASSPHRASE_RECOVERY_EXIT_CODE0. Both units closed, private RAM runtime
+empty, exact R11 routes restored and core service generations preserved. The
+successful recovery root is /root/oroconnect-backups/v17-current-recovery-20261211-r4.
+Old ciphertext/failures are preserved. No passphrase was received by the assistant.
+Do not rerun backup, passphrase checks or an APK build. Closed Apache composition,
+reviewed migration/cutover, institutional approval and actual Android registration
+acceptance remain separate. No public registration or SMS was enabled.
+
+LATEST RECOVERY: Restore-only reached GPG_BAD_SESSION_KEY/GPG_DECRYPTION_FAILED
+before DB initialization. The successful ciphertext and production generations
+are preserved; test unit closed. The owner has only an uncertain candidate for
+the original phrase.9 real Linux GPG checks with fictional phrases/data pass for
+the exact encryption/decryption helpers; a wrong fixture phrase reproduces the
+reported errors. No passphrase-handling defect was reproduced, and no private
+operator input is observed or requested. One confirmed-candidate restore and an
+owner-chosen new-backup fallback are prepared (12 affected offline checks).
+Neither is executed. See the current deployment next-action document; do not
+repeat the consumed restore-only command. No APK rebuild or activation occurred.
+
+CURRENT RECOVERY UPDATE: The r5 encrypted backup passed. Root read-only diagnostic
+confirms all3 encrypted artifact hashes match, failed restore units collected,
+empty private runtime and exact restored R11. Restore stopped at
+RAM_ONLY_RESTORATION/PIPELINE_EXIT_0_2; saved stderr is unavailable and journal
+signals do not establish the cause. Preserve successful backup and failed records.
+The one explicit restore-only packet v17-restore-only-20261211-r1 passes35 offline
+checks and awaits root execution. It reuses original ciphertext read-only with
+the SAME backup phrase; no maintenance, new backup or live DB access. Precise
+stage/safe-error diagnostics are added. Native isolated restore, application
+acceptance, institutional activation and coordinated cutover remain pending.
+The earlier recovery paragraphs below are preserved history, not instructions
+to repeat backup or maintenance. TextBee remains postponed; no new APK needed.
+
+Owner now confirms installing the verified v17 APK; installation PASS by report.
+Complete native registration remains pending. Current coordinated deployment
+action: V17-COORDINATED-DEPLOYMENT-NEXT-ACTION-20261211.txt. Owner root-console
+staging completed670 files outside live routing, with compatible existing
+registration base tables and unchanged services/routes. Current backup/restore
+handoff R2 stopped before backup/maintenance because the live MariaDB datadir
+was incorrectly treated as file-archive storage. Reviewed R3 preserves the stop,
+verifies the exact live datadir and uses the logical dump; all other file-scope
+guards remain. Eleven affected checks pass; prior38 guards/Linux vhost preview
+are reused. R3 then stopped on the required503 check before any backup, and
+restored R11. The gate mode was0700 under the private umask. R4 explicitly verifies
+the nonsecret gate mode and actual Apache account access before route writes,
+preserves the old generation and uses new generation2. Native POSIX regression
+and eleven affected checks pass. R4's native gate/503 closure and GPG fictional
+crypto preflight then passed. Backup stopped at HIDDEN_INPUT because the private
+entry did not meet20-256 UTF-8 bytes; database dump had NOT begun. R11 routes and
+unit closure pass. Owner confirms a short/blank entry. The r5 handoff prepares
+fresh generation3, preserving the failed generation2 and all markers;23 offline
+checks pass. No encryption/input rule is relaxed. The root run remains pending;
+use the current deployment next-action document. Do not rerun the old command or
+send a passphrase in chat. No current backup,
+migration, cutover or public registration opening is claimed yet.
+Exactly ONE approved Free-plan build finished successfully:
+b56d0aac-7c74-48d1-83e5-f84b018ed41c. No retry or additional build.
+Verified APK (test download only):
+https://expo.dev/artifacts/eas/plX4Y5BA8Zj_tEtG8VQ-dc94jiSNDsTkSUNrC22c_5c.apk
+APK SHA-256:
+78c8db8b6d8abac2c86a6c521a513a3b6eb60535a8fde59f2e0571e374be68e0
+Original signer SHA-256:
+f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b
+com.oroconnect.mobile; code17; official HTTPS API; 76,365,578 bytes.
+Cryptographic signature/package/version/checksum, anonymous download, native
+camera/controller presence and corrected OkHttp cookie linkage passed.
+Static upgrade compatibility is verified; physical upgrade/data retention is
+NOT TESTED for code17. Preserve app data and prior signed APK evidence.
+
+New actual component acceptance, without repeating passed application tests:
+- Ubuntu PHP8.3.6: six registration policy/crypto/retention/recovery suites PASS
+  from exact reviewed source. No DB driver, production configuration or Apache
+  HTTP was used. Preserved harness stops were resolved before remaining suites.
+- Local Windows Apache PHP8.2.12: eleven multipart/encryption/domain checks PASS
+  before a preserved PDO stop. The existing local session had expired; its
+  database was stopped. A targeted continuation briefly reused that same datadir
+  without initialization/reseeding, then passed five isolation/schema/Tesseract
+  checks. Database writes0; genuine email0; SMS0; actual identity images0.
+  Test-owned database/Apache stopped cleanly; ports33975/33941 are closed.
+These receipts do NOT establish full production Apache or Android acceptance.
+
+Verified inactive handoff:
+releases/registration-activation-v17-20261211-r2
+Manifest SHA-256:
+9df0131a15567b7d5f16477dcd357027b33925d750f343e88d4af30f65a42cdc
+It binds the verified APK and unchanged reviewed670-file backend/admin payload.
+Private policy/configuration drafts remain byte-identical to inactive R1; its
+47 actual denial checks are reused. No acceptance or approval flag was invented.
+R1 and all historical build/test stop receipts are preserved.
+
+Remaining coordinated-release gates:
+1. ONE signed controller/delegated-official decision and approved attachments:
+   REGISTRATION-OFFICIAL-DECISION-ONE-PAGE-20261211.txt (six groups below).
+2. Approved closed native production Apache application/storage/recovery/Gmail
+   acceptance and physical code17 registration/manual activation/login checks.
+   New photo-flow OTP used captured local mail; prior genuine Gmail evidence
+   remains separate and does not prove new photo-flow production delivery.
+3. Current encrypted production backup and verified isolated restore, final
+   schema/migration compatibility and explicit consolidated cutover authorization.
+4. Publish the APK only after required physical acceptance and release approval.
+Production registration remains restricted; installing code17 alone does not
+open it. Official website/download, records, accounts, sessions and services
+remain unchanged. TextBee, automated biometrics and automatic identity activation
+remain disabled. No additional cloud build or rebuild is needed for this packet.
+
+PRESERVED IMPLEMENTATION / PREBUILD HISTORY FOLLOWS
+
+LATEST: ORDINARY PHOTO / MANUAL REVIEW, NOT AUTOMATED BIOMETRICS
+The requested Account -> ID/Tesseract -> ordinary camera photo -> Review/Gmail
+OTP -> pending manual decision pathway is implemented in the existing source.
+The face photo is encrypted with a separate AAD binding using the existing
+identity key/storage service. No recognition, embeddings, liveness, face score
+or automated identity approval is invoked. Assigned staff can view ID and photo
+side by side and must attest to manual review before approval.
+
+Actual isolated PHP/Tesseract/MariaDB acceptance passed for photo submission,
+bound captured-local OTP, authoritative Masterlist match, manual activation,
+fresh resident login/session and logout. Separate actual rejection/retention
+acceptance verified denied login, holds, erasure audit and external tombstones.
+The latest11 targeted HTTP checks verify owner-only read-only photo receipt
+reconciliation, duplicate prevention and cancellation without account creation.
+No genuine email, SMS or production transaction was sent by these new tests.
+Prior genuine Gmail/physical camera/upload evidence remains preserved separately.
+
+Two confirmed mobile defects are corrected: resumed Review forgot the stored
+photo receipt; the Android permission dialog could unmount the live controller.
+The bounded permission window now preserves presentation only. Background upload
+authority remains denied, timeout retires private data, and ordinary backgrounding
+still clears sensitive state. Substituted-widget tests pass; these are not a
+claim of physical Android acceptance.
+
+Code17 candidate: releases/android-final-v17-20261211-r3 (245 public source files).
+Its TypeScript,143 affected registration cases and actual Expo/EAS config/
+dependency/autolinking/archive checks passed. Hermes produced a complete4.8MB
+bundle before the resource wrapper deadline. The actual Hermes compiler decoded
+it successfully and every metadata asset verified; no export rerun was needed.
+The stopped process receipt is retained and is NOT called a clean export exit.
+28 inert one-build guards passed. No real EAS/cloud request was made by them.
+Final mobile manifest:
+c6bf36a69672b03db76552747deaec17897316a9a0c80c91f213dca0a2a6227e
+R3 canonicalizes the review manifest to LF. R2 and its stopped final-manifest
+check are preserved; every mobile source/archive/operator byte is unchanged.
+Held backend/admin manifest:
+53016819bf931e9121064967537f1b045f9a3a73b198e50642ec7ebe1e316e6c
+No new cloud build was started. Code17 is necessary for the NEW ordinary-photo
+capture requirement: frozen v16 refuses that capability and lacks its capture
+controller. The earlier backend-only no-rebuild conclusion below is historical.
+
+Held backend/admin: releases/official-coordinated-deployment-20261211-r6.
+670 runtime/public files passed2022 archive/include/bootstrap checks. The additive
+manual-photo migration and unapproved private-configuration draft are review
+only; no production DDL, deployment, registration opening or download change.
+TextBee remains postponed. Automated biometric processing remains disabled.
+
+ONE OFFICIAL ACTION: complete/sign REGISTRATION-OFFICIAL-DECISION-ONE-PAGE-
+20261211.txt with its approved attachments and real reviewer/custodian assignments.
+It consolidates eligibility/Masterlist, ID+ordinary photo/OCR, notices, retention/
+keys/access, manual review/activation and Gmail operating limits. Recommendations
+are proposals, not approvals. No keys, OTP or identity evidence in that handoff.
+
+Still required: exact new Android registration acceptance; closed native Apache
+runtime/storage/recovery checks; actual controller approval; current encrypted
+production backup plus isolated restore; reviewed migration/cutover authorization.
+Full compiled-browser visual acceptance is unconfirmed: its protocol stalled
+before application navigation or a decision. Mounted admin tests and compilation
+passed. No failed or substituted test has been relabeled as production acceptance.
+
+HISTORICAL V16 BACKEND-ONLY CORRECTIONS (PRESERVED BELOW)
+
+ACTUAL CORRECTIONS
+1. Basic availability previously checked policy/storage/Tesseract/Gmail but not
+   the external recovery journal required by encrypted evidence reads. It could
+   admit capture and then fail on evidence access. Capability construction now
+   verifies the initialized current journal first. Missing/expired/rolled-back
+   recovery state fails before identity capture. The inactive private changeset
+   now includes the required journal/operator references; none is fabricated.
+2. The existing metadata retention worker recorded review_metadata. Existing
+   immutable-row SQL triggers require intake_metadata. Real MariaDB reproduced
+   the failure; the worker now maps the exact approved rule to the canonical
+   category. No trigger, ownership or immutable history guard was relaxed.
+3. Added a private basic-scope retention operator using the existing transaction,
+   hold, encrypted asset and external tombstone mechanisms. It supports the same
+   revision's final manual-decision timestamp. Basic metadata requires no facial
+   key; existing enhanced records require separate authority. No HTTP route,
+   worker schedule, active-case expiry, account or Masterlist deletion is added.
+
+NEW ACTUAL LOCAL ACCEPTANCE
+ONE new fictional case only, in the existing isolated localhost DB:
+actual intake -> multipart synthetic fixture -> genuine Tesseract -> reviewed
+details -> bound captured-local OTP -> pending account -> normal administrator
+OTP/session -> assigned intake access -> manual REJECTION.
+Fifteen named HTTP checks passed. The resulting fixture then exercised actual
+MariaDB holds, metadata minimization, immutable final-decision timestamp, encrypted
+file erasure and external tombstone/audit persistence. Eight final read-only
+checks verified the committed state and rejected account preservation.
+No historical accepted case or Masterlist record was changed. The new rejected
+fictional case and failed-attempt evidence remain preserved; no reset/cleanup of
+production or prior evidence occurred. No new genuine email, SMS or face call.
+
+The first erasure helper lacked its CLI storage bootstrap and stopped before
+erasure. After that correction, native SQL exposed the category mismatch.
+The category correction succeeded through deletion, then a helper assertion used
+the wrong response key. A separate read-only verifier confirmed the committed
+results; a syntax failure in its first version was corrected before its actual
+execution. All stops remain preserved. No erasure or service submission was
+blindly replayed; only this exact new fictional case was reconciled.
+
+Affected seven regression suites PASS, including real journal/crypto/filesystem
+tests and basic policy/native-context boundaries. Six runtime syntax checks pass.
+The corrected668-member production payload passes2016 integrity/archive/closure/
+packaged bootstrap checks. The17-member inactive activation packet has667 exact
+source bindings and44 actual PHP checks proving its unapproved drafts are refused.
+These are scoped results, not substitutes for native Android or production tests.
+
+CURRENT REVIEWED RELEASE COMPONENTS - NOT DEPLOYED
+Backend/admin: releases/official-coordinated-deployment-20261211-r5
+Manifest: f954374d93325c076292ba2de4cbf0f7b2a61022206d85e50e80c4592dc6e0cd
+Payload:  b9d722b82fb548947d12e214e08e2f9eac3c8012c8b80f2a2ac06e6f28219065
+Four existing runtime members change;two private operator files added;662 other
+members are byte-identical. Existing administrator assets/services are retained.
+Private activation: releases/registration-activation-v16-20261211-r4
+Manifest: 9251ea37881d2b008da64a661a2395c2ab5571c8f2effcbeb53c6f358e7f31d1
+Drafts remain null/false/unapproved. No private credentials are in either packet.
+Signed v16: original package/signer/API and APK checksum are preserved.
+No v17 or new EAS build is required by these backend-only corrections.
+
+ADMISSION ORDER / CIRCULARITY
+The isolated development API admits fictional registration independently of the
+public release's physical-acceptance flag; the new HTTP case proves this path is
+available while R11 public registration remains disabled. The temporary native
+test entry reuses the frozen Account/ID/optional Face/Review components and can
+exercise their actual Android APIs before public activation. It must retain
+synthetic capability/fixture checks. Do not present it as exact signed-v16 proof.
+Once actual isolated native evidence exists, its precise source/runtime scope
+must be recorded in the approved release receipt. Final exact-v16/Apache checks
+occur under the authorized closed cutover before public opening. Never set a
+physical acceptance boolean merely to make the first test possible.
+
+WHAT IS STILL BLOCKED
+- The owner currently has no emulator memory, USB test or Android LAN test.
+  Native Camera/Gallery/JPEG-to-registration/full Review flow is NOT TESTED here.
+  Prior physical complaint capture/upload and earlier app evidence are preserved.
+- Exact native prepared fictional JPEG needs its own reviewed local fixture hash;
+  re-encoding is not assumed identical to the desktop image.
+- Real accepted ID edition/profile/image-quality validation and actual official
+  notices, retention rules, custody and reviewer decisions remain unapproved.
+- Current full native Gmail registration is not inferred from captured local OTP.
+  Previous genuine Gmail delivery/manual-activation acceptance remains preserved.
+- Actual private Apache composition/journal initialization and final v16 roundtrip
+  require privileged closed testing and the corresponding release authorization.
+  Current backup/restore and the separately approved additive PDF DDL have not run.
+
+ONE OFFICIAL ACTION DOCUMENT
+REGISTRATION-OFFICIAL-DECISION-ONE-PAGE-20261211.txt consolidates all six groups:
+eligibility/Masterlist,ID/OCR,notices,evidence/retention/key custody,reviewers/manual
+activation,and Gmail OTP operations. Responsible roles are named on that form.
+The controller may amend the attached recommendations; they are not defaults.
+No additional institutional paperwork is invented by a successful software test.
+
+NEXT AUTHORIZED SEQUENCE
+Complete the actual official decision and missing native acceptance when hardware
+is available. Bind approved artifacts/private references to this exact release;
+verify/initialize recovery using a separately authorized custodian/operator process.
+Obtain one exact coordinated production authorization and current encrypted backup/
+restore/writer-closure receipts. Stage outside DocumentRoot, preserve R11, apply
+only approved additive migrations, and perform closed Apache/v16 checks before
+opening registration or replacing the official download. Roll back source/routing
+while retaining legitimate rows/evidence/keys/tombstones; never overwrite later
+writes from an old backup. TextBee remains postponed throughout this scope.

@@ -1,0 +1,107 @@
+CURRENT UNIFIED RELEASE UPDATE - 2026-12-11
+Separate defense routing/build expansion has been withdrawn. Existing official API,
+database,accounts,package and signer remain the final target. No defense resources
+were deployed. Useful runtime/SMS/UI/PDF/history improvements are preserved.
+One official signed v15 build is finished and verified;physical acceptance is
+pending. Real registration/issuance activation still needs institutional approval.
+Current plan: UNIFIED-RELEASE-RETURN-20261211.txt.
+One decision list: OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt.
+The dated details below are preserved acceptance history.
+Latest status: FINAL-COORDINATED-RELEASE-PROGRESS-20261211.txt.
+The ONE authorized v15 build48612f9a-a0ac-4754-ac38-d1a9b3ac401f is FINISHED.
+Signed APK/code15/original signer/official API/native linkage verified;physical
+v15 acceptance is pending. Build authorization is consumed;do not rerun a build.
+Website registration queue fix passes17 mounted and compiled1440/390 checks.
+All240 submitted mobile files remain unchanged. Production R11 stays unchanged.
+
+OROCONNECT CURRENT INTEGRATION ACCEPTANCE — 2026-12-11
+
+RESIDENT MANAGEMENT — LOCAL PASS, PRODUCTION NOT DEPLOYED
+The existing activity timeline/document finance history was retained. Added a
+combined resident service usage view to the existing selected-resident dialog:
+lifetime current-status totals for appointments/documents/complaints,overall
+total,latest transaction,actual account registration date,verification state,
+reference/type/status/submission and audited completion dates. History supports
+service/status/search/date/sort filters and stable pagination;counts remain
+explicitly lifetime. No names are used to link service records. Conflicting
+owner links and ambiguous account-only history are excluded. One row is returned
+per service transaction,not one row per status audit. No audit/identity payload,
+OTP or complaint attachment is exported by this read model.
+
+Evidence:46 new domain checks;existing306-check record suite;11 mounted React
+tests;14 independent actual isolated MariaDB count checks;normal admin captured
+OTP and resident-denial HTTP checks;actual compiled browser1440/390,zero render
+exceptions,zero browser writes,external requests blocked. Screenshots visually
+inspected. An individual saved summary opens directly. Exact-ID full service detail links pass actual compiled browser and local
+MariaDB at1440/390:four saved links across all three services,eight screenshots,
+zero render exceptions or browser writes.47 updated domain and306 existing
+record checks pass. Complaint references now match the established C- format;
+legacy CMP- search remains supported. Previous42 mounted/7 bound-query checks
+are preserved. Evidence:verification/resident-service-history-links-20261211/
+compiled-browser-r2/RESULT.json.
+
+TEXTBEE - CONTROLLED PHYSICAL SMS DELIVERY PASS; PRODUCTION DISPATCH HELD
+Exactly one provider POST was accepted and its exact batch receipt reports
+delivered. The owner physically confirmed receipt of reference
+ORO-SMS-TEST-20261211-01. Evidence: verification/textbee-integration-20261211/
+live-acceptance-r1/RESULT.json. Existing key/device remain unchanged. The original
+zero-POST stale-heartbeat stop is preserved;the owner refreshed heartbeat before
+the separately directed continuation. No resend or extra test is required.
+Committed-ID handoff and document/manual-approval post-commit hooks are now
+connected in source;production transport remains held. Five-scope handoff45,
+durable quota/idempotency ledger33 and outbox16 checks pass with inert transport. A reproduced quota-read clock-boundary defect
+is corrected;3 native-clock,33 ledger,45 handoff and16 outbox checks pass with
+inert provider transport. Native private composition,service dispatcher/reminder
+acceptance and production authorization remain. No worker is enabled;Gmail OTP
+and in-app notification paths remain independent.
+
+BASIC REGISTRATION - SOURCE CONDITIONALLY WIRED, NATIVE ACCEPTANCE HELD
+The independent basic production adapter is now selected only by its pinned,
+separately enabled server scope. Shared configuration, native HTTPS/origin rules,
+closed routes, intake factory, approved parser/quality and assigned reviewer are
+connected. Core/enhanced behavior and default denial remain; client inputs cannot
+grant processing. Evidence/mail retention/custody and normal auth compose through
+the approved basic scope. Actual native approved composition is NOT TESTED.
+
+22 affected backend suites and10 mounted admin tests pass. Actual TypeScript,
+Tesseract, captured OTP and one fictional pending submission pass; no autoapproval
+or new service record. Actual compiled1440/390 admin review passes without an
+enhanced task request, overflow or render exception. Prior real Gmail activation
+is preserved, not repeated. One expired fictional policy window was renewed only
+in localhost, preserving the original config. See the final readiness report for
+all evidence levels and failures retained. No public registration was enabled.
+
+DOCUMENTS — PRESERVED LOCAL PASS, PRODUCTION POLICY/PRINT HOLDS
+Retained three-template PDF generation/review/manual-content approval/download/
+print-viewer/immutable-reprint/pickup-notification acceptance. No repetition of
+successful generation or paper-print claims. Current templates still require
+authorized year/control-number/signatory/wording clarification,including fixed
+control strings and footwear wording. Actual fees/requirements/eligibility and
+authorized staff/policy bindings remain needed. Physical paper printing and
+physical Android document-request acceptance remain pending. See the detailed
+DOCUMENT-PDF-INTEGRATION-ACCEPTANCE-REPORT.txt;no official values were invented.
+
+ANDROID/PRODUCTION/RELEASE
+Accepted signed/physical v14 remains the baseline. Original signer/package,
+official HTTPS API,production R11,attachments/accounts and71FK/77unique audit are
+preserved. Frozen240-file v15 manifest and separately sealed document PDF packet
+remain byte-identical. No EAS submission,production migration/deployment,public
+registration enablement or official download replacement occurred.
+No new signed APK is available. v15 requires separate build authorization and
+physical basic-registration acceptance. New resident history is backend/web only;
+it requires no APK change. This source delta is held review material,not a final
+deployable release. Official-origin frontend recompilation,complete runtime
+composition/security review,approved configs,migration/rollback and separate
+deployment/publication authorization still gate the final consolidated package.
+
+OWNER INPUT STILL NEEDED
+TextBee controlled physical delivery PASS. No additional generic SMS is needed.
+Native server/private dispatcher composition and service-scope acceptance remain.
+One institutional registration decision covering the existing activation checklist.
+Actual approved three-document policies,fees/free rules and template/control
+semantics. Physical paper printing and later signed basic-registration testing.
+No credentials,OTP,resident evidence or production records should be pasted here.
+
+CURRENT FINAL REVIEW: docs/FINAL-INTEGRATION-RELEASE-READINESS-20261211.txt
+Held packet: releases/final-runtime-integration-20261211-r1
+Actual host: Apache/MariaDB;Nginx/PHP-FPM absent. No stack change authorized.

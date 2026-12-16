@@ -1,0 +1,62 @@
+[
+  {
+    "path": "backend/services/DocumentCashierExport.php",
+    "before_sha256": null,
+    "after_sha256": "5d73b7e49500670a5978345532b8711a75384b7caad724a3a1044a00a3dd2e39"
+  },
+  {
+    "path": "backend/services/RegistrationRetentionWorker.php",
+    "before_sha256": null,
+    "after_sha256": "fa387566c1585f36212704823e41ec517445197a2b180c707bba88de218e6946"
+  },
+  {
+    "path": "backend/services/UnifiedServerAuthority.php",
+    "before_sha256": "893964b2fe4ab451ef327aff96a8476043508e3fb4496a3f0d5582eca5c74297",
+    "after_sha256": "a4af7fd4c9c6587b361f0f3e80d3e69195e605e797cc9ae0188f5b0ddf6e4cbb"
+  },
+  {
+    "path": "backend/tests/DocumentCashierExportTest.php",
+    "before_sha256": null,
+    "after_sha256": "3e6a5080596406cdc1f3f0605b78275cb1951f844d5e9b0c426ea90caeb2b046"
+  },
+  {
+    "path": "backend/tests/DocumentCashierWorkflowTest.php",
+    "before_sha256": null,
+    "after_sha256": "54e134556e7af5ff956a031197dfede4252d72583e3cc5812cb4ca2fa14230b0"
+  },
+  {
+    "path": "backend/tests/RegistrationRetentionWorkerTest.php",
+    "before_sha256": null,
+    "after_sha256": "2b4afed01b6aea3e59c460dc430b46fd6897cf9a8c48c48c59e9851c39c0e7e5"
+  },
+  {
+    "path": "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/KycCaptureActivity.kt",
+    "before_sha256": "f510fb4fc309c64119d33722c19a14fa7ca735c263b6299634f29dac93fd74eb",
+    "after_sha256": "58585fe005b79ad66d5708adba0edd864ef3c9be085fd2b0fba221de4bc482fc"
+  },
+  {
+    "path": "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt",
+    "before_sha256": "1befe80f93e3fc2a5cbbf72319a7d4aa3ef97df0b38980fe3694bb934b1f6c6e",
+    "after_sha256": "e2eb016c180976486f78157910067512123cffd8be7234a22f106aa620273835"
+  },
+  {
+    "path": "mobile/tests/nativeCaptureAdmission.test.cjs",
+    "before_sha256": null,
+    "after_sha256": "cecbff37f87d79cbcbc6c050c039d92bdf203b8bd499768df5dda416c0159bc2"
+  },
+  {
+    "path": "tools/original-plan-close.py",
+    "before_sha256": null,
+    "after_sha256": "271c256e8eae87d6134ad49c9534da11148fb6961cd8c315ceae53f5d6812e40"
+  },
+  {
+    "path": "tools/original-plan-preserve.py",
+    "before_sha256": null,
+    "after_sha256": "369136d0778093bb66d9f66068eb18d0e295dea856ba24b25e30889c8c38cea6"
+  },
+  {
+    "path": "tools/registration-retention-worker.php",
+    "before_sha256": null,
+    "after_sha256": "3cb676e05e06982aed215dd9488f32ecea7cb056ad400458881a7c64a6d8d36b"
+  }
+]

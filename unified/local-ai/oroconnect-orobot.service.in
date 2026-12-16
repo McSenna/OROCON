@@ -1,0 +1,55 @@
+# REVIEW ONLY. Installation/start still require release authorization.
+[Unit]
+Description=OroConnect private Qwen runtime
+After=network.target
+
+[Service]
+Type=exec
+DynamicUser=yes
+ExecStart=/usr/bin/python3 -I -S -B /opt/oroconnect-release-runtime-20261208-r1/release_orobot.py
+Environment=OROCONNECT_INSTALLED_MANIFEST_SHA256=cb259c364687b24edf81f4d7ed15700ba402c80f17fba9be859a0e4fd2e795fe
+Environment=OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 HF_HUB_OFFLINE=1 DO_NOT_TRACK=1
+CPUAccounting=yes
+MemoryAccounting=yes
+CPUQuota=100%
+CPUAffinity=0
+MemoryHigh=1536M
+MemoryMax=2G
+MemorySwapMax=0
+TasksMax=64
+Nice=10
+IOWeight=10
+Restart=no
+TimeoutStopSec=15
+KillMode=control-group
+SendSIGKILL=no
+LimitCORE=0
+UMask=0077
+RuntimeDirectory=oroconnect-orobot-runtime
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=no
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+SocketBindDeny=any
+SocketBindAllow=ipv4:tcp:11434
+SystemCallArchitectures=native
+SystemCallFilter=~@mount connect
+SystemCallErrorNumber=EPERM
+InaccessiblePaths=-/var/www -/var/lib/mysql -/var/lib/oroconnect -/run/mysqld -/etc/mysql -/etc/oroconnect -/etc/oroconnect-release -/etc/ssh -/opt/oroconnect-local-ai-benchmark-20261206-r1/state -/opt/oroconnect-local-ai-benchmark-20261206-r1/work/downloads
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

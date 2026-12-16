@@ -1,0 +1,38 @@
+{
+  "provenance": "Owner-provided R2 saved worker/closure and read-only metadata output; no new remote request",
+  "r2_manifest_sha256": "7810a1384f9b9377ea4033d97cb60d0c916955d6e33969e48645d9258bd2bc01",
+  "r2_worker_sha256": "5cb93a374ffe278225acfc26e3ae0c88c68df47ae8e1b31ac1ccf70ec5a204e4",
+  "r2_crypto_and_hidden_input": "PASS",
+  "r2_backup_status": "FAIL_PRESERVE_NO_RETRY",
+  "r2_safe_reason": "EXTERNAL_BACKUP_SYMLINK_REVIEW_REQUIRED",
+  "r2_unit_closed": true,
+  "production_generations_unchanged": true,
+  "rejected_links": {
+    "status": "RECOVERY_R2_EXTERNAL_LINK_METADATA_READ_ONLY",
+    "exit_code": 0,
+    "entries_inspected": 1085,
+    "symlinks_inspected": 192,
+    "paths": [
+      "/etc/systemd/system/multipathd.service",
+      "/etc/systemd/system/ModemManager"
+    ],
+    "literal_and_resolved_target": "/dev/null",
+    "link_uid": 0,
+    "link_gid": 0,
+    "link_mode": "0777",
+    "link_count": 1,
+    "target_uid": 0,
+    "target_gid": 0,
+    "target_mode": "0666",
+    "target_type": "character device",
+    "production_generations_unchanged": true,
+    "database_artifact_present": false,
+    "application_artifact_present": false,
+    "database_connections": 0,
+    "files_changed": 0,
+    "target_contents_read": false
+  },
+  "production_dump_reached": false,
+  "r2_retry_authorized": false,
+  "r3_execution_authorized": false
+}

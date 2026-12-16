@@ -1,0 +1,32 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../services/DocumentImageQuality.php';
+require_once __DIR__.'/../services/DocumentFrameQuality.php';
+$checks=0;$check=function(bool $v)use(&$checks){$checks++;if(!$v)throw new RuntimeException('FRAME_CHECK_'.$checks);};
+$deny=function(callable $f)use($check){try{$f();}catch(Throwable){$check(true);return;}$check(false);};
+$gray=array_fill(0,160,array_fill(0,256,20));
+for($y=20;$y<140;$y++)for($x=25;$x<231;$x++)$gray[$y][$x]=180;
+$v=DocumentFrameQuality::measure($gray);$check($v['boundary_status']==='axis_aligned_candidate');
+$check($v['boundary_candidate']['minimum_margin_fraction']>.08);$check($v['perspective_corners']==='not_established');
+$rules=['require_boundary'=>true,'min_margin_fraction'=>.04,'min_area_fraction'=>.2,'max_clipped_component_fraction'=>.3,'min_edge_density'=>.001,'orientation'=>'landscape'];
+$check(DocumentFrameQuality::violations($v,$rules,'landscape')===[]);
+$check(in_array('profile_orientation',DocumentFrameQuality::violations($v,$rules,'portrait'),true));
+$flat=DocumentFrameQuality::measure(array_fill(0,160,array_fill(0,256,180)));
+$check($flat['boundary_status']==='unresolved');$check(in_array('boundary_unresolved',DocumentFrameQuality::violations($flat,$rules,'landscape'),true));
+$check(in_array('readability_uncertain',DocumentFrameQuality::violations($flat,$rules,'landscape'),true));
+for($y=30;$y<110;$y++)for($x=50;$x<200;$x++)$gray[$y][$x]=255;
+$highlight=DocumentFrameQuality::measure($gray);$check($highlight['largest_clipped_component_fraction']>.25);
+$smallLimit=$rules;$smallLimit['max_clipped_component_fraction']=.1;
+$check(in_array('clipped_highlight',DocumentFrameQuality::violations($highlight,$smallLimit,'landscape'),true));
+$check(DocumentFrameQuality::measure($gray)===$highlight);
+foreach([['min_edge_density'=>NAN],['orientation'=>'upside_down'],['extra'=>true]]as $change)$deny(fn()=>DocumentFrameQuality::rules(array_replace($rules,$change)));
+$deny(fn()=>DocumentFrameQuality::measure([[1,2],[3,4]]));
+// Actual integration through GD measurement, generated rectangle/text only.
+$i=imagecreatetruecolor(800,500);imagefill($i,0,0,0x141414);imagefilledrectangle($i,70,60,730,440,0xb4b4b4);
+for($y=100;$y<400;$y+=30)imagestring($i,4,100,$y,'FICTIONAL QUALITY ONLY',0x222222);
+ob_start();imagepng($i);$bytes=ob_get_clean();imagedestroy($i);
+$p=DocumentImageQuality::developmentPolicy();$p['frame_rules']=$rules;$out=DocumentImageQuality::measure($bytes,$p);
+$check($out['detector']==='document-quality.v3');$check(isset($out['metrics']['frame_measurements']));
+$check(!in_array('boundary_unresolved',$out['reasons'],true));
+$p['frame_rules']['orientation']='portrait';$check(in_array('profile_orientation',DocumentImageQuality::measure($bytes,$p)['reasons'],true));
+echo json_encode(['status'=>'PASS','checks'=>$checks,'fixtures'=>'generated pixels','accuracy'=>'NOT CALIBRATED','issued_IDs'=>0]),PHP_EOL;

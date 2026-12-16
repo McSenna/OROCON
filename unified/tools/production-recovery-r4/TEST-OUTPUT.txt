@@ -1,0 +1,4 @@
+Actual local execution: python -I -S -B test_changes.py -v
+8 focused change tests PASS; ran in 2.293 seconds; exit 0.
+Includes 5 Bash syntax checks, 2 embedded Python parses, exact generator reproducibility, source-difference proof, hidden input/confirmation and service-identity guards.
+Fictional inputs only. No native database/model/crypto benchmark repeated; no VPS operations or genuine credentials.

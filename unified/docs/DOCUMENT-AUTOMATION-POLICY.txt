@@ -1,0 +1,92 @@
+DOCUMENT AUTOMATION -- EXACT REMAINING POLICY INPUTS
+2026-12-04. No institution approval or official values inferred.
+
+Use the EXISTING private document_service_policy, same fee versions and same
+three services. There is no new document database, payment gateway or provider.
+The existing SERVICE-FISCAL-CONFIGURATION.csv remains the owner input sheet.
+
+FOR EACH SERVICE, the barangay must identify:
+1. Required existing resident fields and approved purpose/business requirements.
+2. Actual eligibility predicates and the record that proves EACH supporting
+   requirement. Complete KYC/name/address do not prove business or indigency
+   eligibility. State which authorized resident/masterlist facts are sufficient.
+3. Whether a separate processing proof/attendance check is legally required.
+   automatic_approval_enabled=true means ordinary approval is server-owned.
+   processing_required=false permits ordinary preparation after that decision.
+   processing_required=true still requires the separately specified staff proof
+   before printing/ready/release; it is never silently waived by automatic approval.
+   Pickup requirements and representative rules remain independently enforced.
+4. Authorized price (including explicit zero), template bytes/signatory approval,
+   and any genuinely required official reference/issuance rules. No fiscal series,
+   seal, signature, citizenship or business-activity field is fabricated.
+
+CONFIGURABLE STORED-FACT RULE CONTRACT (PRIVATE SERVER CONFIGURATION ONLY)
+service.automatic_rules = {
+  version: "stored-facts.v1",
+  conditions: [predicate, ...],
+  supporting_checks: {each_approved_supporting_requirement_id: predicate}
+}
+Every condition AND supporting check must pass. Conditions: 1..32; each predicate
+has field, operator and (for equals/in) value. Operators: present, equals, in.
+Fields: resident.<existing DocumentServicePolicy.RESIDENT_FIELDS member>,
+request.purpose, or business.application_type/business_name/business_location/
+owner_manager/postal_address. No arbitrary SQL, scripts, URLs or applicant flags.
+All values are read from server-owned request/resident records, not the mobile
+approval payload. Missing/uncertain stored evidence -> manual_review/pending;
+known failed predicate -> ineligible/pending. No approved rules -> pending.
+An approved policy with no supporting requirements uses supporting_checks=[];
+that must be an institutional decision, never an automatic implementation default.
+
+These simple predicates are useful ONLY when the institution actually authorizes
+those existing records to establish eligibility. A typed business name or address
+is not an authoritative business/indigency assertion by itself. If the real rule
+requires a registry, income assessment, permit or other unavailable fact, provide
+the authorized record schema/access/matching/freshness/outcome specification.
+The existing signed DocumentEligibilityInbox exception path remains available;
+its actual institutional producer/source-specific mapping is not implemented or
+claimed operational without that input. No source subscription is assumed.
+
+APPROVED TEMPLATE REUSE
+Original root templates were copied byte-for-byte into backend/templates in this
+candidate only. TEMPLATE-PROVENANCE.json records their original paths/hashes.
+This fixes missing local assets; it does NOT constitute signatory approval.
+Runtime same-byte template_sha256 admission remains in force. Resident/purpose/
+business values come from a retained request-time snapshot. Current context must
+still satisfy the current policy before preparation/release. Historical requests
+without snapshots need explicit cutover review; no old identity/fees are invented.
+Age uses saved birth date and Manila issuance date. Existing templates support
+their original mapped fields. They do not invent citizenship from nationality or
+add unapproved official number/signature positions. Existing font/length guards
+reject unrenderable glyphs/overlong text instead of silently changing names.
+Actual approved variants/Unicode print-layout and physical print acceptance remain
+part of consolidated acceptance. Changes to layout/signatory require approval.
+
+SMS -- EXISTING TEXTBEE, NO PROVIDER CALL PERFORMED
+To authorize genuine pickup sending, reuse existing institution-approved TextBee
+credentials/device through the existing private NotificationConfig mechanism.
+The private unified config must be pinned/admitted genuine-development or official
+release, with document_sms containing contract=document-pickup-sms.v1,
+provider=textbee, approved=true, approval_reference, approval_sha256, expires_at.
+Trusted operator sets OROCONNECT_DOCUMENT_SMS_APPROVED=1 only after authorization.
+No secrets belong in Git, Android, chat or evidence. No service purchase is made.
+All generic unified SMS remains denied. Isolated tests inject an inert callback.
+
+Ready status + owned in-app notice + document_pickup_queued audit commit together.
+Phone is resolved from the owned account after commit. A durable dispatch
+reservation is committed before TextBee is called. Provider acceptance is
+provider_accepted_delivery_unconfirmed, NEVER confirmed handset delivery.
+Transport failure/crash/uncertain result remains delivery_unknown/reserved.
+Repeated ready/status dispatch does not resend a reserved attempt. Reconcile
+TextBee device/provider history manually before any separately reviewed retry.
+No automatic delivery-webhook adapter or real handset delivery is claimed.
+Unconfigured sending remains visibly queued, not falsely delivered. An already
+queued, never-dispatched notice can use the same ready-status operation after
+authorized configuration. A reserved/unknown notice cannot be replayed.
+
+NEXT OWNER INPUT
+Complete SERVICE-FISCAL-CONFIGURATION.csv for the three services: actual eligibility
+criteria + authorized evidence source, processing/pickup rules, approved prices
+and template/signatory references. Keep real resident information out of the sheet.
+Then configure approved private inputs and perform separately authorized combined
+MariaDB/HTTP, Chrome, Android, PDF/print, cash/receipt and genuine SMS acceptance.
+No extra account, Expo project, online payment or new acceptance lab is created.

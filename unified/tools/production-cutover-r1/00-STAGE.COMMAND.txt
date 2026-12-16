@@ -1,0 +1,64 @@
+(
+set +x
+set +v
+set -eu
+umask 077
+if /usr/bin/timeout 30s /usr/bin/python3 -I -S -B - <<'ORO_REVIEWED_CUTOVER_STAGE'
+REMOTE='/home/oroconnect/oroconnect-official-cutover-20261209-r1.tar'
+TARGET='/root/oroconnect-backups/official-cutover-20261209-r1'
+ARCHIVE_PIN='ae1741be384da5cc82dc33ec22e0e7f6a2e2ad5810ac12302a5b272b5cc7dc5f'
+SIZE=337920
+REVIEW='3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e'
+from pathlib import Path,PurePosixPath
+import hashlib,io,json,os,stat,sys,tarfile
+def check(v,c):
+    if not v:raise RuntimeError(c)
+check(os.geteuid()==0 and os.uname().nodename.split('.')[0]=='srv2145834','EXPECTED_ROOT_HOST_REQUIRED')
+check(sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode,'ISOLATED_FLAGS_REQUIRED')
+parent=Path(TARGET).parent;s=parent.lstat()
+check(parent.resolve()==parent and s.st_uid==0 and stat.S_ISDIR(s.st_mode)and stat.S_IMODE(s.st_mode)==0o700,'PRIVATE_PARENT_CUSTODY_REQUIRED')
+p=Path(REMOTE);s=p.lstat()
+check(p.resolve()==p and stat.S_ISREG(s.st_mode)and s.st_uid==1000 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==SIZE,'EXCLUSIVE_UPLOAD_CUSTODY_REQUIRED')
+raw=p.read_bytes();check(hashlib.sha256(raw).hexdigest()==ARCHIVE_PIN,'CUTOVER_ARCHIVE_HASH_REQUIRED')
+tar=tarfile.open(fileobj=io.BytesIO(raw),mode='r:');members=tar.getmembers()
+check(len(members)==13 and len({m.name for m in members})==13,'EXACT_PACKET_MEMBERS_REQUIRED')
+manifest=tar.extractfile('REVIEW-SHA256SUMS.txt').read();check(hashlib.sha256(manifest).hexdigest()==REVIEW,'OWNER_REVIEW_MANIFEST_REQUIRED')
+expected={}
+for line in manifest.decode().splitlines():
+    pin,name=line.split('  ',1);rel=PurePosixPath(name)
+    check(len(rel.parts)==1 and rel.as_posix()==name and name not in expected,'PACKET_MEMBER_NAME_REQUIRED');expected[name]=pin
+check(set(m.name for m in members)==set(expected)|{'REVIEW-SHA256SUMS.txt'},'PACKET_SET_REQUIRED')
+for m in members:
+    check(m.isfile()and m.uid==m.gid==0 and m.mode==0o400 and m.size<=262144,'PACKET_METADATA_REQUIRED')
+    if m.name in expected:check(hashlib.sha256(tar.extractfile(m).read()).hexdigest()==expected[m.name],'PACKET_MEMBER_HASH_REQUIRED')
+target=Path(TARGET);check(not os.path.lexists(target),'PRESERVE_PREVIOUS_CUTOVER_STATE_NO_RETRY')
+target.mkdir(mode=0o700)
+for m in members:
+    fd=os.open(target/m.name,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o400)
+    with os.fdopen(fd,'wb')as f:f.write(tar.extractfile(m).read());f.flush();os.fsync(f.fileno())
+    os.chmod(target/m.name,0o400)
+print(json.dumps({'status':'OFFICIAL_CUTOVER_OPERATOR_STAGED_NO_DATABASE_NO_SERVICE_NO_SWITCH','review_sha256':REVIEW}))
+base=Path('/opt/oroconnect-official-release-20261209-r1');candidate=Path('/opt/oroconnect-official-release-20261209-r2')
+check(base.resolve()==base and base.stat().st_uid==0 and stat.S_IMODE(base.stat().st_mode)==0o550,'ORIGINAL_STAGED_SOURCE_REQUIRED')
+check(not os.path.lexists(candidate),'PRESERVE_EXISTING_CORRECTED_SOURCE_NO_RETRY')
+before=json.loads((target/'BASE-SOURCE-INVENTORY.json').read_bytes());after=json.loads((target/'SOURCE-INVENTORY.json').read_bytes())
+check(len(before)==len(after)==629 and sum(a!=b for a,b in zip(before,after))==1,'ONE_REVIEWED_COMPATIBILITY_PATCH_REQUIRED')
+for item in before:
+ p=base/item['path'];s=p.lstat()
+ check(p.resolve()==p and stat.S_ISREG(s.st_mode)and s.st_uid==0 and s.st_gid==33 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o444 and hashlib.sha256(p.read_bytes()).hexdigest()==item['sha256'],'ORIGINAL_IMMUTABLE_SOURCE_CHANGED')
+candidate.mkdir(mode=0o700);os.chown(candidate,0,33)
+for item in after:
+ p=candidate/item['path'];p.parent.mkdir(parents=True,exist_ok=True)
+ source=target/'AppointmentWorkflowService.php'if item['path']=='backend/services/AppointmentWorkflowService.php'else base/item['path']
+ body=source.read_bytes();check(len(body)==item['bytes']and hashlib.sha256(body).hexdigest()==item['sha256'],'CORRECTED_SOURCE_HASH_REQUIRED')
+ fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o444)
+ with os.fdopen(fd,'wb')as f:f.write(body);f.flush();os.fsync(f.fileno())
+ os.chown(p,0,33);os.chmod(p,0o444)
+for p in sorted((p for p in candidate.rglob('*')if p.is_dir()),key=lambda p:len(p.parts),reverse=True):os.chown(p,0,33);os.chmod(p,0o550)
+os.chmod(candidate,0o550)
+print('OFFICIAL_COMPATIBLE_SOURCE_READY_ORIGINAL_STAGING_UNCHANGED_NO_DATABASE_NO_SWITCH')
+ORO_REVIEWED_CUTOVER_STAGE
+then oro_cutover_exit=0; else oro_cutover_exit=$?; fi
+printf 'OFFICIAL_CUTOVER_STAGE_EXIT_CODE=%s\n' "$oro_cutover_exit"
+exit "$oro_cutover_exit"
+)

@@ -1,0 +1,80 @@
+OROCONNECT - CURRENT COORDINATED OFFICIAL RELEASE
+2026-12-11. Existing official domain/API/database/package/signer and accounts.
+CURRENT FOLLOW-UP: original registration restoration is locally implemented and
+passes 95 affected checks,TypeScript,Hermes and18 actual form/API/Tesseract/database/
+admin checks with fictional identities and captured local OTP. The installed
+v15 stays preserved;its compiled navigation cannot gain this UI from backend
+configuration. A further reviewed APK is required;no additional build is started.
+See ORIGINAL-REGISTRATION-RESTORATION-20261211.txt for current execution evidence.
+Current complete source review:releases/registration-restoration-review-20261211-r2
+Manifest:062eacb0cbbd72e9eb05195508b87902f80d1468f014a67b99e3ec717d93515f
+All244 public source members and260 review members pass integrity/upload-rule
+checks. This is source review only;the next signed candidate/version/authorization
+and physical restored-registration acceptance remain outstanding.
+This report supersedes older build-preparation status,not historical acceptance.
+
+ONE AUTHORIZED V15 BUILD
+Build: 48612f9a-a0ac-4754-ac38-d1a9b3ac401f
+Last observed status: FINISHED at 2026-12-11T02:05:11.390094+00:00
+Review: c9b7121e0557dd48eddf9cae3487a2d727889cca8e70d85d5ddaeacce3985150
+Exactly one cloud build was submitted. The existing authorization is consumed.
+No automatic retry,paid fallback or further build is authorized.
+Signed artifact verified. Owner reports physical v15 installation/application operation PASS.
+Registration restricted presentation is confirmed by the owner screenshot;full registration is not accepted.
+APK SHA-256: 1b59f3523a55596fb5c206d75852792d2c7a90210bbaf49928ae5d617a983844
+Original signer SHA-256: f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b
+The existing signed v15 remains preserved. Do not rerun a build tool or repeat installation acceptance.
+Original package com.oroconnect.mobile and original signer remain required.
+Physical v14,photo upload/admin viewing,APT11 and SMS acceptance are preserved.
+
+ADMINISTRATOR CORRECTION
+Visual inspection found a blank registration queue after a successful empty read.
+Added distinct loading,confirmed-empty,invalid-response/error states and explicit
+read-only refresh. Restricted views still query no records.17 mounted tests PASS,
+including manual-review races/attestations and optional facial independence.
+Updated official assets and actual compiled1440/390 empty/error/refresh acceptance
+PASS with21 intercepted API GETs,two explicit refresh clicks,zero real requests,
+zero writes,render exceptions or page overflow. Two affected screenshots were
+visually inspected. This fixture browser is not actual backend/authentication proof.
+The initial test selection missed the new file due to the explicit Vitest include
+list;that10-test result remains,then the corrected17-test group ran successfully.
+Vite completed but its driver lacked the receipt parent. Metadata was recovered
+without recompiling after matching the embedded build-time source pin against all
+195 current frontend inputs. Original failure/log/resource receipt remain intact.
+These website changes do not alter the submitted/frozen240-file mobile source.
+
+REGISTRATION AND SMS ACCEPTANCE BOUNDARIES
+Basic OCR forms,Gmail OTP,Masterlist matching,manual approval/rejection,activation
+and login remain implemented. Facial processing remains optional. Prior genuine
+local Gmail/Tesseract/manual activation/login acceptance is reused. Actual native
+approved Apache/private runtime composition is still unaccepted. Existing uploads
+storage binding is corrected and passes four affected suites;no file move/reset.
+Public production registration remains disabled because institutional approvals
+are unavailable. The single policy list is OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt.
+TextBee physical one-SMS acceptance and native authenticated TLS usage GET remain
+accepted. Service hooks,outbox,quota/idempotency ledger and native request guards
+remain tested. Complete private native service dispatch is still unaccepted;
+no worker or unattended SMS activation and no extra SMS were performed.
+
+COORDINATED PRODUCTION DELIVERY - ONE FINAL AUTHORIZATION
+After signed APK verification,physical acceptance and applicable runtime checks,
+present ONE reviewed production authorization covering the existing administrator
+assets,backend API,reviewed additive migrations,approved runtime configuration,
+SMS service activation where accepted,and official APK download replacement.
+Prepare and verify current private database/files/configuration backups and an
+isolated restore at the release window. Preserve Apache/R11/Qwen resource guards.
+The PDF preflight passes28 fixture checks;native schema compatibility remains to
+be inspected. Three-table SQL is review-only,not executed. Source rollback keeps
+new records/PDF tables;no automatic DROP,live database restore or transaction loss.
+All three document types/templates and local automatic population/review/approval/
+PDF/printing/history acceptance remain preserved. Approved production requirements,
+fees or explicit free rules,template/signatory/control-number and issuance decisions
+are still required. Fictional policies are not official approval.
+No production deployment,migration,public registration activation,API/domain change,
+administrator account replacement or official APK publication has occurred.
+Current coordinated snapshot: releases/final-runtime-integration-20261211-r3.
+It is a source/asset/migration review,not an executable deployment or authorization.
+Owner's native schema/PHP/Tesseract inventory passed:PHP CLI8.3.6,Tesseract5.3.4,
+listed extensions present and existing parent schema compatible with the three
+additive PDF tables. R11/service generations match. No resident rows,DDL,writes,
+OCR,SMS or production change occurred. This does not prove native web dispatch.

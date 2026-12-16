@@ -1,0 +1,68 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 30s /usr/bin/python3 -I -S -B - <<'OROCONNECT_RECOVERY_LINK_METADATA'
+from pathlib import Path
+import ast,hashlib,json,os,stat,subprocess,time
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':
+        raise RuntimeError('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+    base=Path('/root/oroconnect-backups/official-upgrade-20261208-r2')
+    info=base.lstat()
+    if base.resolve()!=base or not stat.S_ISDIR(info.st_mode) or info.st_uid!=0 or stat.S_IMODE(info.st_mode)!=0o700:
+        raise RuntimeError('PRIVATE_ROOT_CUSTODY_STOP')
+    source=base/'worker.py';info=source.lstat()
+    if source.resolve()!=source or not stat.S_ISREG(info.st_mode) or info.st_uid!=0 or info.st_nlink!=1 or stat.S_IMODE(info.st_mode)!=0o400 or info.st_size>65536:
+        raise RuntimeError('SOURCE_CUSTODY_STOP')
+    raw=source.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!='5cb93a374ffe278225acfc26e3ae0c88c68df47ae8e1b31ac1ccf70ec5a204e4':
+        raise RuntimeError('SOURCE_PIN_STOP')
+    # Parse the pinned constant as data; do not import or execute the helper.
+    tree=ast.parse(raw)
+    node=next(n for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='ARCHIVE_PATHS' for t in n.targets))
+    roots=[Path('/')/name for name in ast.literal_eval(node.value)]
+    expected={'apache2.service':'e87ce5eebe58490480805501aba4456d','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+    def generations():
+        result={}
+        for name,pin in expected.items():
+            query=subprocess.run(['/usr/bin/systemctl','show',name,'--property=InvocationID,ActiveState','--no-pager'],stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=3,check=True)
+            value=dict(line.split('=',1) for line in query.stdout.splitlines() if '=' in line)
+            if value.get('InvocationID')!=pin or value.get('ActiveState')!='active':raise RuntimeError('PRODUCTION_GENERATION_CHANGED_STOP')
+            result[name]=value
+        return result
+    before=generations();started=time.monotonic();entries=0;links=0;rejected=[];source_metadata=[]
+    def metadata(path):
+        s=path.lstat()
+        return {'uid':s.st_uid,'gid':s.st_gid,'mode':oct(stat.S_IMODE(s.st_mode)),'type':stat.S_IFMT(s.st_mode),'links':s.st_nlink}
+    def walk_error(_):raise RuntimeError('SOURCE_METADATA_SCAN_UNAVAILABLE')
+    for root in roots:
+        if not root.is_dir() or root.resolve()!=root:raise RuntimeError('CANONICAL_BACKUP_SOURCE_DIRECTORY_REQUIRED')
+        for folder,dirs,files in os.walk(root,followlinks=False,onerror=walk_error):
+            for name in dirs+files:
+                entries+=1
+                if entries>200000 or time.monotonic()-started>18:raise RuntimeError('METADATA_SCAN_BOUND_STOP')
+                item=Path(folder)/name
+                if not item.is_symlink():continue
+                links+=1;target=item.resolve()
+                if any(target==r or target.is_relative_to(r) for r in roots):continue
+                packaged=any(target.is_relative_to(p) for p in (Path('/usr/lib/systemd/system'),Path('/lib/systemd/system')))
+                target_info=None
+                try:
+                    s=target.stat()
+                    target_info={'uid':s.st_uid,'gid':s.st_gid,'mode':oct(stat.S_IMODE(s.st_mode)),'type':stat.S_IFMT(s.st_mode)}
+                    if packaged and stat.S_ISREG(s.st_mode) and s.st_uid==0 and not s.st_mode&0o022:continue
+                except FileNotFoundError:pass
+                if len(rejected)>=32:raise RuntimeError('EXTERNAL_LINK_REPORT_BOUND_STOP')
+                rejected.append({'source_root':str(root),'path':str(item),'literal_target':os.readlink(item),'resolved_target':str(target),'link_metadata':metadata(item),'target_metadata':target_info,'packaged_unit_path':packaged,'is_dev_null_target':target==Path('/dev/null')})
+    for name in ('database.sql.gz.gpg','application.tar.gz.gpg'):
+        path=base/name
+        source_metadata.append({'artifact':name,'present':os.path.lexists(path),'metadata':metadata(path) if os.path.lexists(path) else None})
+    after=generations()
+    print(json.dumps({'status':'RECOVERY_R2_EXTERNAL_LINK_METADATA_READ_ONLY','entries_inspected':entries,'symlinks_inspected':links,'rejected_links':rejected,'artifacts':source_metadata,'production_generations_unchanged':before==after,'file_contents_read':'PINNED_HELPER_SOURCE_ONLY','target_contents_read':False,'database_connections':0,'files_changed':0,'services_started':False,'backup_retried':False},separators=(',',':')))
+except Exception as error:
+    print(json.dumps({'status':'LINK_METADATA_STOP','safe_reason':str(error) if type(error) is RuntimeError else type(error).__name__,'files_changed':0,'backup_retried':False}));raise SystemExit(1)
+OROCONNECT_RECOVERY_LINK_METADATA
+then oro_link_exit=0; else oro_link_exit=$?; fi
+printf 'RECOVERY_R2_LINK_METADATA_EXIT_CODE=%s\n' "$oro_link_exit"
+exit "$oro_link_exit"
+)

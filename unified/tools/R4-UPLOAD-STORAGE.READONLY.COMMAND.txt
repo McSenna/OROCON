@@ -1,0 +1,46 @@
+(
+if /usr/bin/timeout 15s /usr/bin/python3 -I -S -B - <<'ORO_R4_STORAGE_READONLY'
+from pathlib import Path
+import json,os,socket,stat,sys
+
+def directory(path,owner=True):
+    s=path.lstat()
+    if path.resolve(strict=True)!=path or not stat.S_ISDIR(s.st_mode) or stat.S_IMODE(s.st_mode)!=0o700 or (owner and (s.st_uid!=0 or s.st_gid!=0)):
+        raise RuntimeError('PRIVATE_DIRECTORY_CUSTODY_STOP')
+    return s
+
+def receipt(path):
+    s=path.lstat()
+    if path.resolve(strict=True)!=path or not stat.S_ISREG(s.st_mode)or s.st_uid!=0 or s.st_gid!=0 or s.st_nlink!=1 or s.st_mode&0o077 or s.st_size>2097152:
+        raise RuntimeError('RECEIPT_CUSTODY_STOP')
+    return json.loads(path.read_text())
+
+try:
+    if sys.platform!='linux'or os.getuid()!=0 or socket.gethostname().split('.')[0]!='srv2145834':raise RuntimeError('AUTHORIZED_ROOT_HOST_REQUIRED')
+    if not(sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):raise RuntimeError('EXACT_FLAGS_REQUIRED')
+    evidence=Path('/root/oroconnect-unified-acceptance-20261207-r4');directory(evidence)
+    result=receipt(evidence/'RESULT.json');custody=receipt(evidence/'CUSTODY.json');campaign=receipt(evidence/'CAMPAIGN-RESULT.json')
+    lab=Path('/run/private/oroconnect-unified-acceptance-r4-a106585e0e946dfd')
+    if result.get('lab_id')!='a106585e0e946dfd'or result.get('source_pin')!='d0f035bfc1b56bdee5a78f0cac2f927d2aedf3393f0be70bc0a913371110cf77'or custody.get('runtime')!=str(lab)or custody.get('unit_invocation_id')!=result.get('unit_invocation_id')or campaign.get('unit_invocation_id')!=result.get('unit_invocation_id'):
+        raise RuntimeError('R4_RECEIPT_BINDING_STOP')
+    if result.get('unit_closed')is not True or result.get('custody_handoff_verified')is not True or campaign.get('owned_processes_absent')is not True or campaign.get('mysqladmin_exit_code')!=0:
+        raise RuntimeError('SAVED_CLOSURE_REVIEW_REQUIRED')
+    directory(Path('/run/private'));s=directory(lab)
+    if s.st_dev!=custody.get('device')or s.st_ino!=custody.get('inode'):raise RuntimeError('RUNTIME_INODE_STOP')
+    alias=Path('/run')/lab.name;a=alias.lstat()
+    if not stat.S_ISLNK(a.st_mode)or a.st_uid!=0 or a.st_gid!=0 or a.st_nlink!=1 or os.readlink(alias)not in (str(lab),'private/'+lab.name)or alias.resolve(strict=True)!=lab:
+        raise RuntimeError('SYSTEMD_ALIAS_CUSTODY_STOP')
+    images=lab/'private-images';i=directory(images,False)
+    marker=images/'.htaccess';present=marker.exists()or marker.is_symlink();meta=None
+    if present:
+        m=marker.lstat();meta={'regular':stat.S_ISREG(m.st_mode),'symlink':stat.S_ISLNK(m.st_mode),'uid':m.st_uid,'gid':m.st_gid,'mode':oct(stat.S_IMODE(m.st_mode)),'links':m.st_nlink,'bytes':m.st_size}
+    print(json.dumps({'status':'R4_STORAGE_METADATA_READ_ONLY_NO_CHANGES','lab_id':result['lab_id'],'recorded_unit_closed':result['unit_closed'],'recorded_owned_processes_absent':campaign['owned_processes_absent'],'recorded_mysqladmin_exit_code':campaign['mysqladmin_exit_code'],'recorded_production_unchanged':result.get('production_service_generations_unchanged'),'private_images_uid':i.st_uid,'private_images_gid':i.st_gid,'private_images_mode':oct(stat.S_IMODE(i.st_mode)),'required_storage_marker_present':present,'marker_metadata':meta,'files_changed':0,'configuration_secrets_read':False,'identity_images_read':False,'services_started':False,'database_connections':0},indent=2))
+    code=0
+except Exception as error:
+    print(json.dumps({'status':'R4_STORAGE_DIAGNOSTIC_STOP_NO_CHANGES','safe_reason':str(error)if type(error)is RuntimeError else type(error).__name__,'files_changed':0,'services_started':False,'database_connections':0}));code=1
+raise SystemExit(code)
+ORO_R4_STORAGE_READONLY
+then oro_storage_exit=0; else oro_storage_exit=$?; fi
+printf 'R4_STORAGE_METADATA_EXIT_CODE=%s\n' "$oro_storage_exit"
+exit "$oro_storage_exit"
+)

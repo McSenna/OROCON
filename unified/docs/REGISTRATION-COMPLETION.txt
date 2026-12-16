@@ -1,0 +1,194 @@
+OROCONNECT -- DEFINITIVE REGISTRATION IMPLEMENTATION -- 2026-12-03
+ACTIVE CANDIDATE: development/defense2/unified. No new architecture/candidate.
+A: ENGINEERING PARTIAL
+B: PARTIAL -- ENGINEERING REMAINING
+C: Synthetic approval: historical native PASS preserved; current policy tests
+PASS; NEW unified HTTP/MariaDB activation is NOT TESTED. Genuine automatic approval:
+NOT TESTED. Production automatic approval: DISABLED, no admitted live configuration.
+D: PRODUCTION NO-GO. Modules02-08 preserved and not developed during this task.
+
+CURRENT TEST COUNTS/PINS: verification/REGISTRATION-SUMMARY.json is generated from
+actual retained logs, including failed runs. SHA256SUMS.txt pins current artifacts.
+Historical434 mobile/9 admin/78 syntax results are historical, not current claims.
+Independent implementation/security review of these changes: NOT PERFORMED.
+
+CUSTODY
+Verified1526-entry baseline manifest48dc87aeb63c8a3437f5995cdc3c9ad958ad9ff1a726696c2244664693481c3f
+archived BEFORE edits: checkpoints/unified-1526-20261203.zip
+archive SHA256 f89ef093bd653d2e0764fc779e9641d24467664b0228f06019d2d59a4bef013e.
+Old1170 archive and all retained failures remain. Current CUSTODY-current.json
+verifies70/267/442 manifests,2388 sealed files,24 Checkpoint B files,178 original
+mobile files,135 prior snapshots, unchanged tracked Git state and original APK.
+No production/main XAMPP connection, VPS/DNS/firewall/service/writer operation,
+genuine biometric call, SMTP delivery, cloud upload/build, APK install or OTA.
+
+ORIGINAL REQUIREMENTS
+Original Module01A Revision2 DESIGN/FIELD-SPEC/API contracts/OWNER-DECISIONS and
+D06 scoped pending corrections remain authoritative. Accepted password rule is
+8 Unicode code points minimum and72 UTF-8 bytes maximum; old endpoint unmodified.
+Only National ID, Postal ID and Driver's License categories; actual variants,
+sides/labels/portrait/quality need approved D02 artifacts. No invented Postal
+support, genuine OCR accuracy, authenticity, residency or calibrated thresholds.
+REGISTRATION-CAPABILITIES.csv preserves the original41-item requirements matrix.
+REGISTRATION-OWNER-DECISIONS.csv preserves the exact nine D02/D04 decisions.
+This work adds no legal policy/period/owner approval and no fake PAD/identity score.
+
+IMPLEMENTED D06 / TRANSACTION SAFETY
+RegistrationTransaction owns a DB-name-scoped GET_LOCK BEFORE SQL transactions
+and masterlist/OTP named locks. Contention fails closed with no auto-retry. PHP
+reentrancy avoids repeated named-lock acquisition. Repository, encrypted KYC
+store, approval, corrections, resubmission, disposition and deletion use it.
+Existing row locks/CAS/ownership remain. Uncertain commit/rollback poisons the
+connection; safe reconciliation errors survive cleanup failure. No write replay.
+The legacy activation guard reads immutable intake membership without taking an
+intake row lock after old user locks; it still rejects legacy activation.
+
+Assigned verified staff can request scoped corrections on an existing pending
+case, not reopen rejected accounts. Same applicant begins a fresh revision,
+uploads/re-extracts owned evidence, reviews, confirms, verifies fresh email OTP
+and resubmits using the SAME account/resident/password/snapshot/log identities.
+New resubmit_verified transport extends the old password-free resubmit contract
+with fresh challenge/attempt proof. Strict JSON rejects privileged fields.
+All new evidence and KYC are bound to current revision; old attempts remain for
+audit and cannot activate replaced evidence. Revision-specific unique index.
+Activation applies permitted corrected names/details only AFTER policy passes,
+in the same transaction as user/resident activation and one immutable receipt.
+Pending/manual failures never apply corrections to an existing active identity.
+
+Interrupted same-cookie draft or authenticated pending correction can read saved
+OCR/review without upload replay; corrections and original provenance remain,
+consent/review boxes reset false. Explicit retake creates a fresh revision only
+after current upload consent. Same-key retake/resubmit receipts support readback
+reconciliation. Lost anonymous cookie cannot identify an old draft: no invented
+cross-session capability. Existing TTL/revision bounds remain.
+Native row-lock/DDL/resubmission/race correctness is NOT accepted from inert PDO
+tests. Execute the prepared fresh native campaign when resources/console permit.
+
+AUTHENTICITY / RESIDENCY / DUPLICATES
+RegistrationAuthorityExchange implements registration-authority.v1 for an
+institution-approved AUTOMATED processor through a private request/result inbox.
+Exclusive request, fresh nonce, policy digest, owned intake/user/revision/profile/
+evidence hash, bounded expiry, approved issuer HMAC and exact result correlation.
+Negative/missing/expired/uncertain results never approve. Genuine approval now
+requires trusted duplicate_account_clear; optional resident_link_id can link only
+an explicitly attested unowned resident row under locks, never guess a namesake.
+Format recognition/OCR/portrait/face ownership do NOT prove authenticity/residency.
+NO approved authoritative source/API specification or processor authorization is
+available. The generic adapter contract is implemented; the ACTUAL producer is
+missing engineering dependent on that specification, not merely a pending test.
+Institution must supply source/protocol, authorized lookup fields, permitted
+evidence retrieval, exact residency/duplicate/link rules, issuer/key custody,
+freshness/error semantics and an approved positive/negative acceptance set.
+
+RETENTION EXECUTION
+RegistrationRetention + CLI registration-retention.php implement explicit approved
+category schedules, holds/releases, withdrawal, durable reservations, same-request
+uncertain-completion reconciliation, digest-bound file removal, verified absence,
+append-only deletion receipts and guarded source tombstones. The SAME mutex spans
+reservation/file IO/completion; ordinary cleanup cannot race a preservation hold.
+Source originals and existing biometric-derivative deletion remain separate.
+RegistrationIntakeMetadataAsset minimizes new intake/OCR/review JSON and encrypted
+KYC assessment/capture/nonce with proof-bound triggers and matching audit events.
+Original IDs/digests/consents/activation receipts/accounts/legacy snapshots remain.
+Restoration must honor deletion tombstones BEFORE restored storage is admitted.
+Provider copies, backups, audit/consent and legally retained legacy snapshots are
+NOT claimed erased. Their exact approved D04 scope, periods, legal holds, provider
+capabilities and backup/restore process are absent. Their concrete adapters need
+those specifications; no invented retention promise or unrestricted purge.
+CLI defaults deny; no populated policy/operator list or scheduler enabled.
+Actual encrypted file absence/idempotence has offline tests; native worker/trigger
+and partial-commit acceptance awaits the disposable MariaDB campaign.
+
+OFFICIAL RELEASE / GENUINE COMPOSITION
+One official application/server path reuses existing integration services.
+Trusted private official-release configuration, process dispatch flag and pinned
+acceptance manifest normalize into the existing genuine composition. Exact
+institution/privacy/acceptance/source/signer/database/six-policy bindings, lease,
+HTTPS/SAPI/server marker and reviewed quotas remain mandatory. Missing inputs deny.
+Mobile release metadata selects UI/transport only; it grants no server authority.
+Actual ordinary release enrollment does not need a DEVELOPMENT participant grant;
+CSRF, ownership, notices, OTP, genuine provider/authority facts still apply.
+No release configuration/flag is enabled by this package.
+New consolidated-release profile uses EXISTING ianjames123/oroconnect-mobile,
+official application ID, versionCode>10, APK output, no OTA/debug-signing fallback.
+Placeholder approval pin intentionally blocks builds. EAS-restored remote signing
+credentials or separately mounted private properties must match the ORIGINAL
+certificate; source upload excludes credentials/keys. No keystore generation.
+Official guide checked: https://docs.expo.dev/build-reference/android-builds/
+Native Kotlin release admission requires non-debug official package, reviewed pin
+and original signer. Kotlin/Gradle/signing have NOT been compiled/exercised here.
+Actual EAS auth/free allowance/distribution access remain unverified; internal
+unauthenticated build access remains ON and unchanged. No upload is approved.
+
+END-TO-END CONNECTIONS
+AppNavigator -> actual B1 capture -> IntegrationClient -> strict intake routes ->
+owned encrypted B2 evidence -> real Tesseract/approved parser + multi-side merge ->
+review/corrections/provenance -> distinct notice receipts -> existing OTP lifecycle
+with genuine PHPMailer TLS adapter -> immutable pending submission -> restricted
+fresh applicant login -> KYC dispatcher -> server-created AWS session + scoped
+STS native-start credentials -> Kotlin native liveness -> server result/face
+comparison -> durable encrypted assessment -> authority exchange -> calibrated
+server approval -> transactional resident/user activation -> auth_version retirement
+-> fresh normal login -> resident /me and existing authorized service navigation.
+Scoped admin review/correction has no activation button. No client score/result
+or consent boolean substitutes for a trusted server proof. External endpoints,
+IAM/provider access, real SMTP, approved layouts/rules and genuine outcomes remain
+NOT TESTED. No fixture can become genuine identity evidence.
+
+NATIVE DATABASE / HTTP CAMPAIGN
+tools/registration-native-lab.py --check-only starts nothing, checks RAM first.
+--execute-owner-console needs a fresh interactive Windows console, >=512MiB free,
+verified manifest/binaries, fresh private OS-temp directory, dedicated random DB/
+user and free loopback33965/33939. It never uses main XAMPP or retired launchers.
+Verified CLI-only empty-schema setup explicitly enables fictional automatic-
+approval tests; old01A-only labs retain their absolute activation fences.
+Three seeds/zero intakes -> real owned multipart/Tesseract/provenance/replay/CSRF/
+fake OTP -> pending submit -> two-process approval race -> fresh normal login.
+Second case: scoped correction, replacement, fresh review/OTP, same-account
+resubmit/idempotency, old KYC rejection, new revision attempt, correction-v-approval
+race. Also FK/unique/immutable guards, rollback, retention hold/release/verified
+file absence/replay. Each race uses an exclusive barrier. Actual safe numerical
+counts, IDs and worker exit codes are persisted in private lab and summary.
+Testing budget1200s; no automatic retry. Generation/INI/digest-bound graceful
+mysqladmin shutdown only; owned PHP process-group cleanup. Unknown cleanup stops
+with evidence preserved. Existing database generations are observed, not queried
+or stopped. Check-only/memory result in REGISTRATION-SUMMARY.json is authoritative.
+NOT RUN is not PASS; source/parser/protocol tests are not native DB acceptance.
+
+MIGRATIONS / ROLLBACK
+Fresh schemas use updated A2 proof-bound retention triggers and KYC unique
+(intake_id,revision). Old-schema upgrade20261203_registration_completion.sql is
+PREPARED ONLY and must not run on fresh schema or be globbed with proposal files.
+Before future deployment: independently inspect SHOW CREATE/FK/unique/trigger
+fingerprints and migration ledger on the target clone. MariaDB DDL may commit
+implicitly: partial state means preserve/STOP, no guessed down migration.
+No old evidence/account is deleted for rollback. Disable future admitted release
+dispatch and preserve receipts under separately authorized operational procedure;
+this package includes NO production shutdown/firewall/deployment commands.
+
+REMAINING BLOCKERS -- exact owner actions
+1 Institution + technical reviewer: approve D02 variants/sides/labels/portrait and
+  privacy-safe reference hashes, document acceptance and authentic authoritative
+  sources/rules. Source-specific producer coding remains after a spec is supplied.
+2 Controller/privacy/legal authority: resolve the five D04 decisions in existing
+  nine-item sheet; approve notices/purposes/roles/periods/holds/provider/backup and
+  restoration behavior. Provider/backup/legal-record adapters may require coding.
+3 Owner on suitable resources: execute current checksum-verified native campaign
+  in an interactive console, >=512MiB actually free; preserve exact report. Do not
+  lower guard, use main DB, restart an old lab or close protected services.
+4 Owner/institution: approve AWS region/account/IAM/participant consent/budget and
+  SMTP/HTTPS development host. Configure private secrets outside Git/chat/source.
+  No paid/provider/mail call until that approval. Approve measured calibration.
+5 Owner/release reviewer: approve authenticated existing-project distribution,
+  verify current EAS auth/free allowance and original remote signer, review source
+  inventory and explicitly authorize ONE consolidated cloud build when ready.
+  Compile native bridge/signing; no production APK replacement during testing.
+6 Authorized participants + QA: physical Android capture/lifecycle/TLS/permissions,
+  real OTP/liveness/comparison/authority/calibrated negative and positive cases;
+  demonstrate GENUINE automatic activation with no admin intervention and fresh
+  normal login. Current human/device/genuine acceptance is NOT TESTED.
+7 Independent security/release review and explicit final production authorization
+  after consolidated acceptance. No unrelated module implementation in this task.
+
+GATE R1-R12 source/evidence/deficiency/responsible/closure:
+verification/REGISTRATION-GATES.csv. No final genuine acceptance or production GO.

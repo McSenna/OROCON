@@ -1,0 +1,5 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli')exit(78);require_once __DIR__.'/../../backend/integration/Profile.php';
+try{$c=Module01AProfile::config();if($c['environment']!=='isolated-development'||$c['db_port']!==33975||!isset($c['document_pdf_review']))throw new RuntimeException();$db=Module01AProfile::db();$a=json_decode(file_get_contents(Module01AProfile::root().'/document-pdf-acceptance-r1/ACCOUNT.PRIVATE.json'),true,8,JSON_THROW_ON_ERROR);$q=$db->prepare('SELECT r.id,r.document_type,r.status,e.outcome,e.reason_code FROM document_requests r LEFT JOIN document_eligibility_decisions e ON e.request_id=r.id WHERE r.user_id=? ORDER BY r.id,e.sequence_id');$q->execute([$a['id']]);$rows=$q->fetchAll(PDO::FETCH_ASSOC);foreach($rows as &$row)$row['pdf_artifacts']=(int)$db->query('SELECT COUNT(*) FROM document_pdf_artifacts WHERE request_id='.(int)$row['id'])->fetchColumn();echo json_encode(['status'=>'LOCAL_PDF_SUBMISSION_READONLY','rows'=>$rows,'writes'=>0,'production_changed'=>false]),PHP_EOL;
+}catch(Throwable){echo '{"status":"PDF_SUBMISSION_DIAGNOSTIC_STOP"}',PHP_EOL;exit(1);}

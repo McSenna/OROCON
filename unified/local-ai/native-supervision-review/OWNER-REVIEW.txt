@@ -1,0 +1,64 @@
+NATIVE SUPERVISION CORRECTION — PREPARED, NOT EXECUTED ON VPS
+
+Confirmed code defect: the r3 launcher uses umask077. POSIX creation therefore
+masks requested heartbeat0444 to0400. The r3 supervisor requires exactly0444 and
+raises HEARTBEAT_CUSTODY_STOP. Earlier teardown races are separate defects.
+The empty r3 worker output proves no successful inference; wrapper exit0 alone
+is insufficient. The failed attempt and completed cleanup remain preserved.
+
+Replacement: native_job_guard.py runs INSIDE a constrained systemd service,
+owns one child pipe and samples its own still-live cgroup. No heartbeat files,
+mtime checks or polling a deleted worker cgroup. Real child exit0, exact marker
+and final resource counters are mandatory. Native unit RuntimeMaxSec and
+KillMode=control-group contain descendants if the guardian exits. Root controller
+checks production generations and collects output; it is no longer the worker's
+liveness mechanism. One fixed transient unit prevents simultaneous native jobs.
+
+Engineering completed locally:
+-21 native-guard tests,15 vision-worker tests,6 owner-procedure tests PASS.
+-143 PHP checks PASS:127 synthetic memory-SQL/KYC/staff-approval,12 ownership,
+  4 actual pinned disabled-worker subprocess checks. No native MariaDB used.
+-Actual application worker now computes float64 cosine from genuine128D
+  embeddings and cross-checks native float32 output. No clamping, fake score,
+  calibrated threshold change or activation. Zero/nonfinite/inconsistent vectors
+  fail closed. PHP result schema and pending/manual-review behavior unchanged.
+-All109 approved r3 files verified unchanged. No model, dependency, mobile,
+  APK/signing, Gmail, TextBee, AWS, historical receipt or production changes.
+
+NEXT SEPARATE AUTHORIZATION: ONE NATIVE SUPERVISION SELF-TEST, NO MODELS
+Review01-SELFTEST-ONLY-AFTER-APPROVAL.COMMAND.txt and its pinned source first.
+It requires root on srv2145834, original r3/member and installed-artifact hashes,
+both r2 closures, exact r3vision failure/closure, all six OroBot records absent,
+native unit absent,>=4GiB available and existing CPU/disk/production guards.
+Then exclusively creates /root/oroconnect-native-supervision-selftest-20261207
+mode0700 with ATTEMPT.json,OUTPUT.txt,RESULT.json0600. Existing path: STOP.
+One transient oroconnect-local-inference-test.service executes the real guard
+and a harmless print-only Python child. Max1CPU/768MiB,swap0,2GiB reserve,
+native30s deadline, child15s deadline. Private network and runtime0700,UMask077,
+all existing sandbox protections. No inference endpoint, models, uploads,
+source installation, dependency install, databases, email, SMS or account changes.
+Runtime directory is managed/removed by systemd; evidence is retained, not deleted.
+Only its recorded InvocationID may be stopped on timeout; no PID guessing,
+force-kill, retry or restart. Main production units are observation-only subjects.
+Overall owner command timeout120s includes admission, native termination and
+evidence handling; it does not extend the native30s job.
+
+Require NATIVE_SUPERVISION_SELFTEST_PASS_NO_MODELS_OROBOT_NOT_STARTED,
+NATIVE_SUPERVISION_EXIT_CODE=0, production_unchanged=true,unit_closed=true,
+actual systemd_run and child exit0. A failed or uncertain attempt is preserved.
+This does NOT consume OroBot and does NOT repeat vision or completed cleanup.
+After native self-test PASS, prepare/review the unused OroBot inference operation
+with this guard. Do not run the defective original r3 OroBot launcher.
+
+Still NOT TESTED: actual Linux/systemd behavior of the replacement, genuine
+positive portrait comparison/accuracy, validated PAD, physical CameraX/MLKit
+gesture/capture acceptance, mounted local backend/mobile flow, native registration
+OTP/database acceptance, integrated EAS APK and deployment. KYC remains mandatory,
+not declared complete or replaced with staff-only verification. Existing pending
+and authorized staff decisions remain. No fabricated identity or liveness result.
+
+Primary technical references (no new packages/services):
+https://docs.python.org/3.12/library/os.html#os.open
+https://www.freedesktop.org/software/systemd/man/latest/systemd-run.html
+https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
+https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html

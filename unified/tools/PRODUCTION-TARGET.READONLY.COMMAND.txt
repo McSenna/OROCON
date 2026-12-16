@@ -1,0 +1,34 @@
+(
+if /usr/bin/timeout 10s /usr/bin/python3 -I -S -B - <<'OROCONNECT_TARGET_METADATA'
+import hashlib,json,os,re,stat
+from pathlib import Path
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+    loader=Path('/etc/oroconnect/load-production.php')
+    if loader.resolve()!=loader or hashlib.sha256(loader.read_bytes()).hexdigest()!='c9636bcbf7b70c29927ab7cfc38a1b6a999d02a2840e5eb120ad807495899efc':raise RuntimeError('PRIVATE_LOADER_CHANGED_STOP')
+    p=Path('/etc/oroconnect/production.env');s=p.lstat()
+    if p.resolve()!=p or not stat.S_ISREG(s.st_mode) or s.st_uid!=0 or s.st_nlink!=1 or s.st_mode&0o022 or not 0<s.st_size<=65536:raise RuntimeError('PRIVATE_ENV_CUSTODY_STOP')
+    raw=p.read_bytes();observations={}
+    allowed={'OROCONNECT_ENV','OROCONNECT_DB_HOST','OROCONNECT_DB_PORT','OROCONNECT_DB_NAME','OROCONNECT_DB_USER'}
+    for line in raw.decode('utf-8','strict').splitlines():
+        m=re.match(r'^\s*(OROCONNECT_[A-Z0-9_]+)\s*=\s*(.*?)\s*$',line)
+        if not m or m[1] not in allowed:continue
+        if m[1] in observations:raise RuntimeError('DUPLICATE_BINDING_STOP')
+        value=m[2]
+        if len(value)>=2 and value[0]==value[-1] and value[0] in ('"',"'"):value=value[1:-1]
+        if not re.fullmatch(r'[A-Za-z0-9_.:\-]{1,128}',value):raise RuntimeError('NONLITERAL_BINDING_STOP')
+        observations[m[1]]=value
+    after=p.lstat()
+    if any(getattr(s,k)!=getattr(after,k) for k in ('st_dev','st_ino','st_mode','st_uid','st_gid','st_nlink','st_size','st_mtime_ns','st_ctime_ns')):raise RuntimeError('PRIVATE_ENV_CHANGED_STOP')
+    if set(observations)!=allowed:raise RuntimeError('INCOMPLETE_BINDING_STOP')
+    if observations['OROCONNECT_ENV'].lower() not in ('production','prod'):raise RuntimeError('EXPECTED_PRODUCTION_BINDING_REQUIRED')
+    if observations['OROCONNECT_DB_HOST'] not in ('127.0.0.1','::1'):raise RuntimeError('LOOPBACK_BINDING_REQUIRED')
+    print(json.dumps({'status':'PRODUCTION_TARGET_LITERAL_BINDING_READ_ONLY','source':str(p),'source_sha256':hashlib.sha256(raw).hexdigest(),'loader_sha256':'c9636bcbf7b70c29927ab7cfc38a1b6a999d02a2840e5eb120ad807495899efc','nonsecret_target':observations,'password_printed':False,'php_executed':False,'database_connections':0,'files_changed':0,'live_schema_identity':'REQUIRES_READ_ONLY_RECONCILIATION'},separators=(',',':')))
+except Exception as e:
+    code=str(e) if type(e) is RuntimeError and re.fullmatch(r'[A-Z_]{1,80}',str(e)) else 'TARGET_METADATA_UNAVAILABLE_NO_CHANGES'
+    print(json.dumps({'status':'READ_ONLY_STOP','code':code,'files_changed':0,'database_connections':0}));raise SystemExit(1)
+OROCONNECT_TARGET_METADATA
+then oro_target_exit=0; else oro_target_exit=$?; fi
+printf 'PRODUCTION_TARGET_READONLY_EXIT_CODE=%s\n' "$oro_target_exit"
+exit "$oro_target_exit"
+)

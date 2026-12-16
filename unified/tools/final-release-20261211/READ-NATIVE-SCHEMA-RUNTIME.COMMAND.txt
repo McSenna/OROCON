@@ -1,0 +1,104 @@
+(
+set +x
+set +v
+set -eu
+if /usr/bin/timeout --foreground 35s /usr/bin/python3 -I -S -B - <<'ORO_NATIVE_SCHEMA_READ_ONLY'
+"""Root read-only: existing R11 custody,public PHP/Tesseract inventory and
+five table/two column schema metadata. No resident values or private config.
+"""
+from pathlib import Path
+import base64,hashlib,json,os,shutil,stat,subprocess
+assert os.geteuid()==0 and os.uname().nodename.split('.')[0]=='srv2145834','EXPECTED_ROOT_HOST_REQUIRED'
+def services():
+ out={}
+ for name in ('apache2.service','mariadb.service'):
+  p=subprocess.run(['/usr/bin/systemctl','show',name,'--property=ActiveState,InvocationID','--no-pager'],capture_output=True,text=True,timeout=3,check=True)
+  v=dict(line.split('=',1)for line in p.stdout.splitlines()if '='in line);assert v.get('ActiveState')=='active'and len(v.get('InvocationID',''))==32,'ACTIVE_CORE_SERVICE_REQUIRED';out[name]=v['InvocationID']
+ return out
+before=services()
+for name,pin in {'oroconnect.conf':'324d89fb1ec37194abaf9839332d1ef0d3de5d028874a518652a22ec84723663','oroconnect-ssl.conf':'d7d39208d74b235495af725ca019582e6b98f3a2e33ac7b1f359c3b713436d32'}.items():
+ p=Path('/etc/apache2/sites-available')/name;s=p.lstat();assert p.resolve()==p and stat.S_ISREG(s.st_mode)and s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022 and s.st_size<32768,'R11_VHOST_CUSTODY_REQUIRED';assert hashlib.sha256(p.read_bytes()).hexdigest()==pin,'PRESERVE_CHANGED_R11_VHOST'
+native={'present':False,'version':None,'sha256':None,'ocr_executed':False}
+binary=shutil.which('tesseract',path='/usr/bin:/bin')
+if binary:
+ p=Path(binary).resolve();s=p.stat();assert stat.S_ISREG(s.st_mode)and s.st_uid==0 and not s.st_mode&0o022 and s.st_size<33554432,'SYSTEM_TESSERACT_CUSTODY_REQUIRED'
+ r=subprocess.run([str(p),'--version'],capture_output=True,text=True,timeout=3,check=True);first=r.stdout.splitlines()[0]if r.stdout else''
+ assert first.startswith('tesseract ')and len(first)<120,'BOUNDED_TESSERACT_VERSION_REQUIRED'
+ native.update(present=True,version=first,sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+script=base64.b64decode((
+'PD9waHAKZGVjbGFyZShzdHJpY3RfdHlwZXM9MSk7CgovKiogUmVhZC1vbmx5IGNvbXBhdGliaWxpdHkg'
+'aW5zcGVjdGlvbi4gTmV2ZXIgZXhlY3V0ZXMgc2NoZW1hIHN0YXRlbWVudHMuICovCmZpbmFsIGNsYXNz'
+'IERvY3VtZW50UGRmTWlncmF0aW9uUHJlZmxpZ2h0CnsKICAgIHB1YmxpYyBjb25zdCBORVdfVEFCTEVT'
+'PVsnZG9jdW1lbnRfcGRmX2FydGlmYWN0cycsJ2RvY3VtZW50X3BkZl9oZWFkcycsJ2RvY3VtZW50X3Bk'
+'Zl9ldmVudHMnXTsKICAgIHB1YmxpYyBzdGF0aWMgZnVuY3Rpb24gZXZhbHVhdGUoYXJyYXkgJHRhYmxl'
+'cyxhcnJheSAkaWRzLGFycmF5ICRleGlzdGluZyk6YXJyYXkKICAgIHsKICAgICAgICAkcmVhc29ucz1b'
+'XTsKICAgICAgICBmb3JlYWNoKFsndXNlcnMnLCdkb2N1bWVudF9yZXF1ZXN0cyddYXMgJG5hbWUpewog'
+'ICAgICAgICAgICBpZihzdHJjYXNlY21wKChzdHJpbmcpKCR0YWJsZXNbJG5hbWVdPz8nJyksJ0lubm9E'
+'QicpIT09MCkkcmVhc29uc1tdPSdSRUZFUkVOQ0VfRU5HSU5FX1JFVklFV19SRVFVSVJFRCc7CiAgICAg'
+'ICAgICAgICRjPSRpZHNbJG5hbWVdPz9bXTsKICAgICAgICAgICAgaWYoIWlzX3N0cmluZygkY1snY29s'
+'dW1uX3R5cGUnXT8/bnVsbCl8fHByZWdfbWF0Y2goJy9eaW50KD86XChbMC05XStcKSk/IHVuc2lnbmVk'
+'JC9EaScsJGNbJ2NvbHVtbl90eXBlJ10pIT09MQogICAgICAgICAgICAgICAgfHwoJGNbJ251bGxhYmxl'
+'J10/P251bGwpIT09J05PJ3x8KCRjWydrZXknXT8/bnVsbCkhPT0nUFJJJykkcmVhc29uc1tdPSdSRUZF'
+'UkVOQ0VfSURfVFlQRV9SRVZJRVdfUkVRVUlSRUQnOwogICAgICAgIH0KICAgICAgICBpZigkZXhpc3Rp'
+'bmchPT1bXSkkcmVhc29uc1tdPSdFWElTVElOR19QREZfU0NIRU1BX1JFUVVJUkVTX0VYQUNUX1JFVklF'
+'Vyc7CiAgICAgICAgcmV0dXJuIFsnc3RhdHVzJz0+JHJlYXNvbnM9PT1bXT8nQ09NUEFUSUJMRV9BRERJ'
+'VElWRV9QTEFOX1JFUVVJUkVTX0RFUExPWU1FTlRfQVBQUk9WQUwnOidTVE9QX1NDSEVNQV9SRVZJRVdf'
+'UkVRVUlSRUQnLAogICAgICAgICAgICAncmVhc29ucyc9PmFycmF5X3ZhbHVlcyhhcnJheV91bmlxdWUo'
+'JHJlYXNvbnMpKSwnbmV3X3RhYmxlcyc9PnNlbGY6Ok5FV19UQUJMRVMsJ25ld190YWJsZV9jb3VudCc9'
+'PjMsCiAgICAgICAgICAgICdkZGxfZXhlY3V0ZWQnPT5mYWxzZSwncm93X3ZhbHVlc19yZWFkJz0+MCwn'
+'ZGF0YWJhc2Vfd3JpdGVzJz0+MCwKICAgICAgICAgICAgJ3JvbGxiYWNrJz0+J1Jlc3RvcmUgcHJpb3Ig'
+'c291cmNlL3JvdXRpbmc7cmV0YWluIG5ldyB0YWJsZXMvYXJ0aWZhY3RzO25vIGF1dG9tYXRpYyBEUk9Q'
+'IG9yIGxpdmUgZGF0YWJhc2UgcmVzdG9yZS4nXTsKICAgIH0KICAgIHB1YmxpYyBzdGF0aWMgZnVuY3Rp'
+'b24gaW5zcGVjdChQRE8gJGRiKTphcnJheQogICAgewogICAgICAgIGlmKCRkYi0+Z2V0QXR0cmlidXRl'
+'KFBETzo6QVRUUl9EUklWRVJfTkFNRSkhPT0nbXlzcWwnfHwkZGItPnF1ZXJ5KCdTRUxFQ1QgREFUQUJB'
+'U0UoKScpLT5mZXRjaENvbHVtbigpIT09J29yb19saXZlX3YyJyl0aHJvdyBuZXcgUnVudGltZUV4Y2Vw'
+'dGlvbignRVhBQ1RfRVhJU1RJTkdfREFUQUJBU0VfUkVRVUlSRUQnKTsKICAgICAgICAkcm93cz0kZGIt'
+'PnF1ZXJ5KCJTRUxFQ1QgVEFCTEVfTkFNRSxFTkdJTkUgRlJPTSBpbmZvcm1hdGlvbl9zY2hlbWEuVEFC'
+'TEVTIFdIRVJFIFRBQkxFX1NDSEVNQT1EQVRBQkFTRSgpIEFORCBUQUJMRV9OQU1FIElOICgndXNlcnMn'
+'LCdkb2N1bWVudF9yZXF1ZXN0cycsJ2RvY3VtZW50X3BkZl9hcnRpZmFjdHMnLCdkb2N1bWVudF9wZGZf'
+'aGVhZHMnLCdkb2N1bWVudF9wZGZfZXZlbnRzJykiKS0+ZmV0Y2hBbGwoUERPOjpGRVRDSF9BU1NPQyk7'
+'CiAgICAgICAgJHRhYmxlcz1bXTskZXhpc3Rpbmc9W107Zm9yZWFjaCgkcm93cyBhcyAkcil7JHRhYmxl'
+'c1skclsnVEFCTEVfTkFNRSddXT0kclsnRU5HSU5FJ107aWYoaW5fYXJyYXkoJHJbJ1RBQkxFX05BTUUn'
+'XSxzZWxmOjpORVdfVEFCTEVTLHRydWUpKSRleGlzdGluZ1tdPSRyWydUQUJMRV9OQU1FJ107fQogICAg'
+'ICAgICRyb3dzPSRkYi0+cXVlcnkoIlNFTEVDVCBUQUJMRV9OQU1FLENPTFVNTl9UWVBFLElTX05VTExB'
+'QkxFLENPTFVNTl9LRVkgRlJPTSBpbmZvcm1hdGlvbl9zY2hlbWEuQ09MVU1OUyBXSEVSRSBUQUJMRV9T'
+'Q0hFTUE9REFUQUJBU0UoKSBBTkQgVEFCTEVfTkFNRSBJTiAoJ3VzZXJzJywnZG9jdW1lbnRfcmVxdWVz'
+'dHMnKSBBTkQgQ09MVU1OX05BTUU9J2lkJyIpLT5mZXRjaEFsbChQRE86OkZFVENIX0FTU09DKTsKICAg'
+'ICAgICAkaWRzPVtdO2ZvcmVhY2goJHJvd3MgYXMgJHIpJGlkc1skclsnVEFCTEVfTkFNRSddXT1bJ2Nv'
+'bHVtbl90eXBlJz0+JHJbJ0NPTFVNTl9UWVBFJ10sJ251bGxhYmxlJz0+JHJbJ0lTX05VTExBQkxFJ10s'
+'J2tleSc9PiRyWydDT0xVTU5fS0VZJ11dOwogICAgICAgIHJldHVybiBzZWxmOjpldmFsdWF0ZSgkdGFi'
+'bGVzLCRpZHMsJGV4aXN0aW5nKTsKICAgIH0KfQoKJHBoYXNlPSdSRUFEX09OTFlfU0NIRU1BX0lOVkVO'
+'VE9SWSc7JGRiPW51bGw7CnRyeXsKICRkYj1uZXcgUERPKCdteXNxbDp1bml4X3NvY2tldD0vcnVuL215'
+'c3FsZC9teXNxbGQuc29jaztkYm5hbWU9b3JvX2xpdmVfdjI7Y2hhcnNldD11dGY4bWI0Jywncm9vdCcs'
+'JycsWwogIFBETzo6QVRUUl9FUlJNT0RFPT5QRE86OkVSUk1PREVfRVhDRVBUSU9OLFBETzo6QVRUUl9F'
+'TVVMQVRFX1BSRVBBUkVTPT5mYWxzZSwKICBQRE86Ok1ZU1FMX0FUVFJfTVVMVElfU1RBVEVNRU5UUz0+'
+'ZmFsc2UsUERPOjpBVFRSX1RJTUVPVVQ9PjNdKTsKICRkYi0+ZXhlYygnU0VUIFNFU1NJT04gbWF4X3N0'
+'YXRlbWVudF90aW1lPTInKTskZGItPmV4ZWMoJ1NFVCBTRVNTSU9OIFRSQU5TQUNUSU9OIFJFQUQgT05M'
+'WScpOyRkYi0+YmVnaW5UcmFuc2FjdGlvbigpOwogJHNjaGVtYT1Eb2N1bWVudFBkZk1pZ3JhdGlvblBy'
+'ZWZsaWdodDo6aW5zcGVjdCgkZGIpOyRkYi0+cm9sbEJhY2soKTskZGI9bnVsbDsKICRleHRlbnNpb25z'
+'PVtdO2ZvcmVhY2goWydjdXJsJywncGRvX215c3FsJywnZmlsZWluZm8nLCdnZCcsJ2ludGwnLCdtYnN0'
+'cmluZycsJ29wZW5zc2wnLCdzb2RpdW0nLCdkb20nLCd4bWwnLCd6aXAnXWFzICRuYW1lKSRleHRlbnNp'
+'b25zWyRuYW1lXT1leHRlbnNpb25fbG9hZGVkKCRuYW1lKTsKIGVjaG8ganNvbl9lbmNvZGUoWydzdGF0'
+'dXMnPT4nTkFUSVZFX1JFQURfT05MWV9TQ0hFTUFfUlVOVElNRV9JTlZFTlRPUlknLCdzY2hlbWEnPT4k'
+'c2NoZW1hLCdwaHBfY2xpX3ZlcnNpb24nPT5QSFBfVkVSU0lPTiwnY2xpX2V4dGVuc2lvbnMnPT4kZXh0'
+'ZW5zaW9ucywKICAnbmF0aXZlX3dlYl9ydW50aW1lX3Rlc3RlZCc9PmZhbHNlLCdkYXRhYmFzZV9jb25u'
+'ZWN0aW9ucyc9PjEsJ3Jlc2lkZW50X29yX3RyYW5zYWN0aW9uX3Jvd3NfcmVhZCc9PjAsJ2RhdGFiYXNl'
+'X3dyaXRlcyc9PjAsJ2RkbF9leGVjdXRlZCc9PmZhbHNlLCdjb25maWd1cmF0aW9uX2NoYW5nZWQnPT5m'
+'YWxzZV0sSlNPTl9USFJPV19PTl9FUlJPUik7Cn1jYXRjaChUaHJvd2FibGUgJGUpe2lmKCRkYiBpbnN0'
+'YW5jZW9mIFBETyYmJGRiLT5pblRyYW5zYWN0aW9uKCkpJGRiLT5yb2xsQmFjaygpO2VjaG8ganNvbl9l'
+'bmNvZGUoWydzdGF0dXMnPT4nU1RPUF9QUkVTRVJWRV9SRUFEX09OTFlfSU5WRU5UT1JZJywncGhhc2Un'
+'PT4kcGhhc2UsJ2RhdGFiYXNlX3dyaXRlcyc9PjAsJ2RkbF9leGVjdXRlZCc9PmZhbHNlXSk7ZXhpdCgx'
+'KTt9Cg=='
+),validate=True)
+assert hashlib.sha256(script).hexdigest()=='d4dfd684380a87559cb69c78d9c8334a7576719df8221429c5322c7a1af0aaf9','INLINE_READ_ONLY_SOURCE_PIN_REQUIRED'
+r=subprocess.run(['/usr/bin/php8.3','-d','auto_prepend_file=','-d','auto_append_file=','-d','display_errors=0','-d','log_errors=0'],input=script,capture_output=True,timeout=15)
+assert len(r.stdout)<=16384,'BOUNDED_SCHEMA_INVENTORY_REQUIRED'
+result=json.loads(r.stdout);assert r.returncode==0 and result.get('status')=='NATIVE_READ_ONLY_SCHEMA_RUNTIME_INVENTORY','PRESERVE_SCHEMA_INVENTORY_FAILURE'
+assert services()==before,'CORE_SERVICE_GENERATION_CHANGED_PRESERVE'
+result.update(tesseract=native,r11_vhost_hashes_match=True,core_service_generations_unchanged=True,private_configuration_read=False,identity_images_processed=0,sms_sent=0,model_requests=0,files_changed=0,services_restarted=False,production_changed=False)
+print(json.dumps(result))
+ORO_NATIVE_SCHEMA_READ_ONLY
+then oro_native_exit=0; else oro_native_exit=$?; fi
+printf 'NATIVE_SCHEMA_READONLY_EXIT_CODE=%s\n' "$oro_native_exit"
+exit "$oro_native_exit"
+)

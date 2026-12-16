@@ -1,0 +1,76 @@
+{
+  "cli": {
+    "version": "27.9.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "module01b-development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "node": "22.15.0",
+      "autoIncrement": false,
+      "android": {
+        "image": "ubuntu-24.04-jdk-17-ndk-r27b",
+        "resourceClass": "medium",
+        "withoutCredentials": true,
+        "gradleCommand": ":app:assembleDebug --no-daemon --no-parallel --max-workers=1 -PreactNativeArchitectures=arm64-v8a",
+        "applicationArchivePath": "android/app/build/outputs/apk/debug/app-debug.apk"
+      },
+      "env": {
+        "OROCONNECT_KYC_DEVELOPMENT_BUILD": "1",
+        "EXPO_NO_DOTENV": "1",
+        "GRADLE_OPTS": "-Dorg.gradle.jvmargs=-Xmx2048m -Dorg.gradle.parallel=false -Dorg.gradle.daemon=false",
+        "EXPO_NO_TELEMETRY": "1",
+        "EXPO_PUBLIC_UNIFIED_LAB": "1",
+        "EXPO_PUBLIC_UNIFIED_API_BASE": "http://127.0.0.1:33939/api/index.php"
+      },
+      "environment": "development"
+    },
+    "public-demo": {
+      "distribution": "internal",
+      "developmentClient": false,
+      "credentialsSource": "remote",
+      "autoIncrement": false,
+      "node": "22.15.0",
+      "android": {
+        "image": "ubuntu-24.04-jdk-17-ndk-r27b",
+        "resourceClass": "medium",
+        "gradleCommand": ":app:assembleRelease --no-daemon --no-parallel --max-workers=1 -PreactNativeArchitectures=arm64-v8a",
+        "applicationArchivePath": "android/app/build/outputs/apk/release/app-release.apk"
+      },
+      "environment": "production",
+      "env": {
+        "OROCONNECT_PUBLIC_DEMO_BUILD": "1",
+        "EXPO_PUBLIC_LOCAL_EXPO_GO": "public-demo",
+        "EXPO_PUBLIC_UNIFIED_API_BASE": "https://srv2145834.hstgr.cloud/api/index.php",
+        "OROCONNECT_RELEASE_VERSION_CODE": "20",
+        "EXPO_NO_DOTENV": "1",
+        "EXPO_NO_TELEMETRY": "1"
+      }
+    },
+    "consolidated-release": {
+      "distribution": "internal",
+      "developmentClient": false,
+      "credentialsSource": "remote",
+      "autoIncrement": false,
+      "node": "22.15.0",
+      "android": {
+        "image": "ubuntu-24.04-jdk-17-ndk-r27b",
+        "resourceClass": "medium",
+        "gradleCommand": ":app:assembleRelease --no-daemon --no-parallel --max-workers=1 -PreactNativeArchitectures=arm64-v8a",
+        "applicationArchivePath": "android/app/build/outputs/apk/release/app-release.apk"
+      },
+      "environment": "production",
+      "env": {
+        "OROCONNECT_OFFICIAL_RELEASE_BUILD": "1",
+        "EXPO_PUBLIC_REGISTRATION_MODE": "official-release",
+        "EXPO_PUBLIC_UNIFIED_API_BASE": "https://oroconnect.tech/api/index.php",
+        "EXPO_PUBLIC_RELEASE_APPROVAL_SHA256": "169b5456836ee448cc9aa6048a34f1e0e87bcadf409edaba2abc5fb91ae8b59d",
+        "OROCONNECT_RELEASE_VERSION_CODE": "18",
+        "EXPO_NO_DOTENV": "1",
+        "EXPO_NO_TELEMETRY": "1",
+        "EXPO_PUBLIC_RELEASE_SCOPE": "full-registration"
+      }
+    }
+  }
+}

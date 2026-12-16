@@ -1,0 +1,39 @@
+FEATURE05 -- CURRENT SOURCE COVERAGE -- 2026-12-06
+Native source integration PASS; Kotlin compilation/physical Android NOT TESTED.
+
+Confirmed correction: MainActivity previously acquired FLAG_SECURE only through
+screen leases. Startup, Welcome, navigation headers and inter-screen intervals
+were not covered by a permanent host baseline. MainActivity now sets FLAG_SECURE
+before super.onCreate and reasserts it before super.onResume. It never clears it.
+Existing SensitiveWindow preserves an already-secure host flag when the last
+lease is released. Existing lease acquisition failures still hide sensitive JS
+content; background hides it while retaining the lease. No security downgrade.
+
+All content inside the host window is covered independent of route names:
+startup/Welcome/Login/password recovery, registration/ID/OCR review, Home/Profile,
+Documents/receipts/appointments/complaints/records/notifications and OroBot. Existing
+authenticated-root and guest-screen wrappers are retained. Logout, account switch,
+loading and navigation no longer rely on a lease being present to secure the host.
+The separate private KycCaptureActivity already sets FLAG_SECURE before onCreate;
+actual CameraX/MLKit gestures and AWS FaceLivenessDetector remain unchanged.
+
+No in-app exception or temporary clearFlags bypass has been added for PDF export,
+printing, camera or biometrics. PaymentPdfPrint transfers owned PDF bytes through
+the existing explicit Android print dialog. External OS gallery/camera/permission
+dialogs/print service/downloaded PDFs are separate owners/windows: OroConnect
+cannot promise to block their screenshots. Authorized export is still permitted.
+This does not prevent an external camera or compromise of the device/OS.
+
+appWideScreenProtection.test.cjs checks host ordering, no host clear, preserved
+lease baseline, separate secure KYC activity and unchanged print bridge/source.
+sensitiveLifecycle.test.cjs executes mocked React lifecycle/lease behavior. Neither
+is Android execution. Build the exact checked-in native host (no unreviewed clean
+prebuild replacing MainActivity); recheck FLAG_SECURE after any future regeneration.
+
+DEFERRED PHYSICAL ACCEPTANCE
+On the accepted APK: attempt ordinary screenshots and recording on every listed
+route; navigate while recording; background/resume, recent tasks, lock/unlock,
+rotation/recreation, logout/account switch and interrupted native capture. Inspect
+black/blocked output AND task previews. Exercise ID picker/camera, left/right/blink,
+AWS capture, owned PDF save/print without a security-clear workaround. Record
+device/OS/build identity and actual results. No current physical PASS claim.

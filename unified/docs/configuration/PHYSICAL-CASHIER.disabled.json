@@ -1,0 +1,16 @@
+{
+  "document_cashier": {
+    "contract": "document-physical-cashier.v1",
+    "approved": false,
+    "synthetic_only": null,
+    "approval_reference": null,
+    "approval_sha256": null,
+    "expires_at": null
+  },
+  "staff_capabilities": {},
+  "approved_service_policies": {
+    "cashier.collect": [],
+    "fees.configure": [],
+    "requester.verify": []
+  }
+}

@@ -1,0 +1,38 @@
+DRAFT FOR INSTITUTIONAL REVIEW — NOT APPROVED — DOES NOT ENABLE PROCESSING
+Version: review-draft-20261208-r1
+
+No retention period has been approved. This draft supplies no production duration
+or deletion authorization. The institution/records custodian must fill in and
+justify each period and trigger, including applicable legal/records obligations.
+
+Required schedule: original ID images; normalized/cropped portraits; selfie and
+guided-capture frames/video; embeddings and comparison results; OCR text;
+registration drafts; email OTP hashes/metadata; reviewer decisions; access and
+security audit records; deletion receipts; encrypted backups and restored copies.
+For each: purpose/lawful basis, retention start event, maximum duration, approved
+hold reasons and authority, disposal method, responsible role and verification.
+Temporary challenge/frame lifetimes must be explicitly configured; no unlimited
+retention. Do not create a biometric identification/search gallery.
+
+Evidence access: named, trained staff roster with scoped duties and expiry;
+authenticated server authorization for the current resident/draft; least privilege;
+logged access/reason; prompt removal when role changes. No shared reviewer account,
+public static evidence URL, developer convenience export or unrestricted panel
+access. Reviewers may inspect only cases assigned/authorized under the procedure.
+
+Encryption keys: private storage outside web roots, repository, APK and chat;
+separate custodian and runtime access; restrictive native ownership/permissions;
+approved recovery and rotation process; document which historical keys must remain
+available until lawful evidence/backup expiry. Never log a key or passphrase.
+Authorized administrator retains recovery passphrase offline. Preserve the verified
+R5 encrypted backup; deletion/rotation requires its own records authorization.
+
+Backups: specify encryption, authorized recovery operators, expiry and controlled
+restore; restored data inherit source purpose and retention. A backup made while
+live writes continue is not an atomic database/file recovery point. Final release
+switch requires a controlled write window and final consistent backup.
+
+Deletion: identify exact records and files, hold checks, approved authorization,
+bounded job, sanitized audit receipt and failure reconciliation. Prove that an
+image is no longer accessible; never infer deletion from an attempted command.
+Define breach escalation, evidence preservation and notification review with DPO.

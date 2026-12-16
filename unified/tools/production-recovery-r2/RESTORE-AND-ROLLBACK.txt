@@ -1,0 +1,41 @@
+RESTORE/ROLLBACK BOUNDARIES -- NOT AN EXECUTION AUTHORIZATION
+
+The automatic procedure restores only into the isolated RAM-only MariaDB
+instance. It NEVER imports a dump into the live oro_live_v2 or extracts archives
+over existing production paths. An installable APK is not produced by this stage.
+
+Before a release window, the administrator must accept actual backup+closure and
+restore+closure receipts and independently verify passphrase custody. Retain
+encrypted artifacts under root0700/file0600 permissions. Off-host disaster recovery
+copy remains unperformed and requires an approved private destination/transfer.
+Do not put backups under the website root or publish download URLs.
+
+Migration plan from current observed schema:
+users.auth_version already exists: SKIP its historical ALTER.
+Four A2 tables, three KYC tables, six finance tables, three policy tables are absent.
+Prepare their existing additive definitions in dependency order; no seed fees or
+historical evidence/backfill fabrication. KYC fresh definitions already contain
+the revision-aware key: SKIP the historical completion/index replacement branch.
+Appointments need the existing no_show enum expansion while preserving all old
+values. Complaints need three nullable lifecycle columns and preserved expanded
+states. Retain legacy document request states. Parent FK widths, complete old
+definitions and actual migration execution must be verified on the restored
+snapshot before any live DDL. MariaDB DDL implicitly commits; partial state stops
+for review without retries, destructive rollback or dropping populated tables.
+
+If private backup/restore verification fails: keep production unchanged, retain
+all encrypted files and receipts, report exact phase/safe error. Do not delete a
+partial directory or re-execute this fixed attempt. If the owned unit remains
+active, request identity-bound graceful closure review; never kill by port/PID or
+stop apache2.service/mariadb.service. No force-kill is provided.
+
+If a separately approved future release fails: stop new application writes and
+provider dispatch under its approved maintenance procedure; preserve new records,
+outbox/evidence and erasure journals. Revert code only when compatible with the
+current additive schema. Never overwrite newer live records with this older dump
+without a separately approved reconciliation/recovery-point plan. Never narrow
+populated enums, delete new intake/finance records, or restore erased evidence.
+
+No public production restore command is supplied until the actual recovery point,
+writer closure, schema compatibility and preservation of post-backup changes have
+been reviewed. Existing installed APK/signing/project identities remain intact.

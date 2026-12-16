@@ -1,0 +1,102 @@
+CURRENT DEFENSE SCOPE AND CONFIRMED FEES - 2026-12-11
+The owner postpones public registration activation until after the defense.
+Preserve the full ordinary-photo/manual-review implementation and signed v17.
+TextBee remains postponed. R11 remains live unless essential release checks pass.
+
+The owner supplies and confirms the existing catalogue mappings:
+Barangay Certification: PHP70.00 (7000 centavos).
+Certificate of Indigency: explicitly FREE PHP0.00 (0 centavos).
+Barangay Business Clearance: PHP150.00 (15000 centavos).
+Do not request these amounts or their catalogue mapping again. Handoff:
+../releases/DOCUMENT-FEES-OWNER-CONFIRMED-20261211.json.
+Amounts have not been written to production. Preserve existing fee history and
+request snapshots. Record actual policy references/dates and existing authorized
+fee-configurer permission before activation. These amounts do not supply missing
+requirements, eligibility, templates/signatory or document issuance authority.
+The earlier missing-fee statements below describe the historical production
+readback, not the current owner's fee decision. They do not override this update.
+
+HISTORICAL V16 REGISTRATION FOLLOW-UP - 2026-12-11
+Signed v16 includes the restored four-step form. Backend admission remains held.
+Latest status: V16-REGISTRATION-ACTIVATION-STATUS-20261211.txt.
+Actionable decision record: REGISTRATION-V16-ACTIVATION-DECISION-20261211.txt.
+TextBee is postponed by the latest owner instruction; it does not block basic
+Gmail/manual registration. Existing accepted SMS evidence and configuration stay.
+Earlier dated details below are historical; they do not authorize another build.
+
+OROCONNECT - ONE CONSOLIDATED INSTITUTIONAL ACTIVATION CHECKLIST
+2026-12-11. User reports approvals currently unavailable. Not an approval record.
+
+Existing production readback: basic registration disabled/no basic artifacts;
+all3 document catalogue entries active, no document-service policy, no saved fee
+versions, no document_pdf_artifacts/heads/events tables. Read-only receipt:
+verification/active-production-policy-owner-read-20261211-r2.json.
+Reusing fictional policies as official approval is prohibited. Local test fixtures
+remain separate from live resident data. No repeat request for the same decisions.
+
+An authorized barangay/controller must supply approver/reference/version/effective
+dates and custody for the following, or identify an existing approved source:
+
+REGISTRATION - REQUIRED EVEN WITHOUT FACIAL VERIFICATION
+1. Public eligibility, jurisdiction, age/representatives, permitted fields,
+   assistance/corrections/appeals and activation criteria.
+2. Accepted document editions, sides and fields;National ID capture and genuine
+   Tesseract OCR authority;manual authenticity checks. OCR is not approval.
+3. Authoritative Resident Masterlist custodian, unique matching/duplicate rules,
+   no-match/ambiguous reconciliation and authority to link existing records.
+4. Approved privacy/lawful-basis/consent notices, contacts and applicant rights.
+5. Retention/deletion/holds/backup rules for drafts/images/OCR/revisions/consents/
+   decisions/audit;private storage,encryption,key owner/access/recovery/rotation.
+6. Named least-privilege reviewers and evidence access/audit/incident procedures.
+7. Reasoned manual approval,rejection,correction/resubmission and activation,
+   ownership/current-revision checks and fresh resident login criteria.
+8. Existing approved Gmail sender/mailbox custody,OTP lifetime/attempt/resend and
+   delivery caps. No secrets or OTPs in this checklist or application bundles.
+9. Facial/YuNet/SFace optional only;separate authorization if ever activated.
+   No automatic identity approval or validated anti-spoofing claim.
+
+DOCUMENTS - A SEPARATE DECISION FOR EACH OF THE THREE EXISTING SERVICES
+Business Clearance;Barangay Certification;Certificate of Indigency:
+1. Required information,eligibility,supporting requirements/proof,representatives.
+2. Current approved amount/currency or explicit approved FREE status. Localzero
+   is fictional,not authorization. Fee version/history and staff/cashier authority.
+3. Policy reference/version/effective/expiry;automatic processing criteria and
+   exceptions requiring manual review;physical payment/pickup/release rules.
+4. Approved original template wording/year/paper/signatories/staff review and
+   printing/reprinting/retention. Confirm whether Certification2026-0420 and
+   Indigency2026-1030 are form codes or unique issued control numbers. Confirm or
+   provide approved correction for footwear-related mission wording in the scans.
+5. Control-number allocation/uniqueness,official issuance authority and status/
+   receipt terminology. Preserve physical payment;do not invent online payments.
+
+NOTIFICATION ACTIVATION AND OPERATIONS
+Existing TextBee account/device/key and one physically received SMS are accepted.
+Authorize service scopes,recipient/contact consent,operator custody,live test
+recipient/message/count if a DISTINCT further SMS test is needed,and unattended
+dispatch/reminder schedules/quota limits. No retry of unknown sends. Existing
+Gmail OTP and in-app channels remain. No SMS secrets belong in the APK/frontend.
+
+RELEASE AUTHORITY - SEPARATE FROM POLICY APPROVAL
+The ONE authorized official v15 build is finished and its signed APK is verified.
+Owner reports physical v15 installation/application operation PASS. Full basic
+registration remains unaccepted because the server does not admit it. No further
+build is authorized by the consumed one-build approval.
+Physical final APK acceptance;approved private runtime/native integration;reviewed
+additive PDF schema;current verified backup/restore and Apache cutover/rollback;
+then ONE consolidated production deployment/runtime/migration/APK-publication
+approval. Existing R11/records/accounts/configs stay intact until that approval.
+
+RESPONSIBLE APPROVERS TO DESIGNATE - ONE CONSOLIDATED DECISION RECORD
+The barangay/project data controller must identify the official authorized to
+approve registration eligibility, ID/OCR processing and manual activation.
+The controller/privacy lead and evidence/key custodian must approve notices,
+retention, reviewer/evidence access and encryption/key custody. The Masterlist
+custodian must approve matching, duplicates and disputed/no-match handling.
+The authorized barangay document/financial officials must approve each service's
+requirements, eligibility, fees or explicit free status, signatory/template/control
+number rules and automatic/manual issuance/payment/pickup authority.
+The notification operator/controller must approve applicable SMS purposes,
+recipient consent, quota/dispatch schedules and failure reconciliation.
+Record each actual approver, reference/version, effective dates and protected
+artifact location. These role descriptions do not assert that approval exists.
+No credentials, identity images, OTP values or resident records belong here.

@@ -1,0 +1,151 @@
+/* OroConnect — resident shell / bottom tab bar */
+
+.resident-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: #0a1628;
+  color: #f0ead6;
+}
+
+.resident-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1rem 90px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.resident-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 0.125rem;
+  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: #0f2040;
+  border-top: 1px solid rgba(200, 146, 42, 0.2);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.resident-tabbar .tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 3.25rem;
+  padding: 0.35rem 0.2rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: transparent;
+  cursor: pointer;
+  color: #7b8794;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.resident-tabbar .tab-item:hover {
+  background-color: rgba(24, 95, 165, 0.12);
+  color: #8a9bb5;
+}
+
+.resident-tabbar .tab-item.active {
+  color: #185fa5;
+  background-color: rgba(24, 95, 165, 0.15);
+}
+
+.resident-tabbar .tab-item svg {
+  display: block;
+  flex-shrink: 0;
+  color: #7b8794;
+  transition: color 0.2s ease;
+}
+
+.resident-tabbar .tab-item.active svg {
+  color: #185fa5;
+}
+
+.resident-tabbar .tab-label {
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Resident dashboard helpers */
+.resident-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(200, 146, 42, 0.2);
+  background: #0f2040;
+  padding: 1rem 0.75rem;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.resident-stat-card:hover {
+  border-color: rgba(200, 146, 42, 0.45);
+  background: #122a52;
+}
+
+.resident-stat-card--accent {
+  border-color: rgba(200, 146, 42, 0.35);
+}
+
+.resident-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f0ead6;
+}
+
+.resident-stat-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #8a9bb5;
+  text-align: center;
+}
+
+.resident-quick-link {
+  display: block;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(200, 146, 42, 0.2);
+  background: #0a1628;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #c8922a;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.resident-quick-link:hover {
+  background: rgba(200, 146, 42, 0.1);
+}
+
+@media (min-width: 640px) {
+  .resident-content {
+    max-width: 28rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .resident-tabbar {
+    max-width: 28rem;
+    margin-inline: auto;
+    border-radius: 1rem 1rem 0 0;
+  }
+}

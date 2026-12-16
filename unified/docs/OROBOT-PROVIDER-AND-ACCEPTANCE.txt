@@ -1,0 +1,120 @@
+OROBOT -- PROVIDER CONFIGURATION / CONSOLIDATED ACCEPTANCE
+2026-12-05. Preparation only. No account, resource, credential, inference call,
+purchase, build, upload or production admission has been performed.
+
+RECOMMENDATION
+Reuse the existing AWS Bedrock Converse server adapter, with Amazon Nova Micro
+as the first low-cost text-model candidate. It supports Converse and translation,
+summarization/classification; suitability for OroConnect English/Filipino/mixed
+answers still requires genuine acceptance. Bicol is NOT claimed supported.
+The official current card lists amazon.nova-micro-v1:0, active, and in-region
+us-east-1. Do not assume that Singapore supports direct in-region invocation;
+cross-region inference routes and data-transfer approval are separate decisions.
+Nova Micro does not provide native structured-output enforcement. The application
+therefore validates canonical bounded JSON, completion state, source indexes,
+numeric assertions and output schema, falling back truthfully on failure.
+
+Current official sources reviewed (2026-12-05):
+https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html
+https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
+https://aws.amazon.com/bedrock/pricing/
+The current selected-region token rate was NOT recoverable from the rendered
+pricing table during this review. Do not treat a historical USD0.035/1M input /
+USD0.14/1M output example as a verified current quote or a free allowance.
+Before paid dispatch the owner must confirm the exact model/region rate and
+authorize an explicit small trial budget. AWS credits are account-specific,
+unverified and not presumed. No additional provider SDK/dependency was installed.
+
+Alternative evaluated: Gemini Developer API Free, documented at
+https://ai.google.dev/gemini-api/docs/pricing (redirects to current AI Studio docs).
+Its free tier offers limited model access/free tokens, but content may be used
+to improve products. It is suitable only for an explicitly approved public,
+synthetic trial here. No Gemini adapter, key, account or call was created.
+Switching would require a separately authorized adapter/terms decision; it does
+not unblock the existing Bedrock adapter automatically. No local LLM is proposed
+on this constrained laptop. No new external service is mandatory beyond selecting
+and approving ONE compatible genuine provider.
+
+EXACT EXISTING CONFIGURATION BOUNDARY -- DO NOT APPLY FROM THIS DOCUMENT
+Use the existing trusted private UnifiedDevelopment/RegistrationRuntimeConfiguration
+configuration path and its SHA256 admission. Do not add a mobile API key or an
+unreviewed public proxy. Genuine-development admission already requires the
+existing registration/runtime isolation gates; this work does not weaken them.
+No standalone provider test or new HTTP lab has been authorized.
+
+An authorized server operator must prepare, review and pin:
+1. approved_service_content_artifact: canonical private JSON path + sha256,
+   <=512KiB, <=100 entries. Each public entry uses the EXISTING approved/service/
+   text/version/source_ref/sha256/keywords/expires_at contract. For new chat,
+   also require workflow_contract=oroconnect-public-workflows.20261205.
+   Approve current official contact/operating information; never copy resident
+   profiles, complaint details or secret configuration into this corpus.
+   assistant_source_hosts is the existing approved HTTPS source-host allowlist.
+   Old manual-approval explanations are not admitted to OroBot chat automatically.
+2. assistant_provider fields: enabled=true, approved=true,
+   provider=aws-bedrock-converse, answer_mode=grounded_conversation,
+   approval_reference and approval_sha256, region, model_id, expires_at,
+   max_calls (1..1000), per_actor_per_minute (1..60), quota_directory.
+   Recommend an INITIAL 20-call synthetic-public trial / 2 calls per actor/minute,
+   subject to explicit owner budget/expiry/region/content approval. These numbers
+   are recommendations, not approved configuration. Quota is spent BEFORE dispatch,
+   locked privately and never refunded for an uncertain result. It limits calls,
+   not a guaranteed dollar amount; include token rates and AWS budget alerts.
+3. Private quota_directory must be canonical, non-symlink, outside htdocs, with
+   private permissions. Existing pinned aws_sdk_autoload is used if required.
+   Use server IAM/temporary credentials; never place secrets in code, APK/chat,
+   screenshots or the repository. Restrict bedrock:InvokeModel to the chosen model
+   and applicable project; no streaming, image, agent or tool permission is needed.
+4. Existing trusted provider_dispatch_enabled=true AND the explicit server switch
+   OROCONNECT_ASSISTANT_PROVIDER_ENABLED=1. Synthetic isolated-development cannot
+   dispatch regardless of that switch. No approval/corpus/IAM/SDK/quota -> honest
+   deterministic guide. Disabled remains the current default.
+5. Record model/region/inference route, account/project retention and training
+   terms, authorized content, operator, expiry, budget and review reference.
+   Do not claim universal no-retention: Converse retention depends on account/
+   project configuration and the selected model policy.
+
+DATA / GROUNDING LIMITS
+Only finite server-derived topics, intent, language and public source facts reach
+the provider. Raw questions, earlier turns, resident data, credentials, IDs and
+biometrics never do. Follow-up context is one whitelisted topic, reloaded against
+current prices/policy/schedule on every request. This is deliberately bounded
+service conversation, not unrestricted personal assistance or long-term memory.
+Unknown intent asks for clarification. Common aliases/one-edit spelling support
+are implemented; not every natural-language phrasing is guaranteed understood.
+Generated prose cannot be proven semantically correct by schema validation alone.
+Current source details are appended from the server; genuine adversarial and
+multilingual grounding acceptance remains REQUIRED before live use.
+
+CONSOLIDATED ACCEPTANCE -- NOT A LAUNCH AUTHORIZATION
+Use the existing CONSOLIDATED-ACCEPTANCE.txt gates, one current unified candidate,
+existing Expo project and coordinated official application. Do not start another
+independent lab/build/release under this document.
+- Native MariaDB + admitted HTTP: authenticated-only assistant route; strict JSON,
+  CSRF/session behavior, guest/expired-session rejection, 12-per-minute actor
+  throttle, storage-outage fail-closed behavior, live current fee/policy/schedule,
+  changed/zero/unconfigured fees, no raw request data in logs. No mutation endpoint
+  may be callable through a model-supplied action.
+- Genuine authorized provider: English/Filipino/mixed and follow-up questions,
+  misspellings, irrelevant/ambiguous prompts, malicious source/question content,
+  false price/hours/approval claims, quotas/timeouts/errors and unavailable SDK.
+  Capture only safe verdicts/model/content versions and actual spend; not secrets.
+  An accepted test must show provider_used=true with a real successful invocation.
+  A mocked provider or approved_guide result cannot accept genuine AI.
+- Android: actual bundled art, readability/keyboard/font scaling, automatic
+  transcript scrolling, six fixed route actions, Home-only floating icon, no icon
+  on registration/KYC/form/transaction screens; reduced motion, blink, idle/
+  thinking/responding states, budget-device performance, back/blur/background/
+  logout/account change, timeout/retry and inaccessible-network behavior.
+- Verify no document/appointment/payment/account mutation from chat. Documents:
+  automatic eligible approval, saved fee, staff preparation, physical pickup cash,
+  own paid receipt and required release checks. Appointments: preferred date only,
+  same-date server time assignment/automatic confirmation; full date asks another
+  date. Real approved office contacts/hours must be sourced, not invented.
+
+Mascot assets: icon128 and transparent avatar256 derived from owner artwork;
+welcome512 uses the supplied full artwork. Idle/thinking/responding/welcome motion,
+eyelid blink and success/error badges reuse these local assets. Six separately
+painted expression images do NOT exist and are not claimed. No extra animation
+dependency. Actual visual/native animation acceptance remains NOT TESTED.
+Production NO-GO; existing APK, main XAMPP, protected evidence and source preserved.

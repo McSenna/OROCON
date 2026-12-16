@@ -1,0 +1,224 @@
+[
+  {
+    "path": "backend/controllers/DocumentController.php",
+    "kind": "modified",
+    "before_sha256": "9282cfbce78ec738cf25798307b0d6899f43d65654735e71848d63f65db6ee91",
+    "after_sha256": "cbb1db35f857fc89a5a2cef3e438460a0900be82e0fc815e0fb28428c09bf823"
+  },
+  {
+    "path": "backend/services/DocumentComplianceService.php",
+    "kind": "modified",
+    "before_sha256": "88e26c332ca6c09abf938fa26c33bb3cb9505272b08cdd19bb9303b25547ca4b",
+    "after_sha256": "8376cef279201b44bbe9f97ab51174d68539da65f09ffebd1a4a613944680304"
+  },
+  {
+    "path": "backend/services/DocumentEligibilityService.php",
+    "kind": "modified",
+    "before_sha256": "0d3fd21de4151cc465791ed86a143b85b2f40e0496b3241d2eacb3d1583a6eef",
+    "after_sha256": "e83cbeb8b9442736bde8f6a9d4c6a1eca059b446592906ec05cd8f99ce9a337a"
+  },
+  {
+    "path": "backend/services/DocumentPickupNotification.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "281cf26c7ef8f25a2e5fa8b5effd2f60a3ea899f5aec7953c28ba1bc012d39c9"
+  },
+  {
+    "path": "backend/services/DocumentPolicyEligibilitySource.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "59111dff7b7730beb64fef6ccbee1b5954666f653415b1b193c6c838edb58fab"
+  },
+  {
+    "path": "backend/services/DocumentQueueService.php",
+    "kind": "modified",
+    "before_sha256": "2cc5c8a65fafcea92a7707219682889abd8f58ae91b25b78ae355bba3d49a8ad",
+    "after_sha256": "bf719afec88a24bebb108e5f88827ff0740b8311074cfc22c266a11ef5ec41c7"
+  },
+  {
+    "path": "backend/services/DocumentResidentProfile.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "020b0831095a3af9b10fff967d38e76c24607df3835e0ca0c2982f30f0df32f1"
+  },
+  {
+    "path": "backend/services/DocumentServiceCatalog.php",
+    "kind": "modified",
+    "before_sha256": "a8f73ff32706fbcf646fc6d322895aaf61288dc46b1e5ce4fcced5cef03b2c97",
+    "after_sha256": "79c996b7c8d17dd864d481099709b720580d6a67f5406a7e9d8c5211fcaadcdf"
+  },
+  {
+    "path": "backend/services/DocumentServicePolicy.php",
+    "kind": "modified",
+    "before_sha256": "ade149f175187ec3e0c85977412b18e8ba89a74df948d5ea58fe6576c151e976",
+    "after_sha256": "5fc26f5de220bf8704e932ae02b8e24989d9abcb3d09013e71090e6f137ae2e0"
+  },
+  {
+    "path": "backend/services/DocumentWorkflowService.php",
+    "kind": "modified",
+    "before_sha256": "34e043352d41814dedf58504f012cd27aece5b46d0ba9c00dbf8d51cb9398975",
+    "after_sha256": "83b40c8ede24bddb0b160550ba2e5b47876cd422089fdd3b6d59b8570a757ee8"
+  },
+  {
+    "path": "backend/services/SMSService.php",
+    "kind": "modified",
+    "before_sha256": "d9955e3722c58959a83b9818284991a92004e715c0be851b8e5060ceb5434881",
+    "after_sha256": "c73c6fa68e4dabe527a90781a8898aa5e62835c70297e484de94a574d4d31b74"
+  },
+  {
+    "path": "backend/templates/barangay-business-clearance.pdf",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "7ea718cc0545d7a2c9c64574f78abb1b55b5ce40ac572462c69a50ed3d3c41ac"
+  },
+  {
+    "path": "backend/templates/certificate-of-indigency.pdf",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "fd1dd7a7ac93512f7190743e58ef044b3728c2be8b6e59f7a9fa6618cca34fed"
+  },
+  {
+    "path": "backend/templates/certification.pdf",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "55fadc65c7af5978fe5a80ba7205c57ae6f008949362f345bd7604f4efdb6d65"
+  },
+  {
+    "path": "backend/tests/DocumentAutomationTest.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "1cedf530cfb6efb9e2799764aa35c6395552f34eeaca181ac855abeb04600344"
+  },
+  {
+    "path": "backend/tests/DocumentComplianceTest.php",
+    "kind": "modified",
+    "before_sha256": "4ad86b98d81aa3a784faead511239167809b5495e0f6523795ed16a25df05cfe",
+    "after_sha256": "5a99828804e12c122578d9c0dda0a811e225945586cf6ab67c5e12d83fb3fc46"
+  },
+  {
+    "path": "docs/CONSOLIDATED-ACCEPTANCE.txt",
+    "kind": "modified",
+    "before_sha256": "b4d7d9f4d50af576bbf2052f04e6fcbc4566cbc974e8774b305f9e36d7c87463",
+    "after_sha256": "68e273f361060203e77c75899ea398082c3e0e89d832949be432c7d4397034f3"
+  },
+  {
+    "path": "docs/DOCUMENT-AUTOMATION-POLICY.txt",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "908ca6bcd219f80d0ebd758e4f585b36ccfab5995e8b2ce4cbe60785ae88aacf"
+  },
+  {
+    "path": "docs/DOCUMENT-AUTOMATION-RESULTS.txt",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "85bf143067b8c3be321598b2e750ef8f4f4e6ff6abad00115e1dff97b7c7ff80"
+  },
+  {
+    "path": "docs/ENGINEERING-REQUIREMENT-CLOSURE.csv",
+    "kind": "modified",
+    "before_sha256": "961c51b04d2cfbbd111b575d7e2e9e376471b9166ebf879e93a1a5dc861ea4bc",
+    "after_sha256": "48676ad6b12dad0f11e92a7e9d6d54422e1db21b1355d5c0c8f5173f69f66858"
+  },
+  {
+    "path": "docs/FUNCTIONAL-EXTERNAL-APPROVAL-PACKAGE.txt",
+    "kind": "modified",
+    "before_sha256": "18d60ed0c51b64fb4eca0ac5fbcc35e1087045d0a8cc9fb89841bf9bd03d7677",
+    "after_sha256": "ab8b4bad9b2d97f9ff245f18c95a291c5bbb28709d445b34eff541726334dcd7"
+  },
+  {
+    "path": "docs/MASTER-COMPLETION.csv",
+    "kind": "modified",
+    "before_sha256": "9490f9329c87df658430c5e44867b257db20e19f838f693e02ed60075e031e57",
+    "after_sha256": "c179af9c4bc42a003c16f1897831386d630c3f0b9cd854159ed45936b090f3b5"
+  },
+  {
+    "path": "docs/MOBILE-UPLOAD-SCOPE.json",
+    "kind": "modified",
+    "before_sha256": "c623ffa53cc86a2214599be9eff9cfc92e68bd070a813c554c050d9eb8e6d5af",
+    "after_sha256": "31968d6eb88b86db8549877939f50b7990d0b58b6d42c9c8bb10c8d0697f307e"
+  },
+  {
+    "path": "docs/SERVICE-FISCAL-CONFIGURATION.csv",
+    "kind": "modified",
+    "before_sha256": "d46771d7943eba13daae2080bb5e45327506d51413bb479e2405afeee17ef323",
+    "after_sha256": "7249ed6527267ccb0d560cfa101c838d70b737cca4263ccbf8468aeba77a7728"
+  },
+  {
+    "path": "docs/checkpoints/document-automation-before-20261204.zip",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "82bc0ee2ad285f206709652f76d2ae0420983dfc042473e33342564347281481"
+  },
+  {
+    "path": "frontend/src/admin/documents/DocumentAutomation.race.test.jsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "4e837d38566a81284202f28df16aa27516cdf5ae7ba7e57acb478a51e024daf5"
+  },
+  {
+    "path": "frontend/src/admin/documents/DocumentDetailModal.jsx",
+    "kind": "modified",
+    "before_sha256": "cb8cecd76f9521e151c259cc4d3dc9094bb4cadf5aaeeb191d660d60b6034222",
+    "after_sha256": "d20cc1d62fec93840e263bd502e2293358adc5baac06d0b5441b58601f6c6a2f"
+  },
+  {
+    "path": "frontend/src/admin/documents/DocumentQueue.jsx",
+    "kind": "modified",
+    "before_sha256": "59b3f6c9501bd88afb11f1c53ecc17687dd821990dfa59f0ed0c17235660e448",
+    "after_sha256": "0cab9e5217a04f202cb18111f2f6c52a4b74726a4fbfead07d45d96c2e86acee"
+  },
+  {
+    "path": "frontend/src/pages/DocumentFinance.jsx",
+    "kind": "modified",
+    "before_sha256": "d39fc5c99acb4ed38f95d3652fbe6dcc58054b911ea566c5a040082fba45e1c9",
+    "after_sha256": "b689cb9ddeb48ab883e5ee62a502811927387a0f387bb2389ff0cf7ab5da1350"
+  },
+  {
+    "path": "mobile/src/screens/RequestDocumentScreen.tsx",
+    "kind": "modified",
+    "before_sha256": "4bcfdf3a22e34d977de390ca5f7d8b0bad4b664df3b3f3c47a854441760ba9ef",
+    "after_sha256": "2704ed83e4e0e695f3cf7abef4c3a380578ded530847335cfd1a6b9812b02cf4"
+  },
+  {
+    "path": "mobile/src/types/document.ts",
+    "kind": "modified",
+    "before_sha256": "6723697f7953abd83ebad282d1885a005194176a1ae9acd5b4cdc889d6f8469d",
+    "after_sha256": "39be9b5d63ef17b36785c17785834d0ea8e34a472b1e1167d6d0fd3a92584e16"
+  },
+  {
+    "path": "mobile/tests/documentNavigation.test.cjs",
+    "kind": "modified",
+    "before_sha256": "8bcef4dcbff9f946d5f19b920e4683391f704d6619aa350a368d0c4fa181ca9e",
+    "after_sha256": "4b8c7a871ea407dbae64b6cae8ada81de2c1d858155ea41162923114ccd41099"
+  },
+  {
+    "path": "tools/document-automation-checks.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "2e086012e56dc66e58b6cc3161e3a5f60f8ea7963a84c44ea35bc6e3e8f43152"
+  },
+  {
+    "path": "tools/document-automation-custody.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "ca4e81ab18f9b62fdd0a9ec234e7ca30d94af31e90e74ef931f8bb88053f91e5"
+  },
+  {
+    "path": "tools/document-automation-finalize.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "5f4d11cfe9baca17efa1be998d08440f7cb600912ad1f99128bd2e672bbacfea"
+  },
+  {
+    "path": "tools/document-automation-records.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "94bb1af1b584acec5e8d388ff6aae84beee8ede85c8bec5da20d4ccff717e8c9"
+  },
+  {
+    "path": "tools/document-template-assets.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "5ac374fc395e5366ff702bc89779b66783a8265512249b0e6cc6ecc0b0ab6556"
+  }
+]

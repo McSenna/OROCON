@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'||PDO::getAvailableDrivers()!==[])exit(2);
+require_once __DIR__.'/../migrations/UnifiedDocumentSchema.php';
+require_once __DIR__.'/../migrations/UnifiedServicePolicySchema.php';
+require_once __DIR__.'/../migrations/ComplaintLifecycleSchema.php';
+$checks=0;
+$check=function(bool $v,string $name)use(&$checks):void{$checks++;if(!$v)throw new RuntimeException('FAIL: '.$name);};
+$finance=UnifiedDocumentSchema::statements('mysql');$policy=UnifiedServicePolicySchema::statements('mysql');
+$check(count($finance)===9&&count($policy)===4,'actual additive statement counts');
+$file=file_get_contents(__DIR__.'/../migrations/20261202_unified_documents.sql');
+$normalize=fn($v)=>preg_replace('/\s+/','',preg_replace('/--[^\n]*(?:\n|$)/','',$v));
+$check($normalize($file)===$normalize(implode(";\n",$finance).';'),'SQL mirror matches canonical finance schema generator');
+foreach(array_merge($finance,$policy)as $sql)$check(!preg_match('/\b(?:DROP|DELETE|UPDATE|TRUNCATE|USE|CREATE DATABASE)\b/i',$sql),'no data rewrite or database selection');
+$appointment=file_get_contents(__DIR__.'/../migrations/appointments-no-show.sql');
+foreach(['pending','approved','completed','cancelled','rejected','no_show']as $status)$check(str_contains($appointment,"'$status'"),'appointment preserves status '.$status);
+$complaint=ComplaintLifecycleSchema::statements('mysql')[0];
+foreach(['pending','rejected','received','under_review','in_progress','resolved','closed']as $status)$check(str_contains($complaint,"'$status'"),'complaint preserves status '.$status);
+$check(!str_contains($complaint,'UPDATE')&&!str_contains($complaint,'DELETE'),'complaint migration contains no history rewrite');
+$kyc=file_get_contents(__DIR__.'/../migrations/20261130_registration_kyc_development.sql');
+$check(str_contains($kyc,'uq_rka_intake_revision(intake_id,revision)'),'fresh KYC already supports immutable correction revisions');
+$upgrade=file_get_contents(__DIR__.'/../migrations/20261203_registration_completion.sql');
+$check(str_contains($upgrade,'DROP INDEX uq_rka_intake')&&str_contains($upgrade,'ADD UNIQUE KEY uq_rka_intake_revision'),'old-schema upgrade is conditional, not applied to fresh schema');
+echo json_encode(['status'=>'PASS','checks'=>$checks,'database_connections'=>0,'native_DDL'=>'NOT TESTED']),PHP_EOL;

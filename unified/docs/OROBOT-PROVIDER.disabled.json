@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "approved": false,
+  "provider": "aws-bedrock-converse",
+  "answer_mode": "grounded_conversation",
+  "region": "us-east-1",
+  "model_id": "amazon.nova-micro-v1:0",
+  "approval_reference": null,
+  "approval_sha256": null,
+  "expires_at": null,
+  "max_calls": 20,
+  "per_actor_per_minute": 2,
+  "quota_directory": null
+}

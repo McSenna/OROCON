@@ -1,0 +1,27 @@
+[
+  {
+    "package": "production-recovery",
+    "manifest_sha256": "869ff2d89a135d94a2af1fff8c43055b12962b1fea15477b3a9634ded4986b6c",
+    "unchanged": true
+  },
+  {
+    "package": "production-recovery-r2",
+    "manifest_sha256": "7810a1384f9b9377ea4033d97cb60d0c916955d6e33969e48645d9258bd2bc01",
+    "unchanged": true
+  },
+  {
+    "package": "production-recovery-r3",
+    "manifest_sha256": "614f8c371e87337fd41da4f4b843d58b6c988960d9504d06443e3dc8a5d8b8b2",
+    "unchanged": true
+  },
+  {
+    "package": "production-restore-supplemental-r1",
+    "manifest_sha256": "21584fe64b9d3bf99307abdfd8ff2d697dce963675fbe79e43e179bd16464608",
+    "unchanged": true
+  },
+  {
+    "package": "production-restore-supplemental-r1-apache-reconciled",
+    "manifest_sha256": "b3f37bcbcb0e5267b597629a19627cd995ede21780d09b06db38837c4ea81404",
+    "unchanged": true
+  }
+]

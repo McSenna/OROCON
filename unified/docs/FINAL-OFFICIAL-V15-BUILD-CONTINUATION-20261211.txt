@@ -1,0 +1,66 @@
+OFFICIAL V15 - TOOLING-ONLY MANIFEST CORRECTION AND UNUSED BUILD AUTHORIZATION
+2026-12-11. Production R11 and the official APK download remain unchanged.
+
+CONFIRMED LOCAL FAILURE
+The owner session was correct and non-elevated. The official compiled browser
+check passed at1440 and390 widths on registration intake and both enhanced-locked
+routes. It made14 intercepted official API GETs,zero real remote requests or
+writes,with no render exception or horizontal overflow. This is fictional browser
+presentation/transport-selection evidence,not real authentication/backend proof.
+
+The R2 build operator then rejected the two existing filenames
+source/assets/images/react-logo@2x.png and react-logo@3x.png because its whitelist
+omitted @. Earlier15 guard scenarios used a four-file metadata manifest,which
+missed this legitimate filename case. This was a tooling defect,not an APK source
+or native failure. The original R2 operator/log/attempt records remain preserved.
+No BUILD-ATTEMPT,BUILD-SUBMISSION,remote metadata or EAS CLI output exists in R2;
+the failure occurs before any remote call or EAS invocation. No build allowance
+or one-cloud-build authorization was consumed.
+
+CORRECTION AND VERIFICATION
+R3 adds @ to the existing restricted manifest filename whitelist. Traversal,
+absolute path,backslash,unsafe character,symlink and changed-hash rejection remain.
+All240 public source files and the exact uploaded source tar are unchanged.
+The revised real operator passes24 inert guard scenarios using the complete
+source/member manifest. A second check executes its exact final257-member sealed
+manifest/source gate and intentionally stops at an intercepted local Expo config
+boundary. Zero real child processes,remote requests or cloud builds occurred in
+that sealed-gate check. Python tooling syntax passes. Do not interpret simulated
+successful submission boundaries as actual cloud builds.
+
+SEALED CONTINUATION
+Packet: releases/android-final-v15-20261211-r3
+Review SHA-256:
+c9b7121e0557dd48eddf9cae3487a2d727889cca8e70d85d5ddaeacce3985150
+Unchanged public archive SHA-256:
+a38ac22a908a53e23715ad6f11cab36386f52902a90ea4b7ea5d3794a2b74dd8
+Owner helper: tools/final-release-20261211/owner-continue-v15-tooling-r3.py
+Owner helper SHA-256:
+085e4d71a0b20afbd69e9786b91d56475d0bb880d978779c95e6b6d5a5df3daf
+
+This continuation uses the existing unconsumed ONE official free signed build
+authorization. The helper preserves normal-owner/elevation checks,verifies the
+previous local-only stop,pins and reuses the passed browser receipt and exact
+compiled assets,and reserves a new explicit continuation record. The operator
+rechecks the original signer,existing project/package/code15,Free allowance and
+absence of active or priorcode15 builds before reserving one EAS invocation.
+No automatic retry,paid fallback,credential/project recreation,production change,
+registration activation,SMS,email or APK publication is authorized.
+
+Evidence:
+verification/final-official-ui-20261211-r3/RESULT.json
+verification/final-official-build-tooling-r3-sealed-20261211.json
+verification/final-official-build-tooling-r3-sealed-gate-20261211.json
+releases/android-final-v15-20261211-r3/OPERATOR-GUARD-TEST.json
+
+REMAINING RELEASE GATES
+Signed package/code/original certificate/checksum/native-linkage verification and
+physical basic-registration/device acceptance follow a successful cloud build.
+Approved native production basic registration and complete private service SMS
+dispatch remain unaccepted. Institutional registration/document values remain
+unavailable and must not be replaced with fictional policy. The single list is
+OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt. Existing accepted v14,physical SMS,
+Gmail/OCR/manual activation,PDF/history and appointment evidence is preserved.
+Refresh the held website/backend packet with the tested storage correction and
+review-only migration preflight,then complete current backup/restore/cutover and
+request one consolidated production release authorization after acceptance.

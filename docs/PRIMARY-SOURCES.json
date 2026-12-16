@@ -1,0 +1,22 @@
+{
+  "reviewed": "2026-11-30",
+  "purpose": "Technology capability boundaries only; no provider selected/installed or accuracy claimed",
+  "sources": [
+    {
+      "title": "Google ML Kit face detection: detection is not identity recognition",
+      "url": "https://developers.google.com/ml-kit/vision/face-detection"
+    },
+    {
+      "title": "AWS Face Liveness: probabilistic assessment, separate reference image for comparison",
+      "url": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html"
+    },
+    {
+      "title": "AWS CompareFaces: image-comparison operation",
+      "url": "https://docs.aws.amazon.com/rekognition/latest/dg/faces-comparefaces.html"
+    },
+    {
+      "title": "Expo SDK54 ScreenCapture: future scoped protection component",
+      "url": "https://docs.expo.dev/versions/v54.0.0/sdk/screen-capture/"
+    }
+  ]
+}

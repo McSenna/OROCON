@@ -1,0 +1,162 @@
+[
+  {
+    "path": "backend/services/DocumentImageQuality.php",
+    "before_sha256": "1e0b25e054c065979a9b7a7e1178f24c65d01855ad9722ee0ae1736047225c55",
+    "after_sha256": "ff99957f02f94f1772e669c7c3ba51fcff5091f707468729d091aceab1c44986"
+  },
+  {
+    "path": "backend/services/DocumentPerspectiveQuality.php",
+    "before_sha256": null,
+    "after_sha256": "f2bdbb88f010f6704d3fbd4e9089615247ea7e5667d8e885ebbb78bc397d4106"
+  },
+  {
+    "path": "backend/services/DocumentTextOrientation.php",
+    "before_sha256": null,
+    "after_sha256": "1931240fd1f0f9c1e3c022d7cd02fbc61280ac23eed54e6af40012f4e64b9dc5"
+  },
+  {
+    "path": "backend/services/IdentityUploadService.php",
+    "before_sha256": "ad5277eff55d02db6e6da3cb3537f56af4dc0187ef2aa020c7a69b267a0fa4e5",
+    "after_sha256": "e4d1f3afc8eeb160d143fb55d1e4e94891be91222b8142de27eac39dc86a543f"
+  },
+  {
+    "path": "backend/services/RegistrationApprovedDocumentParser.php",
+    "before_sha256": "7064482cfe5114a433773d06df461855a61704673d44f1ce60c1ff4ede1d212c",
+    "after_sha256": "4069db05a2c79d794f2deea349010fcabf8f5d3da99691bae366d78275c59a5d"
+  },
+  {
+    "path": "backend/services/RegistrationEvidenceRecovery.php",
+    "before_sha256": null,
+    "after_sha256": "25e75855e2f0bd585f6c6c4e71bd358cc67d154270c3ab11bdd4fa9c08af9a4a"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeOcr.php",
+    "before_sha256": "9322d139c6d45c307dff3ef0a9bb7b0765f3e72863f555199adf0f2d54f68e3a",
+    "after_sha256": "e084ced4d82061fffd5e5114f69d2ed634f8b7cae514e5b8cc66b35e8c07a89f"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeOcrEngine.php",
+    "before_sha256": "2eff8594d24acf27e0a9f9de5802defe251bb7f8a0fadad07c724d46331fad85",
+    "after_sha256": "c65fbd26b7441800070d30af030d670268bedf53b3df9bc0c9c391cd60c4275b"
+  },
+  {
+    "path": "backend/services/RegistrationRecoveryJournal.php",
+    "before_sha256": null,
+    "after_sha256": "7f47555fb954b9fbb688d85e5466d64003d8d2ca1d60d3e611cd34b7c92ff86e"
+  },
+  {
+    "path": "backend/services/RegistrationRecoveryRuntime.php",
+    "before_sha256": null,
+    "after_sha256": "b556a68b99dec3527a90f4c4ea5cd3dc45b908acd9e0e357a3d9532aa7f33f15"
+  },
+  {
+    "path": "backend/services/RegistrationRetention.php",
+    "before_sha256": "5b4ed45852a5e89fafd511eb4ee28523e22cf3eb28bbde453032a6d66414f5c5",
+    "after_sha256": "54a653823e96e583d349958e94770767540809232cee78f2b5b6924ebd87fe29"
+  },
+  {
+    "path": "backend/services/RegistrationRetentionWorker.php",
+    "before_sha256": "28b92eb50a9af04dc0a535630806a887d0110fb7f282e791f3c7424ecd64ac7d",
+    "after_sha256": "dbd1d2dc4b2f205445c752d7094a4894aecc40f505f4a3c47271f03db2c7645f"
+  },
+  {
+    "path": "backend/services/TesseractProcess.php",
+    "before_sha256": "acec8af6eaee5394c680d77b8cc7c50f83013c48026bfaa28118778e69c1ffd0",
+    "after_sha256": "3ab5ca7c524406253ecd7d213c003db204f4289ecdbabccf3cb039b6a36d08fd"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationAuthorityExchange.php",
+    "before_sha256": "285df421a94bec7f3345e16b2a937ef3bbc1148ffb128a6d0aa464d2ffaf14cf",
+    "after_sha256": "369b6709bcb19db336eaf92e3ec43032818224e4b7470be41255d94cbaeb963a"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationGenuineRuntime.php",
+    "before_sha256": "d32b36f45bdc54f4bfe43643ca4d458d9dd9b3c56914e13916f7e803aa94f8cf",
+    "after_sha256": "80f6981db8011bf0dfb5348f2c811b27429d17aa1288eb3c4d07c4d4218eb109"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationRegistryImport.php",
+    "before_sha256": null,
+    "after_sha256": "de824ba253f303dd07c8c9bb345c0c49b9626fee76e092b78a32e59d08bbbadb"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationRuntimeConfiguration.php",
+    "before_sha256": "59a03ba999db7242ac37f6630e50b084725701529af747f94d392dd78137ea19",
+    "after_sha256": "1724201d4c79d87ab406e013d60bdf35f14ddca381e720af5ceb904849616e4d"
+  },
+  {
+    "path": "backend/tests/DocumentFrameQualityTest.php",
+    "before_sha256": "1d33736cbccb282826354c7a2ed812d2375396d07dc2c7c9594fcbf59678af34",
+    "after_sha256": "a04bf3f6aebec633b7da52a33485a9b4a3a67031cff6634748b91ed7cd0c0234"
+  },
+  {
+    "path": "backend/tests/DocumentOrientationNativeTest.php",
+    "before_sha256": null,
+    "after_sha256": "7ca273e44d379b3d0f2f9f7ccf01f18732cbd4d9434905551b1534d880832d47"
+  },
+  {
+    "path": "backend/tests/DocumentPerspectiveQualityTest.php",
+    "before_sha256": null,
+    "after_sha256": "759f617d370529be24f109ac123f700ca2b92ce329af3de54e7667784ae40c27"
+  },
+  {
+    "path": "backend/tests/RegistrationCompletionTest.php",
+    "before_sha256": "9f8ce15db1fe0879ada7beffc8cfa1ae1f41d2eef19fe6132c5b5dc7ca3308c8",
+    "after_sha256": "832083e26b143e2b4075357548e681a242b988b44e9274264a6800fa1e403f80"
+  },
+  {
+    "path": "backend/tests/RegistrationRecoveryBoundaryTest.php",
+    "before_sha256": null,
+    "after_sha256": "c660ffefa42ccfaed564200116ca0745f365eb7d626afc962d29c43ca4d08c81"
+  },
+  {
+    "path": "backend/tests/RegistrationRecoveryWorkflowTest.php",
+    "before_sha256": null,
+    "after_sha256": "b873fb6983a5fcb19e22fd502a67dc2f2054ee8e2d43095d1f5d489a771e7a59"
+  },
+  {
+    "path": "backend/tests/RegistrationRegistryProducerTest.php",
+    "before_sha256": "813908d56ef4dbc7638738dac9be73a156219902578f099f8f8493f2a3ce5951",
+    "after_sha256": "e5c0c63f653ef15ec11f5ad3b5a78d5501a83c0ed80c25f15f02353b40651a28"
+  },
+  {
+    "path": "backend/tests/TesseractProcessTest.php",
+    "before_sha256": "33479028e69ba8465509bc84760201cde0c38f3552a02337fae828d567ee429c",
+    "after_sha256": "dc6186c6123a8f3c84d866c09ffd6f09a88987d04924f3693a774a29bd6fd21d"
+  },
+  {
+    "path": "mobile/src/features/registrationIntake/imageQualityFeedback.ts",
+    "before_sha256": "45cb4b0926fcdd5a7b7c83a4d590a489eec3777ddddd8b42d7231801beada3a4",
+    "after_sha256": "cef57a50440baa743db64dcc1309983d330800680b43c26d1b2dfa1651472b65"
+  },
+  {
+    "path": "tools/functional-checks.py",
+    "before_sha256": null,
+    "after_sha256": "ce756204cd6f07e1f30ae99132370882cf5d40c5a004e1e37540e8704746062a"
+  },
+  {
+    "path": "tools/functional-custody.py",
+    "before_sha256": null,
+    "after_sha256": "48ab333939c27c1c4a4fb534462328744758b3c8d07070d02565a7cb2948aa49"
+  },
+  {
+    "path": "tools/functional-finalize.py",
+    "before_sha256": null,
+    "after_sha256": "e035b07736401e5551b1d888ffa5ae9962dcd14475592edfa056f4a7bae5e216"
+  },
+  {
+    "path": "tools/functional-preserve.py",
+    "before_sha256": null,
+    "after_sha256": "62b924049c92f7e9bdfc510528e77732b40019f987c645ce1e23737db3ac124f"
+  },
+  {
+    "path": "tools/registration-evidence-recovery.php",
+    "before_sha256": null,
+    "after_sha256": "99fbd28deff4a8565c4c99edb01c78a31edef3298306d1ae1d0b9e5e5b821f97"
+  },
+  {
+    "path": "tools/registration-registry-import.php",
+    "before_sha256": null,
+    "after_sha256": "f9a074522d9400ec5f927898bcbc0da46aeeeefab8f0ea9c987291a742a299a8"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "smtp": {
+    "enabled": false,
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "encryption": "starttls",
+    "from": "oroconnect.services@gmail.com",
+    "username": "oroconnect.services@gmail.com",
+    "password_file": null,
+    "authorization_sha256": null
+  }
+}

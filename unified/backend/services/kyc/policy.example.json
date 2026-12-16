@@ -1,0 +1,13 @@
+{
+  "provider_processing_approved": false,
+  "privacy_policy_approved": false,
+  "retention_policy_approved": false,
+  "calibration_approved": false,
+  "policy_version": null,
+  "privacy_version": null,
+  "retention_version": null,
+  "provider_region": null,
+  "calibration_sha256": null,
+  "liveness_threshold": null,
+  "face_threshold": null
+}

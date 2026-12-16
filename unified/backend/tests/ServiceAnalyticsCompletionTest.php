@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/analytics-assistant.php';
+$start=$checks;
+$db->exec("INSERT INTO residents(id,user_id,created_at,verification_status,masterlist_status) VALUES(2,NULL,'2026-12-02 00:00:00','pending','inactive')");
+$v=$a->dashboard(1,'2026-12-02','2026-12-02');
+check($v['snapshot_consistent']===true&&!$db->inTransaction(),'owned snapshot closed');
+check($v['resident_records']===['records'=>2,'unlinked_records'=>1,'linked_records'=>1],'resident records separate from six accounts');
+check($v['groups']['resident_verification']===['pending'=>1,'verified'=>1],'resident verification cohort');
+check($v['groups']['resident_masterlist']===['active'=>1,'inactive'=>1],'masterlist cohort');
+check($v['groups']['resident_record_sources']===['synthetic_test'=>2],'actual record-source provenance retained in counts');
+$db->exec("UPDATE document_receipts SET created_at='2026-12-01 16:00:00' WHERE request_id=11");
+$db->exec("UPDATE document_receipt_events SET created_at='2026-12-02 16:00:00' WHERE receipt_id=(SELECT id FROM document_receipts WHERE request_id=11)");
+$v=$a->dashboard(1,'2026-12-02','2026-12-02');$w=$a->dashboard(1,'2026-12-03','2026-12-03');
+check($v['financial']['refunded_centavos']===12500,'receipt cohort retains lifetime reversal');
+check($v['financial_events']['recorded_centavos']===12500&&$v['financial_events']['refunded_centavos']===0,'separate event-period collection');
+check($w['financial_events']['net_recorded_centavos']===-12500,'later reversal not dropped or counted as new revenue');
+check($w['resident_records']['records']===0&&$w['groups']['resident_verification']===[],'empty snapshot not invented population');
+$db->beginTransaction();rejects(fn()=>$a->dashboard(1,'2026-12-02','2026-12-02'),'caller transaction untouched',409);check($db->inTransaction(),'caller retains transaction');$db->rollBack();
+rejects(fn()=>$a->dashboard(2,'2026-12-02','2026-12-02'),'unauthorized snapshot rolls back',403);check(!$db->inTransaction(),'no failed snapshot leaked');
+$view=$s->ownedReceipt(2,(string)$db->query('SELECT id FROM document_receipts WHERE request_id=11')->fetchColumn());
+check(count($view['reversal_history'])===1&&$view['reversal_history'][0]['kind']==='refund','owner sees immutable reversal reason/time');
+check(!str_contains(json_encode($view),'ledger_ref')&&!str_contains(json_encode($view),'evidence_sha256'),'private ledger bindings excluded');
+echo json_encode(['status'=>'PASS','additional_checks'=>$checks-$start,'total_checks'=>$checks,'database'=>'SQLite in-memory','native_acceptance'=>'NOT TESTED']),PHP_EOL;

@@ -1,0 +1,53 @@
+OROCONNECT: DECEMBER12 STABLE DEFENSE SEQUENCE
+One existing official domain/API/database/accounts; signed Android v17 retained.
+
+CURRENT DEPLOYMENT
+Reviewed core administrator website/backend is LIVE at https://oroconnect.tech.
+Authenticated production API acceptancePASS: normal admin Gmail OTP, retained
+admin/resident test sessions, authorized service/masterlist/activity/report/
+notification reads, resident histories/catalogue, role denial and test logout.
+Independent external checksPASS:exact new HTML/JS/CSS, restricted registration,
+protected endpoints deny anonymous access. Native route hashes and unchanged
+active Apache/MariaDB generationsPASS. No maintenance flag remains active.
+R11 and verified encrypted backup/full isolated restore retained for rollback.
+No schema migration, fee write, registration activation, TextBee dispatch or APK
+download replacement. Never rerun completed deployment commands.
+
+PRESENTATION USING EXISTING AUTHORIZED ACCOUNTS
+1. Open the official website; use existing administrator login and normal Gmail
+   OTP privately. Keep passwords/OTP and unrelated resident data off projection.
+2. Verify Dashboard, Residents and an authorized individual service history,
+   Appointments, Complaints, Documents, Reports, Activity Logs and Notifications.
+   API reads passed; visual/browser acceptance remains owner-confirmation pending.
+3. On installed signed v17, check startup/retained login, all four tabs and
+   existing appointment history. APT-00000011 already has accepted mobile/DB/admin
+   synchronization; do not create another booking solely for presentation.
+4. Open only permitted existing complaints/attachments. Camera/Gallery capture,
+   preview and removal can be shown without creating another production complaint
+   or photographing another person. Prior upload/admin-view evidence is preserved.
+5. Show the three document services and existing authorized request history.
+   Owner-confirmed fees:CertificationPHP70,IndigencyFREEPHP0,BusinessClearancePHP150.
+   These fees were NOT written in this source-only deployment. Missing approved
+   requirements/eligibility/templates/signatory/control-number policy must not be
+   represented as configured. PDF generation/approval/printing was not exercised
+   by this production read-only smoke. Existing isolated PDF evidence is separate.
+6. Check notifications and resident history. Ask OroBot a general service question
+   only if desired; show its actual result/fallback honestly. The deployment test
+   preserved its composition but made no fresh model inference request.
+7. Public registration is deliberately postponed after the defense. Preserve the
+   four steps:Account/Masterlist, ID/Tesseract, ordinary face-photo capture, Review
+   with Gmail OTP; staff manually approves/rejects and activates. No automatic
+   facial matching or biometric approval. No real ID/photo upload to production.
+
+OPTIONAL PRESERVED REGISTRATION DEMONSTRATION
+Use only the existing isolated unified localhost fixtures and synthetic inputs,
+if that runtime is available. No separate public site/API/database is required.
+Recorded local OCR/manual-review/login evidence is not new physical Android
+acceptance. Captured local OTP is distinct from previously accepted genuine Gmail
+mail delivery. Do not claim current live/native registration acceptance.
+
+REMAINING RELEASE HOLD
+Owner visual administrator and affected physical v17 checks against the deployed
+backend remain pending. Official website APK download stays unchanged until its
+applicable publication acceptance/authorization. No new APK build is required.
+Keep TextBee postponed; prior physical SMS acceptance remains preserved.

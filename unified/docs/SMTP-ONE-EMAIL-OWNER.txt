@@ -1,0 +1,145 @@
+ONE GMAIL SMTP / SIX-DIGIT TEST-CODE DELIVERY -- PREPARED ONLY -- 2026-12-06
+No email authorization inferred. Do not execute the send command before approval.
+
+SCOPE AND STATUS
+Reuse the stored replacement at the existing private path. No new password/account,
+copy of the password into source/config, production change or database is needed.
+Sender AND sole recipient: oroconnect.services@gmail.com.
+smtp.gmail.com:587, STARTTLS, peer/name verification, pinned existing CA bundle.
+Subject: OroConnect SMTP test - development only.
+Body: one random six-digit TEST code, a development-only warning and test reference.
+The code cannot verify registration/login/identity or activate an account. It is
+not a database-backed registration OTP and has no claimed registration validity.
+
+This is a separately scoped CLI TRANSPORT DIAGNOSTIC. It is not registration
+admission, an HTTP route or a bypass of the existing genuine intake gates. The
+existing RegistrationSmtpTransport and installed PHPMailer are reused. The unified
+runtime SMTP fragment and genuine-registration/provider gates remain disabled.
+Complete registration expiry, attempt binding, consumption and activation checks
+belong to the later authorized isolated registration/HTTP acceptance campaign.
+
+INTEGRITY
+docs/SMTP-ONE-EMAIL-MANIFEST.json has21pinned files plus external PHP and CA hashes.
+Manifest SHA256:
+a14c6ebfd80ea2d4fe1fd4752aee86219012a2536c35039642fe93655cbcd797
+tools/smtp-one-email-test.ps1 SHA256:
+aa4426dbcc086f10b131593ec8efb2266873913be8a5744fa058209197e12b48
+tools/smtp-one-email-test.php SHA256:
+87ba8ed7c54f5b17585594548ada7da8f5b33eb66d2d378e66c5ede2d09b4d58
+Pins cover all16actually included PHP files, the CLI wrapper, tests, existing ACL
+helper, disabled SMTP fragment and accepted baseline manifest. Existing vendor is
+the established junction to original backend/vendor; three READ-ONLY PHPMailer
+source files are individually pinned. No install/vendor/source update was made.
+The dependency-source inventory's first broad pass classified unlisted vendor
+paths as mismatches; refinement confirmed they were unlisted, not proven changed.
+All156existing service PHP files match the accepted3155-entry manifest; the exact
+executed dependency closure is now pinned separately. No app source was changed.
+
+PRIVATE BINDING -- OWNER CHECK REQUIRED, NO SECRET READ
+The successful storage markers are OWNER-REPORTED. Our sandbox account cannot
+Get-Acl on the protected folder; permissions were NOT broadened or bypassed.
+The following preflight must run as normal non-elevated JENNIE/USER (SID ending1001).
+It checks owner/token, root/file ACLs, no reparse ancestors,16-byte file length,
+PHP canonical path/readability/regular file/single link, CA/runtime/source pins and
+absence of the test-attempt directory. It does not read the password, create files,
+construct an SMTP session, contact any host or consume the test attempt.
+Existing storage helper functions are parsed for ACL validation only; its hidden
+input/main path is NOT executed. No password creation/storage steps are repeated.
+
+STEP1 -- RUN NOW: READ-ONLY PREFLIGHT ONLY (NORMAL WINDOWS POWERSHELL)
+& { $p='C:\xampp\htdocs\oroconnect\development\defense2\unified\tools\smtp-one-email-test.ps1'; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'aa4426dbcc086f10b131593ec8efb2266873913be8a5744fa058209197e12b48') { throw 'STOP: SMTP test wrapper hash mismatch' }; & powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p -ManifestSha256 a14c6ebfd80ea2d4fe1fd4752aee86219012a2536c35039642fe93655cbcd797; $r=$LASTEXITCODE; Write-Output ('SMTP_PREFLIGHT_EXIT_CODE='+$r); if ($r -ne 0) { throw 'STOP: preflight failed; no send authorized' } }
+
+Require:
+SMTP_PRIVATE_BINDING_METADATA_VERIFIED_NO_SECRET_READ
+SMTP_ONE_EMAIL_PREFLIGHT_PASS_NO_NETWORK_NO_ATTEMPT
+SMTP_PREFLIGHT_EXIT_CODE=0
+Return markers/exit code only. No password/OTP is requested. If it fails, stop and
+preserve evidence; do not repair ACLs, remove records or enable a runtime flag.
+
+STEP2 -- SEPARATE OWNER APPROVAL AFTER PREFLIGHT PASS
+Suggested exact approval:
+"I approve ONE SMTP diagnostic under manifest
+a14c6ebfd80ea2d4fe1fd4752aee86219012a2536c35039642fe93655cbcd797,
+using the stored replacement, exactly one email to oroconnect.services@gmail.com,
+one connection/authentication/message attempt, TLS verification and no retry.
+I approve exclusive creation of the documented private attempt directory and
+sanitized receipts, plus stopping only the diagnostic's exact owned PHP child if
+it exceeds90seconds. No registration proof, account activation, production or
+database change is authorized."
+This document/hash/flag alone does not provide that approval. No send executed.
+
+STEP3 -- REVIEW-ONLY SEND COMMAND; DO NOT RUN UNTIL STEP2 IS APPROVED
+& { $p='C:\xampp\htdocs\oroconnect\development\defense2\unified\tools\smtp-one-email-test.ps1'; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne 'aa4426dbcc086f10b131593ec8efb2266873913be8a5744fa058209197e12b48') { throw 'STOP: SMTP test wrapper hash mismatch' }; & powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p -ManifestSha256 a14c6ebfd80ea2d4fe1fd4752aee86219012a2536c35039642fe93655cbcd797 -ExecuteApprovedOneEmail; $r=$LASTEXITCODE; Write-Output ('SMTP_ONE_EMAIL_EXIT_CODE='+$r); if ($r -ne 0) { throw 'STOP: preserve attempt; do not retry' } }
+
+The wrapper repeats preflight, exclusively creates the private attempt directory,
+applies/verifies user-only ACLs and launches ONE dedicated PHP child. PHP reads
+the existing secret through RegistrationRuntimeConfiguration::privateBytes only
+for approved execution. It reserves/persists ATTEMPT.json before SMTP dispatch.
+The credential is never passed in arguments/environment or printed/hashed in
+receipts. Source PHP logs/debug/trace arguments are disabled. Raw SMTP replies,
+child stderr and test-code/message contents are never echoed or saved in records.
+Only one fixed host, one LOGIN authentication and one message DATA are permitted.
+No CC/BCC, host fallback, reconnect, automatic resend or retry. Server errors,
+unknown outcomes or receipt problems consume/preserve the attempt. The controller
+does not infer failure means the email was not accepted.
+
+EXCLUSIVE PERSISTENT OUTPUT (CREATED ONLY AFTER APPROVAL)
+C:/Users/USER/AppData/Local/oroconnect-unified-registration-mail/one-email-test-20261206/
+  ATTEMPT.json -- reservation before dispatch; manifest/run reference/time/scope.
+  RESULT.json -- TLS/auth/DATA observations, counts and safe status.
+  WRAPPER-RESULT.json -- child exit, timeout, bounded safe wrapper outcome.
+If interrupted, any missing result remains unverified. Never delete, overwrite or
+retry the directory. On timeout the wrapper may terminate ONLY its own immutable
+Process object; never XAMPP, services or a process selected by guessed PID/port.
+The unchanged password file, original SMTP config and preserved empty owner-
+mismatch folder are not modified. PHP command timeout10s; wrapper hard limit90s,
+plus at most5s waiting for its owned child's termination. Timeout is uncertain.
+An initial adapter test found that the existing transport writes Timelimit on the
+mailer rather than SMTP object. The diagnostic subclass declares that compatibility
+property and sets actual SMTP Timelimit10 plus the external90s bound. The accepted
+application transport is untouched; future runtime acceptance must examine its
+own bounds rather than treating this diagnostic as a general source correction.
+
+SUCCESS AND STOP MARKERS
+Preflight is NOT authentication. On successful approved transport expect:
+SMTP_ONE_EMAIL_ACCEPTED_REQUIRE_OWNER_INBOX_CONFIRMATION
+SMTP_ONE_EMAIL_EXIT_CODE=0
+Safe result status SMTP_ACCEPTED_NOT_INBOX_CONFIRMED; authentication=true,
+TLS=true, DATA acceptance=true; one connection/authentication/DATA attempt each.
+No such marker on failure. STOP/nonzero/timeout/uncertain evidence: no retry,
+resend or new attempt. Preserve directory and record only safe result metadata.
+Owner may inspect RESULT.json/WRAPPER-RESULT.json (NOT smtp-app-password.txt);
+they contain no password, OTP, body, raw server reply or provider error text.
+
+STEP4 -- OWNER INBOX OBSERVATION (NO SECRET IN CHAT)
+Open the already-authorized Gmail mailbox. Check Inbox/Spam for the exact subject
+and test reference matching RESULT.json and X-OroConnect-SMTP-Test-ID header.
+A Sent-folder copy alone is not inbox-delivery proof. Report receipt yes/no and
+test reference only; do NOT paste the six-digit code, password, body or screenshot.
+Do not automatically resend if delayed/missing. Record SMTP authentication,
+SMTP acceptance and actual inbox receipt separately.
+
+ACCEPTANCE DEFINITIONS
+1 SMTP AUTHENTICATION: observed genuine TLS + successful SMTP AUTH, not local
+  syntax validation, mailbox login or a stored credential's existence.
+2 SMTP ACCEPTANCE: Gmail accepted the one DATA submission. This does not prove
+  inbox placement; owner observation is separately required.
+3 REGISTRATION OTP VERIFICATION: NOT RUN by this diagnostic. This needs the real
+  owned draft/revision, reviewed email/consents, database-clock600s expiry, wrong/
+  expired code handling, server attempt binding, single-use consumption and
+  registration transaction inside approved isolated infrastructure. No such proof
+  or activation is created by emailing the diagnostic code. Genuine KYC/automatic
+  approval and production remain unaccepted/disabled.
+
+OFFLINE RESULTS / PRESERVATION
+PHP focused tests PASS38/exit0 with actual socket/mail/process functions disabled;
+fake SMTP only, synthetic private file removed. Includes auth-vs-DATA-vs-inbox
+distinctions, uncertain DATA, connection/auth/message replay guards, recipient/TLS/
+debug scope, diagnostic labels, durable flush support and permit-denial no-dispatch.
+PowerShell syntax PASS; incorrect manifest and actual sandbox-identity refusal
+PASS before private access/attempt reservation. PHP source-only check PASS/exit0,
+explicitly credential_metadata=OWNER_CHECK_REQUIRED. These do NOT attest the USER
+file ACL/readability; STEP1 is required. Actual credentials read0, SMTP calls0,
+database connections0. Accepted baseline manifest and application sources unchanged.
+No SMTP authentication, actual delivery, inbox observation or full registration
+OTP verification has yet been accepted.

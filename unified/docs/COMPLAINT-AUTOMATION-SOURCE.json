@@ -1,0 +1,242 @@
+[
+  {
+    "path": "backend/controllers/ComplaintController.php",
+    "kind": "modified",
+    "before_sha256": "ceb8f6aba5412d2fcef4f4518e3b6be9e6d5e523b0e224ae959e537c98ea73f3",
+    "after_sha256": "1ce2ee7ff8cbefddd9e0b782a54847e2330d5d8b5213a258fa15a9a9695100f1"
+  },
+  {
+    "path": "backend/migrations/ComplaintLifecycleSchema.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "ab1f5bbb1fcc6be0cacca57b14fa64164f494a8283693c5ac554212a277ba6e3"
+  },
+  {
+    "path": "backend/schema.sql",
+    "kind": "modified",
+    "before_sha256": "87c2e9c67482dbbc9e61967e9919117bbbd85f087bca952b6328d8a866805d80",
+    "after_sha256": "2b8d479e4c73b56dfc1622678ac76ac24057ee5a44bf47877e43bc320b25c682"
+  },
+  {
+    "path": "backend/services/AdministrativeRecordService.php",
+    "kind": "modified",
+    "before_sha256": "40066de75de785e79551eb5fa6e5cf8c0640fbf271487927fc683f199a880728",
+    "after_sha256": "5160c7fd137f975ce8dea02114bc586684c836d494006000323da8a95fd10bbb"
+  },
+  {
+    "path": "backend/services/ComplaintEvidenceService.php",
+    "kind": "modified",
+    "before_sha256": "a953f21876f7a4c83a6328883657fde956fc2fec81fc1f10ae7bd335c88c7a7e",
+    "after_sha256": "b92bdd8e7fc0a845fd72583b48344f4270f21898aa61d8e3a0422327cbcbde5b"
+  },
+  {
+    "path": "backend/services/ComplaintWorkflowService.php",
+    "kind": "modified",
+    "before_sha256": "083c75ed71ad20ea679bc5d9ac64b152daf5ee1393d02ca94db64012ca642408",
+    "after_sha256": "0c2d034c80a88993e9d441c4f7b34d7d523678d00b6e29e4b0873f9b1a453811"
+  },
+  {
+    "path": "backend/services/OroBotConversation.php",
+    "kind": "modified",
+    "before_sha256": "8bffba7fd9fa0c0d785327bed1592398540eeb3c7c2966bf11e0e961e0a4b307",
+    "after_sha256": "f2eed40e444348eb6bde02bdf0a4ec7fbd5d7c45e0a9eceae4fbf2263057e938"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeJson.php",
+    "kind": "modified",
+    "before_sha256": "1d27195a4603d9c069f6207e436e8e5964056bd115159c2134b91a6bace37499",
+    "after_sha256": "c0414bb8bba04d5d493a2e0dff3aaa8407141b556d095fb18381c1390ad8ce8a"
+  },
+  {
+    "path": "backend/services/ResidentNotificationService.php",
+    "kind": "modified",
+    "before_sha256": "62d624c073084d3d537bb23159f7be3c5032c352f6477ae51305deb5ec33d183",
+    "after_sha256": "a2aafd4eee1198f389447f027c60951df36efe7c13a4830e3834e6f3b16ae157"
+  },
+  {
+    "path": "backend/services/SMSService.php",
+    "kind": "modified",
+    "before_sha256": "dd9a818ab45eccd13f9a142d01d907609a71a8d15ac6572816bf5f5c501799b5",
+    "after_sha256": "7b03c6e5104a62a3955fb082a583518207c4f87e062168ea98e051b084ca88da"
+  },
+  {
+    "path": "backend/tests/ComplaintAutomationTest.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "3e1202d470dc901eab797263ddb344512b32614397883d8ee496c9056cb51380"
+  },
+  {
+    "path": "backend/tests/ComplaintReportingIntegrationTest.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "c313ca6408de6ab3076510d451c23fd46efd2d1cbff7d2534aa6881cfa62e1c7"
+  },
+  {
+    "path": "docs/COMPLAINT-AUTOMATION-ACCEPTANCE.csv",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "44d5000ac205c2f89ee173003ae8a1f2cea18e960659837d7e578d5ab22a48cb"
+  },
+  {
+    "path": "docs/COMPLAINT-AUTOMATION-POLICY.txt",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "3cfc99c48b539cf1772b66f4cd8b418190d68541f30853eee5d4f2f808e82953"
+  },
+  {
+    "path": "docs/COMPLAINT-AUTOMATION-RESULTS.txt",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "9350db44d8448aedf633501580d6dcc7e5c9c5ccbcdcbf394e1026b364ae0e71"
+  },
+  {
+    "path": "docs/CONSOLIDATED-ACCEPTANCE.txt",
+    "kind": "modified",
+    "before_sha256": "b363ec825e1f1784ff057d3248819bf2ff1c7269ffc938dc91104e82a2fc50d7",
+    "after_sha256": "e673a1d87083173d66c416cda51e6cd8d400318b02ab74eebfc9dc8d8e779e4b"
+  },
+  {
+    "path": "docs/ENGINEERING-REQUIREMENT-CLOSURE.csv",
+    "kind": "modified",
+    "before_sha256": "9054e82af19a4086a703f80002729736afd3740527cdcb28ea54d48d5907a8f9",
+    "after_sha256": "da5aa31c2b8a6b6c18456e2fd514a18143219dc7bc3f1f06cfeacaf032865d57"
+  },
+  {
+    "path": "docs/MASTER-COMPLETION.csv",
+    "kind": "modified",
+    "before_sha256": "70e89bdce4083e1f366a77cd3caaabe427fe6f833f7dd76dfe48413c23bd186c",
+    "after_sha256": "85521062e36da27e6b1faab07b599853df4bd4d77ec801132f203154116356a6"
+  },
+  {
+    "path": "docs/MASTER-COMPLETION.txt",
+    "kind": "modified",
+    "before_sha256": "5f22a34b04cba9c89b8968e1f02dab8fd0ae796a9aac602ad8be72f348828f82",
+    "after_sha256": "7760473da2a670293d18616940e0d109fd986378ad102ec1ba117ac817614f5c"
+  },
+  {
+    "path": "docs/MOBILE-UPLOAD-SCOPE.json",
+    "kind": "modified",
+    "before_sha256": "5c26005714e80cee5c4a6bac2dcce9ce3ff978f67dab538c64f12ba9cdb26f9d",
+    "after_sha256": "40666461c5d9d995a46fa47bcda41c357fcec6b037f00f387b28413aed14b10e"
+  },
+  {
+    "path": "docs/checkpoints/complaint-automation-before-20261205.zip",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "e97592cae16219efec52542b5fe6b5c7c93692260a0b59b73f2e429327edb476"
+  },
+  {
+    "path": "frontend/src/components/StatusBadge.jsx",
+    "kind": "modified",
+    "before_sha256": "4797dced0dd4631a96d2bf93b59ff6365fa15455b3c446208b6344b57f75dfa9",
+    "after_sha256": "ec0f6a8cc7b757d3b0e2a1a50c433a26a682b25afdd8fc9dc11ca8c567a8d7e5"
+  },
+  {
+    "path": "frontend/src/pages/Complaints.jsx",
+    "kind": "modified",
+    "before_sha256": "b37fd2e0b8a5ed355529bb23fc8aacdc5588d4cbb9dad105c6fcb3eed90b2798",
+    "after_sha256": "15964c3b44f9af40f59469f720d45b6ed8c34801ecbd1d1653c2892f80d54412"
+  },
+  {
+    "path": "frontend/src/pages/Complaints.race.test.jsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "c3f0127f148decdd665f17f59b80c79056aea6c35d9419c0813ca0ea6deeecb3"
+  },
+  {
+    "path": "frontend/src/pages/ServiceAnalytics.jsx",
+    "kind": "modified",
+    "before_sha256": "6686ff820dd2b0adede47a13847745f19d2db4be2db2d786b635471103405eef",
+    "after_sha256": "b27d30505d223f40a9dcfab6fa53d2910c027af7b15605e01a6417826db290f7"
+  },
+  {
+    "path": "frontend/src/utils/complaintWorkflow.js",
+    "kind": "modified",
+    "before_sha256": "ea0fd5ad6f3f2c4e8ba56ab99c7d6d1bfeabcf37df6163217057b418e9ad185a",
+    "after_sha256": "ca19be6c7dd995c5bd6e86ca37a0cd3d4e3318bf64e17ad093abb0d07930f648"
+  },
+  {
+    "path": "frontend/src/utils/complaintWorkflow.test.mjs",
+    "kind": "modified",
+    "before_sha256": "20538e43d5477fcc8e2a709724bd4b3f568c783b2b38ce05319c78bccc3658da",
+    "after_sha256": "302fef2f7644854750837421e590e44eab571c7b461db22f778e3382c27264c2"
+  },
+  {
+    "path": "mobile/src/screens/ComplaintScreen.tsx",
+    "kind": "modified",
+    "before_sha256": "069cda928daa28b2c9429cc5cd6dd0b60001dc3912e37654a065fc37cdd5be72",
+    "after_sha256": "911eb4ac66a11bc038350c1ecbbc6cda6072404710b5e767f459bc6dd1c09e45"
+  },
+  {
+    "path": "mobile/src/screens/MyComplaintsScreen.tsx",
+    "kind": "modified",
+    "before_sha256": "a4231f8116554693cb32a50a2bda9746731a431ee2114745f1e6cd4e2f68c585",
+    "after_sha256": "4556a5b65449376eff6354366a831dc951c80720131c86f330a25473fde6ee69"
+  },
+  {
+    "path": "mobile/src/theme/styles.ts",
+    "kind": "modified",
+    "before_sha256": "24bd6f7e190f6b48b05259b6c4ecbd12a69af8c9e3f69c4d656b33558df995b5",
+    "after_sha256": "e35940a10bcb59fd1c3f30b1b0bdc4dac59da0c4b77f1b3c650e0e933a4266af"
+  },
+  {
+    "path": "mobile/src/types/complaint.ts",
+    "kind": "modified",
+    "before_sha256": "95cfcc164ecfe15763faa0549aca49b6cb9246f506f7dfaa5971b657a502bd79",
+    "after_sha256": "3f61f91fc57711bb26951e5c4f8bdbc1b5defd7eafbf5243aca5db9d2d26ac8e"
+  },
+  {
+    "path": "mobile/src/utils/complaintWorkflow.ts",
+    "kind": "modified",
+    "before_sha256": "bc51c2cd99b47ee43c56d85ebfb9fc81d05b969e34015285bc5e8eb20797f992",
+    "after_sha256": "913f69edb3812ad9ea35262ca0c401174ad42fa346dcb05136988271e6b8d9bd"
+  },
+  {
+    "path": "mobile/src/utils/residentBadges.ts",
+    "kind": "modified",
+    "before_sha256": "91e69a329fc9b7797ab45a3d6880c1fcc4ab0aad59554ab3d2b28068e1e93b5f",
+    "after_sha256": "90eecd9e2d2f0229310c1f9bb0704fbb7449dbe1ba3fccfd736e705180b460e6"
+  },
+  {
+    "path": "mobile/tests/complaintAutomation.test.cjs",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "6a35bd7a29fdcce0516ebf2d2a168bae680dc3bf3381a583b6907039822308dc"
+  },
+  {
+    "path": "mobile/tests/formsPhase4.test.cjs",
+    "kind": "modified",
+    "before_sha256": "07e3b34464a3c8632f88b4ce76a48ee17054ab7f998f50a5191c0fb0fb3b9849",
+    "after_sha256": "eced9e0ababcb4aa92a779246e2c177943c9cd91e9664504c90c4b5f20e7440a"
+  },
+  {
+    "path": "tools/complaint-automation-checkpoint.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "8d3208c58a43eecd0c298e0c846ba18a1dd8ab914cad1b7f842c1394c9e417dc"
+  },
+  {
+    "path": "tools/complaint-automation-checks.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "85a6e9e59e412bf96c19dc2f6687d9bf7600156a05ca2183044f13034d7ab599"
+  },
+  {
+    "path": "tools/complaint-automation-custody.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "f9031f61ffb9d318f88a95aedf3ab488d95e955dc77b5fd61dd97b82db2e24d0"
+  },
+  {
+    "path": "tools/complaint-automation-finalize.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "383ccc95deb5aa9305820139226e34415ce40c14cb15355dcb23641be0bd3842"
+  },
+  {
+    "path": "tools/complaint-automation-scope-check.cjs",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "e2db7cc26a0d8ab1a9a8ee53d494ab4301061f40c51c6960180eb74614f7869b"
+  }
+]

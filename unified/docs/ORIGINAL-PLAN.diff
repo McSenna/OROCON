@@ -1,0 +1,90 @@
+--- accepted2104/backend/services/UnifiedServerAuthority.php
++++ unified/backend/services/UnifiedServerAuthority.php
+@@ -16,7 +16,12 @@
+             $synthetic=($configuration['environment']??null)==='isolated-development';
+             if (!$synthetic && !in_array($configuration['environment']??null,['genuine-development','official-release'],true)
+                 && !isset($configuration['_official_release'])) throw new RuntimeException('DOCUMENT_LEDGER_RUNTIME_NOT_ADMITTED');
+-            $inbox=new DocumentLedgerInbox($configuration['document_ledger'],$synthetic);
++            if (($configuration['document_ledger']['contract']??null)==='document-cashier-export.v1') {
++                require_once __DIR__.'/DocumentCashierExport.php';
++                $inbox=new DocumentCashierExport($configuration['document_ledger'],$synthetic);
++            } else {
++                $inbox=new DocumentLedgerInbox($configuration['document_ledger'],$synthetic);
++            }
+             $ledger=$inbox->resolve(...);
+         }
+         return new self($configuration['staff_capabilities']??[],$ledger,$configuration['approved_service_policies']??[]);
+--- accepted2104/mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/KycCaptureActivity.kt
++++ unified/mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/KycCaptureActivity.kt
+@@ -22,7 +22,7 @@
+         super.onCreate(savedInstanceState)
+         val local = KycCaptureMemory.request
+         if (savedInstanceState != null || local == null || intent.getStringExtra("handle") != KycCaptureMemory.handle ||
+-            packageName != "com.oroconnect.mobile.kycdev" || local.deadline <= System.currentTimeMillis() / 1000) {
++            !kycBuildAdmitted(this) || local.deadline <= System.currentTimeMillis() / 1000) {
+             KycCaptureMemory.retire("interrupted"); finish(); return
+         }
+         request = local; local.activity = this
+--- accepted2104/mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt
++++ unified/mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt
+@@ -13,6 +13,31 @@
+ import expo.modules.kotlin.modules.Module
+ import expo.modules.kotlin.modules.ModuleDefinition
+ import java.util.UUID
++
++/** Both the bridge and its private Activity use the SAME package/debug/signer/
++ * release-pin admission. The Activity must not reject an admitted official app,
++ * nor may a development package acquire official credentials by changing JS.
++ */
++internal fun kycBuildAdmitted(activity: android.app.Activity): Boolean {
++    val debug = activity.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
++    if (activity.packageName == "com.oroconnect.mobile.kycdev") return debug
++    if (activity.packageName != "com.oroconnect.mobile" || debug) return false
++    return try {
++        val metadata = activity.packageManager.getApplicationInfo(activity.packageName, PackageManager.GET_META_DATA).metaData
++        val pin = metadata?.getString("oroconnect.registration.releasePin") ?: ""
++        val signatures = if (android.os.Build.VERSION.SDK_INT >= 28)
++            activity.packageManager.getPackageInfo(activity.packageName, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo?.apkContentsSigners
++        else {
++            @Suppress("DEPRECATION")
++            val legacySignatures = activity.packageManager.getPackageInfo(activity.packageName, PackageManager.GET_SIGNATURES).signatures
++            legacySignatures
++        }
++        val certificate = signatures?.singleOrNull()?.toByteArray()
++        Regex("[a-f0-9]{64}").matches(pin) && certificate != null &&
++            java.security.MessageDigest.getInstance("SHA-256").digest(certificate).joinToString("") { byte -> "%02x".format(byte.toInt() and 255) } ==
++            "f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b"
++    } catch (_: Exception) { false }
++}
+ 
+ // Secrets stay only in this process. No credentials/session IDs in Intent extras,
+ // savedInstanceState, logs, AsyncStorage, files or public native events.
+@@ -59,27 +84,7 @@
+         OnActivityDestroys { sensitiveWindow.detach() }
+         AsyncFunction("capture") { input: Map<String, Any>, promise: Promise ->
+             val activity = appContext.currentActivity
+-            val debug = activity != null && activity.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+-            val official = activity?.let {
+-                if (it.packageName != "com.oroconnect.mobile" || debug) false else {
+-                    try {
+-                        val metadata = it.packageManager.getApplicationInfo(it.packageName, PackageManager.GET_META_DATA).metaData
+-                        val pin = metadata?.getString("oroconnect.registration.releasePin") ?: ""
+-                        val signatures = if (android.os.Build.VERSION.SDK_INT >= 28)
+-                            it.packageManager.getPackageInfo(it.packageName, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo?.apkContentsSigners
+-                            else {
+-                                @Suppress("DEPRECATION")
+-                                val legacySignatures = it.packageManager.getPackageInfo(it.packageName, PackageManager.GET_SIGNATURES).signatures
+-                                legacySignatures
+-                            }
+-                        val certificate = signatures?.singleOrNull()?.toByteArray()
+-                        Regex("[a-f0-9]{64}").matches(pin) && certificate != null &&
+-                            java.security.MessageDigest.getInstance("SHA-256").digest(certificate).joinToString("") { byte -> "%02x".format(byte.toInt() and 255) } ==
+-                            "f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b"
+-                    } catch (_: Exception) { false }
+-                }
+-            } ?: false
+-            if (activity == null || !(official || (activity.packageName == "com.oroconnect.mobile.kycdev" && debug))) {
++            if (activity == null || !kycBuildAdmitted(activity)) {
+                 promise.reject("KYC_NATIVE_DISABLED", "Dedicated authorized development build required", null)
+                 return@AsyncFunction
+             }

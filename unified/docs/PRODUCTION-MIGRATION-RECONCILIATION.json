@@ -1,0 +1,137 @@
+{
+  "status": "TARGET_SPECIFIC_PREPARATION_NOT_EXECUTED",
+  "target": "oro_live_v2",
+  "hostname": "srv2145834",
+  "schema_evidence": "docs/verification/official-local-integration-20261208-r1/PRODUCTION-SCHEMA-OBSERVED.json",
+  "schema_evidence_sha256": "3928de4d9aca83855d59b4399f662bb17e8f046ea6283f2d8669b1a3b11c3870",
+  "source_plan_sha256": "1239802e855a1699e89941c994a83f72908b5a02908cb3824e25cc5b202a3953",
+  "original_general_plan_unchanged": true,
+  "observed_existing_tables": 28,
+  "new_tables_candidate": 16,
+  "ddl_statements_candidate": 34,
+  "steps": [
+    {
+      "order": 1,
+      "name": "registration_intake",
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "candidate_statements": 13,
+      "new_tables": [
+        "registration_intakes",
+        "registration_intake_revisions",
+        "registration_intake_evidence",
+        "registration_intake_operations"
+      ],
+      "decision": "PREPARE_CREATE_ONLY_AFTER_RESTORED_CLONE_FINGERPRINT_VERIFIED"
+    },
+    {
+      "order": 2,
+      "name": "registration_kyc",
+      "source": "backend/migrations/20261130_registration_kyc_development.sql",
+      "sha256": "3aaac8816d3396f49eb3ae9306fbc31140d9ccd69d2758375c364e065ff45164",
+      "candidate_statements": 6,
+      "new_tables": [
+        "registration_kyc_attempts",
+        "registration_kyc_audit",
+        "registration_kyc_deletions"
+      ],
+      "decision": "PREPARE_CREATE_ONLY_AFTER_RESTORED_CLONE_FINGERPRINT_VERIFIED"
+    },
+    {
+      "order": 4,
+      "name": "finance",
+      "source": "backend/migrations/UnifiedDocumentSchema.php",
+      "sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "candidate_statements": 9,
+      "new_tables": [
+        "document_fee_versions",
+        "document_request_fees",
+        "document_requester_checks",
+        "document_receipts",
+        "document_receipt_events",
+        "document_finance_audit"
+      ],
+      "generated_statements_sha256": "af3c5155554b0200bc538e55ef4823964e14e80e1630976b9f94e59d9ceff476",
+      "decision": "PREPARE_ADDITIVE_ONLY_AFTER_RESTORED_CLONE_FINGERPRINT_VERIFIED"
+    },
+    {
+      "order": 5,
+      "name": "policy",
+      "source": "backend/migrations/UnifiedServicePolicySchema.php",
+      "sha256": "7e5cbf09323e71121cfabb728ce31caa33aed6df06beea07184cfcfdd36f9862",
+      "candidate_statements": 4,
+      "new_tables": [
+        "document_request_policy_snapshots",
+        "document_requester_contexts",
+        "document_eligibility_decisions"
+      ],
+      "generated_statements_sha256": "16b0f298afa20b594ba47b3c463461fd2e3732110e6f1a5389b916bfaec6a200",
+      "decision": "PREPARE_ADDITIVE_ONLY_AFTER_RESTORED_CLONE_FINGERPRINT_VERIFIED"
+    },
+    {
+      "order": 6,
+      "name": "appointment_enum",
+      "source": "backend/migrations/appointments-no-show.sql",
+      "sha256": "2e5b9dedbb3c6ccb7d47ce3eb58a29114b605bb5eb22808a82828a48e73acf8c",
+      "candidate_statements": 1,
+      "preserve_existing_states": [
+        "pending",
+        "approved",
+        "completed",
+        "cancelled",
+        "rejected"
+      ],
+      "add_state": "no_show",
+      "decision": "REQUIRE_EXACT_RESTORED_OLD_ENUM_BEFORE_ADDITIVE_ALTER"
+    },
+    {
+      "order": 7,
+      "name": "complaint",
+      "source": "backend/migrations/ComplaintLifecycleSchema.php",
+      "sha256": "ab1f5bbb1fcc6be0cacca57b14fa64164f494a8283693c5ac554212a277ba6e3",
+      "candidate_statements": 1,
+      "new_tables": [],
+      "generated_statements_sha256": "ab094ee09530f06440b143f4d17eac804d88ef91e1e773ec7594546f9e5fa941",
+      "decision": "PREPARE_ADDITIVE_ONLY_AFTER_RESTORED_CLONE_FINGERPRINT_VERIFIED"
+    }
+  ],
+  "skip_branches": [
+    {
+      "source": "backend/synthetic/auth/auth_version.sql",
+      "reason": "users.auth_version already observed; exact DEFAULT still requires restored-schema verification; do not add it again or run synthetic installer"
+    },
+    {
+      "source": "backend/migrations/20261203_registration_completion.sql",
+      "reason": "Historical old-index branch does not apply after planned fresh revision-aware KYC tables; do not replace their new keys/triggers"
+    },
+    {
+      "source": "backend/migrations/20261202_unified_documents.sql",
+      "reason": "Alternative finance mirror only; never run in addition to chosen PHP-generated finance statements"
+    }
+  ],
+  "unverified_until_restore_rehearsal": [
+    "complete existing FK/index/default/CHECK definitions and compatible collations",
+    "CURRENT target fingerprint, strict SQL mode, UTC, enforced FKs/CHECKs and migration permissions",
+    "full snapshot import and data preservation across all34 DDL statements",
+    "failure preservation and compatible code rollback after implicit-commit DDL"
+  ],
+  "preserve_document_states": [
+    "pending",
+    "processing",
+    "ready",
+    "approved",
+    "rejected",
+    "in_progress",
+    "ready_for_pickup",
+    "released"
+  ],
+  "no_fee_or_policy_seeds": true,
+  "no_historical_backfills": true,
+  "no_row_rewrites": true,
+  "no_production_schema_import": true,
+  "automatic_execution": false,
+  "production_execution_authorized": false,
+  "database_connections": 0,
+  "services_started": false,
+  "vps_requests": 0
+}

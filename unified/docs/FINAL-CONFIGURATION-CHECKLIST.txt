@@ -1,0 +1,166 @@
+ONE UNIFIED CONFIGURATION CHECKLIST -- 2026-12-06
+No entry is an approval. Production NO-GO. Existing source is reused.
+Suggested order: 1-5 (institutional facts), 6-10 (operational settings), 11-15
+(private infrastructure/providers), then ONE consolidated acceptance campaign.
+No personal IDs, passwords, OTPs, biometric samples or cloud keys belong in chat
+or this repository. No online payments, new calendar, complaint platform or new
+Expo project is required. Choices/review need no software purchase; actual cloud,
+mail/SMS/hosting usage may cost money and requires a separately approved budget.
+
+1. D02 -- preserve the exact four original decisions:
+ D02.1 Which exact versions of the three cards are accepted?
+   Recommend individually listed physical National ID, Postal ID and Driver's
+   License editions; institution/identity authority must approve permitted editions.
+ D02.2 Which sides, fields and portrait location are required for each variant?
+   Obtain issuer/reference-backed front/back labels, formats, portrait region and
+   orientation. Do not guess Postal sides or call candidate layouts accepted.
+ D02.3 Which privacy-safe references/fixtures and evidence prove profile readiness?
+   Obtain authorized blank/synthetic annotated references, fixture hashes, named
+   reviewer and calibration criteria. No real resident documents collected now.
+ D02.4 Have the chosen profiles passed actual parsing and Android capture tests?
+   Requires later observed camera/gallery/recapture/parser/device results, not a
+   policy signature alone. All current edition acceptance remains unverified.
+ Why: reliable capture/OCR/crop needs real layout specifications. Developer can
+ prepare profiles; institution authorizes scope/references. Coding only if an
+ approved layout cannot fit existing profile maps/parser/portrait/quality engine.
+ NEXT: ask the institution's identity reviewer to complete these four records in
+ ORIGINAL-PLAN-DECISIONS.csv with official reference/version/reviewer and fixtures.
+
+2. D04 -- preserve the exact five original decisions:
+ D04.1 What exactly will applicants read and authorize?
+   Controller/DPO/legal reviewer supplies actual versioned notices/languages for
+   upload/OCR, submission, facial capture and facial processing, lawful basis,
+   providers/regions/transfers, refusal/correction/appeal and contact details.
+ D04.2 Who may see evidence, and who controls encrypted storage and keys?
+   Name least-privilege reviewer/read/export roles and private storage/key/ACL,
+   rotation/recovery custodians; not general admin access to raw biometrics.
+ D04.3 How long is each category kept and when is it deleted?
+   Approve justified triggers/durations/actions/holds for each draft/image/portrait/
+   result/revision/consent/audit/rejection/backup category. No invented periods.
+ D04.4 What happens in backups, preservation holds and restored copies?
+   Inventory actual provider/backup/archive/version/DB copies and deletion/absence
+   mechanisms; choose independent journal/checkpoint custody and restore controls.
+ D04.5 Who handles withdrawal, corrections and deletion, and proves completion?
+   Name authorized operators, request channels/cadence, approval/holds, category
+   scope, reconciliation/proof. Do not execute deletion just to test a checklist.
+ Why: biometric/evidence handling needs accountable policy, not fixture notices.
+ Student can collect inputs/configure after approval; institution/controller/DPO
+ decides. Existing consent/encryption/local retention/recovery infrastructure is
+ present. Actual unrepresented backup/provider formats require source-specific
+ adapters; local deletion never proves provider-wide erasure.
+ NEXT: obtain the five signed/versioned policy records; keep genuine processing
+ denied until they are bound and independently reviewed.
+
+3. AUTHENTICITY, RESIDENCY, ELIGIBILITY AND DUPLICATES
+ Obtain the authorized issuer validation protocol and current complete barangay
+ residency/eligibility/duplicate scope with stable keys, jurisdiction, as-of time,
+ identity binding, exceptions and correction/race rules. Names/purok/QR recognition
+ alone are insufficient. Existing private-inbox signed exchange and registry
+ snapshot evaluator do not constitute the actual issuer's automated producer.
+ Institution/custodian authorization required. Developer can map an approved
+ snapshot already representable; actual new protocol requires a connector.
+ NEXT: provide REGISTRATION-AUTHORITY-SOURCE-REQUEST.txt to the records custodian.
+ Do not buy a KYC service or scrape an issuer without reviewing actual access.
+
+4. DOCUMENT ELIGIBILITY AND PROOF
+ Service authority fills SERVICE-FISCAL-CONFIGURATION.csv for EXACTLY three
+ document types: required information/supporting facts, explicit processing proof
+ if mandatory, pickup/representative proof and automatic eligibility rules.
+ Existing stored-facts.v1 needs values, not another engine. A different actual
+ source may need an adapter. No routine manual approval when all rules pass.
+ NEXT: obtain the three approved rule rows; developer maps them without guessing.
+
+5. TEMPLATES AND SIGNATORIES
+ Institution supplies approved original templates, current signatories, hashes/
+ versions, issuance/print/release rules and safe historical-request adoption.
+ Existing PDF template/legibility/field overlay engines are reused. A new
+ unsupported template needs measured mapping, not regenerated official artwork.
+ NEXT: have records/signatory authority approve existing artifacts and mappings.
+
+6. PRICES AND ZERO-COST DOCUMENTS
+ Authorized administrators configure actual PHP prices/explicit zero in existing
+ Document Management; institution/treasury approves real fees/waivers. No invented
+ fee, online checkout or external payment provider. Submitted requests keep fee
+ snapshots. NEXT: approve schedule then enter it in the admitted environment.
+
+7. STAFF, CASHIER AND DIGITAL RECEIPTS
+ Name pricing/requester/collection/reconciliation/release staff and permission
+ boundaries. Use existing internal physical-cash records at Barangay Hall; free
+ requests need no payment confirmation. Current PDF is a digital NONFISCAL payment
+ record. Treasury decides any actual official-reference/layout requirement; extra
+ fiscal-series machinery is not presumed necessary. Existing full refund/void
+ history retained. NEXT: approve staff IDs, cashier and receipt/release policy.
+
+8. APPOINTMENTS
+ Authorized office selects officials, working days/hours/breaks/duration, slot/day
+ capacity, holidays, cancellation/rescheduling and attendance/no-show policy.
+ Existing admin schedule settings configure this; no external calendar needed.
+ NEXT: supply saved authorized schedule and attendance rules; no sample hours
+ become official. Preserve no_show migration and concurrent capacity acceptance.
+
+9. COMPLAINT HANDLING
+ Name authorized staff, jurisdiction/exception handling, response/resolution and
+ emergency-contact rules. Automatic receipt never validates allegations. Existing
+ categories/owned photos/history/status/reasons work without a new complaint SaaS.
+ NEXT: approve handling/contact practices. SMS is optional and separately scoped.
+
+10. REPORT DEFINITIONS AND HISTORICAL DATA
+ Institution confirms date/filter/export permissions and adopted historical data.
+ Use actual SQL events/cohorts; actual cash/refunds/voids remain separate from
+ expected fees. Existing reporting/XLSX implementation is reused. NEXT: confirm
+ definitions and historical unknowns; do not fabricate/backfill missing activity.
+
+11. TRUSTED BACKEND, STORAGE AND RESTORE
+ Developer/security custodian selects actual isolated HTTPS host, separate private
+ DB identity/runtime rights, keys/ACLs, expiry/audit/quota, backups and independent
+ erasure journal. Controller approves processing locations/access. Existing guarded
+ development and future release admissions stay denied without real pinned
+ artifacts. NEXT: approve host/storage/restore specification; code only additional
+ actual infrastructure adapters not represented by current local implementation.
+
+12. EMAIL OTP AND DOCUMENT/OPTIONAL SERVICE SMS
+ Use approved existing SMTP and TextBee resources where suitable. Operator supplies
+ verified sender/private credentials outside source, delivery restrictions and
+ budget. Email OTP is separate from SMS; fake test OTP is not genuine email proof.
+ Original document pickup SMS remains required for final acceptance. Appointment/
+ complaint SMS uses separate private approved scopes; not a new paid service.
+ NEXT: approve sender/recipients/trial cap, then bind private runtime configuration.
+ Provider accepted/unknown must not be reported as delivered; no blind resend.
+
+13. AWS BIOMETRICS AND CALIBRATION
+ Institution/controller authorizes account/region/participant consent/processing
+ terms/retention, least-privilege server role and short-lived native session role,
+ exact trial limit and budget. Operator configures private SDK/IAM/quota. Exact
+ Face Liveness/CompareFaces region and current charges/credits must be checked
+ for the selected account BEFORE any usage; no free allowance assumed here.
+ Authorized representative positive/negative/uncertain calibration is required.
+ Local gestures are real MLKit interaction, not independent PAD/identity proof.
+ NEXT: approve genuine trial and calibration protocol; do not call AWS now.
+
+14. OROBOT
+ Content authority supplies approved current public corpus/contact/rules/expiry;
+ developer selects existing Bedrock adapter's actual supported model/region/IAM/
+ SDK and bounded quota/budget under institutional transfer/retention approval.
+ Genuine grounded conversation is implemented, not just exact-paragraph FAQ;
+ actual AI usefulness/grounding/adversarial acceptance is still open. Current
+ numeric price and account allowance are UNVERIFIED; get an actual quote before
+ charges. No new AI provider required. NEXT: approve public sources and trial.
+
+15. EXISTING EXPO PROJECT AND ONE OFFICIAL APK
+ Use ianjames123/oroconnect-mobile only. Owner must separately approve resolving
+ project-wide unauthenticated internal-build downloads (currently reported ON)
+ before sensitive upload. Disabling requires authenticated downloads for old/new
+ internal links; installed APKs/backend remain unaffected. Confirm tester access,
+ free allowance, EAS auth and exact source scope before approving a cloud build.
+ Preserve original signing/official com.oroconnect.mobile, no OTA, no duplicate
+ permanent app. Native assembly/device ABI/signature and all acceptance are open.
+ NEXT: review FINAL-EAS-READINESS.txt; do not run build commands yet.
+
+CONFIGURATION IS NOT FINAL ACCEPTANCE
+Source-specific work remains conditional on ACTUAL issuer/registry/proof/layout/
+backup/template specifications. An approval word cannot replace missing code or
+observed tests. Genuine automatic approval is mandatory: all server-owned OTP,
+consent/document/PAD/comparison/threshold/ownership/eligibility/duplicate conditions
+must activate account/resident without routine admin action. Failure/uncertainty
+must stay pending/manual review. Production stays NO-GO until genuine and full
+consolidated acceptance plus explicit coordinated release approval.

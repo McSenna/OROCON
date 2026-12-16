@@ -1,0 +1,19 @@
+{
+  "provenance": "Owner-provided existing VPS terminal output; no new remote request",
+  "r1_manifest_sha256": "869ff2d89a135d94a2af1fff8c43055b12962b1fea15477b3a9634ded4986b6c",
+  "r1_worker_sha256": "394ac2485d05a6c6c46d2493dc13950598415bd54efddcfc880247884160975c",
+  "r1_crypto_preflight": "PASS",
+  "r1_worker_phase": "HIDDEN_INPUT",
+  "r1_safe_reason": "RECOVERY_DEADLINE",
+  "r1_backup_phase_reached": false,
+  "r1_unit_closed": true,
+  "r1_production_generations_unchanged": true,
+  "first_public_text_probe": "FOREGROUND_CONSOLE_REQUIRED",
+  "foreground_corrected_probe": {
+    "marker": "CONSOLE_FOREGROUND_R2_HIDDEN_INPUT_PASS_NO_CREDENTIALS_NO_BACKUP",
+    "exit_code": 0
+  },
+  "nested_service_prompt": "NOT_YET_VERIFIED",
+  "r1_retry_authorized": false,
+  "r2_execution_authorized": false
+}

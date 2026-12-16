@@ -1,0 +1,1589 @@
+--- accepted2501/backend/controllers/UnifiedServicesController.php
++++ unified/backend/controllers/UnifiedServicesController.php
+@@ -42,8 +42,9 @@
+         return new DocumentFinanceService($db,UnifiedServerAuthority::fromConfiguration($c));
+     }
+     public static function fees(): void
+-    {self::respond(function(){self::user();$s=self::service(getDatabase());$rows=[];
+-        foreach(array_keys(DocumentRequestCatalog::services())as $type)$rows[]=['document_type'=>$type,'fee'=>$s->fee($type)];return ['services'=>$rows];});}
++    {self::respond(function(){$actor=self::user();$s=self::service(getDatabase());$rows=[];
++        foreach(array_keys(DocumentRequestCatalog::services())as $type)$rows[]=['document_type'=>$type,'fee'=>$s->fee($type)];
++        return ['services'=>$rows,'can_configure'=>$s->canConfigureFee($actor),'payment_method'=>'Pay upon pickup','payment_location'=>'Barangay Hall'];});}
+     public static function configureFee(): void
+     {self::respond(function(){$actor=(int)oroconnect_require_admin()['id'];$v=self::input('finance_fee');return ['fee'=>self::service(getDatabase())->configureFee($actor,self::text($v,'document_type'),$v['amount_centavos']??null,self::text($v,'policy_ref'),self::text($v,'operation_id'))];});}
+     public static function requester(): void
+@@ -57,6 +58,10 @@
+     {self::respond(function(){$actor=(int)oroconnect_require_admin()['id'];$v=self::input('document_eligibility');$db=getDatabase();$c=UnifiedDevelopment::configuration();
+         $authority=UnifiedServerAuthority::fromConfiguration($c);$compliance=new DocumentComplianceService($db,DocumentServicePolicy::fromConfiguration($c),$authority);
+         return (new DocumentEligibilityService($db,$compliance,$authority,DocumentEligibilityInbox::fromConfiguration($c)))->evaluate($actor,self::positive($v['request_id']??null),self::text($v,'operation_id'));});}
++    public static function cashPayment():void
++    {self::respond(function(){$actor=(int)oroconnect_require_admin()['id'];$v=self::input('finance_cash_payment');return ['receipt'=>self::service(getDatabase())->recordPhysicalPayment($actor,self::positive($v['request_id']??null),$v['amount_received_centavos']??null,$v['cash_received_confirmed']??null,self::text($v,'operation_id'))];});}
++    public static function cashReconcile():void
++    {self::respond(function(){$actor=(int)oroconnect_require_admin()['id'];$v=self::input('finance_cash_reconcile');return ['receipt'=>self::service(getDatabase())->recordPhysicalReversal($actor,self::text($v,'receipt_id'),self::text($v,'kind'),self::text($v,'reason_code'),$v['physical_action_confirmed']??null,self::text($v,'operation_id'))];});}
+     public static function reconcile(): void
+     {self::respond(function(){$actor=(int)oroconnect_require_admin()['id'];$v=self::input('finance_reconcile');return ['receipt'=>self::service(getDatabase())->changeReceipt($actor,self::text($v,'receipt_id'),self::text($v,'kind'),self::text($v,'ledger_reference'),self::text($v,'reason_code'),self::text($v,'operation_id'))];});}
+     public static function receipts(): void
+--- accepted2501/backend/routes/api.php
++++ unified/backend/routes/api.php
+@@ -16,6 +16,8 @@
+         'admin/services/requester' => ['UnifiedServicesController','requester'],
+         'admin/services/eligibility' => ['UnifiedServicesController','eligibility'],
+         'admin/services/receipts' => ['UnifiedServicesController','receipt'],
++        'admin/services/cash-payments' => ['UnifiedServicesController','cashPayment'],
++        'admin/services/cash-payments/reconcile' => ['UnifiedServicesController','cashReconcile'],
+         'admin/services/receipts/reconcile' => ['UnifiedServicesController','reconcile'],
+         'services/assistant' => ['UnifiedServicesController','assistant'],
+         'admin/alerts/read'           => ['AdminAlertController', 'read'],
+--- accepted2501/backend/services/DocumentFinanceService.php
++++ unified/backend/services/DocumentFinanceService.php
+@@ -10,6 +10,12 @@
+     public function policy(string $reference,string $capability): bool;
+     /** Return a trusted payment/refund ledger fact; never accept a paid Boolean. */
+     public function payment(string $reference): ?array;
++}
++
++/** Trusted configuration, never an applicant's paid flag. */
++interface DocumentPhysicalCashierAuthority extends DocumentFinanceAuthority
++{
++    public function cashierPolicy(): ?string;
+ }
+ 
+ final class DeniedDocumentFinanceAuthority implements DocumentFinanceAuthority
+@@ -106,6 +112,10 @@
+                 [$id,$type,$amount,'PHP',$policy,$actor,hash('sha256',$operation),$hash,self::now()]);
+             return $this->q('SELECT * FROM document_fee_versions WHERE id=?',[$id])->fetch(PDO::FETCH_ASSOC);
+         });
++    }
++    public function canConfigureFee(int $actor): bool
++    {
++        $u=$this->actor($actor);return $u['role']==='admin'&&$this->authority->permits($actor,'fees.configure');
+     }
+     public function fee(string $type,bool $current=false): ?array
+     {
+@@ -155,6 +165,82 @@
+             throw new DocumentWorkflowException('Trusted settled ledger evidence is required.',409);
+         }
+         return $p;
++    }
++    private function cashierPolicy(int $actor,string $capability): string
++    {
++        $this->actor($actor,$capability);
++        $policy=$this->authority instanceof DocumentPhysicalCashierAuthority?$this->authority->cashierPolicy():null;
++        if($policy===null||!$this->authority->policy($policy,'cashier.collect'))
++            throw new DocumentWorkflowException('An approved internal cashier policy is required.',403);
++        return $policy;
++    }
++    private function assertRequester(array $r): void
++    {
++        $v=$this->q('SELECT * FROM document_requester_checks WHERE request_id=? ORDER BY sequence_id DESC LIMIT 1',[$r['id']])->fetch(PDO::FETCH_ASSOC);
++        if(!$v||$v['outcome']!=='verified'||$v['owner_user_id']!=$r['user_id']||$v['resident_id']!=$r['resident_id'])
++            throw new DocumentWorkflowException('Current requester verification is required.',409);
++    }
++    private static function cashEvidence(array $r,string $policy): array
++    {
++        return ['contract'=>'document-physical-payment.v1','receipt_id'=>$r['id'],'request_id'=>(int)$r['request_id'],
++            'owner_user_id'=>$r['owner_user_id']===null?null:(int)$r['owner_user_id'],
++            'resident_id'=>$r['resident_id']===null?null:(int)$r['resident_id'],'amount_centavos'=>(int)$r['amount_centavos'],
++            'currency'=>'PHP','actor_id'=>(int)$r['actor_id'],'payment_reference'=>$r['payment_ref'],
++            'operation_key'=>$r['operation_key'],'recorded_at'=>$r['created_at'],'cash_received_confirmed'=>true,
++            'payment_method'=>'Cash','payment_location'=>'Barangay Hall','policy_ref'=>$policy];
++    }
++    /** Collection and its receipt are ONE transaction in the existing cashier book.
++     * The authenticated cashier records an actual physical collection; no gateway,
++     * external export, applicant paid Boolean or request submission can do this. */
++    public function recordPhysicalPayment(int $actor,int $request,mixed $received,mixed $confirmed,string $operation): array
++    {
++        $amount=self::amount($received);self::token($operation);
++        if($confirmed!==true)throw new DocumentWorkflowException('Confirm cash was actually received at the Barangay Hall.');
++        return $this->transaction(function()use($actor,$request,$amount,$operation):array{
++            $policy=$this->cashierPolicy($actor,'cashier.collect');$this->actor($actor,'receipts.issue');
++            $r=$this->request($request);$fee=$this->feeSnapshot($request);
++            if(!$fee||$fee['amount_centavos']===null)throw new DocumentWorkflowException('Approved fee snapshot is unavailable.',409);
++            if((int)$fee['amount_centavos']===0)throw new DocumentWorkflowException('This document is free. No payment confirmation is required.',409);
++            if($amount!==(int)$fee['amount_centavos'])throw new DocumentWorkflowException('Cash received must equal this request\'s saved amount due.',409);
++            $key=hash('sha256',$operation);$hash=hash('sha256',json_encode([$actor,$request,$amount,$policy,'physical_cash'],JSON_THROW_ON_ERROR));
++            $old=$this->q('SELECT * FROM document_receipts WHERE request_id=?'.$this->lock(),[$request])->fetch(PDO::FETCH_ASSOC);
++            if($old){
++                if($old['operation_key']!==$key||$old['payload_sha256']!==$hash)throw new DocumentWorkflowException('A payment record already exists for this request.',409);
++                $this->assertCashRecord($old);return $this->receiptView($old);
++            }
++            if($r['status']!=='ready_for_pickup')throw new DocumentWorkflowException('Cash is recorded when the document is ready for pickup.',409);
++            require_once __DIR__.'/DocumentComplianceService.php';
++            $compliance=DocumentComplianceService::forRuntime($this->db);
++            $compliance?->assertStage($r,'processing');$compliance?->assertStage($r,'pickup');$this->assertRequester($r);
++            $id=bin2hex(random_bytes(16));$at=self::now();$ref='CASH-'.$id;$number='OC-'.gmdate('Y').'-'.strtoupper($id);
++            $row=['id'=>$id,'request_id'=>$request,'owner_user_id'=>$r['user_id'],'resident_id'=>$r['resident_id'],
++                'amount_centavos'=>$amount,'actor_id'=>$actor,'payment_ref'=>$ref,'operation_key'=>$key,'created_at'=>$at];
++            $evidence=self::cashEvidence($row,$policy);$digest=hash('sha256',json_encode($evidence,JSON_THROW_ON_ERROR));
++            $this->q('INSERT INTO document_receipts(id,receipt_number,request_id,owner_user_id,resident_id,amount_centavos,currency,payment_ref,evidence_sha256,actor_id,operation_key,payload_sha256,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
++                [$id,$number,$request,$r['user_id'],$r['resident_id'],$amount,'PHP',$ref,$digest,$actor,$key,$hash,$at]);
++            $this->event($actor,$request,'physical_cash_received',$evidence);
++            $this->event($actor,$request,'receipt_issued',['receipt_id'=>$id,'amount_centavos'=>$amount]);
++            // Recheck policy expiry before commit, just as external facts do.
++            if($this->cashierPolicy($actor,'cashier.collect')!==$policy)throw new DocumentWorkflowException('Cashier policy changed.',409);
++            return $this->receiptView($this->q('SELECT * FROM document_receipts WHERE id=?',[$id])->fetch(PDO::FETCH_ASSOC));
++        });
++    }
++    /** The original signed staff collection audit is authoritative for this mode.
++     * Do not derive a new external ledger assertion from the receipt itself. */
++    private function assertCashRecord(array $r): void
++    {
++        $rows=$this->q("SELECT actor_id,metadata_json FROM document_finance_audit WHERE request_id=? AND event_type='physical_cash_received'",[$r['request_id']])->fetchAll(PDO::FETCH_ASSOC);
++        $matches=0;
++        foreach($rows as $audit){
++            $v=json_decode($audit['metadata_json'],true,16,JSON_THROW_ON_ERROR);
++            if(($v['receipt_id']??null)!==$r['id'])continue;
++            if(!is_string($v['policy_ref']??null)||$v!==self::cashEvidence($r,$v['policy_ref'])
++                ||(int)$audit['actor_id']!==(int)$r['actor_id']||$r['payment_ref']!=='CASH-'.$r['id']
++                ||!hash_equals($r['evidence_sha256'],hash('sha256',json_encode($v,JSON_THROW_ON_ERROR))))
++                throw new DocumentWorkflowException('Physical collection evidence is inconsistent.',409);
++            $matches++;
++        }
++        if($matches!==1)throw new DocumentWorkflowException('A unique authorized physical collection record is required.',409);
+     }
+     public function issueReceipt(int $actor,int $request,string $paymentReference,string $operation): array
+     {
+@@ -202,11 +288,37 @@
+             return $this->receiptView($original);
+         });
+     }
++    public function recordPhysicalReversal(int $actor,string $receipt,string $kind,string $reason,mixed $confirmed,string $operation): array
++    {
++        if(!preg_match('/^[a-f0-9]{32}$/D',$receipt)||!in_array($kind,['refund','void'],true)
++            ||!in_array($reason,['cancelled_request','duplicate_payment','clerical_error'],true)||$confirmed!==true)
++            throw new DocumentWorkflowException('Confirm the actual authorized full refund or void and its reason.');
++        self::token($operation);$request=$this->q('SELECT request_id FROM document_receipts WHERE id=?',[$receipt])->fetchColumn();
++        if(!$request)throw new DocumentWorkflowException('Receipt not found.',404);
++        return $this->transaction(function()use($actor,$receipt,$kind,$reason,$operation,$request):array{
++            $policy=$this->cashierPolicy($actor,'cashier.reconcile');$this->actor($actor,'receipts.reconcile');$this->request((int)$request);
++            $r=$this->q('SELECT * FROM document_receipts WHERE id=?'.$this->lock(),[$receipt])->fetch(PDO::FETCH_ASSOC);$this->assertCashRecord($r);
++            $key=hash('sha256',$operation);$hash=hash('sha256',json_encode([$actor,$receipt,$kind,$reason,$policy],JSON_THROW_ON_ERROR));
++            $old=$this->q('SELECT * FROM document_receipt_events WHERE receipt_id=?',[$receipt])->fetch(PDO::FETCH_ASSOC);
++            if($old){if($old['operation_key']!==$key||$old['payload_sha256']!==$hash)throw new DocumentWorkflowException('Receipt already reconciled.',409);return $this->receiptView($r);}
++            $id=bin2hex(random_bytes(16));$ref='CASH-'.$kind.'-'.$id;
++            $proof=['receipt_id'=>$receipt,'kind'=>$kind,'amount_centavos'=>(int)$r['amount_centavos'],'actor_id'=>$actor,
++                'physical_action_confirmed'=>true,'policy_ref'=>$policy,'reason_code'=>$reason,'operation_key'=>$key];
++            $this->q('INSERT INTO document_receipt_events(id,receipt_id,kind,ledger_ref,evidence_sha256,actor_id,reason_code,operation_key,payload_sha256,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)',
++                [$id,$receipt,$kind,$ref,hash('sha256',json_encode($proof,JSON_THROW_ON_ERROR)),$actor,$reason,$key,$hash,self::now()]);
++            $this->event($actor,(int)$request,'physical_cash_'.$kind,$proof);
++            $this->event($actor,(int)$request,'receipt_'.$kind,['receipt_id'=>$receipt,'reason_code'=>$reason]);
++            if($this->cashierPolicy($actor,'cashier.reconcile')!==$policy)throw new DocumentWorkflowException('Cashier policy changed.',409);
++            return $this->receiptView($r);
++        });
++    }
+     private function receiptView(array $r): array
+     {
+         $event=$this->q('SELECT kind FROM document_receipt_events WHERE receipt_id=?',[$r['id']])->fetchColumn();
+         return ['id'=>$r['id'],'receipt_number'=>$r['receipt_number'],'request_id'=>(int)$r['request_id'],
+             'amount_centavos'=>(int)$r['amount_centavos'],'currency'=>'PHP','created_at'=>$r['created_at'],
++            'payment_method'=>$r['payment_ref']==='CASH-'.$r['id']?'Cash':'Recorded payment',
++            'payment_location'=>$r['payment_ref']==='CASH-'.$r['id']?'Barangay Hall':null,
+             'status'=>$event===false?'issued':($event==='refund'?'refunded':'voided'),
+             'reversal_history'=>$this->q('SELECT id,kind,reason_code,created_at FROM document_receipt_events WHERE receipt_id=? ORDER BY created_at,id',[$r['id']])->fetchAll(PDO::FETCH_ASSOC),
+             'document_kind'=>'payment_record_not_an_official_tax_receipt'];
+@@ -218,7 +330,14 @@
+         $fee=$this->feeSnapshot($request);$receipt=$this->q('SELECT * FROM document_receipts WHERE request_id=?',[$request])->fetch(PDO::FETCH_ASSOC);
+         $check=$this->q('SELECT outcome,reason_code,created_at,owner_user_id,resident_id FROM document_requester_checks WHERE request_id=? ORDER BY sequence_id DESC LIMIT 1',[$request])->fetch(PDO::FETCH_ASSOC);
+         if ($check && ($check['owner_user_id']!=$r['user_id'] || $check['resident_id']!=$r['resident_id'])) $check=null;
+-        return ['request_id'=>$request,'fee_state'=>$fee===null?'historical_unconfigured':($fee['amount_centavos']===null?'unconfigured':'configured'),
++        $amount=$fee===null||$fee['amount_centavos']===null?null:(int)$fee['amount_centavos'];
++        $cashierPolicy=$u['role']==='admin'&&$this->authority instanceof DocumentPhysicalCashierAuthority?$this->authority->cashierPolicy():null;
++        $cashierEnabled=$cashierPolicy!==null&&$this->authority->policy($cashierPolicy,'cashier.collect');
++        return ['request_id'=>$request,'request_status'=>$r['status'],'payment_method'=>'Pay upon pickup','payment_location'=>'Barangay Hall',
++            'payment_required'=>$amount===null?null:$amount>0,'total_amount_due_centavos'=>$amount,
++            'cashier_enabled'=>$cashierEnabled,
++            'can_record_cash'=>$cashierEnabled&&$this->authority->permits($actor,'cashier.collect')&&$this->authority->permits($actor,'receipts.issue'),
++            'fee_state'=>$fee===null?'historical_unconfigured':($fee['amount_centavos']===null?'unconfigured':'configured'),
+             'amount_centavos'=>$fee===null||$fee['amount_centavos']===null?null:(int)$fee['amount_centavos'],'currency'=>'PHP',
+             'requester_outcome'=>$check['outcome']??'not_checked','receipt'=>$receipt&&$receipt['owner_user_id']==$r['user_id']&&$receipt['resident_id']==$r['resident_id']?$this->receiptView($receipt):null];
+     }
+@@ -242,8 +361,9 @@
+         $fee=$this->feeSnapshot((int)$r['id']);
+         if ($fee===null) throw new DocumentWorkflowException('Historical request requires approved fee-cutover review before new issuance. No historical fee is inferred.',409);
+         if ($fee['amount_centavos']===null) throw new DocumentWorkflowException('Approved fee snapshot is unavailable; escalate for review.',409);
+-        $v=$this->q('SELECT * FROM document_requester_checks WHERE request_id=? ORDER BY sequence_id DESC LIMIT 1',[$r['id']])->fetch(PDO::FETCH_ASSOC);
+-        if (!$v || $v['outcome']!=='verified' || $v['owner_user_id']!=$r['user_id'] || $v['resident_id']!=$r['resident_id']) throw new DocumentWorkflowException('Current requester verification is required.',409);
++        $this->assertRequester($r);
++        // An approved zero-price snapshot requires no cash, waiver import or paid receipt.
++        if((int)$fee['amount_centavos']===0)return;
+         $receipt=$this->q('SELECT * FROM document_receipts WHERE request_id=?',[$r['id']])->fetch(PDO::FETCH_ASSOC);
+         if (!$receipt || $receipt['owner_user_id']!=$r['user_id'] || $receipt['resident_id']!=$r['resident_id']
+             || (int)$receipt['amount_centavos']!==(int)$fee['amount_centavos']
+@@ -251,6 +371,7 @@
+         // A newer cashier snapshot may already reverse settlement before the
+         // local reconciliation event arrives. Do not release against stale local
+         // status alone. Historical record/PDF reads remain available unchanged.
++        if($receipt['payment_ref']==='CASH-'.$receipt['id']){$this->assertCashRecord($receipt);return;}
+         $amount=(int)$receipt['amount_centavos'];
+         $current=$this->verifiedPayment($receipt['payment_ref'],$r,$amount,$amount===0?'waiver':'payment');
+         self::currentLedgerFact($current);
+@@ -258,6 +379,7 @@
+     public static function printable(array $view): string
+     {
+         $h=fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+-        return '<!doctype html><meta charset="utf-8"><title>OroConnect payment record</title><h1>Payment record</h1><p>Not an official tax receipt.</p><dl><dt>Record</dt><dd>'.$h($view['receipt_number']).'</dd><dt>Request</dt><dd>'.$h($view['request_id']).'</dd><dt>Amount (PHP)</dt><dd>'.$h(number_format($view['amount_centavos']/100,2,'.','')).'</dd><dt>Status</dt><dd>'.$h($view['status']).'</dd></dl>';
++        return '<!doctype html><meta charset="utf-8"><title>OroConnect payment record</title><h1>Payment record</h1><p>Not an official tax receipt.</p><dl><dt>Record</dt><dd>'.$h($view['receipt_number']).'</dd><dt>Request</dt><dd>'.$h($view['request_id']).'</dd><dt>Amount (PHP)</dt><dd>'.$h(number_format($view['amount_centavos']/100,2,'.','')).'</dd><dt>Status</dt><dd>'.$h($view['status']).'</dd></dl>'
++            .(($view['payment_method']??null)==='Cash'?'<p>Cash received at Barangay Hall.</p>':'');
+     }
+ }
+--- accepted2501/backend/services/DocumentServiceCatalog.php
++++ unified/backend/services/DocumentServiceCatalog.php
+@@ -10,7 +10,9 @@
+         foreach($rows as $row){$type=DocumentRequestCatalog::canonicalType((string)$row['name']);if($type===null)continue;
+             $row['name']=$type;$row['purpose_options']=DocumentRequestCatalog::services()[$type]['purposes'];
+             $row['purposes_provisional']=DocumentRequestCatalog::isProvisional();$row['fee']=$finance->fee($type);
+-            $row['policy']=$policy?->publicView($type)??['state'=>'unconfigured','configured'=>false,'supporting_requirements'=>[]];$out[]=$row;
++            $row['policy']=$policy?->publicView($type)??['state'=>'unconfigured','configured'=>false,'supporting_requirements'=>[]];
++            $row['payment_method']='Pay upon pickup';$row['payment_location']='Barangay Hall';
++            $row['total_amount_due_centavos']=$row['fee']['amount_centavos']??null;$out[]=$row;
+         }return $out;
+     }
+ }
+--- accepted2501/backend/services/PaymentRecordPdf.php
++++ unified/backend/services/PaymentRecordPdf.php
+@@ -19,6 +19,11 @@
+         $pdf->SetFont('helvetica','',11);$pdf->AddPage();
+         $lines=['Payment record','Not an official tax receipt.','Record: '.$view['receipt_number'],
+             'Request: '.$view['request_id'],'Amount (PHP): '.number_format($view['amount_centavos']/100,2,'.',''),'State: '.$view['status']];
++        if(($view['payment_method']??null)==='Cash'){
++            $lines[]='Payment method: Cash (confirmed by authorized staff)';
++            $lines[]='Payment location: Barangay Hall';
++            $lines[]='Recorded: '.$view['created_at'];
++        }
+         foreach($view['reversal_history']??[]as $h)$lines[]=$h['kind'].': '.$h['reason_code'].'; '.$h['created_at'];
+         $pdf->MultiCell(0,7,implode("\n",$lines));$body=$pdf->Output('payment-record.pdf','S');
+         if(!is_string($body)||strlen($body)>1048576||!str_starts_with($body,'%PDF-'))throw new RuntimeException('PAYMENT_PDF_BOUND');
+--- accepted2501/backend/services/RegistrationIntakeJson.php
++++ unified/backend/services/RegistrationIntakeJson.php
+@@ -1,292 +1,294 @@
+-<?php
+-declare(strict_types=1);
+-
+-/**
+- * Pure A1 request decoder; no input stream, configuration, logging or I/O.
+- * Success returns the decoded request (including secrets) to the caller only.
+- * Do not log/persist that value. Objects remain stdClass, never coerced to arrays.
+- * This checks closed request shapes, not authentication, consent or evidence truth.
+- */
+-final class RegistrationIntakeJson
+-{
+-    public const MAX_BYTES = 131072;
+-    /** Maximum simultaneously open object/array containers; the root counts as 1. */
+-    public const MAX_DEPTH = 16;
+-    public const DETAIL_FIELDS = [
+-        'first_name', 'middle_name', 'last_name', 'suffix', 'email', 'phone_number',
+-        'birthdate', 'place_of_birth', 'gender', 'house_no', 'address', 'purok', 'id_number',
+-    ];
+-    public const CORRECTION_FIELDS = [
+-        'first_name', 'middle_name', 'last_name', 'suffix', 'birthdate', 'place_of_birth',
+-        'gender', 'house_no', 'address', 'purok', 'id_number',
+-    ];
+-    private const SUBMIT_FIELDS = [
+-        'schema_version', 'intake_id', 'revision', 'request_id', 'extraction_result_sha256',
+-        'details', 'password', 'registration_challenge_id', 'registration_attempt_id',
+-        'information_confirmed', 'submission_consent', 'corrections',
+-    ];
+-
+-    private int $position = 0;
+-    private readonly int $length;
+-
+-    private function __construct(#[SensitiveParameter] private readonly string $body)
+-    {
+-        $this->length = strlen($body);
+-    }
+-
+-    /** @return array{valid:bool,http_status:int,code:?string,errors:array,data:mixed} */
+-    public static function decode(
+-        #[SensitiveParameter] string $body,
+-        string $operation = 'submit',
+-        string $contentType = 'application/json'
+-    ): array {
+-        if (strlen($body) > self::MAX_BYTES) {
+-            return self::failure(413, 'request_too_large', ['_request' => 'The JSON request is too large.']);
+-        }
+-        // Only the documented media type, optionally declaring its UTF-8 charset.
+-        if (preg_match('~^application/json(?:[ \t]*;[ \t]*charset[ \t]*=[ \t]*(?:utf-8|"utf-8"))?[ \t]*$~iD', $contentType) !== 1) {
+-            return self::failure(400, 'invalid_content_type', ['_request' => 'Send an application/json request.']);
+-        }
+-        if (preg_match('//u', $body) !== 1) {
+-            return self::failure(400, 'invalid_json', ['_request' => 'Send a valid UTF-8 JSON object.']);
+-        }
+-        $reader = new self($body);
+-        try {
+-            $reader->scanValue(0);
+-            $reader->whitespace();
+-            if ($reader->position !== $reader->length) {
+-                throw new RuntimeException('invalid_json');
+-            }
+-            // Do not use JSON_BIGINT_AS_STRING: a numeric token could then pass
+-            // a string-only request/OTP identifier check. Out-of-range integers
+-            // remain numeric floats and fail the later exact field-type checks.
+-            $value = json_decode($body, false, self::MAX_DEPTH + 2, JSON_THROW_ON_ERROR);
+-        } catch (JsonException) {
+-            return self::failure(400, 'invalid_json', ['_request' => 'Send a valid UTF-8 JSON object.']);
+-        } catch (RuntimeException $error) {
+-            $code = $error->getMessage();
+-            $messages = [
+-                'duplicate_json_key' => 'JSON object keys must be unique at every level.',
+-                'json_too_deep' => 'The JSON request is nested too deeply.',
+-            ];
+-            return self::failure(400, isset($messages[$code]) ? $code : 'invalid_json',
+-                ['_request' => $messages[$code] ?? 'Send a valid UTF-8 JSON object.']);
+-        }
+-        if (!$value instanceof stdClass) {
+-            return self::failure(400, 'invalid_json_object', ['_request' => 'Send a JSON object.']);
+-        }
+-        $shape = self::validateShape($value, $operation);
+-        return $shape['valid'] ? self::success($value) : $shape;
+-    }
+-
+-    /**
+-     * Public for already-decoded pure unit inputs; DOES NOT replace decode().
+-     * Duplicate keys have already been lost if a caller used ordinary json_decode.
+-     * Unknown input key names are never reflected in errors (they can contain PII).
+-     */
+-    public static function validateShape(#[SensitiveParameter] mixed $value, string $operation): array
+-    {
+-        $fields = match ($operation) {
+-            'intake' => ['schema_version', 'request_id', 'id_type', 'profile_id', 'upload_consent'],
+-            'review' => ['intake_id','revision','request_id','evidence_id','extraction_id','result_sha256','previous_review_id','details','corrections','information_confirmed','submission_consent'],
+-            'otp_request' => ['email','registration_challenge_id','registration_attempt_id'],
+-            'otp_verify' => ['email','otp','registration_challenge_id','registration_attempt_id'],
+-            'login' => ['email','password'],
+-            'kyc_begin' => ['request_id','consents'],
+-            'kyc_attempt' => ['attempt_id'],
+-            'kyc_empty' => [],
+-            'kyc_manual_review' => ['attempt_id','expected_version','outcome','reason'],
+-            'intake_cancel' => ['intake_id','revision','request_id'],
+-            'correction_request' => ['intake_id','revision','request_id','fields','sides','instruction'],
+-            'correction_begin' => ['intake_id','revision','request_id','upload_consent'],
+-            'resubmit_verified' => array_merge(array_values(array_diff(self::SUBMIT_FIELDS,['password'])),['correction_request_id','expected_parent_revision']),
+-            'admin_otp' => ['otp'],
+-            'legacy_mutation' => ['verification_id','user_id','review_notes','reason','revision','action'],
+-            'ocr' => ['intake_id', 'revision', 'request_id', 'evidence_id'],
+-            'submit' => self::SUBMIT_FIELDS,
+-            'resubmit' => array_merge(array_values(array_diff(self::SUBMIT_FIELDS,
+-                ['password', 'registration_challenge_id', 'registration_attempt_id'])),
+-                ['correction_request_id', 'expected_parent_revision']),
+-            'revision' => ['intake_id', 'expected_revision', 'request_id', 'correction_request_id', 'reason', 'profile_id'],
+-            'finance_fee' => ['document_type','amount_centavos','policy_ref','operation_id'],
+-            'finance_requester' => ['request_id','outcome','reason_code','policy_ref','operation_id','stage','attendee_type','proof_codes','requirements','expected_check_id'],
+-            'finance_receipt' => ['request_id','payment_reference','operation_id'],
+-            'finance_reconcile' => ['receipt_id','kind','ledger_reference','reason_code','operation_id'],
+-            'service_assistant' => ['question','context_service'],
+-            'document_create' => ['user_id','resident_id','document_type','document_type_id','purpose_code','custom_purpose','request_key','expected_fee_version','expected_policy_sha256','application_type','business_name','business_location','owner_manager','postal_address'],
+-            'document_status' => ['id','status','expected_status','admin_notes'],
+-            'document_type' => ['id','name','description','is_active'],
+-            'document_eligibility' => ['request_id','operation_id'],
+-            default => null,
+-        };
+-        if ($fields === null) {
+-            return self::failure(503, 'unsupported_intake_contract', ['_request' => 'The intake contract is unavailable.']);
+-        }
+-        $errors = [];
+-        self::closedObject($value, $fields, '', $errors);
+-        if (!$value instanceof stdClass) {
+-            return self::failure(422, 'validation_failed', $errors);
+-        }
+-        foreach ($fields as $key) {
+-            if (!in_array($key, ['details', 'corrections', 'upload_consent', 'submission_consent','consents',...($operation==='correction_request'?['fields','sides']:[]),...($operation==='finance_requester'?['proof_codes','requirements']:[])], true)
+-                && property_exists($value, $key) && (is_array($value->{$key}) || is_object($value->{$key}))) {
+-                $errors[$key] = 'Enter the documented scalar value.';
+-            }
+-        }
+-        if($operation==='kyc_begin' && property_exists($value,'consents')){
+-            self::closedObject($value->consents,['facial_capture','facial_processing'],'consents',$errors);
+-            if($value->consents instanceof stdClass)foreach(['facial_capture','facial_processing'] as $purpose){
+-                $ack=$value->consents->{$purpose}??null;
+-                self::closedObject($ack,['notice_version','notice_sha256','accepted'],'consents.'.$purpose,$errors);
+-                self::scalarProperties($ack,['notice_version','notice_sha256','accepted'],'consents.'.$purpose,$errors);
+-            }
+-        }
+-        foreach (['upload_consent', 'submission_consent'] as $key) {
+-            if (property_exists($value, $key) && in_array($key, $fields, true)) {
+-                self::closedObject($value->{$key}, ['notice_version', 'notice_sha256', 'accepted'], $key, $errors);
+-                self::scalarProperties($value->{$key}, ['notice_version', 'notice_sha256', 'accepted'], $key, $errors);
+-            }
+-        }
+-        if (property_exists($value, 'details') && in_array('details', $fields, true)) {
+-            self::closedObject($value->details, self::DETAIL_FIELDS, 'details', $errors);
+-            self::scalarProperties($value->details, self::DETAIL_FIELDS, 'details', $errors);
+-        }
+-        if (property_exists($value, 'corrections') && in_array('corrections', $fields, true)) {
+-            self::closedObject($value->corrections, self::CORRECTION_FIELDS, 'corrections', $errors);
+-            if ($value->corrections instanceof stdClass) {
+-                foreach (self::CORRECTION_FIELDS as $field) {
+-                    if (property_exists($value->corrections, $field)) {
+-                        self::closedObject($value->corrections->{$field}, ['reason', 'note'], 'corrections.' . $field, $errors);
+-                        self::scalarProperties($value->corrections->{$field}, ['reason', 'note'], 'corrections.' . $field, $errors);
+-                    }
+-                }
+-            }
+-        }
+-        return $errors === [] ? self::success(null) : self::failure(422, 'validation_failed', $errors);
+-    }
+-
+-    private static function closedObject(#[SensitiveParameter] mixed $value, array $allowed, string $path, array &$errors): void
+-    {
+-        if (!$value instanceof stdClass) {
+-            $errors[$path === '' ? '_request' : $path] = 'Enter a JSON object.';
+-            return;
+-        }
+-        foreach ($value as $key => $_) {
+-            if (!in_array((string) $key, $allowed, true)) {
+-                $errors[$path === '' ? '_unknown' : $path . '._unknown'] = 'This object contains unsupported fields.';
+-            }
+-        }
+-    }
+-
+-    private static function scalarProperties(#[SensitiveParameter] mixed $value, array $fields, string $path, array &$errors): void
+-    {
+-        if (!$value instanceof stdClass) {
+-            return;
+-        }
+-        foreach ($fields as $key) {
+-            if (property_exists($value, $key) && (is_array($value->{$key}) || is_object($value->{$key}))) {
+-                $errors[$path . '.' . $key] = 'Enter the documented scalar value.';
+-            }
+-        }
+-    }
+-
+-    public static function failure(int $status, string $code, array $errors): array
+-    {
+-        ksort($errors, SORT_STRING);
+-        return ['valid' => false, 'http_status' => $status, 'code' => $code, 'errors' => $errors, 'data' => null];
+-    }
+-
+-    private static function success(#[SensitiveParameter] mixed $data): array
+-    {
+-        return ['valid' => true, 'http_status' => 200, 'code' => null, 'errors' => [], 'data' => $data];
+-    }
+-
+-    private function whitespace(): void
+-    {
+-        while ($this->position < $this->length && str_contains(" \t\r\n", $this->body[$this->position])) {
+-            ++$this->position;
+-        }
+-    }
+-
+-    /** Recursive descent over JSON grammar; dictionaries are per object. */
+-    private function scanValue(int $depth): void
+-    {
+-        $this->whitespace();
+-        $token = $this->body[$this->position] ?? '';
+-        if ($token === '{' || $token === '[') {
+-            if ($depth >= self::MAX_DEPTH) {
+-                throw new RuntimeException('json_too_deep');
+-            }
+-            $object = $token === '{';
+-            $close = $object ? '}' : ']';
+-            ++$this->position;
+-            $this->whitespace();
+-            if (($this->body[$this->position] ?? '') === $close) {
+-                ++$this->position;
+-                return;
+-            }
+-            $seen = [];
+-            while (true) {
+-                if ($object) {
+-                    $this->whitespace();
+-                    $key = $this->scanString();
+-                    // Prefix/encode so PHP numeric-string key conversion cannot merge names.
+-                    $identity = 'k:' . base64_encode($key);
+-                    if (isset($seen[$identity])) {
+-                        throw new RuntimeException('duplicate_json_key');
+-                    }
+-                    $seen[$identity] = true;
+-                    $this->whitespace();
+-                    if (($this->body[$this->position++] ?? '') !== ':') {
+-                        throw new RuntimeException('invalid_json');
+-                    }
+-                }
+-                $this->scanValue($depth + 1);
+-                $this->whitespace();
+-                $next = $this->body[$this->position++] ?? '';
+-                if ($next === $close) {
+-                    return;
+-                }
+-                if ($next !== ',') {
+-                    throw new RuntimeException('invalid_json');
+-                }
+-            }
+-        }
+-        if ($token === '"') {
+-            $this->scanString();
+-            return;
+-        }
+-        foreach (['true', 'false', 'null'] as $literal) {
+-            if (substr_compare($this->body, $literal, $this->position, strlen($literal)) === 0) {
+-                $this->position += strlen($literal);
+-                return;
+-            }
+-        }
+-        if (preg_match('/\G-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/', $this->body, $match, 0, $this->position) === 1) {
+-            $this->position += strlen($match[0]);
+-            return;
+-        }
+-        throw new RuntimeException('invalid_json');
+-    }
+-
+-    /** json_decode validates each string's escapes, UTF-8 and surrogate pairs. */
+-    private function scanString(): string
+-    {
+-        $start = $this->position;
+-        if (($this->body[$this->position++] ?? '') !== '"') {
+-            throw new RuntimeException('invalid_json');
+-        }
+-        while ($this->position < $this->length) {
+-            $byte = $this->body[$this->position++];
+-            if ($byte === '"') {
+-                return json_decode(substr($this->body, $start, $this->position - $start), false, 2, JSON_THROW_ON_ERROR);
+-            }
+-            if ($byte === '\\') {
+-                ++$this->position; // Skip escaped byte; full string decoding validates it.
+-            } elseif (ord($byte) < 32) {
+-                throw new RuntimeException('invalid_json');
+-            }
+-        }
+-        throw new RuntimeException('invalid_json');
+-    }
+-}
++<?php
++declare(strict_types=1);
++
++/**
++ * Pure A1 request decoder; no input stream, configuration, logging or I/O.
++ * Success returns the decoded request (including secrets) to the caller only.
++ * Do not log/persist that value. Objects remain stdClass, never coerced to arrays.
++ * This checks closed request shapes, not authentication, consent or evidence truth.
++ */
++final class RegistrationIntakeJson
++{
++    public const MAX_BYTES = 131072;
++    /** Maximum simultaneously open object/array containers; the root counts as 1. */
++    public const MAX_DEPTH = 16;
++    public const DETAIL_FIELDS = [
++        'first_name', 'middle_name', 'last_name', 'suffix', 'email', 'phone_number',
++        'birthdate', 'place_of_birth', 'gender', 'house_no', 'address', 'purok', 'id_number',
++    ];
++    public const CORRECTION_FIELDS = [
++        'first_name', 'middle_name', 'last_name', 'suffix', 'birthdate', 'place_of_birth',
++        'gender', 'house_no', 'address', 'purok', 'id_number',
++    ];
++    private const SUBMIT_FIELDS = [
++        'schema_version', 'intake_id', 'revision', 'request_id', 'extraction_result_sha256',
++        'details', 'password', 'registration_challenge_id', 'registration_attempt_id',
++        'information_confirmed', 'submission_consent', 'corrections',
++    ];
++
++    private int $position = 0;
++    private readonly int $length;
++
++    private function __construct(#[SensitiveParameter] private readonly string $body)
++    {
++        $this->length = strlen($body);
++    }
++
++    /** @return array{valid:bool,http_status:int,code:?string,errors:array,data:mixed} */
++    public static function decode(
++        #[SensitiveParameter] string $body,
++        string $operation = 'submit',
++        string $contentType = 'application/json'
++    ): array {
++        if (strlen($body) > self::MAX_BYTES) {
++            return self::failure(413, 'request_too_large', ['_request' => 'The JSON request is too large.']);
++        }
++        // Only the documented media type, optionally declaring its UTF-8 charset.
++        if (preg_match('~^application/json(?:[ \t]*;[ \t]*charset[ \t]*=[ \t]*(?:utf-8|"utf-8"))?[ \t]*$~iD', $contentType) !== 1) {
++            return self::failure(400, 'invalid_content_type', ['_request' => 'Send an application/json request.']);
++        }
++        if (preg_match('//u', $body) !== 1) {
++            return self::failure(400, 'invalid_json', ['_request' => 'Send a valid UTF-8 JSON object.']);
++        }
++        $reader = new self($body);
++        try {
++            $reader->scanValue(0);
++            $reader->whitespace();
++            if ($reader->position !== $reader->length) {
++                throw new RuntimeException('invalid_json');
++            }
++            // Do not use JSON_BIGINT_AS_STRING: a numeric token could then pass
++            // a string-only request/OTP identifier check. Out-of-range integers
++            // remain numeric floats and fail the later exact field-type checks.
++            $value = json_decode($body, false, self::MAX_DEPTH + 2, JSON_THROW_ON_ERROR);
++        } catch (JsonException) {
++            return self::failure(400, 'invalid_json', ['_request' => 'Send a valid UTF-8 JSON object.']);
++        } catch (RuntimeException $error) {
++            $code = $error->getMessage();
++            $messages = [
++                'duplicate_json_key' => 'JSON object keys must be unique at every level.',
++                'json_too_deep' => 'The JSON request is nested too deeply.',
++            ];
++            return self::failure(400, isset($messages[$code]) ? $code : 'invalid_json',
++                ['_request' => $messages[$code] ?? 'Send a valid UTF-8 JSON object.']);
++        }
++        if (!$value instanceof stdClass) {
++            return self::failure(400, 'invalid_json_object', ['_request' => 'Send a JSON object.']);
++        }
++        $shape = self::validateShape($value, $operation);
++        return $shape['valid'] ? self::success($value) : $shape;
++    }
++
++    /**
++     * Public for already-decoded pure unit inputs; DOES NOT replace decode().
++     * Duplicate keys have already been lost if a caller used ordinary json_decode.
++     * Unknown input key names are never reflected in errors (they can contain PII).
++     */
++    public static function validateShape(#[SensitiveParameter] mixed $value, string $operation): array
++    {
++        $fields = match ($operation) {
++            'intake' => ['schema_version', 'request_id', 'id_type', 'profile_id', 'upload_consent'],
++            'review' => ['intake_id','revision','request_id','evidence_id','extraction_id','result_sha256','previous_review_id','details','corrections','information_confirmed','submission_consent'],
++            'otp_request' => ['email','registration_challenge_id','registration_attempt_id'],
++            'otp_verify' => ['email','otp','registration_challenge_id','registration_attempt_id'],
++            'login' => ['email','password'],
++            'kyc_begin' => ['request_id','consents'],
++            'kyc_attempt' => ['attempt_id'],
++            'kyc_empty' => [],
++            'kyc_manual_review' => ['attempt_id','expected_version','outcome','reason'],
++            'intake_cancel' => ['intake_id','revision','request_id'],
++            'correction_request' => ['intake_id','revision','request_id','fields','sides','instruction'],
++            'correction_begin' => ['intake_id','revision','request_id','upload_consent'],
++            'resubmit_verified' => array_merge(array_values(array_diff(self::SUBMIT_FIELDS,['password'])),['correction_request_id','expected_parent_revision']),
++            'admin_otp' => ['otp'],
++            'legacy_mutation' => ['verification_id','user_id','review_notes','reason','revision','action'],
++            'ocr' => ['intake_id', 'revision', 'request_id', 'evidence_id'],
++            'submit' => self::SUBMIT_FIELDS,
++            'resubmit' => array_merge(array_values(array_diff(self::SUBMIT_FIELDS,
++                ['password', 'registration_challenge_id', 'registration_attempt_id'])),
++                ['correction_request_id', 'expected_parent_revision']),
++            'revision' => ['intake_id', 'expected_revision', 'request_id', 'correction_request_id', 'reason', 'profile_id'],
++            'finance_fee' => ['document_type','amount_centavos','policy_ref','operation_id'],
++            'finance_requester' => ['request_id','outcome','reason_code','policy_ref','operation_id','stage','attendee_type','proof_codes','requirements','expected_check_id'],
++            'finance_receipt' => ['request_id','payment_reference','operation_id'],
++            'finance_cash_payment' => ['request_id','amount_received_centavos','cash_received_confirmed','operation_id'],
++            'finance_cash_reconcile' => ['receipt_id','kind','reason_code','physical_action_confirmed','operation_id'],
++            'finance_reconcile' => ['receipt_id','kind','ledger_reference','reason_code','operation_id'],
++            'service_assistant' => ['question','context_service'],
++            'document_create' => ['user_id','resident_id','document_type','document_type_id','purpose_code','custom_purpose','request_key','expected_fee_version','expected_policy_sha256','application_type','business_name','business_location','owner_manager','postal_address'],
++            'document_status' => ['id','status','expected_status','admin_notes'],
++            'document_type' => ['id','name','description','is_active'],
++            'document_eligibility' => ['request_id','operation_id'],
++            default => null,
++        };
++        if ($fields === null) {
++            return self::failure(503, 'unsupported_intake_contract', ['_request' => 'The intake contract is unavailable.']);
++        }
++        $errors = [];
++        self::closedObject($value, $fields, '', $errors);
++        if (!$value instanceof stdClass) {
++            return self::failure(422, 'validation_failed', $errors);
++        }
++        foreach ($fields as $key) {
++            if (!in_array($key, ['details', 'corrections', 'upload_consent', 'submission_consent','consents',...($operation==='correction_request'?['fields','sides']:[]),...($operation==='finance_requester'?['proof_codes','requirements']:[])], true)
++                && property_exists($value, $key) && (is_array($value->{$key}) || is_object($value->{$key}))) {
++                $errors[$key] = 'Enter the documented scalar value.';
++            }
++        }
++        if($operation==='kyc_begin' && property_exists($value,'consents')){
++            self::closedObject($value->consents,['facial_capture','facial_processing'],'consents',$errors);
++            if($value->consents instanceof stdClass)foreach(['facial_capture','facial_processing'] as $purpose){
++                $ack=$value->consents->{$purpose}??null;
++                self::closedObject($ack,['notice_version','notice_sha256','accepted'],'consents.'.$purpose,$errors);
++                self::scalarProperties($ack,['notice_version','notice_sha256','accepted'],'consents.'.$purpose,$errors);
++            }
++        }
++        foreach (['upload_consent', 'submission_consent'] as $key) {
++            if (property_exists($value, $key) && in_array($key, $fields, true)) {
++                self::closedObject($value->{$key}, ['notice_version', 'notice_sha256', 'accepted'], $key, $errors);
++                self::scalarProperties($value->{$key}, ['notice_version', 'notice_sha256', 'accepted'], $key, $errors);
++            }
++        }
++        if (property_exists($value, 'details') && in_array('details', $fields, true)) {
++            self::closedObject($value->details, self::DETAIL_FIELDS, 'details', $errors);
++            self::scalarProperties($value->details, self::DETAIL_FIELDS, 'details', $errors);
++        }
++        if (property_exists($value, 'corrections') && in_array('corrections', $fields, true)) {
++            self::closedObject($value->corrections, self::CORRECTION_FIELDS, 'corrections', $errors);
++            if ($value->corrections instanceof stdClass) {
++                foreach (self::CORRECTION_FIELDS as $field) {
++                    if (property_exists($value->corrections, $field)) {
++                        self::closedObject($value->corrections->{$field}, ['reason', 'note'], 'corrections.' . $field, $errors);
++                        self::scalarProperties($value->corrections->{$field}, ['reason', 'note'], 'corrections.' . $field, $errors);
++                    }
++                }
++            }
++        }
++        return $errors === [] ? self::success(null) : self::failure(422, 'validation_failed', $errors);
++    }
++
++    private static function closedObject(#[SensitiveParameter] mixed $value, array $allowed, string $path, array &$errors): void
++    {
++        if (!$value instanceof stdClass) {
++            $errors[$path === '' ? '_request' : $path] = 'Enter a JSON object.';
++            return;
++        }
++        foreach ($value as $key => $_) {
++            if (!in_array((string) $key, $allowed, true)) {
++                $errors[$path === '' ? '_unknown' : $path . '._unknown'] = 'This object contains unsupported fields.';
++            }
++        }
++    }
++
++    private static function scalarProperties(#[SensitiveParameter] mixed $value, array $fields, string $path, array &$errors): void
++    {
++        if (!$value instanceof stdClass) {
++            return;
++        }
++        foreach ($fields as $key) {
++            if (property_exists($value, $key) && (is_array($value->{$key}) || is_object($value->{$key}))) {
++                $errors[$path . '.' . $key] = 'Enter the documented scalar value.';
++            }
++        }
++    }
++
++    public static function failure(int $status, string $code, array $errors): array
++    {
++        ksort($errors, SORT_STRING);
++        return ['valid' => false, 'http_status' => $status, 'code' => $code, 'errors' => $errors, 'data' => null];
++    }
++
++    private static function success(#[SensitiveParameter] mixed $data): array
++    {
++        return ['valid' => true, 'http_status' => 200, 'code' => null, 'errors' => [], 'data' => $data];
++    }
++
++    private function whitespace(): void
++    {
++        while ($this->position < $this->length && str_contains(" \t\r\n", $this->body[$this->position])) {
++            ++$this->position;
++        }
++    }
++
++    /** Recursive descent over JSON grammar; dictionaries are per object. */
++    private function scanValue(int $depth): void
++    {
++        $this->whitespace();
++        $token = $this->body[$this->position] ?? '';
++        if ($token === '{' || $token === '[') {
++            if ($depth >= self::MAX_DEPTH) {
++                throw new RuntimeException('json_too_deep');
++            }
++            $object = $token === '{';
++            $close = $object ? '}' : ']';
++            ++$this->position;
++            $this->whitespace();
++            if (($this->body[$this->position] ?? '') === $close) {
++                ++$this->position;
++                return;
++            }
++            $seen = [];
++            while (true) {
++                if ($object) {
++                    $this->whitespace();
++                    $key = $this->scanString();
++                    // Prefix/encode so PHP numeric-string key conversion cannot merge names.
++                    $identity = 'k:' . base64_encode($key);
++                    if (isset($seen[$identity])) {
++                        throw new RuntimeException('duplicate_json_key');
++                    }
++                    $seen[$identity] = true;
++                    $this->whitespace();
++                    if (($this->body[$this->position++] ?? '') !== ':') {
++                        throw new RuntimeException('invalid_json');
++                    }
++                }
++                $this->scanValue($depth + 1);
++                $this->whitespace();
++                $next = $this->body[$this->position++] ?? '';
++                if ($next === $close) {
++                    return;
++                }
++                if ($next !== ',') {
++                    throw new RuntimeException('invalid_json');
++                }
++            }
++        }
++        if ($token === '"') {
++            $this->scanString();
++            return;
++        }
++        foreach (['true', 'false', 'null'] as $literal) {
++            if (substr_compare($this->body, $literal, $this->position, strlen($literal)) === 0) {
++                $this->position += strlen($literal);
++                return;
++            }
++        }
++        if (preg_match('/\G-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/', $this->body, $match, 0, $this->position) === 1) {
++            $this->position += strlen($match[0]);
++            return;
++        }
++        throw new RuntimeException('invalid_json');
++    }
++
++    /** json_decode validates each string's escapes, UTF-8 and surrogate pairs. */
++    private function scanString(): string
++    {
++        $start = $this->position;
++        if (($this->body[$this->position++] ?? '') !== '"') {
++            throw new RuntimeException('invalid_json');
++        }
++        while ($this->position < $this->length) {
++            $byte = $this->body[$this->position++];
++            if ($byte === '"') {
++                return json_decode(substr($this->body, $start, $this->position - $start), false, 2, JSON_THROW_ON_ERROR);
++            }
++            if ($byte === '\\') {
++                ++$this->position; // Skip escaped byte; full string decoding validates it.
++            } elseif (ord($byte) < 32) {
++                throw new RuntimeException('invalid_json');
++            }
++        }
++        throw new RuntimeException('invalid_json');
++    }
++}
+--- accepted2501/backend/services/UnifiedServerAuthority.php
++++ unified/backend/services/UnifiedServerAuthority.php
+@@ -5,7 +5,7 @@
+ /** Only the server composition supplies these grants. A ledger adapter must be
+  * separately accepted; an arbitrary reference/client Boolean cannot settle money.
+  */
+-final class UnifiedServerAuthority implements DocumentFinanceAuthority
++final class UnifiedServerAuthority implements DocumentPhysicalCashierAuthority
+ {
+     public static function fromConfiguration(array $configuration): self
+     {
+@@ -24,9 +24,25 @@
+             }
+             $ledger=$inbox->resolve(...);
+         }
+-        return new self($configuration['staff_capabilities']??[],$ledger,$configuration['approved_service_policies']??[]);
++        $cashier=$configuration['document_cashier']??null;
++        if($cashier!==null){
++            if(!is_array($cashier)||($cashier['contract']??null)!=='document-physical-cashier.v1'
++                ||($cashier['approved']??null)!==true
++                ||($cashier['synthetic_only']??null)!==(($configuration['environment']??null)==='isolated-development')
++                ||!in_array($configuration['environment']??null,['isolated-development','genuine-development','official-release'],true)
++                ||!is_string($cashier['approval_reference']??null)||!preg_match('/^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,119}$/D',$cashier['approval_reference'])
++                ||!is_string($cashier['approval_sha256']??null)||!preg_match('/^[a-f0-9]{64}$/D',$cashier['approval_sha256'])
++                ||!is_int($cashier['expires_at']??null)||$cashier['expires_at']<=time())throw new RuntimeException('DOCUMENT_CASHIER_POLICY_INVALID');
++        }
++        return new self($configuration['staff_capabilities']??[],$ledger,$configuration['approved_service_policies']??[],$cashier);
+     }
+-    public function __construct(private readonly array $grants=[],private readonly ?Closure $ledger=null,private readonly array $policies=[]) {}
++    public function __construct(private readonly array $grants=[],private readonly ?Closure $ledger=null,private readonly array $policies=[],private readonly ?array $cashier=null) {}
++    public function cashierPolicy(): ?string
++    {
++        if($this->cashier===null)return null;
++        if($this->cashier['expires_at']<=time())throw new DocumentWorkflowException('Cashier policy expired. No collection was recorded.',503);
++        return $this->cashier['approval_reference'];
++    }
+     public function permits(int $actor,string $capability): bool
+     {return in_array($capability,$this->grants[(string)$actor]??[],true);}
+     public function policy(string $reference,string $capability):bool
+--- accepted2501/backend/tests/UnifiedServicesCompletionTest.php
++++ unified/backend/tests/UnifiedServicesCompletionTest.php
+@@ -91,7 +91,7 @@
+     $write(['reference'=>'SYNTHETIC-VOID-payment-91','request_id'=>91]);
+     $voidReceipt=$composed->issueReceipt(1,91,'SYNTHETIC-VOID-payment-91','void-receipt-0001');
+     $request91=$db->query('SELECT * FROM document_requests WHERE id=91')->fetch(PDO::FETCH_ASSOC);
+-    $s->assertRelease($request91);check(true,'signed payment and current review satisfy gate before void');
++    $composed->assertRelease($request91);check(true,'signed payment and current review satisfy gate before void');
+     rejects(fn()=>$composed->changeReceipt(1,$voidReceipt['id'],'void','SYNTHETIC-MISSING-REVERSAL','clerical_error','void-event-000001'),'void cannot erase payment without trusted reversal',409);
+     check($composed->ownedReceipt(2,$voidReceipt['id'])['status']==='issued','failed void preserves issued state');
+     $write(['reference'=>'SYNTHETIC-VOID-wrong-91','request_id'=>91,'kind'=>'void','receipt_id'=>str_repeat('f',32)]);
+@@ -104,7 +104,7 @@
+     check((int)$q->fetchColumn()===1,'void creates exactly one immutable reversal event');
+     $q=$db->prepare('SELECT payment_ref,amount_centavos FROM document_receipts WHERE id=?');$q->execute([$voidReceipt['id']]);$originalVoid=$q->fetch(PDO::FETCH_ASSOC);
+     check($originalVoid['payment_ref']==='SYNTHETIC-VOID-payment-91'&&(int)$originalVoid['amount_centavos']===15000,'void retains original financial source and row');
+-    rejects(fn()=>$s->assertRelease($request91),'voided receipt blocks release',409);
++    rejects(fn()=>$composed->assertRelease($request91),'voided receipt blocks release',409);
+     rejects(fn()=>$composed->changeReceipt(1,$voidReceipt['id'],'refund','SYNTHETIC-VOID-91','clerical_error','void-event-000002'),'refund cannot apply after void',409);
+     check($composed->ownedReceipt(2,$voidReceipt['id'])['status']==='voided','owned payment read exposes actual void state');
+     $db->exec("INSERT INTO users VALUES(7,'admin','pending','2026-12-03 00:00:00')");
+--- accepted2501/frontend/src/admin/documents/DocumentQueue.jsx
++++ unified/frontend/src/admin/documents/DocumentQueue.jsx
+@@ -6,6 +6,7 @@
+ import StatusBadge from '../../components/StatusBadge.jsx'
+ import Modal from '../../components/Modal.jsx'
+ import DocumentDetailModal from './DocumentDetailModal.jsx'
++import DocumentPriceManagement from './DocumentPriceManagement.jsx'
+ import WalkInDocumentModal from './WalkInDocumentModal.jsx'
+ import { currentQueueLoader, latestQueueRequest, queueParams, statusMutation } from './documentWorkflow.js'
+ 
+@@ -180,6 +181,7 @@
+ }
+ 
+ export default function DocumentQueue() {
++  const [pricesOpen, setPricesOpen] = useState(false)
+   const [rows, setRows] = useState([])
+   const [counts, setCounts] = useState(null)
+   const [loading, setLoading] = useState(true)
+@@ -292,6 +294,8 @@
+ 
+   return (
+     <div className="space-y-3">
++      <button type="button" onClick={() => setPricesOpen(open => !open)} aria-expanded={pricesOpen}>Manage document prices</button>
++      {pricesOpen && <DocumentPriceManagement />}
+       {/* Breadcrumb */}
+       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px]">
+         <Link to="/dashboard" className="font-semibold text-navy-900 hover:underline">
+--- accepted2501/frontend/src/admin/documents/DocumentQueue.race.test.jsx
++++ unified/frontend/src/admin/documents/DocumentQueue.race.test.jsx
+@@ -57,6 +57,19 @@
+     vi.spyOn(window, 'open').mockImplementation(() => null)
+   })
+ 
++  it('opens authorized document pricing inside the existing Document Management queue', async () => {
++    const originalGet = api.get.getMockImplementation()
++    api.get.mockImplementation((url, options) => url === '/services/fees'
++      ? Promise.resolve({ data: { data: { can_configure: true, services: [{ document_type: 'Certificate of Indigency', fee: { amount_centavos: 0, policy_ref: 'FICTIONAL' } }] } } })
++      : originalGet(url, options))
++    await mountQueue()
++    expect(api.get.mock.calls.some(([url]) => url === '/services/fees')).toBe(false)
++    fireEvent.click(screen.getByRole('button', { name: 'Manage document prices' }))
++    expect(await screen.findByText('PHP 0.00')).toBeTruthy()
++    expect(screen.getByRole('button', { name: 'Save document price' })).toBeTruthy()
++    expect(api.post).not.toHaveBeenCalled()
++  })
++
+   it('keeps B certification PDF when B succeeds first and A succeeds last', async () => {
+     const buttonName = 'Preview PDF'
+     const artifactLabel = 'Barangay Clearance PDF'
+--- accepted2501/frontend/src/pages/DocumentFinance.jsx
++++ unified/frontend/src/pages/DocumentFinance.jsx
+@@ -1,16 +1,19 @@
+ import { useEffect, useRef, useState } from 'react'
+ import api from '../api/axios.js'
++import DocumentPriceManagement from '../admin/documents/DocumentPriceManagement.jsx'
++import { documentCentavos } from '../admin/documents/documentMoney.js'
+ 
+ const operation = () => crypto.randomUUID().replaceAll('-', '')
+ const money = value => value == null ? 'Not configured' : `PHP ${(value / 100).toFixed(2)}`
+ 
+ /** Existing auth/CSRF Axios boundary. No paid checkbox or client approval flag. */
+ export default function DocumentFinance() {
+-  const [services, setServices] = useState([]), [receipts, setReceipts] = useState([])
++  const [receipts, setReceipts] = useState([])
+   const [message, setMessage] = useState(''), [busy, setBusy] = useState(false)
+   const inFlight = useRef(false), uncertain = useRef(false)
+   const [mutationBlocked, setMutationBlocked] = useState(false)
+-  const [fee, setFee] = useState({ document_type: '', amount_centavos: '', policy_ref: '' })
++  const [cashAmount, setCashAmount] = useState(''), [cashConfirmed, setCashConfirmed] = useState(false)
++  const [reversalConfirmed, setReversalConfirmed] = useState(false)
+   const [request, setRequest] = useState(() => { const id = new URLSearchParams(window.location.search).get('request_id'); return /^[1-9][0-9]{0,9}$/.test(id ?? '') ? id : '' }), [summary, setSummary] = useState(null)
+   const [review, setReview] = useState(null), [stage, setStage] = useState('processing'), [attendee, setAttendee] = useState('resident')
+   const [proofs, setProofs] = useState([]), [requirements, setRequirements] = useState({})
+@@ -22,8 +25,8 @@
+   const [ledger, setLedger] = useState(''), [receiptId, setReceiptId] = useState(''), [kind, setKind] = useState('refund')
+   const [reversalReason, setReversalReason] = useState('cancelled_request')
+   const load = async () => {
+-    const [f, r] = await Promise.all([api.get('/services/fees'), api.get('/services/receipts')])
+-    if (mounted.current) { setServices(f.data.data.services); setReceipts(r.data.data.receipts) }
++    const r = await api.get('/services/receipts')
++    if (mounted.current) setReceipts(r.data.data.receipts)
+   }
+   useEffect(() => { let active = true; void load().catch(() => { if (active) setMessage('Could not load service finance. No values assumed.') }); return () => { active = false } }, [])
+   const act = async (work, mutation = false) => {
+@@ -43,7 +46,7 @@
+     const id = requestId(), generation = ++requestGeneration.current
+     const [a, b] = await Promise.all([api.get('/services/request-summary', { params: { request_id: id } }), api.get('/services/document-review', { params: { request_id: id } })])
+     if (!mounted.current || generation !== requestGeneration.current) return
+-    setSummary(a.data.data); setReview(b.data.data?.policy?.configured ? b.data.data : null); setProofs([]); setRequirements({})
++    setSummary(a.data.data); setReview(b.data.data?.policy?.configured ? b.data.data : null); setProofs([]); setRequirements({}); setCashAmount(''); setCashConfirmed(false)
+   }
+   const requestId = () => { const id = Number(request); if (!Number.isSafeInteger(id) || id < 1) throw Error('Invalid request'); return id }
+   const download = async receipt => {
+@@ -52,20 +55,24 @@
+     link.href = url; link.download = `oroconnect-payment-${receipt.id}.pdf`; link.click(); URL.revokeObjectURL(url)
+   }
+   const field = 'border rounded p-2 block w-full mb-2'
++  const recordCash = () => {
++    let amount
++    try {
++      amount = documentCentavos(cashAmount)
++      if (amount !== summary?.amount_centavos || amount === 0) throw Error('Cash received must equal the saved total amount due.')
++    } catch (error) { setMessage(error.message); return }
++    void act(async () => {
++      await api.post('/admin/services/cash-payments', { request_id: requestId(), amount_received_centavos: amount, cash_received_confirmed: true, operation_id: operation() })
++      await loadRequest()
++    }, true)
++  }
+   return <section className="space-y-5 p-4">
+     <h1 className="text-2xl font-bold">Document fees, requester checks and payment records</h1>
+-    <p>No fee schedule or cashier authority is preapproved. Ledger verification is server-owned. These payment records are not official tax receipts.</p>
++    <p>Residents pay physically upon pickup at the Barangay Hall. Only authorized staff may confirm actual cash received. No online payment is required. These payment records are not official tax receipts.</p>
+     <p role="status">{message}</p>
+     {mutationBlocked && <p role="alert">Further changes are blocked until the uncertain operation has been reconciled. Read-only checks remain available.</p>}
+-    <table className="w-full"><thead><tr><th>Service</th><th>Current fee</th><th>Policy reference</th></tr></thead><tbody>{services.map(s => <tr key={s.document_type}><td>{s.document_type}</td><td>{money(s.fee?.amount_centavos)}</td><td>{s.fee?.policy_ref || 'Awaiting approval'}</td></tr>)}</tbody></table>
+-    <form onSubmit={e => { e.preventDefault(); void act(() => api.post('/admin/services/fees', { ...fee, amount_centavos: Number(fee.amount_centavos), operation_id: operation() }), true) }}>
+-      <h2 className="font-bold">New fee version</h2>
+-      <select aria-label="Document service" className={field} value={fee.document_type} required onChange={e => setFee({ ...fee, document_type: e.target.value })}><option value="">Choose service</option>{services.map(s => <option key={s.document_type}>{s.document_type}</option>)}</select>
+-      <input aria-label="Fee in centavos" className={field} required type="number" min="0" max="2147483647" step="1" value={fee.amount_centavos} onChange={e => setFee({ ...fee, amount_centavos: e.target.value })} />
+-      <input aria-label="Approved fee policy reference" className={field} required value={fee.policy_ref} onChange={e => setFee({ ...fee, policy_ref: e.target.value })} />
+-      <button disabled={busy || mutationBlocked}>Record approved fee version</button>
+-    </form>
+-    <div><h2 className="font-bold">Request verification</h2><input className={field} aria-label="Document request ID" type="number" min="1" value={request} onChange={e => { requestGeneration.current++; setRequest(e.target.value); setSummary(null); setReview(null); setProofs([]); setRequirements({}) }} />
++    <DocumentPriceManagement />
++    <div><h2 className="font-bold">Request verification</h2><input className={field} aria-label="Document request ID" type="number" min="1" value={request} onChange={e => { requestGeneration.current++; setRequest(e.target.value); setSummary(null); setReview(null); setProofs([]); setRequirements({}); setCashAmount(''); setCashConfirmed(false) }} />
+       <button disabled={busy} onClick={() => void act(loadRequest)}>Load request finance</button>
+       {summary && <p>Fee: {money(summary.amount_centavos)}; requester: {summary.requester_outcome}; record: {summary.receipt?.status || 'None'}</p>}
+       {review && <fieldset><legend>Approved requirements: {review.policy.version}</legend>
+@@ -86,14 +93,26 @@
+         await api.post('/admin/services/eligibility', { request_id: id, operation_id: eligibilityOperation.current.id }); await loadRequest()
+       }, true)}>Evaluate using approved eligibility source</button>
+     </div>
+-    <div><h2 className="font-bold">Trusted payment record</h2>
+-      <p>A configured trusted ledger adapter must verify the reference and exact fee. Entering a reference alone does not prove payment.</p>
++    <div><h2 className="font-bold">Physical payment at pickup</h2>
++      <p>Payment method: Pay upon pickup. Payment location: Barangay Hall.</p>
++      {summary?.amount_centavos === 0 ? <p>This document is free. No payment confirmation or paid receipt is required.</p> : summary?.cashier_enabled ? <>
++        <p>Saved total amount due: {money(summary.amount_centavos)}. First verify the requester and confirm the document is ready for pickup.</p>
++        <label>Cash received in PHP<input aria-label="Cash received in PHP" className={field} value={cashAmount} onChange={e => setCashAmount(e.target.value)} inputMode="decimal" /></label>
++        <label><input type="checkbox" checked={cashConfirmed} onChange={e => setCashConfirmed(e.target.checked)} />I actually received this cash at the Barangay Hall.</label>
++        <button disabled={busy || mutationBlocked || !summary.can_record_cash || !processingReady || !cashConfirmed || !cashAmount || !!summary.receipt || summary.request_status !== 'ready_for_pickup'} onClick={recordCash}>Confirm physical payment and issue digital receipt</button>
++      </> : <p>Internal collection requires approved cashier configuration and named staff permissions. No external payment service is needed.</p>}
++      {!summary?.cashier_enabled && summary?.amount_centavos !== 0 && <><h3>Optional existing cashier-book reference</h3>
++      <p>For an already configured cashier-book adapter only; this is not online checkout.</p>
+       <input className={field} aria-label="Trusted ledger reference" value={ledger} onChange={e => setLedger(e.target.value)} />
+       <button disabled={busy || mutationBlocked || !summary || !processingReady || !ledger} onClick={() => void act(() => api.post('/admin/services/receipts', { request_id: requestId(), payment_reference: ledger, operation_id: operation() }), true)}>Issue verified payment record</button>
+-      <input className={field} aria-label="Receipt ID for reconciliation" value={receiptId} onChange={e => setReceiptId(e.target.value)} />
+-      <select className={field} aria-label="Reconciliation kind" value={kind} onChange={e => setKind(e.target.value)}><option value="refund">Refund</option><option value="void">Void with trusted reversal</option></select>
++      </>}
++      <input className={field} aria-label="Receipt ID for reconciliation" value={receiptId} onChange={e => { setReceiptId(e.target.value); setReversalConfirmed(false) }} />
++      <select className={field} aria-label="Reconciliation kind" value={kind} onChange={e => { setKind(e.target.value); setReversalConfirmed(false) }}><option value="refund">Refund</option><option value="void">Void with trusted reversal</option></select>
+       <select className={field} aria-label="Reconciliation reason" value={reversalReason} onChange={e => setReversalReason(e.target.value)}>{['cancelled_request', 'duplicate_payment', 'clerical_error'].map(r => <option key={r}>{r}</option>)}</select>
+-      <button disabled={busy || mutationBlocked || !receiptId || !ledger} onClick={() => void act(() => api.post('/admin/services/receipts/reconcile', { receipt_id: receiptId, kind, ledger_reference: ledger, reason_code: reversalReason, operation_id: operation() }), true)}>Record trusted reconciliation</button>
++      {receipts.find(r => r.id === receiptId)?.payment_method === 'Cash' ? <>
++        <label><input type="checkbox" checked={reversalConfirmed} onChange={e => setReversalConfirmed(e.target.checked)} />I confirm the actual authorized full refund or void.</label>
++        <button disabled={busy || mutationBlocked || !reversalConfirmed} onClick={() => void act(() => api.post('/admin/services/cash-payments/reconcile', { receipt_id: receiptId, kind, reason_code: reversalReason, physical_action_confirmed: true, operation_id: operation() }), true)}>Record physical payment reversal</button>
++      </> : <button disabled={busy || mutationBlocked || !receiptId || !ledger} onClick={() => void act(() => api.post('/admin/services/receipts/reconcile', { receipt_id: receiptId, kind, ledger_reference: ledger, reason_code: reversalReason, operation_id: operation() }), true)}>Record trusted reconciliation</button>}
+     </div>
+     <h2 className="font-bold">Payment records</h2><p>Most recent 200. Original records and reversal history are retained.</p>
+     <table className="w-full"><thead><tr><th>Record</th><th>Request</th><th>Amount</th><th>State</th><th>Download</th></tr></thead><tbody>{receipts.map(r => <tr key={r.id}><td>{r.receipt_number}</td><td>{r.request_id}</td><td>{money(r.amount_centavos)}</td><td>{r.status}<ul>{(r.reversal_history ?? []).map(h => <li key={h.id}>{h.kind}: {h.reason_code}; {h.created_at}</li>)}</ul></td><td><button disabled={busy} onClick={() => void act(() => download(r))}>Download payment PDF</button></td></tr>)}</tbody></table>
+--- accepted2501/frontend/src/pages/DocumentFinance.race.test.jsx
++++ unified/frontend/src/pages/DocumentFinance.race.test.jsx
+@@ -5,7 +5,7 @@
+ import api from '../api/axios.js'
+ beforeEach(() => {
+   api.get.mockImplementation(path => Promise.resolve({ data: { data: path === '/services/fees'
+-    ? { services: [{ document_type: 'Barangay Certification', fee: null }] }
++    ? { can_configure: true, services: [{ document_type: 'Barangay Certification', fee: null }] }
+     : path === '/services/request-summary' ? { request_id: 11, amount_centavos: 12500, requester_outcome: 'not_checked', receipt: null } : path === '/services/document-review' ? { policy: { configured: true, version: 'FICTIONAL', proof_codes: ['fixture_seen'], supporting_requirements: [{ id: 'fixture', label: 'Synthetic original' }] }, review_history: [], latest_checks: { processing: { id: 'c'.repeat(32), outcome: 'verified', current_context: true } } } : { receipts: [] } } }))
+   api.post.mockResolvedValue({ data: { success: true } })
+ })
+@@ -55,9 +55,9 @@
+     render(<DocumentFinance />)
+     await screen.findByText('Barangay Certification', { selector: 'td' })
+     fireEvent.change(screen.getByLabelText('Document service'), { target: { value: 'Barangay Certification' } })
+-    fireEvent.change(screen.getByLabelText('Fee in centavos'), { target: { value: '12500' } })
++    fireEvent.change(screen.getByLabelText('Price in PHP'), { target: { value: '125.00' } })
+     fireEvent.change(screen.getByLabelText('Approved fee policy reference'), { target: { value: 'SYNTHETIC-policy' } })
+-    fireEvent.submit(screen.getByRole('button', { name: 'Record approved fee version' }).closest('form'))
++    fireEvent.submit(screen.getByRole('button', { name: 'Save document price' }).closest('form'))
+     await waitFor(() => expect(api.post).toHaveBeenCalledOnce())
+     const [route, body] = api.post.mock.calls[0]
+     expect(route).toBe('/admin/services/fees'); expect(body.amount_centavos).toBe(12500)
+@@ -85,7 +85,10 @@
+     api.post.mockImplementation(() => new Promise(() => {}))
+     render(<DocumentFinance />)
+     await screen.findByText('Barangay Certification', { selector: 'td' })
+-    const form = screen.getByRole('button', { name: 'Record approved fee version' }).closest('form')
++    fireEvent.change(screen.getByLabelText('Document service'), { target: { value: 'Barangay Certification' } })
++    fireEvent.change(screen.getByLabelText('Price in PHP'), { target: { value: '125.00' } })
++    fireEvent.change(screen.getByLabelText('Approved fee policy reference'), { target: { value: 'SYNTHETIC-policy' } })
++    const form = screen.getByRole('button', { name: 'Save document price' }).closest('form')
+     fireEvent.submit(form); fireEvent.submit(form)
+     expect(api.post).toHaveBeenCalledOnce()
+   })
+--- accepted2501/mobile/src/screens/RequestDocumentScreen.tsx
++++ unified/mobile/src/screens/RequestDocumentScreen.tsx
+@@ -244,6 +244,10 @@
+       <Text accessibilityRole="header" style={styles.sectionTitle}>Request Details</Text>
+       {selectedType && <Card><Text>Requirements: {selectedType.policy?.configured ? selectedType.policy.version : 'Awaiting approved policy'}</Text>
+         <Text>Fee: {selectedType.fee ? `PHP ${(selectedType.fee.amount_centavos / 100).toFixed(2)}` : 'Not configured'}</Text>
++        <Text>Total amount due: {selectedType.fee ? `PHP ${(selectedType.fee.amount_centavos / 100).toFixed(2)}` : 'Not configured'}</Text>
++        <Text>Payment method: Pay upon pickup</Text>
++        <Text>Payment location: Barangay Hall</Text>
++        {selectedType.fee?.amount_centavos === 0 && <Text>Free document. No payment confirmation is required.</Text>}
+         {(selectedType.policy?.supporting_requirements ?? []).map(item => <Text key={item.id}>{item.label}</Text>)}
+         <Text>Applicant information: {(selectedType.policy?.required_resident_fields ?? []).join(', ')}</Text>
+         <Text>Representative collection: {selectedType.policy?.representatives_allowed ? 'Subject to approved checks' : 'Not authorized'}</Text></Card>}
+@@ -362,6 +366,9 @@
+           <Text style={styles.reviewLabel}>Review request</Text>
+           <Text style={styles.reviewTitle}>{selectedType?.name}</Text>
+           <ReviewRow label="Current configured fee" value={selectedType?.fee ? `PHP ${(selectedType.fee.amount_centavos / 100).toFixed(2)}` : 'Not configured — staff review required'} />
++          <ReviewRow label="Total amount due" value={selectedType?.fee ? `PHP ${(selectedType.fee.amount_centavos / 100).toFixed(2)}` : 'Not configured'} />
++          <ReviewRow label="Payment method" value="Pay upon pickup" />
++          <ReviewRow label="Payment location" value="Barangay Hall" />
+           <Text style={styles.reviewCaption}>Purpose</Text>
+           <Text style={styles.reviewValue}>{purposeText}</Text>
+           {isBusinessClearance ? <>
+--- accepted2501/mobile/tests/documentNavigation.test.cjs
++++ unified/mobile/tests/documentNavigation.test.cjs
+@@ -6,8 +6,9 @@
+ global.IS_REACT_ACT_ENVIRONMENT = true;
+ function deferred() { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; }
+ const documentPolicy = { policy: { configured: true, version: 'FICTIONAL', sha256: 'a'.repeat(64), supporting_requirements: [] }, fee: { id: 'f'.repeat(32), amount_centavos: 12500 } };
+-async function setup({ pendingTypes, pendingSubmit, eligible = true } = {}) {
++async function setup({ pendingTypes, pendingSubmit, eligible = true, feeAmount = 12500 } = {}) {
+   const alerts = [], posts = []; let focused = true, view;
++  const quote = { ...documentPolicy, fee: { ...documentPolicy.fee, amount_centavos: feeAmount } };
+   const useFocused = (callback, isFocused) => React.useEffect(() => isFocused ? callback() : undefined, [callback, isFocused]);
+   const mocks = {
+     'react-native': { View: 'View', Text: 'Text', Pressable: 'Pressable', ActivityIndicator: 'ActivityIndicator', StyleSheet: { create: (styles) => styles }, Alert: { alert: (...args) => alerts.push(args) } },
+@@ -15,11 +16,11 @@
+     '@/src/context/AuthContext': { useAuth: () => ({ user: { id: 101 }, sessionEpoch: 0, signOut: async () => {} }) },
+     '@/src/hooks/useVerificationAccess': { useVerificationAccess: () => ({ canRequestDocuments: eligible, gateMessage: 'Additional verification required.' }) },
+     '@/src/services/api': { get: () => pendingTypes?.promise ?? Promise.resolve({ data: { success: true, data: { document_types: [
+-      { ...documentPolicy, id: 1, name: 'Barangay Business Clearance', purpose_options: [
++      { ...quote, id: 1, name: 'Barangay Business Clearance', purpose_options: [
+         { value: 'new_business_registration', label: 'New Business Registration' },
+         { value: 'other', label: 'Other (Specify)', custom: true },
+       ], purposes_provisional: true },
+-      { ...documentPolicy, id: 2, name: 'Barangay Certification', purpose_options: [{ value: 'employment_requirement', label: 'Employment Requirement' }] },
++      { ...quote, id: 2, name: 'Barangay Certification', purpose_options: [{ value: 'employment_requirement', label: 'Employment Requirement' }] },
+     ] } } }),
+       post: (...args) => { posts.push(args); return pendingSubmit?.promise ?? Promise.resolve({ data: { success: true, data: { request: { id: 7, status: 'pending' } } } }); } },
+     '@/src/theme/styles': { globalStyles: {} },
+@@ -60,3 +61,16 @@
+   const h = await setup({ eligible: false }); assert.equal(h.root.findByType('PrimaryButton').props.disabled, true);
+   await h.submit(); assert.equal(h.posts.length, 0); await h.unmount();
+ });
++for (const amount of [12500, 0]) test(`document shows saved-price terms and submits without payment for fee ${amount}`, async () => {
++  const h = await setup({ feeAmount: amount });
++  const text = h.root.findAllByType('Text').map(n => n.children.filter(x => typeof x === 'string').join('')).join('\n');
++  assert.match(text, /Payment method: Pay upon pickup/);
++  assert.match(text, /Payment location: Barangay Hall/);
++  assert.ok(text.includes(`Total amount due: PHP ${(amount / 100).toFixed(2)}`));
++  if (amount === 0) assert.match(text, /No payment confirmation is required/);
++  await h.submit(); assert.equal(h.posts.length, 1);
++  const [route, body] = h.posts[0]; assert.equal(route, '/document/create');
++  assert.equal(body.expected_fee_version, 'f'.repeat(32));
++  for (const key of ['amount_centavos', 'price', 'paid', 'payment_reference', 'checkout_token']) assert.equal(body[key], undefined);
++  await h.unmount();
++});
+--- /dev/null
++++ unified/backend/tests/DocumentPhysicalPaymentTest.php
+@@ -0,0 +1,120 @@
++<?php
++declare(strict_types=1);
++// SQLite memory ONLY; no database server, HTTP, real cash or institution approval.
++if(defined('UNIFIED_NATIVE_TEST_ACTIVE')||extension_loaded('pdo_mysql'))throw new RuntimeException('SQLITE_ONLY_TEST_REQUIRED');
++require __DIR__.'/analytics-assistant.php';
++require_once __DIR__.'/../services/UnifiedServerAuthority.php';
++require_once __DIR__.'/../services/DocumentServiceCatalog.php';
++$start=$checks;$users=(int)$db->query('SELECT COUNT(*) FROM users')->fetchColumn();
++$day=(new DateTimeImmutable('now',new DateTimeZone('Asia/Manila')))->format('Y-m-d');
++$initialFinancial=(new UnifiedAnalytics($db))->dashboard(1,$day,$day)['financial_events'];
++$config=['environment'=>'isolated-development','staff_capabilities'=>[1=>['fees.configure','requester.verify','cashier.collect','receipts.issue','cashier.reconcile','receipts.reconcile']],
++    'approved_service_policies'=>['cashier.collect'=>['SYNTHETIC-CASHIER'],'requester.verify'=>['SYNTHETIC']],
++    'document_cashier'=>['contract'=>'document-physical-cashier.v1','approved'=>true,'synthetic_only'=>true,
++        'approval_reference'=>'SYNTHETIC-CASHIER','approval_sha256'=>hash('sha256','fictional approval; not real authority'),'expires_at'=>time()+300]];
++$cash=new DocumentFinanceService($db,UnifiedServerAuthority::fromConfiguration($config));
++function readyCashRequest(PDO $db,DocumentFinanceService $cash,int $id):array {
++    $cash->recordRequester(1,$id,'verified','owner_matched','SYNTHETIC','cashier-requester-'.$id);
++    $db->prepare("UPDATE document_requests SET status='ready_for_pickup' WHERE id=?")->execute([$id]);
++    return $db->query('SELECT * FROM document_requests WHERE id='.$id)->fetch(PDO::FETCH_ASSOC);
++}
++check($s->canConfigureFee(1)&&!$s->canConfigureFee(2)&&!$s->canConfigureFee(5),'price changes only granted admins');
++request($db,$s,300,$type);$amount=$s->summary(2,300)['amount_centavos'];
++check($amount>0&&(int)$db->query('SELECT COUNT(*) FROM document_receipts WHERE request_id=300')->fetchColumn()===0,'request creates saved fee, not paid receipt');
++$terms=$cash->summary(2,300);
++$noPolicy=$config;$noPolicy['approved_service_policies']['cashier.collect']=[];
++$unapprovedCash=new DocumentFinanceService($db,UnifiedServerAuthority::fromConfiguration($noPolicy));
++check(!$unapprovedCash->summary(1,300)['can_record_cash'],'private mode flag alone does not confer collection policy authorization');
++rejects(fn()=>$unapprovedCash->recordPhysicalPayment(1,300,$amount,true,'physical-no-policy'),'missing actual cashier policy admission denied',403);
++check($terms['payment_method']==='Pay upon pickup'&&$terms['payment_location']==='Barangay Hall'&&$terms['payment_required']===true,'resident gets physical payment terms');
++check(!$terms['can_record_cash']&&!$terms['cashier_enabled'],'resident cannot gain collection permission');
++rejects(fn()=>$cash->recordPhysicalPayment(2,300,$amount,true,'physical-owner-denial'),'resident cannot confirm paid',403);
++rejects(fn()=>$cash->recordPhysicalPayment(5,300,$amount,true,'physical-admin-denial'),'ungranted admin cannot collect',403);
++rejects(fn()=>$s->recordPhysicalPayment(1,300,$amount,true,'physical-mode-denial'),'existing external authority cannot impersonate cashier mode',403);
++rejects(fn()=>$cash->recordPhysicalPayment(1,300,$amount,true,'physical-not-ready-1'),'pending request not collected',409);
++foreach([false,null,1,'true']as $v)rejects(fn()=>$cash->recordPhysicalPayment(1,300,$amount,$v,'physical-not-confirmed'),'explicit actual cash confirmation required');
++foreach([$amount-1,$amount+1]as $v)rejects(fn()=>$cash->recordPhysicalPayment(1,300,$v,true,'physical-wrong-amount'),'no underpayment or modified fee',409);
++foreach([(string)$amount,(float)$amount,true,-1]as $v)rejects(fn()=>$cash->recordPhysicalPayment(1,300,$v,true,'physical-invalid-type'),'strict integer centavos');
++$db->exec("UPDATE document_requests SET status='ready_for_pickup' WHERE id=300");
++rejects(fn()=>$cash->recordPhysicalPayment(1,300,$amount,true,'physical-no-requester'),'requester verification required',409);
++$row=readyCashRequest($db,$cash,300);
++$s->configureFee(1,$type,$amount+500,'SYNTHETIC-future-fee','physical-fee-version-2');
++check($cash->summary(2,300)['amount_centavos']===$amount,'later configured price cannot alter existing request');
++request($db,$s,301,$type);check($cash->summary(2,301)['amount_centavos']===$amount+500,'new requests use new fee');
++rejects(fn()=>$cash->assertRelease($row),'positive price still requires actual payment',409);
++$r=$cash->recordPhysicalPayment(1,300,$amount,true,'physical-payment-300');
++check($r['payment_method']==='Cash'&&$r['payment_location']==='Barangay Hall'&&$r['amount_centavos']===$amount,'cash recorded with owned digital receipt');
++check($r['document_kind']==='payment_record_not_an_official_tax_receipt','does not claim fiscal authority');
++check($cash->recordPhysicalPayment(1,300,$amount,true,'physical-payment-300')['id']===$r['id'],'same operation replay returns same receipt');
++rejects(fn()=>$cash->recordPhysicalPayment(1,300,$amount,true,'physical-different-300'),'different operation cannot duplicate collection',409);
++check((int)$db->query('SELECT COUNT(*) FROM document_receipts WHERE request_id=300')->fetchColumn()===1,'exactly one physical payment receipt');
++check((int)$db->query("SELECT COUNT(*) FROM document_finance_audit WHERE request_id=300 AND event_type='physical_cash_received'")->fetchColumn()===1,'exactly one collection audit');
++check($cash->ownedReceipt(2,$r['id'])['id']===$r['id'],'resident owns receipt');
++rejects(fn()=>$cash->ownedReceipt(4,$r['id']),'foreign receipt denied',404);
++rejects(fn()=>$cash->summary(4,300),'foreign payment summary denied',404);
++$cash->assertRelease($row);check(true,'actual internally recorded cash releases without external ledger');
++$db->beginTransaction();$db->exec("DELETE FROM document_finance_audit WHERE request_id=300 AND event_type='physical_cash_received'");
++rejects(fn()=>$cash->assertRelease($row),'receipt alone without collection audit is insufficient',409);$db->rollBack();
++$db->beginTransaction();$db->exec('UPDATE document_receipts SET amount_centavos=1 WHERE request_id=300');
++rejects(fn()=>$cash->assertRelease($row),'tampered collection amount cannot release',409);$db->rollBack();
++request($db,$s,302,'Certificate of Indigency');$free=readyCashRequest($db,$cash,302);
++$cash->assertRelease($free);check(true,'approved zero-price request releases without payment or waiver import');
++check($cash->summary(2,302)['payment_required']===false&&$cash->summary(2,302)['receipt']===null,'free summary does not claim paid');
++rejects(fn()=>$cash->recordPhysicalPayment(1,302,0,true,'physical-free-302'),'free document must not collect cash',409);
++check((int)$db->query('SELECT COUNT(*) FROM document_receipts WHERE request_id=302')->fetchColumn()===0,'free document has no fabricated paid receipt');
++request($db,$s,303,$type,false);readyCashRequest($db,$cash,303);
++rejects(fn()=>$cash->recordPhysicalPayment(1,303,$amount,true,'physical-unknown-303'),'unknown price not treated as zero',409);
++$row301=readyCashRequest($db,$cash,301);
++$db->exec("CREATE TRIGGER physical_audit_failure BEFORE INSERT ON document_finance_audit BEGIN SELECT RAISE(ABORT,'synthetic audit failure'); END");
++rejects(fn()=>$cash->recordPhysicalPayment(1,301,$amount+500,true,'physical-payment-301'),'audit failure rolls back collection');
++check((int)$db->query('SELECT COUNT(*) FROM document_receipts WHERE request_id=301')->fetchColumn()===0,'no receipt without atomic audit');$db->exec('DROP TRIGGER physical_audit_failure');
++$db->beginTransaction();$cash->recordPhysicalPayment(1,301,$amount+500,true,'physical-payment-301');$db->rollBack();
++check((int)$db->query('SELECT COUNT(*) FROM document_receipts WHERE request_id=301')->fetchColumn()===0,'outer transaction rollback preserved');
++$r301=$cash->recordPhysicalPayment(1,301,$amount+500,true,'physical-payment-301');
++check($db->query('SELECT status FROM document_requests WHERE id=301')->fetchColumn()==='ready_for_pickup','cash collection never silently releases a document');
++$collected=(new UnifiedAnalytics($db))->dashboard(1,$day,$day)['financial_events'];
++check($collected['recorded_centavos']-$initialFinancial['recorded_centavos']===$amount+$amount+500,'analytics sums actual collections exactly once; free and failed entries excluded');
++$db->exec("UPDATE document_requests SET status='released' WHERE id=300");
++check($cash->recordPhysicalPayment(1,300,$amount,true,'physical-payment-300')['id']===$r['id'],'lost-response reconciliation does not recollect after release');
++foreach([[],['document_cashier'=>null]]as $override){
++ $no=$config;unset($no['document_cashier']);$a=UnifiedServerAuthority::fromConfiguration(array_replace($no,$override));
++ rejects(fn()=>(new DocumentFinanceService($db,$a))->recordPhysicalPayment(1,301,$amount+500,true,'physical-not-admitted'),'default disabled cashier',403);
++}
++foreach([['approved'=>false],['synthetic_only'=>false],['expires_at'=>time()-1],['approval_sha256'=>'bad'],['approval_reference'=>'bad policy reference'],['contract'=>'online-checkout']]as $bad){
++ $c=$config;$c['document_cashier']=array_replace($c['document_cashier'],$bad);
++ rejects(fn()=>UnifiedServerAuthority::fromConfiguration($c),'invalid unapproved or wrong-mode cashier configuration');
++}
++$before=(new UnifiedAnalytics($db))->dashboard(1,$day,$day)['financial_events'];
++rejects(fn()=>$cash->recordPhysicalReversal(2,$r['id'],'refund','cancelled_request',true,'physical-refund-300'),'resident refund denied',403);
++rejects(fn()=>$cash->recordPhysicalReversal(1,$r['id'],'refund','cancelled_request',false,'physical-refund-300'),'unconfirmed refund denied');
++$refunded=$cash->recordPhysicalReversal(1,$r['id'],'refund','cancelled_request',true,'physical-refund-300');
++check($refunded['status']==='refunded'&&count($refunded['reversal_history'])===1,'authorized full physical refund retains history');
++check($cash->recordPhysicalReversal(1,$r['id'],'refund','cancelled_request',true,'physical-refund-300')['status']==='refunded','refund idempotent');
++rejects(fn()=>$cash->recordPhysicalReversal(1,$r['id'],'void','clerical_error',true,'physical-void-300'),'no second reversal',409);
++rejects(fn()=>$cash->assertRelease($row),'refunded cash blocks release',409);
++$void=$cash->recordPhysicalReversal(1,$r301['id'],'void','clerical_error',true,'physical-void-301');
++check($void['status']==='voided','authorized full void recorded without online service');
++rejects(fn()=>$cash->assertRelease($row301),'void blocks release',409);
++$after=(new UnifiedAnalytics($db))->dashboard(1,$day,$day)['financial_events'];
++check($after['refunded_centavos']-$before['refunded_centavos']===$amount,'analytics counts actual recorded physical refund');
++check($after['voided_centavos']-$before['voided_centavos']===$amount+500,'analytics counts actual recorded physical void');
++check($after['net_recorded_centavos']===$before['net_recorded_centavos']-$amount-($amount+500),'financial net accounts for both reversals');
++$payload=['request_id'=>300,'amount_received_centavos'=>$amount,'cash_received_confirmed'=>true,'operation_id'=>'physical-json-001'];
++check(RegistrationIntakeJson::decode(json_encode($payload),'finance_cash_payment','application/json')['valid'],'strict cash request contract accepted');
++foreach(['owner_user_id'=>4,'paid'=>true,'approval_status'=>'approved','fee_version'=>'forged']as $k=>$v){
++ check(!RegistrationIntakeJson::decode(json_encode($payload+[$k=>$v]),'finance_cash_payment','application/json')['valid'],'privileged cash field rejected '.$k);
++}
++check(!RegistrationIntakeJson::decode('{"request_id":300,"request_id":301}','finance_cash_payment','application/json')['valid'],'duplicate cash request keys rejected');
++$db->exec('ALTER TABLE document_types ADD COLUMN id INTEGER');$db->exec('ALTER TABLE document_types ADD COLUMN description TEXT');
++$catalog=DocumentServiceCatalog::read($db);check(count($catalog)===3,'exactly three current priced services');
++foreach($catalog as $c)check($c['payment_method']==='Pay upon pickup'&&$c['payment_location']==='Barangay Hall'&&$c['total_amount_due_centavos']===($c['fee']['amount_centavos']??null),'catalogue terms and total from server fee');
++check((int)$db->query('SELECT COUNT(*) FROM users')->fetchColumn()===$users,'no account or activation changes');
++require_once __DIR__.'/../services/PaymentRecordPdf.php';
++$scratch=sys_get_temp_dir().DIRECTORY_SEPARATOR.'oc-physical-receipt-'.bin2hex(random_bytes(8));
++if(!mkdir($scratch,0700))throw new RuntimeException('PRIVATE_SYNTHETIC_PDF_SCRATCH_REQUIRED');
++try{
++ $pdf=PaymentRecordPdf::render($cash->ownedReceipt(2,$r['id']),$scratch);
++ check(str_starts_with($pdf,'%PDF-')&&strlen($pdf)>1000,'actual private physical-payment PDF generated');
++ check(str_contains(DocumentFinanceService::printable($r),'Cash received at Barangay Hall'),'physical collection terms included in printable record');
++}finally{foreach(glob($scratch.DIRECTORY_SEPARATOR.'*')as $file)unlink($file);rmdir($scratch);}
++echo json_encode(['status'=>'PASS','physical_payment_checks'=>$checks-$start,'inherited_checks'=>$start,'database'=>'sqlite::memory:','native_database_started'=>false,'network_calls'=>0]),PHP_EOL;
+--- /dev/null
++++ unified/frontend/src/admin/documents/DocumentPriceManagement.jsx
+@@ -0,0 +1,58 @@
++import { useEffect, useRef, useState } from 'react'
++import api from '../../api/axios.js'
++import { documentCentavos } from './documentMoney.js'
++
++const money = value => value == null ? 'Not configured' : `PHP ${(value / 100).toFixed(2)}`
++
++/** Reused within Document Management and its existing finance view. */
++export default function DocumentPriceManagement() {
++  const [services, setServices] = useState([]), [permitted, setPermitted] = useState(false)
++  const [type, setType] = useState(''), [price, setPrice] = useState(''), [policy, setPolicy] = useState('')
++  const [message, setMessage] = useState(''), [busy, setBusy] = useState(false), [blocked, setBlocked] = useState(false)
++  const mounted = useRef(true), flight = useRef(false), uncertain = useRef(false)
++  const load = async () => {
++    const response = await api.get('/services/fees')
++    if (!Array.isArray(response.data?.data?.services)) throw Error('Price list unavailable.')
++    if (mounted.current) { setServices(response.data.data.services); setPermitted(response.data.data.can_configure === true) }
++  }
++  useEffect(() => {
++    mounted.current = true
++    void load().catch(() => { if (mounted.current) setMessage('Prices unavailable. No price is assumed.') })
++    return () => { mounted.current = false }
++  }, [])
++  const save = async event => {
++    event.preventDefault()
++    if (flight.current || uncertain.current || !permitted) return
++    let amount
++    try {
++      amount = documentCentavos(price)
++      if (!services.some(s => s.document_type === type) || !policy.trim()) throw Error('Choose a document and supply its approved price policy reference.')
++    } catch (error) { setMessage(error.message); return }
++    flight.current = true; setBusy(true); setMessage('')
++    try {
++      await api.post('/admin/services/fees', { document_type: type, amount_centavos: amount, policy_ref: policy.trim(), operation_id: crypto.randomUUID().replaceAll('-', '') })
++      if (mounted.current) setMessage('Document price saved. Existing requests keep their saved prices.')
++      await load()
++    } catch (error) {
++      if (!error.response || error.response.status >= 500) {
++        uncertain.current = true
++        if (mounted.current) { setBlocked(true); setMessage('Price save unconfirmed. Do not resubmit; reconcile the saved price first.') }
++      } else if (mounted.current) setMessage(error.response.data?.message || 'Price was not saved.')
++    } finally { flight.current = false; if (mounted.current) setBusy(false) }
++  }
++  return <section className="rounded border p-4 space-y-3" aria-label="Document pricing">
++    <h2 className="font-bold">Document pricing</h2>
++    <p>Pay upon pickup at the Barangay Hall. Enter 0 for an approved free document. Saving a price never records a payment.</p>
++    <p role="status">{message}</p>
++    <table><thead><tr><th>Document</th><th>Current price</th><th>Policy reference</th></tr></thead><tbody>{services.map(s => <tr key={s.document_type}><td>{s.document_type}</td><td>{money(s.fee?.amount_centavos)}</td><td>{s.fee?.policy_ref || 'Awaiting approval'}</td></tr>)}</tbody></table>
++    {permitted ? <form onSubmit={event => void save(event)}>
++      <label>Document<select aria-label="Document service" required value={type} disabled={busy || blocked} onChange={event => {
++        const selected = services.find(s => s.document_type === event.target.value)
++        setType(event.target.value); setPrice(selected?.fee ? (selected.fee.amount_centavos / 100).toFixed(2) : '')
++      }}><option value="">Choose service</option>{services.map(s => <option key={s.document_type}>{s.document_type}</option>)}</select></label>
++      <label>Price in PHP<input aria-label="Price in PHP" inputMode="decimal" required value={price} disabled={busy || blocked} onChange={event => setPrice(event.target.value)} /></label>
++      <label>Approved price policy reference<input aria-label="Approved fee policy reference" required value={policy} disabled={busy || blocked} onChange={event => setPolicy(event.target.value)} /></label>
++      <button disabled={busy || blocked}>Save document price</button>
++    </form> : <p>Only administrators with document pricing permission may change prices.</p>}
++  </section>
++}
+--- /dev/null
++++ unified/frontend/src/admin/documents/documentMoney.js
+@@ -0,0 +1,8 @@
++/** Exact decimal PHP input; never round a float or turn a blank into free. */
++export function documentCentavos(value) {
++  if (typeof value !== 'string' || !/^(?:0|[1-9][0-9]{0,7})(?:\.[0-9]{1,2})?$/.test(value)) throw Error('Enter a price in PHP with at most two decimal places, including 0 for free documents.')
++  const [whole, fraction = ''] = value.split('.')
++  const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'))
++  if (!Number.isSafeInteger(cents) || cents > 2147483647) throw Error('Document price exceeds the supported limit.')
++  return cents
++}
+--- /dev/null
++++ unified/frontend/src/pages/DocumentPhysicalPayment.race.test.jsx
+@@ -0,0 +1,109 @@
++import { beforeEach, describe, expect, it, vi } from 'vitest'
++import { fireEvent, render, screen, waitFor } from '@testing-library/react'
++import DocumentFinance from './DocumentFinance.jsx'
++import { documentCentavos } from '../admin/documents/documentMoney.js'
++vi.mock('../api/axios.js', () => ({ default: { get: vi.fn(), post: vi.fn() } }))
++import api from '../api/axios.js'
++
++let summary, granted
++beforeEach(() => {
++  granted = true
++  summary = { request_id: 11, request_status: 'ready_for_pickup', amount_centavos: 12500, cashier_enabled: true, can_record_cash: true, receipt: null }
++  api.get.mockImplementation(path => Promise.resolve({ data: { data: path === '/services/fees'
++    ? { can_configure: granted, services: [{ document_type: 'Barangay Certification', fee: { amount_centavos: 12500, policy_ref: 'FICTIONAL' } }, { document_type: 'Certificate of Indigency', fee: { amount_centavos: 0, policy_ref: 'FICTIONAL' } }] }
++    : path === '/services/request-summary' ? summary
++      : path === '/services/document-review' ? { policy: { configured: true }, latest_checks: { processing: { outcome: 'verified', current_context: true } } }
++        : { receipts: [] } } }))
++  api.post.mockResolvedValue({ data: { success: true } })
++})
++const load = async () => {
++  render(<DocumentFinance />)
++  await screen.findByText('Barangay Certification', { selector: 'td' })
++  fireEvent.change(screen.getByLabelText('Document request ID'), { target: { value: '11' } })
++  fireEvent.click(screen.getByRole('button', { name: 'Load request finance' }))
++  await screen.findByText(/Fee: PHP/)
++}
++describe('physical hall collection and pricing', () => {
++  it('parses PHP prices exactly without blank, rounding, exponent, negative or unsafe values', () => {
++    for (const [s, n] of [['0', 0], ['0.00', 0], ['0.01', 1], ['125.5', 12550], ['21474836.47', 2147483647]]) expect(documentCentavos(s)).toBe(n)
++    for (const s of ['', ' ', '-1', '1e3', '1.001', '.5', '21474836.48', '99999999', 'NaN', '0x10']) expect(() => documentCentavos(s)).toThrow()
++  })
++  it('requires actual staff confirmation, then sends only the collection contract once', async () => {
++    await load()
++    const button = screen.getByRole('button', { name: 'Confirm physical payment and issue digital receipt' })
++    expect(button.disabled).toBe(true)
++    fireEvent.change(screen.getByLabelText('Cash received in PHP'), { target: { value: '125.00' } })
++    expect(button.disabled).toBe(true)
++    fireEvent.click(screen.getByRole('checkbox', { name: /I actually received/ }))
++    fireEvent.click(button); fireEvent.click(button)
++    await waitFor(() => expect(api.post).toHaveBeenCalledOnce())
++    const [route, body] = api.post.mock.calls[0]
++    expect(route).toBe('/admin/services/cash-payments')
++    expect(body).toMatchObject({ request_id: 11, amount_received_centavos: 12500, cash_received_confirmed: true })
++    expect(Object.keys(body).sort()).toEqual(['amount_received_centavos', 'cash_received_confirmed', 'operation_id', 'request_id'])
++    expect(body.operation_id).toMatch(/^[a-f0-9]{32}$/)
++    expect(screen.queryByLabelText('Trusted ledger reference')).toBeNull()
++  })
++  it('rejects a different cash amount locally without locking valid correction or making a request', async () => {
++    await load()
++    fireEvent.change(screen.getByLabelText('Cash received in PHP'), { target: { value: '1.00' } })
++    fireEvent.click(screen.getByRole('checkbox', { name: /I actually received/ }))
++    fireEvent.click(screen.getByRole('button', { name: 'Confirm physical payment and issue digital receipt' }))
++    expect(await screen.findByText('Cash received must equal the saved total amount due.')).toBeTruthy()
++    expect(api.post).not.toHaveBeenCalled()
++    expect(screen.getByRole('button', { name: 'Confirm physical payment and issue digital receipt' }).disabled).toBe(false)
++  })
++  it('does not offer a paid receipt or waiver import for a zero-priced document', async () => {
++    summary.amount_centavos = 0
++    await load()
++    expect(screen.getByText(/This document is free/)).toBeTruthy()
++    expect(screen.queryByRole('button', { name: 'Confirm physical payment and issue digital receipt' })).toBeNull()
++    expect(screen.queryByRole('button', { name: 'Issue verified payment record' })).toBeNull()
++    expect(api.post).not.toHaveBeenCalled()
++  })
++  it('allows authorized pricing in PHP including explicit zero; it never records a payment', async () => {
++    render(<DocumentFinance />)
++    await screen.findByText('Certificate of Indigency', { selector: 'td' })
++    fireEvent.change(screen.getByLabelText('Document service'), { target: { value: 'Certificate of Indigency' } })
++    expect(screen.getByLabelText('Price in PHP').value).toBe('0.00')
++    fireEvent.change(screen.getByLabelText('Approved fee policy reference'), { target: { value: 'FICTIONAL' } })
++    fireEvent.click(screen.getByRole('button', { name: 'Save document price' }))
++    await waitFor(() => expect(api.post).toHaveBeenCalledOnce())
++    expect(api.post.mock.calls[0][0]).toBe('/admin/services/fees')
++    expect(api.post.mock.calls[0][1].amount_centavos).toBe(0)
++  })
++  it('shows read-only prices without an editing form when permission is absent', async () => {
++    granted = false
++    render(<DocumentFinance />)
++    await screen.findByText('Barangay Certification', { selector: 'td' })
++    expect(screen.queryByRole('button', { name: 'Save document price' })).toBeNull()
++    expect(api.post).not.toHaveBeenCalled()
++  })
++  it('blocks a second collection after network uncertainty and does not retry automatically', async () => {
++    api.post.mockRejectedValueOnce(Error('FICTIONAL interrupted response'))
++    await load()
++    fireEvent.change(screen.getByLabelText('Cash received in PHP'), { target: { value: '125.00' } })
++    fireEvent.click(screen.getByRole('checkbox', { name: /I actually received/ }))
++    fireEvent.click(screen.getByRole('button', { name: 'Confirm physical payment and issue digital receipt' }))
++    await screen.findByText(/Operation unconfirmed/)
++    expect(screen.getByRole('button', { name: 'Confirm physical payment and issue digital receipt' }).disabled).toBe(true)
++    expect(api.post).toHaveBeenCalledOnce()
++  })
++  it('requires a fresh explicit confirmation for an internal full reversal without an external ledger', async () => {
++    const oldGet = api.get.getMockImplementation(), id = 'a'.repeat(32)
++    api.get.mockImplementation(path => path === '/services/receipts'
++      ? Promise.resolve({ data: { data: { receipts: [{ id, payment_method: 'Cash', receipt_number: 'FICTIONAL', request_id: 11, amount_centavos: 12500, status: 'issued' }] } } }) : oldGet(path))
++    render(<DocumentFinance />)
++    await screen.findByRole('button', { name: 'Download payment PDF' })
++    fireEvent.change(screen.getByLabelText('Receipt ID for reconciliation'), { target: { value: id } })
++    const checkbox = screen.getByRole('checkbox', { name: /actual authorized full refund or void/ })
++    expect(checkbox.checked).toBe(false)
++    expect(screen.getByRole('button', { name: 'Record physical payment reversal' }).disabled).toBe(true)
++    fireEvent.click(checkbox)
++    fireEvent.click(screen.getByRole('button', { name: 'Record physical payment reversal' }))
++    await waitFor(() => expect(api.post).toHaveBeenCalledOnce())
++    expect(api.post.mock.calls[0][0]).toBe('/admin/services/cash-payments/reconcile')
++    expect(api.post.mock.calls[0][1]).toMatchObject({ receipt_id: id, kind: 'refund', physical_action_confirmed: true })
++    expect(api.post.mock.calls[0][1]).not.toHaveProperty('ledger_reference')
++  })
++})
+--- /dev/null
++++ unified/tools/physical-payment-checks.py
+@@ -0,0 +1,65 @@
++"""Focused offline checks. No MariaDB, HTTP server, APK, provider or production."""
++from pathlib import Path
++import json, os, subprocess, sys
++import re
++
++root = Path(__file__).resolve().parents[1]
++out = root / 'docs/verification/physical-payment-20261204-r1'
++group = sys.argv[1]
++suffix = sys.argv[2] if len(sys.argv) == 3 else ''
++if suffix and not re.fullmatch('r[2-9][0-9]*', suffix):
++    raise SystemExit('EXPLICIT_REPORT_SUFFIX_REQUIRED')
++report = out / (group + suffix + '-final.json')
++if report.exists():
++    raise SystemExit('RESULT_ALREADY_EXISTS_USE_NEW_EXPLICIT_REPORT_NAME')
++node = 'C:/Program Files/nodejs/node.exe'
++php = ['C:/xampp/php/php.exe', '-n', '-d', 'extension_dir=C:/xampp/php/ext']
++sql = php + sum((['-d', 'extension=' + name] for name in ['pdo_sqlite', 'mbstring', 'gd', 'fileinfo', 'openssl', 'curl']), [])
++env = {k: v for k, v in os.environ.items() if not k.startswith('OROCONNECT_')}
++jobs = []
++if group == 'php':
++    for name in ['DocumentPhysicalPaymentTest', 'DocumentCashierWorkflowTest', 'DocumentCashierExportTest',
++                 'UnifiedServicesCompletionTest', 'DocumentCatalogPdfTest', 'ServiceAnalyticsCompletionTest',
++                 'TrustedExchangeGapTest', 'RegistrationIntakeJsonTest']:
++        command = php if name == 'RegistrationIntakeJsonTest' else sql
++        jobs.append((name, command + ['backend/tests/' + name + '.php'], root))
++    for name in ['DocumentFinanceService', 'UnifiedServerAuthority', 'RegistrationIntakeJson', 'DocumentServiceCatalog', 'PaymentRecordPdf']:
++        jobs.append(('syntax-' + name, php + ['-l', 'backend/services/' + name + '.php'], root))
++    for path in ['backend/controllers/UnifiedServicesController.php', 'backend/routes/api.php', 'backend/tests/DocumentPhysicalPaymentTest.php']:
++        jobs.append(('syntax-' + Path(path).stem, php + ['-l', path], root))
++elif group == 'admin':
++    jobs.append(('mounted-admin', [node, 'node_modules/vitest/vitest.mjs', 'run',
++        'src/pages/DocumentFinance.race.test.jsx', 'src/pages/DocumentPhysicalPayment.race.test.jsx',
++        'src/admin/documents/DocumentQueue.race.test.jsx', '--maxWorkers=1'], root / 'frontend'))
++    jobs.append(('admin-lint', [node, 'node_modules/eslint/bin/eslint.js',
++        'src/pages/DocumentFinance.jsx', 'src/pages/DocumentFinance.race.test.jsx', 'src/pages/DocumentPhysicalPayment.race.test.jsx',
++        'src/admin/documents/DocumentPriceManagement.jsx', 'src/admin/documents/documentMoney.js',
++        'src/admin/documents/DocumentQueue.jsx', 'src/admin/documents/DocumentQueue.race.test.jsx'], root / 'frontend'))
++elif group == 'mobile':
++    jobs.append(('mobile-regression', [node, '--test', '--test-concurrency=1', 'tests/documentNavigation.test.cjs',
++        'tests/documentWorkflow.test.cjs', 'tests/documentPurposeWorkflow.test.cjs', 'tests/unifiedSecurity.test.cjs',
++        'tests/releaseBuildConfig.test.cjs', 'tests/documentStatusHistory.test.cjs'], root / 'mobile'))
++    jobs.append(('mobile-typescript', [node, 'node_modules/typescript/bin/tsc', '--noEmit'], root / 'mobile'))
++    jobs.append(('mobile-lint', [node, 'node_modules/eslint/bin/eslint.js', 'src/screens/RequestDocumentScreen.tsx',
++        'tests/documentNavigation.test.cjs'], root / 'mobile'))
++elif group == 'repair':
++    jobs.append(('UnifiedServicesCompletionTest', sql + ['backend/tests/UnifiedServicesCompletionTest.php'], root))
++    jobs.append(('RegistrationIntakeJsonTest', php + ['backend/tests/RegistrationIntakeJsonTest.php'], root))
++elif group == 'collection':
++    jobs.append(('DocumentPhysicalPaymentTest', sql + ['backend/tests/DocumentPhysicalPaymentTest.php'], root))
++    jobs.append(('syntax-DocumentFinanceService', php + ['-l', 'backend/services/DocumentFinanceService.php'], root))
++    jobs.append(('syntax-DocumentPhysicalPaymentTest', php + ['-l', 'backend/tests/DocumentPhysicalPaymentTest.php'], root))
++else:
++    raise SystemExit('UNKNOWN_OFFLINE_GROUP')
++results = []
++for name, args, cwd in jobs:
++    filename = group + suffix + '-' + name + '.txt'
++    with (out / filename).open('x', encoding='utf-8') as log:
++        try:
++            code = subprocess.run(args, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=150).returncode
++        except subprocess.TimeoutExpired:
++            code = 'TIMEOUT'
++    results.append({'name': name, 'exit_code': code, 'output': filename})
++    print(json.dumps(results[-1]), flush=True)
++    report.write_text(json.dumps(results, indent=2) + '\n', encoding='utf-8')
++raise SystemExit(any(row['exit_code'] != 0 for row in results))
+--- /dev/null
++++ unified/tools/physical-payment-custody.py
+@@ -0,0 +1,46 @@
++"""Read protected baselines only; write a new report solely inside unified."""
++from pathlib import Path
++import csv, hashlib, io, json, subprocess, sys, zipfile
++
++r = Path(__file__).resolve().parents[1]
++out = r / 'docs/verification/physical-payment-20261204-r1/CUSTODY.json'
++if out.exists():
++    raise SystemExit('CUSTODY_REPORT_ALREADY_EXISTS')
++
++def sha(path):
++    h = hashlib.sha256()
++    with path.open('rb') as source:
++        for block in iter(lambda: source.read(1048576), b''):
++            h.update(block)
++    return h.hexdigest()
++
++sys.path.insert(0, str(r.parent / 'tools'))
++from NativeAcceptanceCheckpoint import protected
++safety = protected()  # reviewed function: hashes only; never calls its main()
++repo = r.parents[2]
++packages = []
++for name, pin, count in [
++    ('automatic-approval-20261202-r1', 'a75bde48173fff862d4e586653e21165292c8e971f75b079236816f828148990', 70),
++    ('registration-completion-20261202-r1', 'a6fee95cace4cbf29d1e8241b3abc4e5159ec24bcc8c7c3193a41a47d25c6e82', 267),
++    ('eas-module01b-existing-project-20261202-r1', '7d727d9800f39e60c54bb954eba9d84a2b6b1e8004e627134143bb5cef56a416', 442),
++]:
++    manifest = r.parent / name / 'SHA256SUMS.txt'
++    assert sha(manifest) == pin, name
++    rows = manifest.read_text().splitlines()
++    assert len(rows) == count
++    for line in rows:
++        digest, relative = line.split('  ', 1)
++        assert (repo / relative).resolve().is_relative_to(repo)
++        assert sha(repo / relative) == digest, relative
++    packages.append({'name': name, 'entries': count, 'status': 'PASS'})
++status = subprocess.run(['git', '-c', 'core.fsmonitor=false', 'status', '--porcelain=v1', '--untracked-files=no'],
++    cwd=repo, capture_output=True, text=True, timeout=60, check=True)
++assert status.stdout == (r.parent / 'automatic-approval-20261202-r1/GIT-AFTER.txt').read_text(), 'Tracked original files changed'
++with zipfile.ZipFile(r / 'docs/checkpoints/physical-payment-before-20261204.zip') as z:
++    old = list(csv.DictReader(io.StringIO(z.read('docs/ORIGINAL-PLAN-DECISIONS.csv').decode('utf-8-sig'))))
++new = list(csv.DictReader((r / 'docs/ORIGINAL-PLAN-DECISIONS.csv').open(encoding='utf-8')))
++assert [v for v in old if v['identifier'].startswith(('D02', 'D04'))] == [v for v in new if v['identifier'].startswith(('D02', 'D04'))]
++report = {'status': 'PASS', 'packages': packages, 'protected': safety, 'tracked_original_git_status_unchanged': True,
++    'D02_D04_decisions_unchanged': True, 'services_started': 0, 'production_operations': 0, 'main_XAMPP_database_operations': 0}
++out.open('x', encoding='utf-8').write(json.dumps(report, indent=2) + '\n')
++print(json.dumps(report))

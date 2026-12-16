@@ -1,0 +1,3147 @@
+[
+  {
+    "path": "backend/composer.json",
+    "bytes": 136,
+    "sha256": "0c5351ddbfe1b248033a97796c14b42885714eac9d4698481c13287586d37a06"
+  },
+  {
+    "path": "backend/composer.lock",
+    "bytes": 9994,
+    "sha256": "8c03e2ec0ff918e890f2ec525e21b5010c565007c58618ec387fcf0e90c205cb"
+  },
+  {
+    "path": "backend/config/CoreReleasePolicy.php",
+    "bytes": 5129,
+    "sha256": "6cba9ceff5cb8637e2e042f26b2cb326ba004f08c876a54431496e0b23190342"
+  },
+  {
+    "path": "backend/config/ProductionDatabaseConfig.php",
+    "bytes": 3748,
+    "sha256": "7d50cf7593fb265788e9d058462ad73463a4649a52fe78d50ab60dd1ad3de629"
+  },
+  {
+    "path": "backend/config/RegistrationHttpAdmission.php",
+    "bytes": 2541,
+    "sha256": "0bb9f88f97ae7dce519eafe2df4b684a5523a18d445bdfedd640cc896cd5a886"
+  },
+  {
+    "path": "backend/config/UnifiedDevelopment.php",
+    "bytes": 6950,
+    "sha256": "afbb7e1f0780e0951556f55cd50bad6527788e3bf2a200f4cfd4fa2f0c89ef5e"
+  },
+  {
+    "path": "backend/config/UnifiedKycComposition.php",
+    "bytes": 2789,
+    "sha256": "e18e6daf3f0b7cdd70ad25f6a571e9614c828a79ccf1430bece1ee809c3310b5"
+  },
+  {
+    "path": "backend/config/database.php",
+    "bytes": 215,
+    "sha256": "726e1e642b8732f24a858d045a7e2715a59388bfec6e9bc5a6f50b88e15acd8a"
+  },
+  {
+    "path": "backend/config/mail.php",
+    "bytes": 126,
+    "sha256": "4ba748e24ad1c1f99a445f859202cee69bc6e620a326140ee976202ce04fc7aa"
+  },
+  {
+    "path": "backend/config/security.example.php",
+    "bytes": 369,
+    "sha256": "be492b95f536cc68a33940504a26fdce29307bb3d4cf4f00bfe1c40e7e616f50"
+  },
+  {
+    "path": "backend/config/sms.php",
+    "bytes": 125,
+    "sha256": "91a9240562c7a4a0982b436e127abd4f3264f8727c7724bbc0932793a33e7722"
+  },
+  {
+    "path": "backend/controllers/AdminActivityLogController.php",
+    "bytes": 2181,
+    "sha256": "dc3ff94ca4d0323b65db55b72caed541b43fb35dbb5f1d15bc88d8711440033f"
+  },
+  {
+    "path": "backend/controllers/AdminAlertController.php",
+    "bytes": 2299,
+    "sha256": "dfe908a0b90b2c3bc85512af95f2868dc456e802de10e97c40a784fa5905db64"
+  },
+  {
+    "path": "backend/controllers/AnnouncementController.php",
+    "bytes": 6317,
+    "sha256": "bf81acec7a57fdbac837865a35a88d70bf2d7a454ac8e9bf11cf05dfb15136a3"
+  },
+  {
+    "path": "backend/controllers/AppointmentController.php",
+    "bytes": 14586,
+    "sha256": "d3b48141a9cb092415d9a2c35b33be8330eeeae666cc142d346faea3a8c0bbe6"
+  },
+  {
+    "path": "backend/controllers/AuthController.php",
+    "bytes": 48779,
+    "sha256": "ac56cb8f71d7d8f75511b7ae257e56f29a1552c3cdcaf6394594aa7286275720"
+  },
+  {
+    "path": "backend/controllers/AutoApprovalController.php",
+    "bytes": 7518,
+    "sha256": "891f4eba5caee7f2589e06a080f5fa331ccc29198e1edc85adb3b2c4b90db1ee"
+  },
+  {
+    "path": "backend/controllers/ComplaintController.php",
+    "bytes": 10272,
+    "sha256": "1ce2ee7ff8cbefddd9e0b782a54847e2330d5d8b5213a258fa15a9a9695100f1"
+  },
+  {
+    "path": "backend/controllers/DemoPresentationController.php",
+    "bytes": 1047,
+    "sha256": "cd056d297e16f2d738a7cdafe937f8ad0d8431b110e115a35949a488e0cdfc81"
+  },
+  {
+    "path": "backend/controllers/DocumentController.php",
+    "bytes": 50313,
+    "sha256": "cbb1db35f857fc89a5a2cef3e438460a0900be82e0fc815e0fb28428c09bf823"
+  },
+  {
+    "path": "backend/controllers/EnrichmentController.php",
+    "bytes": 5469,
+    "sha256": "30c02a5a851ee77af55ae4a84b10fd1bf17eace3736e20ab3ee98fc73bb20581"
+  },
+  {
+    "path": "backend/controllers/FaceVerificationController.php",
+    "bytes": 37933,
+    "sha256": "bbaa00ae4138b9da2869c416148d70d166c60e68e34f78ab0451089f7e089abc"
+  },
+  {
+    "path": "backend/controllers/MasterlistExportController.php",
+    "bytes": 1856,
+    "sha256": "eec0a76d1cfdf4adceff7fe9a20a6aedbaa591a636fdb84cae4eaac7296a3015"
+  },
+  {
+    "path": "backend/controllers/NotificationController.php",
+    "bytes": 25681,
+    "sha256": "960fb1ba32ae9e9f1febc8b66660d241f5b79b1a81b6057ca6b372e9370b301d"
+  },
+  {
+    "path": "backend/controllers/OcrAnalyticsController.php",
+    "bytes": 9220,
+    "sha256": "1d549046f44ba9130a672494bd2a153b1f7512d267a1932307fa18376a6c98ed"
+  },
+  {
+    "path": "backend/controllers/OcrController.php",
+    "bytes": 14142,
+    "sha256": "fd758baa4a480274291b10daef63ae28425732cc7b59f93d62088766b2c21b79"
+  },
+  {
+    "path": "backend/controllers/PasswordRecoveryController.php",
+    "bytes": 2848,
+    "sha256": "92335b80fdec117715c4af663ad435c2394f1a51da88b99bc055453bd2532faa"
+  },
+  {
+    "path": "backend/controllers/ProfileController.php",
+    "bytes": 10919,
+    "sha256": "69657d431828cd63f9aec9bfd132be9c8d2200f01f8d189d6f274f8c753ca667"
+  },
+  {
+    "path": "backend/controllers/RegistrationStatusController.php",
+    "bytes": 4591,
+    "sha256": "56813119598c9acd789da87149ee8ab398803398fd37be028989e7fb4bca19c3"
+  },
+  {
+    "path": "backend/controllers/ResidentController.php",
+    "bytes": 8909,
+    "sha256": "8a73ea1773fa89c104e0df5b7fe9e1a388b4d546f2a0f90d385e395382618076"
+  },
+  {
+    "path": "backend/controllers/ResidentNotificationController.php",
+    "bytes": 1025,
+    "sha256": "96c845f525a683817f67546a35b67e07af9ba234cfd942b7bd103351d1716a97"
+  },
+  {
+    "path": "backend/controllers/ResidentProfileController.php",
+    "bytes": 4193,
+    "sha256": "93dc4fc0e1a91b0b548d202dae57295b86ef915e086fc89b3404d0365d927cd3"
+  },
+  {
+    "path": "backend/controllers/SyntheticDemoController.php",
+    "bytes": 936,
+    "sha256": "e6d673f2941991f8aa119d53350228815ccadbc53c89a432e7d5ec442dc70a97"
+  },
+  {
+    "path": "backend/controllers/UnifiedServicesController.php",
+    "bytes": 10554,
+    "sha256": "752537b092dab8872fe8ce8d9003f60d29f277a37b525532e9ee371251cb9c64"
+  },
+  {
+    "path": "backend/controllers/VerificationController.php",
+    "bytes": 3318,
+    "sha256": "9f7cbd0063fddb35f269c8de72bae5f07aef203f00b9cb6cc65df37f8f0ada11"
+  },
+  {
+    "path": "backend/controllers/VerificationReviewController.php",
+    "bytes": 21311,
+    "sha256": "a78266502af480eb4d454fa8ce3d82102dfe01fec02131cf79c8a69851ace2e4"
+  },
+  {
+    "path": "backend/helpers/MaintenanceScript.php",
+    "bytes": 4492,
+    "sha256": "280d7b25be3aa9eacd90d48e8343c54292dd5786dc8856a7076297b7f4f2cc61"
+  },
+  {
+    "path": "backend/helpers/NotificationConfig.php",
+    "bytes": 4992,
+    "sha256": "f228e91179430a4b32b7d7516ad294da7ae97aefbde1b054c911a3c693b245f3"
+  },
+  {
+    "path": "backend/helpers/NotificationScript.php",
+    "bytes": 2006,
+    "sha256": "cab1c218c97c0696c92c3a92675432d6b5efb1fecdc8e9e7fc9fc908ebb1e31b"
+  },
+  {
+    "path": "backend/helpers/OcrLogsSchema.php",
+    "bytes": 1537,
+    "sha256": "7595c9a87515d97133e372b1b2cc984bf1b1716c49e384d81b35c96fa7b7d47d"
+  },
+  {
+    "path": "backend/helpers/admin.php",
+    "bytes": 854,
+    "sha256": "311bd87a247e76d3fe87069f3f8889442dbc22e9c6f1dec1fd1bd2a82f1fec4d"
+  },
+  {
+    "path": "backend/helpers/audit.php",
+    "bytes": 975,
+    "sha256": "fa2a653dde968f5e5cacb0a3c19a39cd120bfc207d47f1b5af69b143e90fc761"
+  },
+  {
+    "path": "backend/helpers/credential_version.php",
+    "bytes": 2902,
+    "sha256": "2fab898af0cb687f51829f8c10b0662b250d59a6ecee1bc0e04f2c3689c4723a"
+  },
+  {
+    "path": "backend/helpers/csrf.php",
+    "bytes": 1316,
+    "sha256": "af3a86bd05a5593ba3ebd6c8c047c3e5c5e0efcc4dc71913469074e6dd0b889e"
+  },
+  {
+    "path": "backend/helpers/e2e_test_guard.php",
+    "bytes": 5963,
+    "sha256": "7ffe7d5ea9b64c6ebe9621f92a543e06f9eb17032f4fee3542fe8c93ae63b2e0"
+  },
+  {
+    "path": "backend/helpers/exception.php",
+    "bytes": 2660,
+    "sha256": "7ee63a7079f31dfbf8f9368426580ac47c69ab0db363e7931af72eb43cb39b14"
+  },
+  {
+    "path": "backend/helpers/func_test_guard.php",
+    "bytes": 6838,
+    "sha256": "0f61c38ceffd994e9d7736f7b0c6a9066700116d47712fc14200316a5e919979"
+  },
+  {
+    "path": "backend/helpers/paths.php",
+    "bytes": 4681,
+    "sha256": "c06c4791ba1ec9f1fb00acd2e0a14662be13dc008435967ed888cc76a0cf0ca8"
+  },
+  {
+    "path": "backend/helpers/rate_limit.php",
+    "bytes": 2727,
+    "sha256": "3524d85f3c76888c8a58c47ba4dc6335093642f5a14d1a815bbc49d8cc0ec916"
+  },
+  {
+    "path": "backend/helpers/response.php",
+    "bytes": 1653,
+    "sha256": "5339efb30df45b9cf0388981c04a438e1db0d700308baab62096ec964fb655b5"
+  },
+  {
+    "path": "backend/helpers/security.php",
+    "bytes": 5371,
+    "sha256": "0147b80154185709c64250c8a653967a6522cd6be5c757c2172776f48ae152fd"
+  },
+  {
+    "path": "backend/helpers/service_capabilities.php",
+    "bytes": 3210,
+    "sha256": "7a2764cc46a2f92dce749394af474b611fea1be6a02a93305eddb99a54dee36a"
+  },
+  {
+    "path": "backend/helpers/session.php",
+    "bytes": 6137,
+    "sha256": "076af64d9e4da89e19f637032f67174939ac8583f21d59abdbf473af1c6a8966"
+  },
+  {
+    "path": "backend/helpers/unified_cors.php",
+    "bytes": 856,
+    "sha256": "06b77f65098c3888eab528c4ba2ee4d91ed89d13a43c7d069dfd0c1c87a8c292"
+  },
+  {
+    "path": "backend/helpers/verification.php",
+    "bytes": 4202,
+    "sha256": "60c95f502838dbde537883f6ee5277234ce3bddb8ee82fb38ac1a52f1b0ccb50"
+  },
+  {
+    "path": "backend/index.php",
+    "bytes": 11336,
+    "sha256": "8c8533b2223ee6c3b21d967f513eb5aef6178f2792ed409e3f6b39d8cf475352"
+  },
+  {
+    "path": "backend/integration/Authorization.php",
+    "bytes": 3411,
+    "sha256": "fa095f58c9412e576e81e221e81da5f3a97fba9b723f58a2eb21de00c725e813"
+  },
+  {
+    "path": "backend/integration/Profile.php",
+    "bytes": 2366,
+    "sha256": "f92c82f5c8c25e26efb95da928523947227db36b91463ab4a851f9267b519c15"
+  },
+  {
+    "path": "backend/integration/router.php",
+    "bytes": 18261,
+    "sha256": "f5fa15024362099533abfd6c6fa2658c4c3bcd3b96283eacf00a772163f52da3"
+  },
+  {
+    "path": "backend/routes/api.php",
+    "bytes": 11282,
+    "sha256": "0180bf0bb5442ba94557c5103f91c15238389aa4745952c445ff0de288bff87d"
+  },
+  {
+    "path": "backend/services/AdminActivityLogService.php",
+    "bytes": 16973,
+    "sha256": "fe73fc05303fe491b5be1b08be5f119e105a3a67ee7334a03e303c45545c68be"
+  },
+  {
+    "path": "backend/services/AdminAlertService.php",
+    "bytes": 7980,
+    "sha256": "df3c7e067fe82e0f66884c53ca3af7cb48226e48b9eab69f71af25bb9c000881"
+  },
+  {
+    "path": "backend/services/AdminLoginOtpService.php",
+    "bytes": 9652,
+    "sha256": "e28834325c169ba283bc3b552e7b5dfb84f0bb2687845d43abe2bac3cf741019"
+  },
+  {
+    "path": "backend/services/AdministrativeAnalytics.php",
+    "bytes": 13403,
+    "sha256": "642040c6a3d4788f9b6a8cb8c4bcf81adaa87f9abbbcc13c72189662e1ce2695"
+  },
+  {
+    "path": "backend/services/AdministrativeRecordService.php",
+    "bytes": 11988,
+    "sha256": "c583c31258c06b6434bf7372ae10d83ea9baa39a9138b84e99f77969ec66ab05"
+  },
+  {
+    "path": "backend/services/AppointmentConfirmation.php",
+    "bytes": 5061,
+    "sha256": "a6255b9a56a4b4722d75fcca8c0d5dfedfe97a1a057defcc71ecb7366a2988e4"
+  },
+  {
+    "path": "backend/services/AppointmentOfficialService.php",
+    "bytes": 9537,
+    "sha256": "350b0ceb6453b219bb189909c47a5055fe16f44a56a304b25028994f1ef12279"
+  },
+  {
+    "path": "backend/services/AppointmentSchedulePolicy.php",
+    "bytes": 5130,
+    "sha256": "d31f5036f57c736103c7c0efa590e9ad5f27cd8b022bc627a1f50aa42ec4b9bc"
+  },
+  {
+    "path": "backend/services/AppointmentWorkflowException.php",
+    "bytes": 252,
+    "sha256": "6c9ebb59b6f14d9c0e3b305d63164ec3bd7e82361ee24788af3eeb8f6dc1fddc"
+  },
+  {
+    "path": "backend/services/AppointmentWorkflowService.php",
+    "bytes": 35722,
+    "sha256": "c902bb8713791fb11cf86d0d25766c3308e22ca8e6887bf96664debdf9a0be9a"
+  },
+  {
+    "path": "backend/services/ComplaintEvidenceService.php",
+    "bytes": 7662,
+    "sha256": "b92bdd8e7fc0a845fd72583b48344f4270f21898aa61d8e3a0422327cbcbde5b"
+  },
+  {
+    "path": "backend/services/ComplaintImageDecoder.php",
+    "bytes": 2303,
+    "sha256": "6890de77698228e8b47ed214915cb35505ac13333c8508360f533edbfa9a1680"
+  },
+  {
+    "path": "backend/services/ComplaintWorkflowException.php",
+    "bytes": 250,
+    "sha256": "9fbbd2b04f55f98d70d3a68fee2e485decc628a749db9bf5b416d4786bb6bb82"
+  },
+  {
+    "path": "backend/services/ComplaintWorkflowService.php",
+    "bytes": 14723,
+    "sha256": "0c2d034c80a88993e9d441c4f7b34d7d523678d00b6e29e4b0873f9b1a453811"
+  },
+  {
+    "path": "backend/services/DemoAccountPolicy.php",
+    "bytes": 1207,
+    "sha256": "ae9560a103a68f9cef9a8adf564c4d42adc23b8ce609ed97c729f174a3df8651"
+  },
+  {
+    "path": "backend/services/DemoIdentityFixture.php",
+    "bytes": 3394,
+    "sha256": "d1a956d6376d008ee2a452d1333f3adde66d5251c249eca0e0125dae90fcdb1b"
+  },
+  {
+    "path": "backend/services/DemoIdentityOperatorGate.php",
+    "bytes": 5402,
+    "sha256": "af92c9b1b2436f1a12fcc9b2494450e587689f75f70cb6158bcc6908df8fa456"
+  },
+  {
+    "path": "backend/services/DemoIdentityReadService.php",
+    "bytes": 4714,
+    "sha256": "57cd2e89a447ace731e2a024f000b9af24359a7e0bb63e0c53127483912f7b4c"
+  },
+  {
+    "path": "backend/services/DemoIdentityService.php",
+    "bytes": 13315,
+    "sha256": "b031fd0c796ee73115a90012779fd57f31663ffcd4dc82c9454c0c7dd39ff976"
+  },
+  {
+    "path": "backend/services/DemoPresentationScenario.php",
+    "bytes": 6515,
+    "sha256": "2ba484fff6a832b26829dd45814bfbce8515ffb4074acb1abf0bee97a40ec3c6"
+  },
+  {
+    "path": "backend/services/DocumentCashierExport.php",
+    "bytes": 7266,
+    "sha256": "5d73b7e49500670a5978345532b8711a75384b7caad724a3a1044a00a3dd2e39"
+  },
+  {
+    "path": "backend/services/DocumentComplianceService.php",
+    "bytes": 17645,
+    "sha256": "8376cef279201b44bbe9f97ab51174d68539da65f09ffebd1a4a613944680304"
+  },
+  {
+    "path": "backend/services/DocumentEligibilityInbox.php",
+    "bytes": 6552,
+    "sha256": "ea93ef5788097d14732843f1a7ca8373359594f7d598a01501448be7ebbdb9e7"
+  },
+  {
+    "path": "backend/services/DocumentEligibilityService.php",
+    "bytes": 10873,
+    "sha256": "e83cbeb8b9442736bde8f6a9d4c6a1eca059b446592906ec05cd8f99ce9a337a"
+  },
+  {
+    "path": "backend/services/DocumentFinanceService.php",
+    "bytes": 31851,
+    "sha256": "383213cc436199e0594b048710b6074654bc4ca4a2536b30d88f07892ebdd9e9"
+  },
+  {
+    "path": "backend/services/DocumentFrameQuality.php",
+    "bytes": 4700,
+    "sha256": "d5886721e44d94892339157d3a98c53fc0bcd7dcabfdb281d3a58bb2f665fe02"
+  },
+  {
+    "path": "backend/services/DocumentImageQuality.php",
+    "bytes": 10351,
+    "sha256": "ff99957f02f94f1772e669c7c3ba51fcff5091f707468729d091aceab1c44986"
+  },
+  {
+    "path": "backend/services/DocumentImageQualityAttestation.php",
+    "bytes": 2378,
+    "sha256": "bfd72c95954354dd565e5440a3fcbdb0666ca6f5012b393b66d572b10b92d33a"
+  },
+  {
+    "path": "backend/services/DocumentImageQualityProcess.php",
+    "bytes": 2553,
+    "sha256": "0edf32d7d819549345a2c0f03209dde8cac8e963a3a7bc6d91b62daae846a08c"
+  },
+  {
+    "path": "backend/services/DocumentLedgerInbox.php",
+    "bytes": 6373,
+    "sha256": "2168b028c50d2369e1a58520367ac9e7a9e1ab9d8bfdbbd64442115860477ae6"
+  },
+  {
+    "path": "backend/services/DocumentPerspectiveQuality.php",
+    "bytes": 6661,
+    "sha256": "f2bdbb88f010f6704d3fbd4e9089615247ea7e5667d8e885ebbb78bc397d4106"
+  },
+  {
+    "path": "backend/services/DocumentPickupNotification.php",
+    "bytes": 6052,
+    "sha256": "281cf26c7ef8f25a2e5fa8b5effd2f60a3ea899f5aec7953c28ba1bc012d39c9"
+  },
+  {
+    "path": "backend/services/DocumentPolicyEligibilitySource.php",
+    "bytes": 4258,
+    "sha256": "59111dff7b7730beb64fef6ccbee1b5954666f653415b1b193c6c838edb58fab"
+  },
+  {
+    "path": "backend/services/DocumentPrintPolicy.php",
+    "bytes": 1387,
+    "sha256": "65ff85cd2ba7bd7ffafd666cedbbb30edac0cb76feb6154c8bb90fa9be58e9a6"
+  },
+  {
+    "path": "backend/services/DocumentQueueService.php",
+    "bytes": 6021,
+    "sha256": "bf719afec88a24bebb108e5f88827ff0740b8311074cfc22c266a11ef5ec41c7"
+  },
+  {
+    "path": "backend/services/DocumentRequestCatalog.php",
+    "bytes": 5785,
+    "sha256": "f30c0d6391e63d1f15d49df38435732611427ed56f43639bca4745ad2c390aa5"
+  },
+  {
+    "path": "backend/services/DocumentResidentProfile.php",
+    "bytes": 2207,
+    "sha256": "020b0831095a3af9b10fff967d38e76c24607df3835e0ca0c2982f30f0df32f1"
+  },
+  {
+    "path": "backend/services/DocumentServiceCatalog.php",
+    "bytes": 1401,
+    "sha256": "79c996b7c8d17dd864d481099709b720580d6a67f5406a7e9d8c5211fcaadcdf"
+  },
+  {
+    "path": "backend/services/DocumentServicePolicy.php",
+    "bytes": 5940,
+    "sha256": "5fc26f5de220bf8704e932ae02b8e24989d9abcb3d09013e71090e6f137ae2e0"
+  },
+  {
+    "path": "backend/services/DocumentServiceTransaction.php",
+    "bytes": 1187,
+    "sha256": "dfa049b33af03699230de785200d33b8f6a1e8b02133f872e5b48507472888e5"
+  },
+  {
+    "path": "backend/services/DocumentTemplateAdmission.php",
+    "bytes": 997,
+    "sha256": "8f96c3b15b6c6549c5ba981b1e9ff5128b9c1ea7dc41c82fe07ca7a930ddd673"
+  },
+  {
+    "path": "backend/services/DocumentTextOrientation.php",
+    "bytes": 1792,
+    "sha256": "1931240fd1f0f9c1e3c022d7cd02fbc61280ac23eed54e6af40012f4e64b9dc5"
+  },
+  {
+    "path": "backend/services/DocumentWorkflowException.php",
+    "bytes": 253,
+    "sha256": "218ee29118a182d72e94615048dceca11e42eb07e8540b059cd6e06a90c17c99"
+  },
+  {
+    "path": "backend/services/DocumentWorkflowService.php",
+    "bytes": 19414,
+    "sha256": "83b40c8ede24bddb0b160550ba2e5b47876cd422089fdd3b6d59b8570a757ee8"
+  },
+  {
+    "path": "backend/services/EnrichmentProposalContext.php",
+    "bytes": 8608,
+    "sha256": "6d15d2a0e591ce51e949f537170451e9dfb782db0fb91944c5999075a3fb6f90"
+  },
+  {
+    "path": "backend/services/FaceVerificationPersistence.php",
+    "bytes": 4705,
+    "sha256": "fc9d8c5cdafc13aa20f03f9ed0058058095ba8f7d9cb0bca5956556799e4f9d4"
+  },
+  {
+    "path": "backend/services/IdentityDocumentValidator.php",
+    "bytes": 10022,
+    "sha256": "223a72e5d8c2ba88df7dbd474a07f873b61e504067a0fd741e8edc627b2417c5"
+  },
+  {
+    "path": "backend/services/IdentityEvidenceCipher.php",
+    "bytes": 2995,
+    "sha256": "8c51d242bbcbb8ce8633e964b5b5b3d7ccdee563d1643bf3d88a79e92f3ec811"
+  },
+  {
+    "path": "backend/services/IdentityRequestLimits.php",
+    "bytes": 983,
+    "sha256": "f474c76a3708d05cfac4c99c45ec9ef01745cce930c96de05739a5ad24d86019"
+  },
+  {
+    "path": "backend/services/IdentityUploadException.php",
+    "bytes": 255,
+    "sha256": "bd188536433373e9e0952df711eb6f5bc71d083204d6c17446878de2db075897"
+  },
+  {
+    "path": "backend/services/IdentityUploadService.php",
+    "bytes": 14402,
+    "sha256": "e4d1f3afc8eeb160d143fb55d1e4e94891be91222b8142de27eac39dc86a543f"
+  },
+  {
+    "path": "backend/services/ImageDecoderCommand.php",
+    "bytes": 2456,
+    "sha256": "71eec29ea18b284ccab6eb2ed0e58265972a7bb17a35795abc05597d98d6eab2"
+  },
+  {
+    "path": "backend/services/LoginThrottleService.php",
+    "bytes": 5958,
+    "sha256": "12c8a8f874dea82b06ed89a4956589900ed04d91bcc921766a504f241ec41be9"
+  },
+  {
+    "path": "backend/services/MailService.php",
+    "bytes": 18759,
+    "sha256": "841a2e5a504febbe3b1c506ca8f8329c30b1c34b24f2834b462a4df5d7eb58d9"
+  },
+  {
+    "path": "backend/services/MasterlistExportService.php",
+    "bytes": 10332,
+    "sha256": "50a0f9bb68492e97f27ec9ffe98ff04d9c9a057c3947eaffa939ca79a6c968a4"
+  },
+  {
+    "path": "backend/services/NotificationLogService.php",
+    "bytes": 2964,
+    "sha256": "977e21fa91d5658291447a96c078f6aa290a7a88e9e9c9f192355a50fc32231f"
+  },
+  {
+    "path": "backend/services/NotificationRetryService.php",
+    "bytes": 7152,
+    "sha256": "05351493735ebbdc10a9fa722fff8e66ee9d0ec986ec71b1928497fcce677f1d"
+  },
+  {
+    "path": "backend/services/OCRRuntimeException.php",
+    "bytes": 553,
+    "sha256": "3720eda42d7740ff4e0eac50c45a78169b7e0286f02a57a2721326b1df45660a"
+  },
+  {
+    "path": "backend/services/OCRService.php",
+    "bytes": 34153,
+    "sha256": "029a42709282f4d7611cbb7c99f4ea8d651072fe9881bf5f7650fd4cc583c77f"
+  },
+  {
+    "path": "backend/services/OfficialMasterlistImportService.php",
+    "bytes": 8245,
+    "sha256": "4fa71ba169196d1e116950eaa407867b0274c0168f611712720d040b9723c413"
+  },
+  {
+    "path": "backend/services/OfficialStaffCompatibility.php",
+    "bytes": 900,
+    "sha256": "ecd06340019a31de0b23684bc1e7dd5c2c7692a37f96f347f543938c32ff6739"
+  },
+  {
+    "path": "backend/services/OroBotConversation.php",
+    "bytes": 14551,
+    "sha256": "d6c40fcdd929c625afb73bab2ef7f3ff85bfaada1551cdc2a3c14adbe88e1c53"
+  },
+  {
+    "path": "backend/services/PasswordChangeService.php",
+    "bytes": 6432,
+    "sha256": "fa17eea472676bac2c3ac4a4f3c93918c58e9a810061b9468a734d456b616ed8"
+  },
+  {
+    "path": "backend/services/PasswordRecoveryPolicy.php",
+    "bytes": 3348,
+    "sha256": "0812f7069e7912edac8cb3c6bd8cac505057025ac6c9caac3e421ba24164275d"
+  },
+  {
+    "path": "backend/services/PasswordRecoveryService.php",
+    "bytes": 14936,
+    "sha256": "3edfaf58777055a089c0c6d06504de90d7f66a8f0ef3feb238f859325e3f1746"
+  },
+  {
+    "path": "backend/services/PaymentRecordPdf.php",
+    "bytes": 2048,
+    "sha256": "3d49f5926098ed93179fb38772f1096d8ffc478b45d47f6da9568a67082214e3"
+  },
+  {
+    "path": "backend/services/RegistrationApprovedDocumentParser.php",
+    "bytes": 3039,
+    "sha256": "4069db05a2c79d794f2deea349010fcabf8f5d3da99691bae366d78275c59a5d"
+  },
+  {
+    "path": "backend/services/RegistrationAutoApprovalConfiguration.php",
+    "bytes": 9319,
+    "sha256": "655af768e7843f1f5e27fc71aea3aa1fc899840b7acb651c88efd3ae1e35739a"
+  },
+  {
+    "path": "backend/services/RegistrationAutoApprovalPolicy.php",
+    "bytes": 7069,
+    "sha256": "8c3d5aec72cc2dde6d4df33f44e068acd38a5b50d4b646331d7113777ba3b87e"
+  },
+  {
+    "path": "backend/services/RegistrationBackupAsset.php",
+    "bytes": 5859,
+    "sha256": "964fcc173882223d28062e13cee8ab4137c1af00db5b12c6e0ac04766abd08d3"
+  },
+  {
+    "path": "backend/services/RegistrationDocumentImage.php",
+    "bytes": 3695,
+    "sha256": "8ac30ea698a8e1d506ee26aaed5b54472521397fb8a33e7b7658907b94dd6dbc"
+  },
+  {
+    "path": "backend/services/RegistrationEmailOtpService.php",
+    "bytes": 14223,
+    "sha256": "d47e3c03ddbad32b48e7261ef472817ca2e4e92c3dcaaa99f03c81d9c761b9c2"
+  },
+  {
+    "path": "backend/services/RegistrationEvidenceMerge.php",
+    "bytes": 2297,
+    "sha256": "6e974ec6dc36556172f7ad4c5d3c1c3050a227bad400726dba24c6252ce55b46"
+  },
+  {
+    "path": "backend/services/RegistrationEvidenceRecovery.php",
+    "bytes": 12839,
+    "sha256": "25e75855e2f0bd585f6c6c4e71bd358cc67d154270c3ab11bdd4fa9c08af9a4a"
+  },
+  {
+    "path": "backend/services/RegistrationGenuineIntakeAuthorization.php",
+    "bytes": 7754,
+    "sha256": "a6faaa0fa08556d7f65976ed44f189bd8684db2cd8b8efe9d483abb8d7b66ff3"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeActivationGuard.php",
+    "bytes": 852,
+    "sha256": "b80fc94ca796365dd31679e97c742d6fc17dce39beafac4cc9baaca03416d164"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeAdminQueue.php",
+    "bytes": 5468,
+    "sha256": "64b0503a72f522e5aa497a5c7a577d213cc0b96cf2ed2f37ef829485ae799a40"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeAutofill.php",
+    "bytes": 1519,
+    "sha256": "b8c220f31867781495d091ff95a8909be376f9908309b4227b7558c5049e8b0e"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeCorrections.php",
+    "bytes": 11664,
+    "sha256": "37677b8eccd5d56bf5f74230211300f4ef216bb45e21970dc838dec3735820e6"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeEvidenceAuthorization.php",
+    "bytes": 700,
+    "sha256": "f47ab2c014d482b389698da4bfa0f4ea1440e02543565c251f2e4fb2061f4959"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeEvidenceService.php",
+    "bytes": 13240,
+    "sha256": "472921bf3821c9b79c1cab5cf5b8993ab2c4c093fb6ad6a52cc8e0f38bc23441"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeFieldPolicy.php",
+    "bytes": 15949,
+    "sha256": "e3f8f10c78c8a23549445d9a4358c15a4294e978a1f844049d8b8827e50d71a4"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeJson.php",
+    "bytes": 15956,
+    "sha256": "c0414bb8bba04d5d493a2e0dff3aaa8407141b556d095fb18381c1390ad8ce8a"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeMetadataAsset.php",
+    "bytes": 5825,
+    "sha256": "3a19caaa5d406bc953d26d9fa126fde9086296c3f9126f0b367bde687192823c"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeOcr.php",
+    "bytes": 12530,
+    "sha256": "e084ced4d82061fffd5e5114f69d2ed634f8b7cae514e5b8cc66b35e8c07a89f"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeOcrAuthorization.php",
+    "bytes": 635,
+    "sha256": "9e7214ed5aa1866e639c724ba72e26b7e81872ca92b739fc004465d2f6a9ffab"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeOcrEngine.php",
+    "bytes": 1894,
+    "sha256": "c65fbd26b7441800070d30af030d670268bedf53b3df9bc0c9c391cd60c4275b"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeOcrParser.php",
+    "bytes": 8503,
+    "sha256": "87f0c1d7127f8a9e3646d91fa1154b8be485ef8197fae1419d099a0dada0496a"
+  },
+  {
+    "path": "backend/services/RegistrationIntakePersistenceData.php",
+    "bytes": 8049,
+    "sha256": "f0ad6521c8d1bcbe9a75101e6cc86418c03f42f637207928e3e5feecbbbe852e"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeRepository.php",
+    "bytes": 23083,
+    "sha256": "bb3c106723e1730bf761678639bbbfee0a9b7dc31e8a9523598ddeb62c14cbd7"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeReviewAuthorization.php",
+    "bytes": 555,
+    "sha256": "da18a64c091ac90f2dc1bd07fc47e1f1158480f73140956530330905afcf178b"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeReviewPolicy.php",
+    "bytes": 3692,
+    "sha256": "180181e60886a9a868df5b0e45ac100fc3d07989f08de8010dd82b616be16df6"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeReviewService.php",
+    "bytes": 12673,
+    "sha256": "8742d1656dd517577c689d2393d13e7c00a68555bce06f63e0e1bfe33084b9d5"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeSubmissionAuthorization.php",
+    "bytes": 513,
+    "sha256": "771b35ba69874e84581c70b9a3b27516f17039d7f9069e70e76c4652edd5d79d"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeSubmissionService.php",
+    "bytes": 28270,
+    "sha256": "6639c2ee3df8d50b896a0774575b1a0f89ad0efc9766b691f68bfa0e671c63b7"
+  },
+  {
+    "path": "backend/services/RegistrationMasterlistLock.php",
+    "bytes": 3046,
+    "sha256": "c310a06ed5c0d0159cda538e7ff0ac92930ad732dcaa24340ee68f60b2105b51"
+  },
+  {
+    "path": "backend/services/RegistrationNameInput.php",
+    "bytes": 1806,
+    "sha256": "8e6405af963c89b2ca915602f6a45a685d7e70ef381be889ac782dcc33042ea0"
+  },
+  {
+    "path": "backend/services/RegistrationRateLimiter.php",
+    "bytes": 5905,
+    "sha256": "9539b8f8563487452ad81c51d5ca4a93033a4919723dc0f48a2df6246d5d9330"
+  },
+  {
+    "path": "backend/services/RegistrationRecoveryJournal.php",
+    "bytes": 11148,
+    "sha256": "7f47555fb954b9fbb688d85e5466d64003d8d2ca1d60d3e611cd34b7c92ff86e"
+  },
+  {
+    "path": "backend/services/RegistrationRecoveryRuntime.php",
+    "bytes": 7577,
+    "sha256": "b556a68b99dec3527a90f4c4ea5cd3dc45b908acd9e0e357a3d9532aa7f33f15"
+  },
+  {
+    "path": "backend/services/RegistrationResolutionService.php",
+    "bytes": 11411,
+    "sha256": "ae5807904142d5d9afb5f8cf81307a7d8a3ca4c9ab4571bda9a9ab1699d9a307"
+  },
+  {
+    "path": "backend/services/RegistrationRetention.php",
+    "bytes": 13565,
+    "sha256": "54a653823e96e583d349958e94770767540809232cee78f2b5b6924ebd87fe29"
+  },
+  {
+    "path": "backend/services/RegistrationRetentionWorker.php",
+    "bytes": 5902,
+    "sha256": "dbd1d2dc4b2f205445c752d7094a4894aecc40f505f4a3c47271f03db2c7645f"
+  },
+  {
+    "path": "backend/services/RegistrationSmtpTransport.php",
+    "bytes": 2853,
+    "sha256": "394c4634e1a6cb4291fa2d9c2f29a1dd9b1bd86fa064e1cbdeb05b0b9720d0e4"
+  },
+  {
+    "path": "backend/services/RegistrationSubmissionService.php",
+    "bytes": 3746,
+    "sha256": "f7509942ec7d0a015307b0211eee97be3eaa5ec177a90cc0ae5c0365ab47da08"
+  },
+  {
+    "path": "backend/services/RegistrationTransaction.php",
+    "bytes": 2921,
+    "sha256": "8a043d1af7f50f487a50df0ff9344411f85252c24bb5aec8437a559472bca8ea"
+  },
+  {
+    "path": "backend/services/ResidentCreateService.php",
+    "bytes": 10781,
+    "sha256": "0c250ba66a1e7b0e3b1e0cb0b3e7b65a509eca49e3b561451378c81a57a3a99b"
+  },
+  {
+    "path": "backend/services/ResidentEnrichmentService.php",
+    "bytes": 18179,
+    "sha256": "9c88f1a06a5ce0a2709712fa5077edc77f2074c03d3049d1ac2aa7f011ba574f"
+  },
+  {
+    "path": "backend/services/ResidentMatchingService.php",
+    "bytes": 9155,
+    "sha256": "32f9e3581ee0418820b8b940a66982ce4fec69561194fb95bf58c9a8881971bd"
+  },
+  {
+    "path": "backend/services/ResidentNotificationService.php",
+    "bytes": 8795,
+    "sha256": "d63044b051cd69cf45a22d82db5e10516e6173903ec10a03c796438c17fc37a2"
+  },
+  {
+    "path": "backend/services/ResidentUpdateService.php",
+    "bytes": 12568,
+    "sha256": "4a45fde36fe790a5dbba9d4f54376bcedc4fe491cb2603bec3e7d1aa161497bd"
+  },
+  {
+    "path": "backend/services/SMSService.php",
+    "bytes": 16464,
+    "sha256": "ed5eadb90376b846e266355663efff8cf54f80b3b396ca7714234ac3e61bfc5c"
+  },
+  {
+    "path": "backend/services/ServiceAssistant.php",
+    "bytes": 9529,
+    "sha256": "f1391ec1af398c21b9029fa77e486c9f5909b5bedd04ccd923e30f7b47743b17"
+  },
+  {
+    "path": "backend/services/ServiceAssistantRuntime.php",
+    "bytes": 14630,
+    "sha256": "720702fb2de58248f548ec925e8462ea85d4ee2eb20c147790e6381245797cde"
+  },
+  {
+    "path": "backend/services/SusRegistrationPolicy.php",
+    "bytes": 2908,
+    "sha256": "fc067b99dda1eb85842a1e04cc515d84e71594269a3bbedee97970566df7cee6"
+  },
+  {
+    "path": "backend/services/SyntheticDemoProvenance.php",
+    "bytes": 4205,
+    "sha256": "e6fbdef531376399a973fd54cafc7f3c2aa85665300577daed070f4a36b8ec9d"
+  },
+  {
+    "path": "backend/services/SyntheticDemoReadService.php",
+    "bytes": 4387,
+    "sha256": "b6fe8330e700ce2f6d6f9a201af9f7f019407ecc5d8587f978d69dd3527954ab"
+  },
+  {
+    "path": "backend/services/SyntheticDemoService.php",
+    "bytes": 21089,
+    "sha256": "3d35e5177b2164fa6e2d78c4bdafebd80895ddc06e9a3ca17b1f0b11768c8b59"
+  },
+  {
+    "path": "backend/services/TemplatePreviewService.php",
+    "bytes": 19062,
+    "sha256": "915851fcd583fb3afb27800b2b9f249097bf6523ee75995d25c1852340e869ee"
+  },
+  {
+    "path": "backend/services/TesseractProcess.php",
+    "bytes": 3924,
+    "sha256": "3ab5ca7c524406253ecd7d213c003db204f4289ecdbabccf3cb039b6a36d08fd"
+  },
+  {
+    "path": "backend/services/TrustedFactEnvelope.php",
+    "bytes": 1711,
+    "sha256": "3b8f782ab6c1efc47617fbe14f242dbaf91d15939688d5c176096fb00d101b06"
+  },
+  {
+    "path": "backend/services/UnifiedAnalytics.php",
+    "bytes": 7066,
+    "sha256": "f591d0533e25a576db156768cdf3255e3344a3b2c0b0cb8f9b3fc7553878e2a6"
+  },
+  {
+    "path": "backend/services/UnifiedServerAuthority.php",
+    "bytes": 3444,
+    "sha256": "a48f9af5cf3fccf026935af44e74d408f9927cf9438fea45b1475750ad035111"
+  },
+  {
+    "path": "backend/services/VerificationService.php",
+    "bytes": 29874,
+    "sha256": "6e2b9c08ca4b28507b94b1f07bdb7aad20fbaa77e7e1526967c6c85a92d7a4c1"
+  },
+  {
+    "path": "backend/services/kyc/ApprovalAssessmentAdapter.php",
+    "bytes": 2929,
+    "sha256": "7f57b33e5b3e2d70ac419572eb10b8f28eeedf2ac53a6430792016ef3481f83c"
+  },
+  {
+    "path": "backend/services/kyc/ApprovalPolicy.php",
+    "bytes": 8394,
+    "sha256": "d6d765d5667a687a787f0294225c419b53207c034d9fa835217cc2fb63a8c628"
+  },
+  {
+    "path": "backend/services/kyc/AutomaticApproval.php",
+    "bytes": 20627,
+    "sha256": "04a4b0338e0b8415c37865eea2a920f66bee1ddf1bd1f129d45d3c2aae533061"
+  },
+  {
+    "path": "backend/services/kyc/DevelopmentBindings.php",
+    "bytes": 2449,
+    "sha256": "91551148ee612cb5a3df0a120673fea7534b9d8a2cbf59d98f7bbf739d5b6bd6"
+  },
+  {
+    "path": "backend/services/kyc/DevelopmentOtpAuthorization.php",
+    "bytes": 2739,
+    "sha256": "e7f71b195d5d60ffbf16115178a1842355d8a7c6c718e550b35fd7e32d26c5b5"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationAuthorityExchange.php",
+    "bytes": 5758,
+    "sha256": "369b6709bcb19db336eaf92e3ec43032818224e4b7470be41255d94cbaeb963a"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationGenuineRuntime.php",
+    "bytes": 11604,
+    "sha256": "80f6981db8011bf0dfb5348f2c811b27429d17aa1288eb3c4d07c4d4218eb109"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycAdminReview.php",
+    "bytes": 2017,
+    "sha256": "10d148d93aa746bcfc48be80c0376c6688d10a3e4a69e8683de99fcea0eb9377"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycAssessment.php",
+    "bytes": 14384,
+    "sha256": "e8c0b0b17366b3f6c5c5b63618db05dd5e2635204d0ef81dd2333fa7e8c9c0d6"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycAuthentication.php",
+    "bytes": 3361,
+    "sha256": "ea0f0947c88d22bda515b949641d7bbfaf17e4c08c77a7ed45ef60d3fc9cf025"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycBoundary.php",
+    "bytes": 1791,
+    "sha256": "2091e3870a4cf8ee6102b3d0bd826fecfbccdeaef5cd83ffdf411be4641fb6dc"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycDeletion.php",
+    "bytes": 5029,
+    "sha256": "75a0060864b704f5b462ac968a7b8f9732471068a12fa05318dfcc4349b9aca2"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycEvidenceEnvelope.php",
+    "bytes": 3521,
+    "sha256": "2499b4ee48c4d42a9db6fb288d7fdcb491aa1d01e53de474ddaa45fcc8986689"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycHttp.php",
+    "bytes": 5695,
+    "sha256": "cb2b385b58b2e99a725a3df4e21f537e4e1923ee8d2389434a61bce5c3ccc387"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycNativeSessionBroker.php",
+    "bytes": 5555,
+    "sha256": "1dd342f99dc2df2c2e9e36329713d01f6e4c79e50fd7cdeac45a82c88a82119d"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycPdoBoundary.php",
+    "bytes": 6529,
+    "sha256": "fd3eae47deb31e36c945380ee013a2d55f75b926f455215d145b37ea76afddf3"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycPdoStore.php",
+    "bytes": 10846,
+    "sha256": "9eac18e2169a3930b1eeef38fb4ee8eb19f732d44d2b786f95d48c4877c94fb4"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycPortrait.php",
+    "bytes": 4093,
+    "sha256": "3ff98e37250897acdda04cff68ad78a3dde6270055db9b81dd4f6847ec546d3e"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycProfilePortrait.php",
+    "bytes": 7489,
+    "sha256": "d076fab625d13654cedef63827d7da885714b5730f806e84e9fda5b0bd60ebb4"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycProvider.php",
+    "bytes": 3106,
+    "sha256": "fe55a340d43df69a3aeb293e648eeec91f326807f38f671c9b8ac80182e15123"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycService.php",
+    "bytes": 15596,
+    "sha256": "5395b86cd564dc41e8b002f9b95677b04a35d2adf5edb6e1354151031db21dd6"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycStore.php",
+    "bytes": 857,
+    "sha256": "910797a72fac44ffd724f4babd5885d4e4a9261a4b36512e37c94d3329f5e229"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycVerificationPolicy.php",
+    "bytes": 4133,
+    "sha256": "860bb618515189b324bb854e374f23f1bf3b152f1f82d3d54bc473c1f6b739a7"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationProviderStorage.php",
+    "bytes": 1468,
+    "sha256": "e834c2b1a94c88dbe064c65230bacdadb03d0b3fd99c606a23e81170a507ac69"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationRegistryImport.php",
+    "bytes": 4879,
+    "sha256": "de824ba253f303dd07c8c9bb345c0c49b9626fee76e092b78a32e59d08bbbadb"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationRegistryProducer.php",
+    "bytes": 11160,
+    "sha256": "f63bbb56296331b702392079db32c1d4fa2fff83d3b9996e0dd65b512289160b"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationReleaseAdmission.php",
+    "bytes": 5230,
+    "sha256": "4db1b5675934a339ad323db62b0167ed37639226bd9faba917dc58ca195a0fc1"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationRuntimeConfiguration.php",
+    "bytes": 14587,
+    "sha256": "90f42a81a5c5249e099198d419297f76e7b0cffdcc41b3fe72518e8eb515315b"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationSyntheticRuntime.php",
+    "bytes": 7631,
+    "sha256": "28ada2e217aedc7ceeb0947363add7d1b87794074352ecea8c9c4c67b38e29fe"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationTrialParticipant.php",
+    "bytes": 2419,
+    "sha256": "b5edf42b4b634187e3a36e0666607dc15de199f7fdd5c8f02a16ae77b44227fc"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationTrialQuota.php",
+    "bytes": 3262,
+    "sha256": "acd8587898e837ba6e26de21e80202019b8f3517cca1e4256ccd3cebb2c1f960"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationTrustedIdentityFacts.php",
+    "bytes": 5682,
+    "sha256": "e7f957c57ac0c646fb0f765a265bc975769a681dce49b4eeba3dd8704c9b4748"
+  },
+  {
+    "path": "backend/services/kyc/TrustedApprovalAuthority.php",
+    "bytes": 2777,
+    "sha256": "1809d4043e593c437fdfe367dfe534c0c0d6078455bac7d081ba61cf9078920b"
+  },
+  {
+    "path": "backend/services/kyc/policy.example.json",
+    "bytes": 346,
+    "sha256": "1579025250101b38f1c4724fcf90b9cedb26ba25329e518a102917ddd05110b0"
+  },
+  {
+    "path": "backend/services/local/HostedOroBotAdmission.php",
+    "bytes": 10847,
+    "sha256": "ae8f771301204b36595ea4a7c3855a1df5daeb8e5c652582c2d7764d2a73dc87"
+  },
+  {
+    "path": "backend/services/local/HostedOroBotComposition.php",
+    "bytes": 1821,
+    "sha256": "8ac8bb6f1a7991ae1231e341d38af024b5bb316bbee227550c4263b87ecb6b81"
+  },
+  {
+    "path": "backend/services/local/LocalAiJobGuard.php",
+    "bytes": 2380,
+    "sha256": "d636d27408c7567dfea41c4016c0c4323543ff5e7572bc857bc36cc82a100d21"
+  },
+  {
+    "path": "backend/services/local/LocalApplicationComposition.php",
+    "bytes": 4262,
+    "sha256": "c4085c6ffcec2b01f3a28b627c554ed068ac40e88b533a7518ed39ff3a4217c4"
+  },
+  {
+    "path": "backend/services/local/LocalCaptureOwnership.php",
+    "bytes": 3460,
+    "sha256": "4427e502b89314959f8092abdb5c948cf207c0041c5c05dff4db086c714604db"
+  },
+  {
+    "path": "backend/services/local/LocalKycAssessment.php",
+    "bytes": 10559,
+    "sha256": "b914858a1b4cfa7ace6f95aafa9ffda21670b7bde7078177d24bf33af90f4970"
+  },
+  {
+    "path": "backend/services/local/LocalKycCaptureOperations.php",
+    "bytes": 5759,
+    "sha256": "cae61560c8db4b2434ae6b81324395f5c165a0a6ff9e724f45cfdd733218c804"
+  },
+  {
+    "path": "backend/services/local/LocalLlamaOroBot.php",
+    "bytes": 10621,
+    "sha256": "faac1cadd89e7c5683325016303803ac032b49b04a9856d46dcf9ad11627badf"
+  },
+  {
+    "path": "backend/services/local/LocalOroBot.php",
+    "bytes": 8149,
+    "sha256": "191fb54552ec549d6705aed4d9213df0e332142e3900c8610b83e296361f45ca"
+  },
+  {
+    "path": "backend/services/local/LocalOwnedEvidence.php",
+    "bytes": 4061,
+    "sha256": "d50d123329997a450699561c43bf0134a873da53e9a1c62451721257d2210296"
+  },
+  {
+    "path": "backend/services/local/LocalPrivateCaptureStorage.php",
+    "bytes": 6822,
+    "sha256": "89a671413448e27af535c8443c7320cdb024d0a87297b3f75bede0e9d9585f3e"
+  },
+  {
+    "path": "backend/services/local/LocalStaffApproval.php",
+    "bytes": 10039,
+    "sha256": "9b17881156c0d1b9b160f3e50ae1ff95b68bfd628f8be0bc7fd7c2b87e94eecd"
+  },
+  {
+    "path": "backend/services/local/LocalVisionProcess.php",
+    "bytes": 2954,
+    "sha256": "b22f44c1deae3f23d3b7d1ddc585edfe0c636997fbbd0c1f861b141b8cfcfb88"
+  },
+  {
+    "path": "backend/templates/barangay-business-clearance.pdf",
+    "bytes": 216715,
+    "sha256": "7ea718cc0545d7a2c9c64574f78abb1b55b5ce40ac572462c69a50ed3d3c41ac"
+  },
+  {
+    "path": "backend/templates/certificate-of-indigency.pdf",
+    "bytes": 162335,
+    "sha256": "fd1dd7a7ac93512f7190743e58ef044b3728c2be8b6e59f7a9fa6618cca34fed"
+  },
+  {
+    "path": "backend/templates/certification.pdf",
+    "bytes": 152025,
+    "sha256": "55fadc65c7af5978fe5a80ba7205c57ae6f008949362f345bd7604f4efdb6d65"
+  },
+  {
+    "path": "backend/unified-router.php",
+    "bytes": 3470,
+    "sha256": "da2b3f0c42a4ca31021f49163812e6ebbdf09911fbe16942e3f587a401c051cf"
+  },
+  {
+    "path": "backend/vendor/autoload.php",
+    "bytes": 748,
+    "sha256": "d8e6b2e2b2cbebb67927cdbaac64cdba7209cc995625fa5e4ca1b73a42abdb9a"
+  },
+  {
+    "path": "backend/vendor/composer/ClassLoader.php",
+    "bytes": 16378,
+    "sha256": "d4b2313e562edf942838ec316d983c1a3459ca67da3e5658e861200b0b3693c2"
+  },
+  {
+    "path": "backend/vendor/composer/InstalledVersions.php",
+    "bytes": 17395,
+    "sha256": "1e4525198301d1ed1f87ac3df2a8555a6f139f8df30a703d0b775a61963c96e4"
+  },
+  {
+    "path": "backend/vendor/composer/LICENSE",
+    "bytes": 1070,
+    "sha256": "c8cce4b6b9729f264ffdf9296d505d63432497feeed1f586d1902b942197e024"
+  },
+  {
+    "path": "backend/vendor/composer/autoload_classmap.php",
+    "bytes": 1319,
+    "sha256": "1b507641ce0f47671fdcf0403cda25ff0743e23507031be11aa81c2bbb3be605"
+  },
+  {
+    "path": "backend/vendor/composer/autoload_namespaces.php",
+    "bytes": 139,
+    "sha256": "ede505407590638a435137f4e060136f1008de79fc169b3de9793423b0cea38c"
+  },
+  {
+    "path": "backend/vendor/composer/autoload_psr4.php",
+    "bytes": 281,
+    "sha256": "e1ca62b74bc37dc500933381eba304598ad33f83aa4d7ac8dd4cb7360daec5fa"
+  },
+  {
+    "path": "backend/vendor/composer/autoload_real.php",
+    "bytes": 1137,
+    "sha256": "f379b22b0976de306815a501b80d1ed3772385b4904666cad4491d1dc330fa55"
+  },
+  {
+    "path": "backend/vendor/composer/autoload_static.php",
+    "bytes": 2508,
+    "sha256": "5c3e27c1e84d1ca74133619d6217cf57c8ed5639546b1660a34e8455ce885d36"
+  },
+  {
+    "path": "backend/vendor/composer/installed.json",
+    "bytes": 9915,
+    "sha256": "7391ee3bd573a95dc9caf7f25c077934ac5cca5b8c35a796923e87f2282a7496"
+  },
+  {
+    "path": "backend/vendor/composer/installed.php",
+    "bytes": 1835,
+    "sha256": "548134a5706c75714419f77ff56331b13b0b088c5a97226f27f8b1afea0d9cf2"
+  },
+  {
+    "path": "backend/vendor/composer/platform_check.php",
+    "bytes": 917,
+    "sha256": "7e45b3c76b536e2d7f7fedde5b65473e9841c2a33a43127a02fe653e44db3791"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/.phan/config.php",
+    "bytes": 1369,
+    "sha256": "51e08c640aa46d0c5e361f3a607904d62836bacfccbd0b9221f51c3e35e12f0a"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/COMMITMENT",
+    "bytes": 2138,
+    "sha256": "f78706367e9f16b7fcf137d2ce1b961340ffe7a05d7006583f177d1abbce5d4d"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/LICENSE",
+    "bytes": 27030,
+    "sha256": "510ccb0ba9b0a9bf99343901040a8ec42f92310704203d2068cea815cbbabb8f"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/README.md",
+    "bytes": 17063,
+    "sha256": "39af9efa120ef23333e583a468d49f59e1e2cb4d7b8b9008055ae970f874ac79"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/SECURITY.md",
+    "bytes": 7622,
+    "sha256": "f0fc4d71c16d134c16e7fe31d337f5e21c13bb1434ae9944310173264c4e290c"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/SMTPUTF8.md",
+    "bytes": 5963,
+    "sha256": "a68b22e4599880c6b7fe61f6c75095e4770f3f1aca2d81895a1e2a1d86e3fdfd"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/UPGRADING.md",
+    "bytes": 5563,
+    "sha256": "aa0fbc610f52624f4aacb0d1ddba3fe21f3b4537e2e4cb543e6a8166cc670afb"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/VERSION",
+    "bytes": 7,
+    "sha256": "f7bc1a42d3ec302cc7315a0a37a0dc2a8a60bf7872c0dd346242c46a6b9ec082"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/changelog.md",
+    "bytes": 56141,
+    "sha256": "0b5d40944474cb0e60cbae72177980c8867e3a165db28077ccaea6310e108dee"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/composer.json",
+    "bytes": 3100,
+    "sha256": "42e2a5b3afef2cea11e801dec6a52c8625dd67d8938e74d62a17f2a7ec3c1b53"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/get_oauth_token.php",
+    "bytes": 6486,
+    "sha256": "5bcc647baa29f388239a1137bc68819ba3e96730b16b6cc1a604ae6e959a497f"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-af.php",
+    "bytes": 1610,
+    "sha256": "3562b9cf85e4df6005ed8a7aa0f84897d71a5c41e31e616a540c95cae5009a24"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ar.php",
+    "bytes": 2051,
+    "sha256": "a57c8d6b1e4f001d7486457b1ee085c60a909371c2744da75353ba59fd569e4c"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-as.php",
+    "bytes": 3827,
+    "sha256": "40a15bb237920d293fc04e6aa60fd0bde2a4e830e45dadbf9e0b8bdc63d52d3a"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-az.php",
+    "bytes": 1776,
+    "sha256": "705dff62ed7713d627592ca3f3ec1b2d5e83405e21f75beef27f736a3c40d51e"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ba.php",
+    "bytes": 1772,
+    "sha256": "f3d99260d982187542163b8b846ced4124192e6fd4d9077ffe57f23cbe873295"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-be.php",
+    "bytes": 2205,
+    "sha256": "b5ec0b8b9d01ea81ce051e0062fcda30167de4fd6d9b6d85d770696ac383c1c6"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-bg.php",
+    "bytes": 2223,
+    "sha256": "b72849c00a2982df86cf6344a033d01caf12649fe3e782a0938d6233390cfd4e"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-bn.php",
+    "bytes": 3880,
+    "sha256": "06cf8ff0a58b76998856fd1ceb1312d1507364f0836a29b93896d47cd25606fa"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ca.php",
+    "bytes": 1757,
+    "sha256": "6ce4540a6ae370d1296b28332b2872e24d2d4bd32932a049de83cff7650beb2a"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-cs.php",
+    "bytes": 1826,
+    "sha256": "8ca8213729839c4aa4fa8baf445201b83ed638ff045eeb751c96a9b8d5b30d2d"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-da.php",
+    "bytes": 2791,
+    "sha256": "44c32a03ded18b32d333d7b0db596bdb86e2f47d71f41a31005e4ec0a8474cb9"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-de.php",
+    "bytes": 1914,
+    "sha256": "cb96888302e4dab0d9b267007540fa5cdc657e87d99037f4f5063b5eb1fff7bd"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-el.php",
+    "bytes": 3340,
+    "sha256": "8abe0253a66664462b89fc40fdb123f99c74090f7177b03fcd256b6632efe35f"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-eo.php",
+    "bytes": 2803,
+    "sha256": "4ca96fea3b3658347a96bae2f6dc8989cfffe07f7768d2112b01deedb1219522"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-es.php",
+    "bytes": 2869,
+    "sha256": "96300fecc533fd2540dc13c45aea665d3fd9f949e2f67160f8162bf8586b63fd"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-et.php",
+    "bytes": 1772,
+    "sha256": "5052536d8f63f3504d1984377598accb5dcb4bd2855206c15c73854ca4f5e21a"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-fa.php",
+    "bytes": 2107,
+    "sha256": "c5618d489bd15d87ea4934398a0f27fcac4f95cfb77285c2e4297067eb991fe4"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-fi.php",
+    "bytes": 1686,
+    "sha256": "31991dd09e0f674b02decab2dd20622fd150120e3643b6170340eec4225a647e"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-fo.php",
+    "bytes": 1664,
+    "sha256": "00acfceb97be6b78c9917de7965b6780f0d2a3a76958a236398be5623d3a10c9"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-fr.php",
+    "bytes": 2768,
+    "sha256": "635d636623db9f41dd163db5b8cfea4f2a62cb756a19a26952f15846752c5f40"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-gl.php",
+    "bytes": 1769,
+    "sha256": "9c528090bceebcd0feb9cd2f03b966d9ad058a40ee4f1d0267140a7d7510180e"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-he.php",
+    "bytes": 1839,
+    "sha256": "601a9dbb8c8a7a85253683bb15809aaf7f84b6c5c1302367727b25eafb184e5e"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-hi.php",
+    "bytes": 3803,
+    "sha256": "132f83977c7be4132e78aefaadb30f2ad769442dfde5f6225b6f93bf5e7da565"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-hr.php",
+    "bytes": 1781,
+    "sha256": "5b2e2704b268a84f11d772d603de42ac2be8ced473b3f91d858272225e68a564"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-hu.php",
+    "bytes": 1744,
+    "sha256": "3b7ae28a980a65ed9b1d18337161bc49640ba4360520120631a0b07972bc9cdb"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-hy.php",
+    "bytes": 2212,
+    "sha256": "802e27e6e1469bb9e759d757134459e03e5c984f665cb8bb4847862e5ea00b43"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-id.php",
+    "bytes": 2028,
+    "sha256": "5c7770da7bd9a7285f0ea8f4c485e5cbeebc06d819b88a1f9eb61bb0c16dafdf"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-it.php",
+    "bytes": 1847,
+    "sha256": "0e3de3c819a193ef8396387d71cb65a991d9cf643640159a7daf0df479280e84"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ja.php",
+    "bytes": 2971,
+    "sha256": "7c5f3814e598133ec5926e4026fc911796947c4f0a8b30236cf1a7178b0fed1e"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ka.php",
+    "bytes": 2911,
+    "sha256": "61dca6af8ca79ec49672f4592cd4942fc301c936aa7a6132e3f4beff5dac9ebf"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ko.php",
+    "bytes": 1798,
+    "sha256": "ab382409b9f7ba67457c74d93cda25fd720d2a8306e052d558c48cdc1c87f3ca"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ku.php",
+    "bytes": 2265,
+    "sha256": "b0e5fc09021426e31d57c09f8abaa122993c5833eb4fdfe5530af3fd7b37391f"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-lt.php",
+    "bytes": 1654,
+    "sha256": "e1386ff45f8f7334623ed6e02595d3efc35e84f2cdad9b5378995225a96c99d3"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-lv.php",
+    "bytes": 1670,
+    "sha256": "a04dfd47b363a584dfc5d9cd4ae74ff45fbbd9ccbefc6e97e97663e8904e7c34"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-mg.php",
+    "bytes": 1809,
+    "sha256": "2d41d5da3c09695a085ddd58434b60c7a473188b50ceef65d4114ff10cd8b5a5"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-mn.php",
+    "bytes": 2213,
+    "sha256": "b8fef47b919676a6af4ba6c565affdde96b93db86dd39f87a5da097dc5d90a30"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ms.php",
+    "bytes": 1761,
+    "sha256": "2090ced408a8eeffe88dcec6816038a5ef3f3c8b5bd47c8e84684a01a7b814f6"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-nb.php",
+    "bytes": 2734,
+    "sha256": "5c89c480b46e59996099db14d8a57abd7a2eb9406cdbba485f62a7b6af5d8573"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-nl.php",
+    "bytes": 2839,
+    "sha256": "cc9e7048bb995df44d2c22a86859e8c208137365d5efaeec31b9e3fe6d82e8ba"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-pl.php",
+    "bytes": 2709,
+    "sha256": "669d8cc6ea22200d7d13d1e641ce2b1fa1d69e8209e63a7b604172ce59a5d19b"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-pt.php",
+    "bytes": 2499,
+    "sha256": "4f81c12be5bbc3def8da8be3941b246a135c83a23eefec59de218ad7dbadc926"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-pt_br.php",
+    "bytes": 2757,
+    "sha256": "a6b0164c7eb24695165500f2cd9ad5eab3d3740c9215f65ecfb01a0395874680"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ro.php",
+    "bytes": 2481,
+    "sha256": "e82a5566d9b4ffafba0f7b257adbf0f7689d18497f99694cd0765b9bbf8d6cda"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ru.php",
+    "bytes": 3333,
+    "sha256": "b19562d7775f79388eeb8903e0ba1bef6a0b06b62f193402f93b216e243fd163"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-si.php",
+    "bytes": 3459,
+    "sha256": "2e906e8c7936312a17ccf8628471456b9e6145ee3530f3ef666b34e0d869bf23"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-sk.php",
+    "bytes": 1939,
+    "sha256": "2821ebac99713f29c5f719e609b1796e28cc75654d20ec737b63171b969ecaf3"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-sl.php",
+    "bytes": 2613,
+    "sha256": "1ac28c6b44f31e4ec601b0773eae23cfc548b00bca4ee00ef8efec223a17307f"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-sr.php",
+    "bytes": 2329,
+    "sha256": "3dcca529ffe52403a9ca7f98ab8612a61bacd7b84aa1befbfd9612d90ba31c89"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-sr_latn.php",
+    "bytes": 1842,
+    "sha256": "a8667bbe4d1e9490966df8cb80b641466ec3b3f673bf3e2912b0b36617b05873"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-sv.php",
+    "bytes": 1637,
+    "sha256": "d1bb3ff4d125bcefc3f4d1f5d56ed59347e6b70290b88bcb593db6c86e7496e1"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-tl.php",
+    "bytes": 1749,
+    "sha256": "3a1c8f001ce6adee0a69d4c0669169c9ebf838372875686005618f8ca6bf0e3c"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-tr.php",
+    "bytes": 2644,
+    "sha256": "e7d5943c59d4d1a24be95a6a90a0a66567bd93acea4017ad0eeabc08c98c398b"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-uk.php",
+    "bytes": 2310,
+    "sha256": "7682f7555d79d9a65fe9b86daf7ec2e8ec8298b45ca80648eb5f3133deb9e934"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-ur.php",
+    "bytes": 2295,
+    "sha256": "248ed46f7742e45f3372e6ab81a55b40dbcbf6fd50e44227d1a55b1abcfadc91"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-vi.php",
+    "bytes": 1820,
+    "sha256": "ff2b1fafb5ce57eec4b0628f7078a97f532952d623c7f2605478ca4fe81fd782"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-zh.php",
+    "bytes": 1698,
+    "sha256": "c558686a6c6947c500a701451aa2c7130a9de55fa43346b5d5f062447f1e8b99"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/language/phpmailer.lang-zh_cn.php",
+    "bytes": 2369,
+    "sha256": "cf051ba753b2fbf2b957477e3959af3182bb94c1e37183d37e4fa43d89b65ef8"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/phpcs.xml.dist",
+    "bytes": 2046,
+    "sha256": "4b838ffa3ec41aaa5a6f0560f712500da15cbc0670958daaccc78bff3cbd1498"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/phpdoc.dist.xml",
+    "bytes": 471,
+    "sha256": "d0e09e44af55117fa065c871e40afeaa3123cd098ed4fd69befca772a1c209d7"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/phpunit.xml.dist",
+    "bytes": 1215,
+    "sha256": "30b9f00b7efff18f747c11f7831d20ee3027d1c91dbeb49383db57053ce87aaa"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/src/DSNConfigurator.php",
+    "bytes": 7128,
+    "sha256": "6fc6c68ccb3900f79cbd6a119740984ff04e3032a9d3dc967d1b63950f7ef9b7"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/src/Exception.php",
+    "bytes": 1296,
+    "sha256": "eeee4055f266e8370208f8cb6102f5fbf9085a1655ac2b89762ba6123289d580"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/src/OAuth.php",
+    "bytes": 3930,
+    "sha256": "88233ae0c5c1915c7690894143011c652049c8d81c6be75f74c7c331f45004aa"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/src/OAuthTokenProvider.php",
+    "bytes": 1582,
+    "sha256": "d196e2b1f4d742fd98835341cd43150196454cf2696473aa35a20af6c173710a"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/src/PHPMailer.php",
+    "bytes": 199555,
+    "sha256": "ce1ae6877f6f6b1c3dc01f0d21a5062c2c4dda198c95e1eabea1b49259029416"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/src/POP3.php",
+    "bytes": 12922,
+    "sha256": "1164bdec2b94812f0fb780686c58d855bcf5672bbd954a31c61a16daf5c08711"
+  },
+  {
+    "path": "backend/vendor/phpmailer/phpmailer/src/SMTP.php",
+    "bytes": 55245,
+    "sha256": "21f59bfcbb6e026cff346a973d640e1763d4a78096e6ca9cf04619d7c0c89c13"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/LICENSE.txt",
+    "bytes": 1134,
+    "sha256": "fbd4ebf3ad8b4cb520c3317de9748d08a07ef8eec1365ded19f84efccd0cdeab"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/README.md",
+    "bytes": 4682,
+    "sha256": "8614bf52c5728575aabfadbddc525dea7c865dee72bc1ac4ce3dc959d24f1762"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/SECURITY.md",
+    "bytes": 198,
+    "sha256": "63d7452f22f00e0e78b248d74643f51cc06e46c2969c00457748859c1a893a76"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/composer.json",
+    "bytes": 1781,
+    "sha256": "4ac9e5e4218cbb1798ea318fae95caa22ada8dbbf160434cdeff0c7d254901f3"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/composer.lock",
+    "bytes": 67876,
+    "sha256": "69b67b4619b35e1cc3198ec337979905b20c345026f0a46104e71ded13a49297"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/alpha-test.php",
+    "bytes": 2937,
+    "sha256": "9d237cfd0539de8bff28dae34c102d87d155201532695e57ef67e8d5b49aa5e8"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/assets/pdfdoc-encoding.json",
+    "bytes": 2888,
+    "sha256": "d677f1cbfad132c7b5a214ff02f2fa31552fc0f90fb3cba046e49b30ec389289"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/concatenate.php",
+    "bytes": 1920,
+    "sha256": "6cfeb318eb91e2ae5a0fb5ab69ec7586b3bae6accbb81a9d6833fac95a86c411"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/filelist.php",
+    "bytes": 3389,
+    "sha256": "b425c13b338250343d8b81f85ae60517641db0e00b6e26a78e557d9aa6c11089"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/get-info.php",
+    "bytes": 3251,
+    "sha256": "adaa474d7ccae931a5f84d206bf27a95eac0c0f1145aa16a33c1c9811f423af1"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/import-layers.php",
+    "bytes": 2069,
+    "sha256": "47b7177e93cafc5929cc5514c78e0b763de14c538ba5ec3fc4cf34473b4227ee"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/memory.php",
+    "bytes": 2346,
+    "sha256": "e19ec26ecde9c3e336c15e4ff08302c7509990f4180e251f2ca0e3fc1463cba4"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/page-in-template.php",
+    "bytes": 793,
+    "sha256": "9437c10d94b2bf0b0a95d03c94a769bd7d0101415b6b45a3adfbeadd46eb842c"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/simple-v1.php",
+    "bytes": 1790,
+    "sha256": "ae5d055a9ec9bb62d0d88e77fdedc4ed3e136f83e62c12d7ecaf3b577bd43516"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/simple.php",
+    "bytes": 2486,
+    "sha256": "afd53ee2f1121ced4d9631aa196464c7adffaf8506580240c6669dcc68485ad8"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/local-tests/tfpdf.php",
+    "bytes": 882,
+    "sha256": "a46e7970ddb9bc41693f6d29e9eab5e2912191cf5fcf2e8fb9292b530067519b"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/phpcs.xml",
+    "bytes": 619,
+    "sha256": "a34ed35d563fc59c06148bc4713a29c5b540183850fca27ecd3bef009e94c433"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/phpstan.neon",
+    "bytes": 744,
+    "sha256": "14146a7482a187a9bbdeac104b4324fb6f09270422c222471195af967d0536e6"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/phpunit.xml",
+    "bytes": 1080,
+    "sha256": "6db7f8e0057038492f45104c65a7b2090a6dbd74ebb5055801df558e85c9aa83"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/scratches/ArrayVsObject.php",
+    "bytes": 1763,
+    "sha256": "fe9ffc709db5cf61ed3bd0d0ac31868d67b9d08cfddc2472ebb6bb0ba282a151"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/FpdfTpl.php",
+    "bytes": 389,
+    "sha256": "bfdc1927870cb652006227d181914df57ce204edb248868be05adbc93ebcdd08"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/FpdfTplTrait.php",
+    "bytes": 14447,
+    "sha256": "9b323088286e7efa41eae10c727ab1422e90bc651f924712d0ce73cba4df75ed"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/FpdfTrait.php",
+    "bytes": 6761,
+    "sha256": "ffce490f492cfde3905b3b90edf160c90c9d63f3f5ae1aff182cdbae4c7142a7"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/Fpdi.php",
+    "bytes": 748,
+    "sha256": "9d207c4da6eb29d0e13fb32bf3b0ccf4883a39c6cf7a8d685fd71d5df5ffe81b"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/FpdiException.php",
+    "bytes": 355,
+    "sha256": "3b73db250fd2030b884501ecb55cbfadf0caf9ead3db86eb687217694197a205"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/FpdiTrait.php",
+    "bytes": 23679,
+    "sha256": "7d1af355004b06c98c9a36cc154645ac4e4cba4968ab242635691721d5977c6a"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/GraphicsState.php",
+    "bytes": 1977,
+    "sha256": "10964a9efac55d1cbf42f5a3f7c4340a59ac79356639d927f267750702254ed6"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/Math/Matrix.php",
+    "bytes": 2073,
+    "sha256": "1520efa187529e8bcf76a8b0bc1b687b7e201f422bf818dc4a7526e4ac70ce52"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/Math/Vector.php",
+    "bytes": 1142,
+    "sha256": "f9ec03c3230614fb487873c67e6277aa9888b3e07e4c3f77b2156607edef9023"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/CrossReference/AbstractReader.php",
+    "bytes": 2436,
+    "sha256": "9a0354a7db7084576e014b1ff5c7d1688693f1d32ca8a576a9d9ffd16b1c707c"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/CrossReference/CrossReference.php",
+    "bytes": 10414,
+    "sha256": "c501da33129b2f627645c3f2574bcbe0ad857428b541c2c3f9e834eafe10dbe2"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/CrossReference/CrossReferenceException.php",
+    "bytes": 1347,
+    "sha256": "fa4aea9d33581d2abd95c34e11319a3e9073d0f102c9bc6d0638cc07b3ce1f4d"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/CrossReference/FixedReader.php",
+    "bytes": 5901,
+    "sha256": "2ccb699c366d64923e8ec148d87a19d61440ee0160ee5b06409ac2551e4467ec"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/CrossReference/LineReader.php",
+    "bytes": 4801,
+    "sha256": "79f0ecb0c3b082d07e1dc744efc6f42f5319481786b0a1b4b3f48c0e01d5bf03"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/CrossReference/ReaderInterface.php",
+    "bytes": 766,
+    "sha256": "ac7dde2c174714176af3426d56097bfbee1047a8e6ed5ca8c15661aa81daabf6"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85.php",
+    "bytes": 3019,
+    "sha256": "d0da7cb38ffa090358b23f3627dd08d2fb68bfdf992cf8585748b72b97eafa52"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Filter/Ascii85Exception.php",
+    "bytes": 519,
+    "sha256": "0f4292915dae138e02d0a1eb45ac7de5f62dc38e8d525beb30215b82e0441581"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Filter/AsciiHex.php",
+    "bytes": 1140,
+    "sha256": "b39b1eaeef4e3d7aed23ac31ad5e7f2b00fb7bf7c8cac624357ca290214e026d"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Filter/FilterException.php",
+    "bytes": 486,
+    "sha256": "c096fec59c1a2dddc61e5c5e1c02e2577d48f5c8bb6ad769739d7281d27b4743"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Filter/FilterInterface.php",
+    "bytes": 486,
+    "sha256": "ff3bfc2bb8ea6529c9e918f6db6966ae4905721bde6dd8fb819d5f67f464daef"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Filter/Flate.php",
+    "bytes": 2294,
+    "sha256": "bfd41eb9b3a412dbe0290abf28e36fc7e3aff43594070e3a1e3d1b68f03c3c0a"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Filter/FlateException.php",
+    "bytes": 506,
+    "sha256": "6251857a3a67d51ba97902261e368fd429f9fbdb156fd5e70ba4f063dbeb7066"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Filter/Lzw.php",
+    "bytes": 4004,
+    "sha256": "7c0aca415c5f98c869448e806c95b5856e0eda405f1c23330842b6f1f92e65b9"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Filter/LzwException.php",
+    "bytes": 446,
+    "sha256": "988f292dbe5a659ad0f0f7c66472fb6219f3e383fbf58a18fa4f1dec39964de1"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/PdfParser.php",
+    "bytes": 12669,
+    "sha256": "1de463df5658ac1cded7fe3ec49fc7ea9785c41df72b5c2b633b04fd5f11d3a0"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/PdfParserException.php",
+    "bytes": 843,
+    "sha256": "48c91f8555e5d1084abfcb6562a95d64a875bcd4831720d20c581be52e1ce140"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/StreamReader.php",
+    "bytes": 12206,
+    "sha256": "eed48de478ae74247a2f716f6361582ee57451d686b024f61a013e8f5f88033b"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Tokenizer.php",
+    "bytes": 3556,
+    "sha256": "18cf596867edfc789fe3a9011aaa126dcfae18256783ef65d8cb4cdfbca895aa"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfArray.php",
+    "bytes": 2110,
+    "sha256": "93fca813cc180fe49e619d726cb1dde71771d88efe2501ba2412a9626ea63ad2"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfBoolean.php",
+    "bytes": 911,
+    "sha256": "4678f998afa5989a40b83be57fad69c0dbb17264d91dc297bd5e591c4b077b8f"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfDictionary.php",
+    "bytes": 3493,
+    "sha256": "b04a5c5e57632f503b319a81a6305cb6c00080bc187393bf41b4844bb0d5dda9"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfHexString.php",
+    "bytes": 1838,
+    "sha256": "b7081ccc8b358c926508ed25ab9a671b93b783ab036df505bad11d28f5213ebb"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObject.php",
+    "bytes": 2545,
+    "sha256": "b9f1cbc72f9890d975297a60ee40258ecd75e639ed96a4663c137bca182c18d5"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfIndirectObjectReference.php",
+    "bytes": 1184,
+    "sha256": "128674227b5078eabfc686235b1b0ac20e10ff49634844cc3889ddfccc091ff0"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfName.php",
+    "bytes": 1916,
+    "sha256": "94ef2d8ef56cab4710adafe6cab70210d8bbf40947c22751a0f1d4c3de0bc306"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfNull.php",
+    "bytes": 373,
+    "sha256": "856fbf6a9c186ce649e5b97674a90284ede845d4230e101c81accf9243fccacf"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfNumeric.php",
+    "bytes": 920,
+    "sha256": "427b3263804a2d569631d109a6a2c934d8eb72fd947b008c70893e26e8192bbd"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfStream.php",
+    "bytes": 11230,
+    "sha256": "2ee826eb8df3c5d94adb67fa9c12f64724ec1f231d422d64edace5ec9bee482d"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfString.php",
+    "bytes": 6082,
+    "sha256": "f34c44963350a7c13931659045be80490160427b4665c2f5a0b0a3398214d86e"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfToken.php",
+    "bytes": 897,
+    "sha256": "f1f8d588b523d1dfe52745832140c6eb8525c5182836d1160b845947d14cc014"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfType.php",
+    "bytes": 3408,
+    "sha256": "83b7e62ef74066f99083772f9544a9f0372997e1386505169f9ea3416bb07284"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfParser/Type/PdfTypeException.php",
+    "bytes": 508,
+    "sha256": "f32a3cf274d2e8d140a1bdeeefeafaf361528b5bf57ea81e346bfcdbf6b787bd"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfReader/DataStructure/Rectangle.php",
+    "bytes": 3895,
+    "sha256": "c8c31565d6d8d425c31ee8bdf10181f4cbc2e9214f256af4e7525e7d090e26cf"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfReader/Page.php",
+    "bytes": 14557,
+    "sha256": "1be07232069cfbbfc7f64341ad400c19e1dbabb7f1ee4b2623b6847345cb862b"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfReader/PageBoundaries.php",
+    "bytes": 2295,
+    "sha256": "71b3fee33af9de16cc0cc1cf46584cdd6681f2ece93b7f1b7ef9445439a7a99c"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfReader/PdfReader.php",
+    "bytes": 8047,
+    "sha256": "ee89162a882bdaaea42c7d5d789d91117013f2ff5a508759eb316e5b3a1a6a63"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/PdfReader/PdfReaderException.php",
+    "bytes": 602,
+    "sha256": "23a74ace8e69a5fd57a1343b654cb5c388b17052bebcf7a23635dbe597f2c050"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/Tcpdf/Fpdi.php",
+    "bytes": 13700,
+    "sha256": "acb1b5d78f81004d3c89d4a70ddb51f211645cb1db6fdc27e84ab67bb4939fd1"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/TcpdfFpdi.php",
+    "bytes": 559,
+    "sha256": "38880dff1ff43c354beee13f952c829c70a49e1a5980449842cbd25fd6130b3a"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/Tfpdf/FpdfTpl.php",
+    "bytes": 499,
+    "sha256": "6a1f35399a18a0f339c4273c5e51c2af9e60ec367f3fbc6c13754605f7681a56"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/Tfpdf/Fpdi.php",
+    "bytes": 603,
+    "sha256": "f076f5ab001abbf909774827a0a88a74ec07272b4ae22753744411581bf6b5a1"
+  },
+  {
+    "path": "backend/vendor/setasign/fpdi/src/autoload.php",
+    "bytes": 629,
+    "sha256": "3a4d407154026aa43adfa94c7dfffa717a43eb19cf5ae2fa3d8adae8f8a5bf9a"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/CHANGELOG.TXT",
+    "bytes": 128035,
+    "sha256": "8f8ef3d0a6010cfa2487d913460f4d08164166eaadd2839b9f075393bcb10243"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/LICENSE.TXT",
+    "bytes": 44542,
+    "sha256": "692134691d7995fc9bdb949d590bfd76d0c6603013258fe888e9f24d01ac9466"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/README.md",
+    "bytes": 4699,
+    "sha256": "7ece291522731e1cb4f889aa4efe8f83f33fbf3d2036bd157cd19a185968656f"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/VERSION",
+    "bytes": 7,
+    "sha256": "dd174d27202af645a663b4592680840c01cc0ded804c74d4a415e3161b2c8743"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/composer.json",
+    "bytes": 1399,
+    "sha256": "be70dc9a5d2878e926aaff83f33745617cb3ed2ca1ce381bddcff08e9497c9bd"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/config/tcpdf_config.php",
+    "bytes": 5955,
+    "sha256": "7de4068d5904cbf74ac154bd0248d6f4521acc3fa6b70f0471ddeea79deae57d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/ae_fonts_2.0/COPYING",
+    "bytes": 18396,
+    "sha256": "712e4404be9e2018195fee44b0368b86165e9891a9603684c6783718c4587ea9"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/ae_fonts_2.0/ChangeLog",
+    "bytes": 30587,
+    "sha256": "6a039ba1a47d7f919ece728391c1709c40761fc430a70a5c01006a724b53b7a3"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/ae_fonts_2.0/README",
+    "bytes": 2422,
+    "sha256": "05527f8a6c680d60fb37090a0615fcb03c2e28568af505038594f25386c9b5b3"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/aealarabiya.ctg.z",
+    "bytes": 1849,
+    "sha256": "f803cd152facef180b514623937fd423831c48da02b01f1417323410cc98598b"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/aealarabiya.php",
+    "bytes": 35241,
+    "sha256": "d36aafd8246dd8b061814341dcd712c0457e7e0fc628e37c42c04058b7b66270"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/aealarabiya.z",
+    "bytes": 56189,
+    "sha256": "999e1b6fb591d2518342df92068ffee076d75c36c5af911608ea112d15bf71e8"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/aefurat.ctg.z",
+    "bytes": 1843,
+    "sha256": "a37161f64d2048d470585a29ae9ec5547b319a843df1db53b1fff82e899fca50"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/aefurat.php",
+    "bytes": 34994,
+    "sha256": "2af4f616bc587a1ae6366fe126967d497669b6a1ffee2264afd10d6337690ec2"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/aefurat.z",
+    "bytes": 74520,
+    "sha256": "3d8fdf526e74b409e73b2a10928ad3ddbe621c3ca7d4c3a81202d0374380780d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/cid0cs.php",
+    "bytes": 1582548,
+    "sha256": "a2440cb109ae474b1a6a150addc4f96456e09801c032d620dc2acaf9bc786eee"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/cid0ct.php",
+    "bytes": 1582551,
+    "sha256": "c38c3d2090737855cbda65889326003d9f08c026cc2d5eefc13ba26e961c0aec"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/cid0jp.php",
+    "bytes": 1582542,
+    "sha256": "468087bf1a185b8e56c4ab46a5a6a1ba57124c7c69a2d89112d3002dfce001b5"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/cid0kr.php",
+    "bytes": 1582539,
+    "sha256": "ce0eec2e17917c1e8415085babb1a3840422bbd9c317137040d7fa1097d5ca9f"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/courier.php",
+    "bytes": 2574,
+    "sha256": "aad4b23ecd9d6e819e48e53b01008ff08f18823da63ee9286ed317c160f68230"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/courierb.php",
+    "bytes": 2581,
+    "sha256": "96848f6e20a98d1a9ad04658adb7309a6a307584ab7fa3f0d30ce44d16e85e5c"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/courierbi.php",
+    "bytes": 2589,
+    "sha256": "1f1d509e19d51fdf40710aae68e778a77f5476282d9881ee31b9e13f85983a1c"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/courieri.php",
+    "bytes": 2584,
+    "sha256": "d45962f23bcb57be422a101017beec8d6403c738149392de7a65e9ea95ab9f83"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.33/AUTHORS",
+    "bytes": 883,
+    "sha256": "87f75ef4a6d3294ca6afc5cb8299f020f0fbbf410720975cfceb6864f434429a"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.33/BUGS",
+    "bytes": 98,
+    "sha256": "b901f314b27e3326745e74d574bbdfa15fc4ef9ec2a1b6ecfa6c9da677e4cb8e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.33/LICENSE",
+    "bytes": 4915,
+    "sha256": "c61ba9e8668a511cbd0bcfdee8329e02ca6ca4048abda6ca7ee8ac68a059776a"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.33/NEWS",
+    "bytes": 70804,
+    "sha256": "c8b6e08235e422f9cb603969cb16479a84d7fa253a2d981611f3dabe63d0b933"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.33/README",
+    "bytes": 2377,
+    "sha256": "42e6143a4acc40a7100a112320f31171ba94a7859eae18de30280ca54e8cb9a3"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.33/langcover.txt",
+    "bytes": 25403,
+    "sha256": "2f72ed2af5508b7f200d2fc2b611054f1c9891b6eb93f54b87ce894fa5a46e1f"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.33/unicover.txt",
+    "bytes": 22448,
+    "sha256": "2a60dd14663626e3fc7a6a9527f3ad01ecd3d452f0690270d3c5c2da72e3dd56"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.34/AUTHORS",
+    "bytes": 902,
+    "sha256": "eabbb14ccd93085448ff9f6abe802ccb634e016de4d0f7ebd0208b826a8f48a5"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.34/BUGS",
+    "bytes": 98,
+    "sha256": "b901f314b27e3326745e74d574bbdfa15fc4ef9ec2a1b6ecfa6c9da677e4cb8e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.34/LICENSE",
+    "bytes": 4915,
+    "sha256": "c61ba9e8668a511cbd0bcfdee8329e02ca6ca4048abda6ca7ee8ac68a059776a"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.34/NEWS",
+    "bytes": 74019,
+    "sha256": "80d94a1e5a378475b0d4c66a60f3274b0d2bb7f31a2f9e0c470b0be3f3fe339e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.34/README",
+    "bytes": 2373,
+    "sha256": "f252049a5589a980df7efdf4a591e6bd5c466419ef993de72bb46d2e87d827d6"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.34/langcover.txt",
+    "bytes": 26194,
+    "sha256": "d18cd870e2d28fa5a1ba00d584eae356541830d4f9846e171fe748195029b2b5"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavu-fonts-ttf-2.34/unicover.txt",
+    "bytes": 23670,
+    "sha256": "9d034062feebf4bd4caba17e90c89e1cba2899915c06911935549b0e3f40bc2d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusans.ctg.z",
+    "bytes": 10454,
+    "sha256": "6d983c257d60508cb24c69e3fa716ff7bebaa9c5e3fd724dab1ba7908f10b87d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusans.php",
+    "bytes": 202095,
+    "sha256": "3efc8bbf568148ade96b6a12bd02f726ba2500508a583a4b9007f241be856164"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusans.z",
+    "bytes": 375806,
+    "sha256": "0b911bc136718959ad0c6e175537dcd3f4c91d1765ddb2c36427af3b50f4a7e1"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansb.ctg.z",
+    "bytes": 10200,
+    "sha256": "a640299ef8dab84c25c558c71c8608625c9f762edd3cf305a4716d13a5b68de9"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansb.php",
+    "bytes": 197343,
+    "sha256": "ac4f20757158483cee2dd281a8dd30ba9e736b53b6eef041768606846fd144c6"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansb.z",
+    "bytes": 347269,
+    "sha256": "18c349b1f422d5b3764a8706949af3306f01baa5b74b8660260a7fa140b2a974"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansbi.ctg.z",
+    "bytes": 9101,
+    "sha256": "2a17981112ac3fa2498af66d872f0eed9a0ee3049cdf95f648e6fc23a93a3b16"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansbi.php",
+    "bytes": 176905,
+    "sha256": "917980aa0ff35556ac858064a8314e128c0074d8b7870c85ce2457a7ba6bf71c"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansbi.z",
+    "bytes": 326692,
+    "sha256": "0ea641a64e22330c084c5a9e4c2aaa4cbd2630874783bbea6fe90ab8e64b6189"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensed.ctg.z",
+    "bytes": 10454,
+    "sha256": "6d983c257d60508cb24c69e3fa716ff7bebaa9c5e3fd724dab1ba7908f10b87d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensed.php",
+    "bytes": 201312,
+    "sha256": "b9b35fe3f91569423e19d57261ff43529f034bc446e0a05771bb12c9b041c6cf"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensed.z",
+    "bytes": 330293,
+    "sha256": "c1ccfc02d15d9904bcaf30e097fd6b6c33e47da64bc69f37ab0d7b436ffc8ee0"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensedb.ctg.z",
+    "bytes": 10200,
+    "sha256": "a640299ef8dab84c25c558c71c8608625c9f762edd3cf305a4716d13a5b68de9"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensedb.php",
+    "bytes": 196451,
+    "sha256": "a0949e3675ba89ca87e0b7d478e65506495a3fdd29fa969aed28247a84038919"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensedb.z",
+    "bytes": 326753,
+    "sha256": "e1391bd4362e15a9277c0b27952b0dc6f6f44cfa644e1d924a58e4b60776565f"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensedbi.ctg.z",
+    "bytes": 9101,
+    "sha256": "2a17981112ac3fa2498af66d872f0eed9a0ee3049cdf95f648e6fc23a93a3b16"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensedbi.php",
+    "bytes": 176128,
+    "sha256": "a1143c299514f1438f0e8fbb3f2d398c5d354733c01c0ff7fda7e965bab2f61b"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensedbi.z",
+    "bytes": 312796,
+    "sha256": "e607592fbd93e36113df6cc96f70f8ada1da50f7e316031c45e6fa8f89bb60a4"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensedi.ctg.z",
+    "bytes": 9343,
+    "sha256": "301d861615d72ee46a2b9c295453c72ffe00f0dfc0a32964fae6b5e2c8e3c8e2"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensedi.php",
+    "bytes": 180833,
+    "sha256": "def2bde3c0ca8021df5dd519de228d3d01fb8aa164670f20287319ecae5fdd96"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusanscondensedi.z",
+    "bytes": 308709,
+    "sha256": "72294f3709cf3d617a43f7dccd65901d27aea67416ff175cafc217c7b38d346d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansextralight.ctg.z",
+    "bytes": 3989,
+    "sha256": "e95749311e3430d72aca89d05f65663a60d55035a5788b28e120bbd0bf664c9e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansextralight.php",
+    "bytes": 72227,
+    "sha256": "751697d8c5ff0e7a9c2f27ea503c1f712b3c00b1613694df2d35ca545bb9d008"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansextralight.z",
+    "bytes": 173046,
+    "sha256": "21e2cd9f90458470dc1ec3c083122a4599fa00a5235e8835a9142891a4234579"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansi.ctg.z",
+    "bytes": 9343,
+    "sha256": "301d861615d72ee46a2b9c295453c72ffe00f0dfc0a32964fae6b5e2c8e3c8e2"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansi.php",
+    "bytes": 181465,
+    "sha256": "6be4ae1dbf69e5eac6db133d067fc57536f33548a28f9b8e1d83be0d035551ab"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansi.z",
+    "bytes": 326859,
+    "sha256": "bb51fc0e36775b48b88798b58cfeef076214a0086daaac05792a712a1ec2c524"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmono.ctg.z",
+    "bytes": 6361,
+    "sha256": "a515d829384130976db8f388bf9aaba3a264dea6e972e4fb74c16f5383b2c3f2"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmono.php",
+    "bytes": 120269,
+    "sha256": "56352a19de8fdb6b1cc8bd36de8023b99633c7186194e5aafd2517c762caa1aa"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmono.z",
+    "bytes": 198919,
+    "sha256": "367e500a616149efaf6faaf269aacf15d7d6cce9688558a5a6c8b83449acbeca"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmonob.ctg.z",
+    "bytes": 6120,
+    "sha256": "2ca0468ccb10f2a9c5c2a5e93be2b6513ad47efff33d65a3e835c1dec32f109e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmonob.php",
+    "bytes": 115114,
+    "sha256": "89ad969767996b1a84fe1dc7340e73102b7144304ab802d3f1f7b476feff1a1e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmonob.z",
+    "bytes": 193788,
+    "sha256": "08f5b12694a69b404d8dc4c543de51f9e896ea3f87ffda512faa9cde822ecc43"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmonobi.ctg.z",
+    "bytes": 4983,
+    "sha256": "62ecd004f7d18091bbc711c5849b38f2f10dfcd4b320b7d7c4b9afbf16a4e835"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmonobi.php",
+    "bytes": 92901,
+    "sha256": "24bfe8dfe0f46a571bcaf2bbb87ce903e6db041cd488b32fbffe6c322de05cbb"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmonobi.z",
+    "bytes": 145530,
+    "sha256": "6acda976100eb802a6d92231a0edece5c0ccb92a2c4b64e1336deaca70895967"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmonoi.ctg.z",
+    "bytes": 5221,
+    "sha256": "d8ec6a157aaeb91da2553033fe278a287a047d7e2cb4d66ebc4ebde65176b4fc"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmonoi.php",
+    "bytes": 97895,
+    "sha256": "b6d4faf8499e71c21de1388850862e3f88479690540ab614318b923ee8b7d149"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavusansmonoi.z",
+    "bytes": 147290,
+    "sha256": "5b44607e05eab09e57dc358716bee5fac28c72944b9859cfedf1d1d95cff12f0"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserif.ctg.z",
+    "bytes": 6458,
+    "sha256": "0fe8e4df8bf597312d39efeae0e54df6d5b1fc692b6e5b64d03423990012e8a9"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserif.php",
+    "bytes": 124925,
+    "sha256": "c1373fc6c010fe020516be47427252cf701cd43c2d320a8ed2acd206dd978531"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserif.z",
+    "bytes": 205777,
+    "sha256": "bb61517a33c4ce844cd3277ed28260d93751a140005a8ebaca6820ab3f4c4a36"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifb.ctg.z",
+    "bytes": 6199,
+    "sha256": "6e22606d7bf6d399050692cf6ad201e4ed105cd5d0ef3c77e4f97c2a5fd20214"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifb.php",
+    "bytes": 119452,
+    "sha256": "868adc5e495adcadbf9232fb90cf4c43f629d173a88d0ee2cb18be5ca953f954"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifb.z",
+    "bytes": 191695,
+    "sha256": "b30de2442f3cb1866c33661a2b51053e72a361f67f76ba5b5aa298fe424a5345"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifbi.ctg.z",
+    "bytes": 6206,
+    "sha256": "7470b24bb6fef89e3e338b92912ab1441ce023d63067d2841c5f5d5c9707fd21"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifbi.php",
+    "bytes": 120367,
+    "sha256": "7ed596d569cec2a4e1a0be1e7e9b97d073563050c477a6a16d2c5446c010612e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifbi.z",
+    "bytes": 193465,
+    "sha256": "aeba17165be8f84c47386016af4d442f7c01053fcafad25758b909a07161855b"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensed.ctg.z",
+    "bytes": 6458,
+    "sha256": "0fe8e4df8bf597312d39efeae0e54df6d5b1fc692b6e5b64d03423990012e8a9"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensed.php",
+    "bytes": 124537,
+    "sha256": "0f926f3193ecbd636813e73d22110546fb7b8ce717a512e5c0c05e8a1154185e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensed.z",
+    "bytes": 184689,
+    "sha256": "02d268e743598cfe03ba2ef0b7b1a5b4589d4fc756956a65d3be448f705f6730"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensedb.ctg.z",
+    "bytes": 6199,
+    "sha256": "6e22606d7bf6d399050692cf6ad201e4ed105cd5d0ef3c77e4f97c2a5fd20214"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensedb.php",
+    "bytes": 119077,
+    "sha256": "0f9ae9148a4b3fa38aeca26ea3e0cd4ccec26599f6dab6357659890034bbd72b"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensedb.z",
+    "bytes": 175232,
+    "sha256": "c2ada9f11be4c3198c69775c387c666fba10ef2d8c0cdb5611d2cb3565c4c451"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensedbi.ctg.z",
+    "bytes": 6206,
+    "sha256": "7470b24bb6fef89e3e338b92912ab1441ce023d63067d2841c5f5d5c9707fd21"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensedbi.php",
+    "bytes": 119954,
+    "sha256": "0f600d1afcd8f4c484aac6afcc9ff1a1a6906b12d3985667fc54d388784b1233"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensedbi.z",
+    "bytes": 195428,
+    "sha256": "aaa7224b3869a1c8b568079b6c5a2303f912ff98676e8329880c483694b87b09"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensedi.ctg.z",
+    "bytes": 6435,
+    "sha256": "35e01af70d7bd5b6a83d8631218a8c0a77fdec40d0f97819c7b76599ce34bc26"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensedi.php",
+    "bytes": 124727,
+    "sha256": "1d0b20352b322adbfccf6baf9d910057cc76d75c4a127d0dc851dcee99ac8ece"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifcondensedi.z",
+    "bytes": 197832,
+    "sha256": "d335151ffdfb4df5eb2f449c62b9837fe94844652f6561aefb7f92975fca87dd"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifi.ctg.z",
+    "bytes": 6435,
+    "sha256": "35e01af70d7bd5b6a83d8631218a8c0a77fdec40d0f97819c7b76599ce34bc26"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifi.php",
+    "bytes": 125140,
+    "sha256": "5511163c650a1c482fccf605250549cb198d0f3ae4de917a0a8e1f36e221ae1f"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/dejavuserifi.z",
+    "bytes": 195509,
+    "sha256": "04b4d65716cdf6d93bafeffe2503e2aaedcd981d90c775c7470081d7da16a4ee"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20100919/AUTHORS",
+    "bytes": 6956,
+    "sha256": "019ca544a561c8fe0daab1ae97ea73b292eafe5f21dff4f5ddf5e927c2a9c76a"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20100919/COPYING",
+    "bytes": 35821,
+    "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20100919/CREDITS",
+    "bytes": 23458,
+    "sha256": "caad13d48fd45c82c9b454e60814b12bf93fa4d71bbee384b5856c8796f02997"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20100919/ChangeLog",
+    "bytes": 204549,
+    "sha256": "64d2a031afd1773c7ea6c04be97adbd51f45da62224d8498d37672adc1e6b0b8"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20100919/INSTALL",
+    "bytes": 2680,
+    "sha256": "6a1d5eee69d558481805dfdfb8b68ee25121596ba425b647cd92d92beb5a322a"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20100919/README",
+    "bytes": 4421,
+    "sha256": "7d5a944377e61d0d95d7efa5dae1fa49b862285a7deb34aea451f7e286587b55"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20120503/AUTHORS",
+    "bytes": 7146,
+    "sha256": "c5239da25cea3d47e78d8a992c78c6f69115fa5642ae70ffc12da16f61cc5076"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20120503/COPYING",
+    "bytes": 35821,
+    "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20120503/CREDITS",
+    "bytes": 23836,
+    "sha256": "7f8a49b137522b01621b6c07f5612ee2f5d86d050a3035c62f74108c97b92848"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20120503/ChangeLog",
+    "bytes": 446918,
+    "sha256": "ffb0ede4ff2a610caa21f694ef80b873012117d622051d610fe5ae660795948d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20120503/INSTALL",
+    "bytes": 3537,
+    "sha256": "2389ff39f75e027efbcfd2cd595cbe82ee8942f9a242699d491961395c91e3e9"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20120503/README",
+    "bytes": 5242,
+    "sha256": "02eec6ffd49657b7d81b83802fc9b7cf146b9985857213a27ca6b5278ad696a2"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20120503/TROUBLESHOOTING",
+    "bytes": 4696,
+    "sha256": "39556ff42cdba2758bc7e7c1b69a1d7186547d8b3381d7f88c0001f934b0b38c"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freefont-20120503/USAGE",
+    "bytes": 6245,
+    "sha256": "b62963a60f57092397335d2594154f9e3740df6d15dfb5b0551fe12ac1b6f8c3"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemono.ctg.z",
+    "bytes": 7904,
+    "sha256": "e108f16ebc02c4f67f904083681a6a95ac386348a5cd82b61828dd127bba65f1"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemono.php",
+    "bytes": 155932,
+    "sha256": "acc3b4adae91d0506dae259cd90c618370e69fae20b29c485393881570f692cf"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemono.z",
+    "bytes": 304768,
+    "sha256": "62aa8c4c63b8f5a2c2355a292d8afe2919afc6591d34e53341fe94751db47970"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemonob.ctg.z",
+    "bytes": 3968,
+    "sha256": "037a78a1dc04f3b058fe3938d5e3fe5b3e85776b2319af3676222ddf1500aad1"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemonob.php",
+    "bytes": 74921,
+    "sha256": "2592c17e6c949841571d579cd70675b32c63d9f29fd196784fda013640ba4203"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemonob.z",
+    "bytes": 161601,
+    "sha256": "dba80cc21f0282b1c41f1e0ae1ea5cbcc93ea73730cbbd0473e4badce10a8e57"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemonobi.ctg.z",
+    "bytes": 3528,
+    "sha256": "609a78709427b585350b08b7f04ca9907ec6764b4c8a51decd40e0486930a446"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemonobi.php",
+    "bytes": 66061,
+    "sha256": "06dff8a68e6db34f37e9112d55e85ea174f8b395b692415595da1709b8b0d9dc"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemonobi.z",
+    "bytes": 170654,
+    "sha256": "da8c7bf2344df5872b7a3bc3ed974b79514da4a66ee3bdb93b08797df2dbd270"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemonoi.ctg.z",
+    "bytes": 4364,
+    "sha256": "c0c2add1a335f389e470d4e8128ab76b45a2afbb0bf803b0f56113816cc85952"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemonoi.php",
+    "bytes": 83493,
+    "sha256": "44d9f77c456b93cd37baf11a21a223db497004d2c806ccd5c689a3b7afb6bd0a"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freemonoi.z",
+    "bytes": 221911,
+    "sha256": "fa724fd0a9f7f79a33b2cc85689b332b223007f8449510646ae3c40fcc6562d9"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesans.ctg.z",
+    "bytes": 8661,
+    "sha256": "b6494363b71c3fe6be2029a59d13c2d5e51728043c9dd8501ce0c2d6c59b9da7"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesans.php",
+    "bytes": 165805,
+    "sha256": "0cc9883d150c0ebfb78fdb7a9d3dfb8914ff0add863813a5cd72e4aa3301c517"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesans.z",
+    "bytes": 807705,
+    "sha256": "4c4960e1d89c663814ded279608c02fb00c402ed5054f158ab4a291b771e78ff"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesansb.ctg.z",
+    "bytes": 5192,
+    "sha256": "812296b53456a3d7a68c8ff03760c6591cb030e3e303c8f9f56ba520be5cdb1c"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesansb.php",
+    "bytes": 97856,
+    "sha256": "c6cd1bfd337f05211358fffb3c465a8d0e23fe24dc5295316379f0ea7fa3ef02"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesansb.z",
+    "bytes": 238874,
+    "sha256": "bae492b2aa5835cbc0ad3b72a61d20ab7451f8602ea55ff272c3aaa07d9c716e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesansbi.ctg.z",
+    "bytes": 4626,
+    "sha256": "d463c658ebccac42279b8b6183c2ea47a259d009fb60e555b0ad6e3e8fe60672"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesansbi.php",
+    "bytes": 88462,
+    "sha256": "d7cdc4e386d07ae5bff5ccef119e690b2f590499b5e51eb29f5712fd43c520c5"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesansbi.z",
+    "bytes": 194919,
+    "sha256": "c092b81211ead83e86302922e5c0413fc8f3a85552ec3839c77534c00043d8be"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesansi.ctg.z",
+    "bytes": 4927,
+    "sha256": "8618ffa1f3b7c70b023aa5f4e0e9289ecbb6e17aa2d708c9dbc1ae1626f7eca5"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesansi.php",
+    "bytes": 94225,
+    "sha256": "135afef88ed3e5d0974e6c22f2721c352d3ae7844aa0bf9b1afcdc8fa9ea1e79"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freesansi.z",
+    "bytes": 424478,
+    "sha256": "c41875574b59425f424893de07e1fca686d42c94749ce3bc16bb103c6eb12eed"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserif.ctg.z",
+    "bytes": 12610,
+    "sha256": "5d7ff3bd6ecdc125a7c1bf7a6687ef78bf12cf8e8ed56699fa7a5725a67f166d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserif.php",
+    "bytes": 242911,
+    "sha256": "d9c18486cc6f8d10735f4632c8d48209a9ec79c2f8e938f9e467b8e65e30c810"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserif.z",
+    "bytes": 1835770,
+    "sha256": "c17cdde06e419b03e4f4c2e5b044c3447471b4706ff2dafa6bf5d248637d4582"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserifb.ctg.z",
+    "bytes": 7834,
+    "sha256": "fd71b4261af00d0ad85ec057a95d097f85551bc6c1a98804a515f54f137d0cc4"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserifb.php",
+    "bytes": 151721,
+    "sha256": "86ca3bba2e8a66cf093c26634b6ea7141a37f3cb0e4e33a8ce6ae30ec7b0e1ec"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserifb.z",
+    "bytes": 688505,
+    "sha256": "43795bf8f6f64e7b43460af4bd3a8ede74e07970a048b9a0d568df44144f769a"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserifbi.ctg.z",
+    "bytes": 5104,
+    "sha256": "8bc779d856f144d5b5184911a30447660b0f2aa7e82634253e08114e8624ebeb"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserifbi.php",
+    "bytes": 97751,
+    "sha256": "3050c92a0a1077ad4d9c268c986a41bccac207598133c00681f4055a4eb03e56"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserifbi.z",
+    "bytes": 345721,
+    "sha256": "0aa2e5e4bea3e2ca1baa4589c816972a63a0f115738054869bae4f9494e5ffbc"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserifi.ctg.z",
+    "bytes": 5353,
+    "sha256": "1d06f6b7db6dcd63940a7eb8f6f13ad2028e86921783624922c06f8b3ac70db4"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserifi.php",
+    "bytes": 102778,
+    "sha256": "cca9824b91e1e1e7bdb95953e11f8a0b772c489fc63035c38e0d9e3ef2043767"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/freeserifi.z",
+    "bytes": 536112,
+    "sha256": "c12dbd16db13689acd2a1316949ffde8beacdd3ef970cd1e5aabcbeb0391abe4"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/helvetica.php",
+    "bytes": 2588,
+    "sha256": "ce8dddcef69e93f784dc17ceccbe05b2b6d1e8bb1578e718b7dcebd5ebc7d383"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/helveticab.php",
+    "bytes": 2592,
+    "sha256": "bf8d5cff88d62d303d8f3c948fc9fd0ad6b11f30a66d137b172856e8bdbd44fb"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/helveticabi.php",
+    "bytes": 2601,
+    "sha256": "26ca4f14e8fca2e9011efd407bab7a4ac567b1a910b673714b9341073504b2e9"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/helveticai.php",
+    "bytes": 2596,
+    "sha256": "cf2ad8038ae0b69ff366a44de5893630e41df4e582c383a0b7ccbc4b2aa2f886"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/hysmyeongjostdmedium.php",
+    "bytes": 1877,
+    "sha256": "e8a8142afa23b570180ed70d5affe936057d1f3f9971ad159b897f7e0270f6b8"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/kozgopromedium.php",
+    "bytes": 3642,
+    "sha256": "ff203e0d95c307ad860a86f16b49490bb2484cb9537d7846cd71286bf4c51c43"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/kozminproregular.php",
+    "bytes": 3517,
+    "sha256": "24d5cfd652da72c114a13e314177e1b25026c2f4d5e82db9e218f5ed77a7ef41"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/msungstdlight.php",
+    "bytes": 1588,
+    "sha256": "58ba22ab4648629fd6705290781cd778be243587993c67bb8f4469b0687cd0da"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfacourier.php",
+    "bytes": 2636,
+    "sha256": "d122f7059e6424ebdc4b2ff44722f1f46ca40d0396eb9aaa0847cb4c197e0b29"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfacourier.z",
+    "bytes": 37531,
+    "sha256": "bbf68df2031af70e78d168fe6f3a4a4dde9f16da5ca56cdde11f7c6af5b457f5"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfacourierb.php",
+    "bytes": 2647,
+    "sha256": "cd367e2dc68f14979e2521c5c3dce0475496b1c31f7c8b81c4263a1d6517afa3"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfacourierb.z",
+    "bytes": 39588,
+    "sha256": "8200fa8122a2edcbcc484afe557ffe0978ecb1e34924efa44c0c21c6c19fd995"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfacourierbi.php",
+    "bytes": 2657,
+    "sha256": "abf5944ebadfd183758a5b66e21e747ac952be1da729c5f234469eb22466d1b9"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfacourierbi.z",
+    "bytes": 44697,
+    "sha256": "0506dec567707895cc07771c7f5f45b84581bdd35be23e1974e2410aeb19ca8e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfacourieri.php",
+    "bytes": 2648,
+    "sha256": "6c6df73c12d6cd148cc97b0d27ed9c76a6c99a93d6f7e607b27d9ea95d11e819"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfacourieri.z",
+    "bytes": 35283,
+    "sha256": "5d617f0a220f6c1283feb8b9c302521845851cbfcff534a6f883be6e0b862c5f"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfahelvetica.php",
+    "bytes": 2651,
+    "sha256": "3a757f92c92d7ea74e78068b64053878cb074a3f317f5fce910fe164131bf59d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfahelvetica.z",
+    "bytes": 25258,
+    "sha256": "ca31153dc887b93ce053bf17137fee4d8be3a2024f07bdea56d0f5adb6dd1d90"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfahelveticab.php",
+    "bytes": 2659,
+    "sha256": "c599b8a99faa2541d53852ab110f2625eb92b4276d9b3e16b4e8fa5b48879552"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfahelveticab.z",
+    "bytes": 25613,
+    "sha256": "76dfb888f6355b30f48676cdec4aa61ccbdbc4cbbbd30e27d2a8fd0911b2fab3"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfahelveticabi.php",
+    "bytes": 2669,
+    "sha256": "675c4b06679c4c802bcaa8915ef09dd0968b5b6b2f375aa2ffd31c248f34d814"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfahelveticabi.z",
+    "bytes": 32971,
+    "sha256": "517ad0434044ceb553027378eef5a8aac3c2fe94b6087fda9cf07026529debbb"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfahelveticai.php",
+    "bytes": 2661,
+    "sha256": "cc62e817d19c32a3ecf0d8f50e32b6da4c7f1fd262cc3fae1b138f7a79565340"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfahelveticai.z",
+    "bytes": 29093,
+    "sha256": "e9129ad2aca9d2065d2564afd8d5496777c1cc970f6180e1b0a3caeca5d009e6"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfasymbol.php",
+    "bytes": 4784,
+    "sha256": "d0b1e07fe944961e59a313f401adcb2bcc74e1721980ccabd4b5c90138d3e4a8"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfasymbol.z",
+    "bytes": 30488,
+    "sha256": "244c979df30bd707ac33d9e0ab8cfd3cb7f5881c3e65f8472b4ceee5103bec0f"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfatimes.php",
+    "bytes": 2640,
+    "sha256": "d38faad4a7cb4003c730d8bb41d11558183bdbf1fb0f9b93dc5b450fdc77de12"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfatimes.z",
+    "bytes": 39032,
+    "sha256": "8eff2077372272e8633e64ccbe62cc283957394c5efc6036abe1b6318a60a9be"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfatimesb.php",
+    "bytes": 2654,
+    "sha256": "77ef79af31e897fdc109299599b41d6780f2124354593e01f471dd402f853af7"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfatimesb.z",
+    "bytes": 38174,
+    "sha256": "3cd811d0a8a4fa74159883f8b5721e5afe16af6506c181ec6e5b1d8adc90a388"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfatimesbi.php",
+    "bytes": 2659,
+    "sha256": "bb728caf0205d0bb9492ab8cd2ebe6251f7bfa433ea55fd818c9ab60558beffa"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfatimesbi.z",
+    "bytes": 40718,
+    "sha256": "addd94093f0fdb17530dfcaad418d7e1a699115ff40a111254055af040a4baba"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfatimesi.php",
+    "bytes": 2648,
+    "sha256": "cad99dd419cfedb7d2ed5563c142b3e93f86dc5d7bba30c1dd707127c742b07d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfatimesi.z",
+    "bytes": 35922,
+    "sha256": "d405699f0c6edb6fa20b8c010b10eda06914bbaca8c302e3bfed9c23fcf61b34"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfazapfdingbats.php",
+    "bytes": 2640,
+    "sha256": "4267d2bed1f67eef2c3aa884c0ae9f1e8821a876a478db08133846351ffda11c"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/pdfazapfdingbats.z",
+    "bytes": 50768,
+    "sha256": "99b40472ab7f3f3b8d900f3ac1339f4761e0aa2f2e075fd957bba8fb1dc4af02"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/stsongstdlight.php",
+    "bytes": 1666,
+    "sha256": "4c58dcb794d303cc24b78010bcdc2ea9d572ac5717d592215949197d96630ed5"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/symbol.php",
+    "bytes": 2567,
+    "sha256": "5476e4fd3b1b9486d6abc26a94f4bd312b109cefab744e0dcac8198b1fd54006"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/times.php",
+    "bytes": 2584,
+    "sha256": "0c89db08820581961dbf0033333bdf8645a21e7d9179525dd7b2f4098f069281"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/timesb.php",
+    "bytes": 2589,
+    "sha256": "cb111dfd6be44ab383fda69dc5cb5f49a94d34c7e22c2ff942c80e4e06924380"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/timesbi.php",
+    "bytes": 2592,
+    "sha256": "860b910b2ad8e787476291bfc6df425632cb61275be1cbe111661d5d99604eb9"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/timesi.php",
+    "bytes": 2587,
+    "sha256": "1c84e893dbf525aa985f6cd22b97c07a174c55be811facc6fc823f76b0fdf0c7"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/uni2cid_ac15.php",
+    "bytes": 296380,
+    "sha256": "924fd29da3eae8d2c164cb7505be53d051d52f33d1a8c17a841e8f412be364ab"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/uni2cid_ag15.php",
+    "bytes": 381021,
+    "sha256": "8e1cfae951fc6253ac16696d590b2a0e1c2983a519d909e4d668b5fedf5d434c"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/uni2cid_aj16.php",
+    "bytes": 193747,
+    "sha256": "4260d2e241cb6450b5cb92635494460b8756722ea0d32c3fe8a97ce4acaa6700"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/uni2cid_ak12.php",
+    "bytes": 216083,
+    "sha256": "6703e42c79a877265a8ea68f776035199284a2e949afcbc4042e67d8447ae04c"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/fonts/zapfdingbats.php",
+    "bytes": 2564,
+    "sha256": "96223cff67c48c8105436683f712a1db585fb76e8a9e4a1b65defb9d1d97c511"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/include/barcodes/datamatrix.php",
+    "bytes": 43868,
+    "sha256": "e908cc3229ae6134a5dca2c07b1cf9ca0c289985ed49b567af62459b8920664e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/include/barcodes/pdf417.php",
+    "bytes": 54873,
+    "sha256": "65ea6755fe0d20da766f53fa676b2594292cb1b58cbe75b751f3ef577f60cde3"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/include/barcodes/qrcode.php",
+    "bytes": 81553,
+    "sha256": "64677982430ad38cae472be61de05edf67ed9aee467dc6931852cdb00731913f"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/include/sRGB.icc",
+    "bytes": 6922,
+    "sha256": "2a92d4bae450b76d8b0aa42193df974d75f62738ecebf74f01c5e75b12a95796"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/include/tcpdf_colors.php",
+    "bytes": 15166,
+    "sha256": "703ab27d640a79822e7fea286f28396988b47ba75b31eaf2b3641c063e68192e"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/include/tcpdf_filters.php",
+    "bytes": 15210,
+    "sha256": "7a3c0ae9fe96087608c3215cb7fb3b85cafcfa7085c39ed8346703160fb04d1a"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/include/tcpdf_font_data.php",
+    "bytes": 331879,
+    "sha256": "022dc888f9c5b1057d89d182baefa970727bae2993d131db4278b44e20f67511"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/include/tcpdf_fonts.php",
+    "bytes": 98728,
+    "sha256": "5fbce710312cc053392405621ecc2816429ebf32e1ba86d8c8f297885bba4b96"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/include/tcpdf_images.php",
+    "bytes": 11728,
+    "sha256": "6c0cc67ee28e843e069ddd23c057f347b08cafdcdfdd61c48100588b3131e723"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/include/tcpdf_static.php",
+    "bytes": 112366,
+    "sha256": "4c4c1fab1f1e3df113a724e9585f820423ed79cd7efafef283b9603df9313410"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/phpstan.neon.dist",
+    "bytes": 1323,
+    "sha256": "5d0adf0a2bd094954076a1d32b86f1076f52edd653b31faffd82f4ec03b6a8e0"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/scripts/doctum.php",
+    "bytes": 1050,
+    "sha256": "ff1f98539562c563b0dc4e38fd751991f6aec0de53f02fbed4a418d498df8891"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/tcpdf.php",
+    "bytes": 932162,
+    "sha256": "f82d8385420a3d6be7e5273e7748eca85a37a1e549def3a23c2964b1fc245722"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/tcpdf_autoconfig.php",
+    "bytes": 7596,
+    "sha256": "32f0f11e35b3ac755387b95e700637a9f3d058c3a740156cc7fc426e4c9426ee"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/tcpdf_barcodes_1d.php",
+    "bytes": 75663,
+    "sha256": "27827cfc416ac2ca334d222fe81d2232ef228ce3d99bd79d4e0d303e01d63e36"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/tcpdf_barcodes_2d.php",
+    "bytes": 15020,
+    "sha256": "b73ece474203dde3b8ac6c3e7d0675cddad6feb916c7f1a8cf462296b273db04"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/tcpdf_import.php",
+    "bytes": 3393,
+    "sha256": "137bdb2544413f426c31b56d1319a544911a9ede0d6509acf35144d72a1a164d"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/tcpdf_parser.php",
+    "bytes": 28415,
+    "sha256": "49f26c4490ae39ecc16f7d049678ea6d3e5ba57fc78337e3b9240b675983bfd0"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/tools/convert_fonts_examples.txt",
+    "bytes": 2031,
+    "sha256": "5909b61b30a062a5797a85e132d6a39786076a1681981dcae77b7bbb3224b61f"
+  },
+  {
+    "path": "backend/vendor/tecnickcom/tcpdf/tools/tcpdf_addfont.php",
+    "bytes": 7719,
+    "sha256": "95379c38457c68f6e54dbf275490da4f7b7f5e632e2e314b796153d08dad21c2"
+  },
+  {
+    "path": "local-ai/oroconnect-orobot.service.in",
+    "bytes": 1627,
+    "sha256": "1a7bb8214c13cfd6218c2e323f6c8a78027a79890d07bf1ac36a97c79ac0ea32"
+  },
+  {
+    "path": "local-ai/release_orobot.py",
+    "bytes": 7217,
+    "sha256": "744952c1774aa324902006373d9c18b4a26a45191fe9fc246164f4df92ad6dcb"
+  },
+  {
+    "path": "local-ai/vision_worker.py",
+    "bytes": 12461,
+    "sha256": "e7499b4cd8b455c979eb13f613e0cb8c1c2e72485a78276a99a5fa96986bdbb2"
+  },
+  {
+    "path": "migration/MIGRATIONS.json",
+    "bytes": 42301,
+    "sha256": "1dc2957768132ea33b58074805ff0e5ba006f4462e9bfa4997dac7ceb4806aeb"
+  },
+  {
+    "path": "public/assets/index-DH8h4V-f.js",
+    "bytes": 1163930,
+    "sha256": "87252632ef12dc1f585ba47b76f6fe990cc4b260a407775638c25451f32fae9e"
+  },
+  {
+    "path": "public/assets/index-xT8ofO2q.css",
+    "bytes": 81747,
+    "sha256": "fbe15297944f6ef876861fd4da96443562e966416c3330fd9046875426822f79"
+  },
+  {
+    "path": "public/favicon.svg",
+    "bytes": 9522,
+    "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+  },
+  {
+    "path": "public/icons.svg",
+    "bytes": 5031,
+    "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+  },
+  {
+    "path": "public/index.html",
+    "bytes": 690,
+    "sha256": "1559ef9de69aa5c0ad60f7124162c52c2b56266d511b8ea25455d45e50a3c213"
+  },
+  {
+    "path": "public/login-bg-mayon.png",
+    "bytes": 2270780,
+    "sha256": "62242213dc19854fcd587df955b82c71beb32e37fb773aa4287b1f2572f4c09d"
+  },
+  {
+    "path": "public/oro-site-logo-transparent.png",
+    "bytes": 1493584,
+    "sha256": "4a02d234a095eee4845b2c81eebcea5a090274dcfa9f66b1ce32812aa97857a0"
+  },
+  {
+    "path": "public/oro-site-logo.png",
+    "bytes": 241485,
+    "sha256": "cc98f39fc26c12018606ba21c8d78d0bc8c24c32e5f62b44b3eeaf3462790cc3"
+  },
+  {
+    "path": "tools/official-release-config/OfficialCoreRuntimeConfiguration.php",
+    "bytes": 7485,
+    "sha256": "016f0d37a04ea98f9ae5727371ac939b03f9b9f288bc2e4f3e13209138d20846"
+  },
+  {
+    "path": "tools/official-release-config/PreservedMailConfiguration.php",
+    "bytes": 4383,
+    "sha256": "92a995832a981f953712b6bb46636189f67c40140ee6366ce99c44001438e16d"
+  },
+  {
+    "path": "tools/official-release-config/public-apk-downloads.apache.in",
+    "bytes": 1032,
+    "sha256": "4be3b04432c69a152f6018eb2c58c08dc18afa5c4ba8f6a90f85a1bce16610fe"
+  }
+]

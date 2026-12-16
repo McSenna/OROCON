@@ -1,0 +1,11 @@
+R5: ONE NEW BACKUP AND PRIVATE RESTORE ATTEMPT; NO REMOTE ACTION YET
+
+Reuse reviewed R4 behavior; only path/unit namespace and matching prompt label change to fresh R5. All failed R4 files and previous backups remain untouched. No security, crypto, resource or application behavior changes.
+
+Administrator: create and SAVE OFFLINE the NEW passphrase before execution. Minimum 20 characters (20-256 UTF-8 bytes enforced); use exactly the same retained value for backup, confirmation and private restoration. The restore prompt explicitly says SAME R5: retrieve the same new backup passphrase saved offline. No phrase goes in chat, argv or logs.
+
+00-STAGE.READABLE.COMMAND.txt once -> 01-CHECK-ONLY.COMMAND.txt -> 02-BACKUP.COMMAND.txt once -> 03-RESTORE-VERIFY.COMMAND.txt once -> 04-READBACK.COMMAND.txt. Each requires exit 0 before continuing. Keep the original interactive root console open. Failure: preserve state and stop; no automatic retry.
+
+Scope remains encrypted backup of existing oro_live_v2 and deployed application/configuration, isolated RAM-only disposable restoration verification, graceful closure and sanitized receipts. No live restore, DDL, deployment, model benchmark, genuine mail or APK build occurs in this operation.
+
+One CPU/2 GiB maximum/zero unit swap; 4 GiB start RAM/2 GiB reserve; all original configuration/hash/custody/archive/unit guards retained. Mandatory fictional GPG checks PASS before production reads. Prior R4 full review and focused 8 tests are reused by exact namespace-only equality proof; only generated command syntax is checked anew.

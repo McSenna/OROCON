@@ -1,0 +1,63 @@
+
+{
+  "expo": {
+    "name": "OroConnect",
+    "slug": "oroconnect-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "oroconnect",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/logo.png",
+    "splash": {
+      "image": "./assets/oro-site-logo-transparent.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A1628"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.oroconnect.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "OroConnect uses the camera to capture identity-document and face photos for administrator review."
+      }
+    },
+    "android": {
+      "package": "com.oroconnect.mobile",
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-adaptive-foreground.png",
+        "backgroundColor": "#0C2039"
+      }
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow OroConnect to capture identity-document and face photos for administrator review.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow OroConnect to select identity-document, complaint and profile photos.",
+          "cameraPermission": "Allow OroConnect to capture identity-document, complaint and profile photos.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "extra": {
+      "apiBase": "http://10.31.121.32/oroconnect/backend/index.php",
+      "eas": {
+        "projectId": "611892ec-c705-455a-99dd-8983f07c95ae"
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 55s /usr/bin/python3 -I -S -B - <<'ORO_SAVED_SWITCH_AND_PUBLIC_HTTP'
+from pathlib import Path
+import hashlib,json,os,re,stat,subprocess
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ROOT_HOST_REQUIRED')
+    root=Path('/root/oroconnect-backups/official-cutover-20261209-r1')
+    def require(v,code):
+        if not v:raise RuntimeError(code)
+    s=root.lstat();require(root.resolve()==root and stat.S_ISDIR(s.st_mode) and s.st_uid==0 and stat.S_IMODE(s.st_mode)==0o700,'PRIVATE_OPERATOR_ROOT_REQUIRED')
+    p=root/'control.py';s=p.lstat()
+    require(p.resolve()==p and stat.S_ISREG(s.st_mode) and s.st_uid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o400,'CONTROL_CUSTODY_REQUIRED')
+    raw=p.read_bytes();require(hashlib.sha256(raw).hexdigest()=='2c3c10cf051bd8f2a4d5a8b81c063a6eca9ff61a0a15f41f317cafe05ed58722','CONTROL_HASH_REQUIRED')
+    c={'__name__':'verified_read_only_control','__file__':str(p)};exec(compile(raw,str(p),'exec'),c)
+    c['bootstrap']('3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e');o=c['library']()
+    def metadata(path):
+        if not os.path.lexists(path):return {'present':False}
+        s=path.lstat();return {'present':True,'uid':s.st_uid,'gid':s.st_gid,'mode':oct(stat.S_IMODE(s.st_mode)),
+            'regular':stat.S_ISREG(s.st_mode),'directory':stat.S_ISDIR(s.st_mode),'symlink':stat.S_ISLNK(s.st_mode),'canonical':path.resolve()==path,'links':s.st_nlink}
+    def services():
+        values={}
+        for name in ('apache2.service','mariadb.service','oroconnect-orobot.service'):
+            r=subprocess.run(['/usr/bin/systemctl','show',name,'--property=Id,LoadState,ActiveState,SubState,MainPID,InvocationID','--no-pager'],capture_output=True,text=True,timeout=4)
+            require(r.returncode in (0,1,4),'SERVICE_METADATA_REQUIRED')
+            values[name]=dict(x.split('=',1) for x in r.stdout.splitlines() if '=' in x)
+        return values
+    before=services();records={}
+    for name in ('RUNTIME-PLACEMENT-ATTEMPT.json','RUNTIME-PLACEMENT-RESULT.json','RUNTIME-RESULT.json','OROBOT-UNIT.json','SWITCH-CONFIGURATION.json','SWITCH-RESULT.json','OPEN-ATTEMPT.json','OPEN-RESULT.json'):
+        exists=os.path.lexists(root/name);entry={'present':exists}
+        if exists:
+            v=o['read'](name)
+            entry.update({k:v[k] for k in ('status','operation','institutional_kyc_authority_created','document_financial_authority_created','genuine_generation_tested') if k in v})
+        records[name]=entry
+    planned=o['read']('SWITCH-CONFIGURATION.json')['new_vhost_hashes'] if records['SWITCH-CONFIGURATION.json']['present'] else {}
+    vhosts=[]
+    for name in o['VHOSTS']:
+        raw=o['trusted'](o['vhost_path'](name));pin=o['digest'](raw)
+        vhosts.append({'name':name,'sha256':pin,'matches_saved_switched_hash':pin==planned.get(name)})
+    config=Path('/etc/oroconnect/release-20261209-r1')
+    paths=[config.parent,config]+[config/n for n in ('approval.json','notifications.json','orobot-factory.json','runtime.json')]
+    paths += [o['GATE'],o['GATE']/'active',o['GATE']/'loopback-tests',o['SOURCE'],o['SOURCE']/'public',o['SOURCE']/'backend',o['SOURCE']/'backend/unified-router.php']
+    observer={'status':'NOT_RUN_NO_SAVED_RUNTIME_ENVIRONMENT'}
+    if os.path.lexists(root/'RUNTIME-ENVIRONMENT.json'):
+        env=o['read']('RUNTIME-ENVIRONMENT.json')
+        expected={'OROCONNECT_UNIFIED_CONFIG','OROCONNECT_UNIFIED_CONFIG_SHA256','OROCONNECT_RELEASE_APPROVAL_SHA256','OROCONNECT_RELEASE_EXECUTION_ENABLED','OROCONNECT_LOCAL_APPLICATION_ENABLED'}
+        require(set(env)==expected,'EXACT_SAVED_RUNTIME_BINDINGS_REQUIRED')
+        require(env['OROCONNECT_UNIFIED_CONFIG']==str(config/'runtime.json'),'EXACT_NEW_PRIVATE_CONFIG_REQUIRED')
+        php=r'''try{$e=json_decode(stream_get_contents(STDIN),true,8,JSON_THROW_ON_ERROR);foreach($e as $k=>$v){putenv($k.'='.$v);}require $argv[1];$c=UnifiedDevelopment::configuration();echo json_encode(['status'=>'ACTUAL_APACHE_UID_PRIVATE_CONFIGURATION_PASS','scope'=>$c['release_scope'],'biometrics_enabled'=>$c['biometric_processing_authorized'],'database_connections'=>0]);}catch(Throwable $e){$m=$e->getMessage();$r=['status'=>'PRIVATE_CONFIGURATION_STOP','error_class'=>get_class($e),'safe_code'=>preg_match('/^[A-Z0-9_]{1,160}$/D',$m)?$m:null];if(preg_match('/Class "([A-Za-z0-9_\\]+)" not found/',$m,$x))$r['missing_class']=$x[1];if(preg_match('/Call to undefined function ([A-Za-z0-9_\\]+)\(\)/',$m,$x))$r['missing_function']=$x[1];echo json_encode($r);}'''
+        r=subprocess.run(['/usr/sbin/runuser','-u','www-data','--','/usr/bin/php8.3','-d','auto_prepend_file=','-d','auto_append_file=','-d','display_errors=0','-d','log_errors=0','-r',php,str(o['SOURCE']/'backend/config/UnifiedDevelopment.php')],input=json.dumps(env).encode(),capture_output=True,timeout=12)
+        require(r.returncode==0 and len(r.stdout)<=8192,'APACHE_UID_CONFIG_OBSERVER_UNCONFIRMED')
+        observer=json.loads(r.stdout)
+    http=[]
+    safe_messages={'Unified development is not admitted.','Unified development lab is not admitted.','Release capabilities.','Identity verification is unavailable pending institutional approval.'}
+    all_switched=all(v['matches_saved_switched_hash'] for v in vhosts)
+    for route in (['/','/api/index.php/release/capabilities','/api/index.php/ocr'] if all_switched else ['/']):
+        r=subprocess.run(['/usr/bin/curl','--silent','--show-error','--noproxy','*','--resolve','oroconnect.tech:443:127.0.0.1','--connect-timeout','3','--max-time','8','--max-filesize','65536','--write-out','\nORO_HTTP_STATUS=%{http_code}','https://oroconnect.tech'+route],capture_output=True,timeout=10)
+        require(len(r.stdout)<=131072,'PUBLIC_BODY_OUTPUT_BOUND')
+        body,sep,status=r.stdout.rpartition(b'\nORO_HTTP_STATUS=')
+        require(sep and re.fullmatch(rb'[0-9]{3}',status) is not None,'HTTPS_STATUS_REQUIRED')
+        item={'route':route,'curl_exit_code':r.returncode,'http_status':int(status),'bytes':len(body),'body_sha256':hashlib.sha256(body).hexdigest(),'tls_verification_disabled':False}
+        try:v=json.loads(body)
+        except (ValueError,UnicodeError):v=None
+        if isinstance(v,dict):
+            item['response_type']='JSON';item['success']=v.get('success') if isinstance(v.get('success'),bool) else None
+            if v.get('message') in safe_messages:item['public_message']=v['message']
+            d=v.get('data',{})
+            if isinstance(d,dict):
+                for key in ('release_scope','registration_available','id_ocr_available','facial_kyc_available','automatic_account_activation','code','reason'):
+                    value=d.get(key)
+                    if isinstance(value,bool) or isinstance(value,str) and re.fullmatch('[A-Za-z0-9_-]{1,100}',value):item[key]=value
+        elif b'403 Forbidden' in body or b'<title>403' in body:item['response_type']='APACHE_403_PAGE'
+        elif b'404 Not Found' in body or b'<title>404' in body:item['response_type']='APACHE_404_PAGE'
+        else:item['response_type']='NON_JSON_BODY_NOT_PRINTED'
+        http.append(item)
+    apache_codes=[]
+    for filename in ('/var/log/apache2/error.log','/var/log/apache2/oroconnect-error.log','/var/log/apache2/oroconnect-ssl-error.log'):
+        p=Path(filename)
+        if p.is_file() and not p.is_symlink():
+            with p.open('rb') as f:
+                f.seek(0,2);f.seek(max(0,f.tell()-32768));tail=f.read(32768)
+            apache_codes.append({'log':filename,'recent_apache_error_identifiers_only':sorted({v.decode() for v in re.findall(rb'\bAH[0-9]{5}\b',tail)})})
+    after=services()
+    print(json.dumps({'status':'SAVED_SWITCH_AND_PUBLIC_HTTPS_READ_ONLY','saved_receipts':records,'vhosts':vhosts,
+        'path_metadata':{str(p):metadata(p) for p in paths},'apache_uid_private_configuration_observer':observer,'public_http':http,
+        'recent_apache_error_identifiers':apache_codes,'services':after,'service_generations_unchanged_during_diagnostic':before==after,
+        'private_configuration_values_printed':False,'resident_rows_read':0,'database_connections':0,'csrf_tokens_requested':False,
+        'configuration_changed':False,'services_started':False,'switch_retried':False,'migration_repeated':False},separators=(',',':')))
+except Exception as e:
+    code=str(e) if re.fullmatch('[A-Z0-9_]{1,160}',str(e)) else type(e).__name__
+    print(json.dumps({'status':'READ_ONLY_STOP','code':code,'switch_retried':False}));raise SystemExit(1)
+ORO_SAVED_SWITCH_AND_PUBLIC_HTTP
+then oro_http_exit=0; else oro_http_exit=$?; fi
+printf 'CUTOVER_HTTPS_DIAGNOSTIC_EXIT_CODE=%s\n' "$oro_http_exit"
+exit "$oro_http_exit"
+)

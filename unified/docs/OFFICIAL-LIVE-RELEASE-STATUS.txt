@@ -1,0 +1,131 @@
+CURRENT ANDROID R2 RESULT -- 2026-12-09 ASIA/MANILA
+Owner executed approved manifest351da015ed515ca40a9728f169bf1df3a2f42f61631674e16ca0063b696f7353.
+Build8f00640c-5ee8-406f-9e9c-46201f44b835 submitted successfully.
+Read-only Expo result: IN_QUEUE,com.oroconnect.mobile,versionCode11.
+No unexpected keystore creation reported. No automatic retry/resubmission.
+Actual APK signature/package/ABI,HTTPS connectivity and physical acceptance pending.
+No final website/backend deployment or production migration has executed.
+Existing signer/project/public-link preference retained. KYC collection remains
+disabled pending genuine institutional approval; original KYC implementation retained.
+RecoveryR5 and migrationR3 PASS reused; no repeat model/recovery benchmarks.
+Final production blockers: approved private runtime configuration; current
+document business-rule/staff-policy reconciliation; controlled write-window
+encrypted backup INCLUDING /var/lib/oroconnect/uploads and historical keys;
+authorized34DDL/switch/rollback; hosted HTTP/TLS acceptance.
+
+Historical entries below are superseded wherever they conflict with this current result.
+
+LATEST ANDROID BUILD INCIDENT / CORRECTED SOURCE REVIEW
+First candidate e021d1fd-d533-4b87-a895-708cb2a62ca0 CANCELED. CLI parsed
+computed native ID/version literally and created an unintended keystore despite
+freeze-credentials. Original official signer remains unchanged; extra binding
+preserved, no credential deletion/revocation. Free Android usage observed0/15.
+R2 uses literal official ID/version. Exact installed EAS parser regression and
+229-file actual archive checks PASS. No second build started; review required
+after incident. See releases/android-20261208-r2/APPROVAL-NOTES.txt.
+
+Existing document readback PASS:3 active types; inspected DB/configs do not hold
+fee/requirements/cashier policy. Existing admin1 is unverified; do not rewrite
+its status. Narrow pinned private report compatibility24 checks PASS; core
+policy77 and overlapping analytics114 SQLite checks PASS. Not deployed.
+No production DDL, route switch, final APK or physical acceptance completed.
+
+LATEST STORAGE/AI BINDING AND RELEASE WIRING - 2026-12-08
+Owner read-only storage/AI probe PASS. Preserve /var/lib/oroconnect/uploads,
+www-data:www-data0750 with existing0640 protection marker. Model/server/install
+and native guard pins confirmed by preserved installed-manifest metadata.
+Official upload binding6, JSON Qwen composition16, literal Gmail parser18,
+existing admission13/wiring49 checks and supervisor6 offline tests PASS.
+No model benchmark, real mail, production write or APK build performed.
+Final write-window encrypted backup MUST include existing private uploads; the
+verified R5 archive scope omitted this directory. R5 stays preserved and valid
+for its tested database/application scope. No repeated recovery experiment.
+Owner requests existing document fee/requirement/staff rules inspection; do not
+invent policy values or grant new permissions. Read-only block prepared next.
+
+LATEST RELEASE PREPARATION - 2026-12-08
+Owner read-only write-window inventory PASS: current routing and SMTP source
+metadata pinned; no current application CLI/DB writer candidates observed.
+This does not pause future writes; controlled-window drain remains required.
+Hosted Qwen supervisor/admission prepared:47 PHP protocol checks and6 Python
+offline tests PASS; no services/models started, no native hosted verification.
+Next owner action: private login to existing Expo account; no build/signing change.
+No production migration, release switch or final APK completed.
+
+LATEST PRODUCTION RUNTIME RESULT - 2026-12-08
+Existing oro_live_svc@127.0.0.1 binds oro_live_v2:3306,/var/lib/mysql;
+CRUD only,FK/CHECK on; public certificate matches and expires2027-02-09.
+Global/session mode observed STRICT_TRANS_TABLES. Candidate now adds
+STRICT_ALL_TABLES only on each new connection; global configuration unchanged.
+Connection22/core-mail23/legacy notification67/core-policy72 offline checks PASS
+(overlap; mail transport doubled, no live email or native session SET performed).
+Core mail now requires explicit release permission and pinned private JSON;
+Gmail587 STARTTLS peer/name validation, OTP log redaction preserved; SMS off.
+Next: exact routing/writer/mail-source metadata for the controlled window.
+No public release switch, production DDL or new APK has executed.
+
+LATEST NATIVE MIGRATION RESULT - 2026-12-08
+R3 owner terminal result PASS:34DDL,28 old tables/rows preserved,16 new empty
+tables,44 integrity checks; indexes/FKs/triggers preserved. Worker/parent exit0,
+unit closed/private runtime empty, production unchanged/R5 preserved.
+Peak252825600B,swap0,OOM0. Do not repeat migration rehearsal or R5 recovery.
+Next: actual service-account/SQL-mode/own-grants and public TLS metadata; then
+consolidated exact final write-window backup/migration/release authorization.
+No production DDL/deployment/new APK completed by this rehearsal.
+
+LATEST MIGRATION FRAMING UPDATE - 2026-12-08
+R2 consumed and closed: step1 SQL1064; production unchanged, R5 preserved.
+Launcher used32-byte delimiter; MariaDB client truncates to15. Confirmed
+against10.11 source and existing10.4 Windows client --help with noDB.
+Fresh R3 uses12-byte collision-checked delimiter. All34SQL bodies unchanged.
+14 offline tests PASS/1 Linux-only skip. Native R3 not authorized/executed.
+Do not assume failure rolled back private DDL; do not retry R2.
+
+LATEST MIGRATION/KYC UPDATE ? 2026-12-08
+R1 rehearsal stopped before DDL because its guard wrongly rejected epoch zero.
+The unchanged authentication helper and original migration accept canonical zero.
+R1 closed; production unchanged; R5 preserved. Fresh R2 corrects only admission
+and attempt namespace; all34 SQL statements and account data remain unchanged.
+R2 offline review11 PASS/1 native-Linux-only skip;49 compatibility,24 format and43
+password-recovery model checks PASS (overlap). Native R2 not yet executed.
+Manual staff approval/rejection satisfies final KYC; automatic KYC approval is
+not required. All ID/OCR/selfie/local comparison/encryption source is preserved.
+Real processing still disabled pending legitimate institutional approval. New
+manual rejection/zero-epoch review tests144 PASS on fictional SQLite/protocols;
+this is not genuine face or live manual-workflow acceptance.
+Next: stage tools/production-migration-rehearsal-r2 once. Do not repeat R1 or R5.
+
+OROCONNECT OFFICIAL RELEASE ? CURRENT 2026-12-08
+
+R5 recovery and saved receipts PASS: encryption; original schema fingerprint;
+28 table integrity checks; application archive integrity; both units closed;
+production service generations unchanged. Preserve R5 and its offline key.
+No repeated recovery experiment is required. Final write-window consistency
+and final backup remain required before switching production.
+
+Official destination: https://oroconnect.tech, oro_live_v2, same Expo project
+and com.oroconnect.mobile signing identity. No separate final demo website.
+The updated release is NOT deployed and a new standalone APK is NOT built.
+
+Owner approved proceeding with core services while real ID/biometric processing
+is disabled. Institutional KYC approvals are unavailable; draft policies are in
+docs/institutional-review-20261208 and confer no approval. Original KYC source,
+full-release gates and engine evidence are preserved. Explicit limited admission
+blocks new registration, ID/OCR/face processing, evidence access and verification
+approvals while retaining existing authenticated services and role checks.
+
+Current offline checks:72 core PHP policy checks,47 existing full-registration
+checks,14 focused mobile tests and TypeScript PASS (overlapping). Migration
+packet34 statements/16 new tables prepared; no seeds/account changes/historical
+row rewrites. Windows offline rehearsal review:7 passed,1 Linux-only pipe test
+skipped; not a native migration PASS. No new Gmail/model benchmark executed.
+
+Next: stage tools/production-migration-rehearsal-r1 once; complete its guarded
+private migration rehearsal, then finalize the official runtime (existing Gmail,
+private bounded Qwen), controlled write window/final backup and exact live switch.
+Review the same-project original-signer APK archive/build and physical-device
+acceptance. No live DDL or deployment has been executed by these local changes.
+
+Limitations: real registration OTP end-to-end acceptance remains unverified; KYC
+accuracy/calibration and anti-spoofing remain unvalidated; gestures alone are not
+liveness assurance; Filipino/Bicolano AI fluency incomplete; TextBee postponed.

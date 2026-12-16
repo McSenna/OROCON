@@ -1,0 +1,154 @@
+REGISTRATION OTP ACCEPTANCE -- PREPARATION ONLY -- 2026-12-06
+No further send, database startup, application correction or runtime activation.
+
+CURRENT EVIDENCE
+Owner confirms Inbox receipt for diagnostic reference
+d1d5c8d7a9b8430c2285b61fce37b024. This is human-reported delivery PASS.
+The agent's receipt access was denied by the intentional USER-only ACL. This
+does NOT establish absence or SMTP failure. Authentication/acceptance/reference
+reconciliation remain UNVERIFIED until owner readback returns matching receipts.
+No password was read; no permission was broadened; no resend was attempted.
+The diagnostic code is NOT registration proof and must not be used in this test.
+
+READ-ONLY RECONCILIATION -- NEXT OWNER ACTION
+Run tools/smtp-one-email-readback.ps1 as normal USER using its separately pinned
+PowerShell command. It opens ONLY ATTEMPT.json, RESULT.json, WRAPPER-RESULT.json
+in the existing one-email-test-20261206 private directory. It never reads the
+password, contacts SMTP, starts services, or writes receipts/configuration.
+Require matching manifest, reference in BOTH ATTEMPT and RESULT, TLS, AUTH and
+DATA acceptance, exactly one connection/auth/message, wrapper exit0/no timeout.
+Only selected safe fields are printed. Expected marker:
+SMTP_SAVED_RECEIPTS_MATCH_OWNER_REFERENCE_NO_EMAIL
+SMTP_RECEIPT_READBACK_EXIT_CODE=0
+Do not rerun the send wrapper: its attempt is consumed. Do not edit old receipts
+to replace their NOT_OBSERVED inbox field; owner confirmation is separate evidence.
+
+Exact owner command (one physical line; read-only; no password prompt):
+& { $p='C:\xampp\htdocs\oroconnect\development\defense2\unified\tools\smtp-one-email-readback.ps1'; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '439c3bc400c877719b618cd900ed94be66f5293fce1e30a55216b99e1a8584c7') { throw 'STOP: readback hash mismatch' }; & powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p; $r=$LASTEXITCODE; Write-Output ('SMTP_RECEIPT_READBACK_EXIT_CODE='+$r); if ($r -ne 0) { throw 'STOP: preserve receipts; do not resend' } }
+
+SOURCE-VERIFIED REGISTRATION PATH
+RegistrationIntakeSubmissionService::requestOtp -> confirmed owned current
+draft/revision, reviewed email and consent -> RegistrationEmailOtpService::requestOtp
+-> authorization deliverSyntheticOtp (historical method name; genuine adapter
+uses RegistrationSmtpTransport). verifyOtp checks the same review/revision binding.
+submit consumes verified proof and creates the immutable pending account in its
+existing transaction. Existing routes, services and data contracts are reused.
+Email verification proves mailbox control, not document identity/residency/KYC.
+
+CURRENT RULES -- DO NOT CHANGE TO MAKE THE TEST PASS
+Six digits; random_int; keyed HMAC/password_hash verifier, no plaintext code in DB.
+Lifetime600s from database NOW(); at expires_at==NOW() the challenge is expired.
+Verification does not extend expiry. Consumption ALSO requires expires_at>NOW();
+VERIFIED_WINDOW_SECONDS1800 does not add30minutes to the original lifetime.
+Five incorrect six-digit codes exhaust/retire proof. Malformed inputs do not
+consume a guess. Resend cooldown60s; a reissue retires previous unconsumed proof.
+Row locks and caller-owned transactions serialize consumption. verifyOtp at the
+low-level service may be idempotent (first verified_at retained); the intake rejects
+duplicate successful verification. Single-use means one final proof consumption,
+not a claim that every repeated low-level verification is itself consumption.
+SMTP failure returns safe503 and retires failed challenge. Accepted mail followed
+by DB commit/response failure is uncertain; no automatic retry/refund of quota.
+
+EXECUTION GATES / ACTUAL BLOCKERS
+1 Receipt reconciliation above is pending, despite confirmed Inbox receipt.
+2 No current isolated registration session or admission has been established.
+3 Current genuine registration adapter reloads six pinned approval artifacts:
+  trial, notices, profiles, retention, calibration, sources. It also requires
+  trusted HTTPS, isolated DB/storage/keys, participant authorization and durable
+  dispatch quota. The SMTP diagnostic deliberately did not satisfy these gates.
+  These are current code dependencies, not a claim that AWS/liveness is technically
+  required to send an OTP. Do not fabricate them or switch a synthetic lab to SMTP.
+  If still unavailable, registration-integrated live dispatch remains blocked.
+  A narrower SMTP-enabled registration lab would require explicit engineering
+  review and approval; this procedure does not implement such an exception.
+4 SyntheticOtpSemanticsTest.php has a known stale source-isolation harness:
+  it strips two imports while current service has four. It cannot presently be
+  reported as a fresh semantic PASS. Review/correct the harness before relying
+  on it, preserving the no-ambient-database boundary and existing app code.
+5 Historical concurrency tests pin an OLD port3307/datadir. Do not run them on an
+  unknown listener or re-create that historical lab. Rebind/adapt tests under a
+  reviewed fresh disposable harness, not by relaxing database identity guards.
+No new execution command is presented as ready while these gates are unresolved.
+
+PROPOSED SESSION -- SEPARATE EXACT APPROVAL REQUIRED
+Budget: one NEW registration email, sole recipient oroconnect.services@gmail.com,
+no automatic resend/retry/fallback; synthetic people/documents only; zero AWS/SMS/
+genuine biometrics. Existing private replacement credential, TLS587/validated CA.
+No real account activation. Successful registration means exactly one PENDING
+account with immutable submission; genuine automatic approval is a separate
+mandatory acceptance gate and is not satisfied by this OTP exercise.
+Review/pin the actual completed harness, configuration/artifacts, live-message
+budget and stop/cleanup commands before requesting permission to start it.
+Do not use the old diagnostic wrapper or consumed registration labs.
+
+CASE MATRIX -- ALL NOT TESTED IN THIS PHASE
+A Before any mail: verify accepted source pins, normal USER private ACL binding,
+  missing fresh exclusive session directory, disposable DB binary/process/config/
+  datadir/schema/user identity, loopback binding, independent main-XAMPP identity,
+  existing512MiB minimum and documented monitor/shutdown bounds. Reject production
+  DB/hosts/credentials. Network allowlist only the authorized Gmail transport;
+  no implicit AWS/SMS/AI/production network. Verify CSRF/auth and fake-vs-real mode.
+  Record lab/request identifiers and baseline users/intakes/revisions/OTP counts.
+B Offline/fake-mail native cases FIRST (no actual delivery): malformed OTP, wrong
+  code and five-guess exhaustion, wrong email/draft/owner/revision/challenge/attempt,
+  stale review/changed email, resend cooldown and retirement, callback failure,
+  commit failure/uncertain response, authorization/quota denial. Assert committed
+  attempt counts/failure retirement and no account/proof on rejected cases.
+C Database expiry: issue a synthetic challenge through the real service with fake
+  transport; record DB issued/expires/current times without code/hash/secret.
+  Check just-before and at/after expiration using clearly labeled isolated fixture
+  boundary cases. Include one natural600s DB-clock expiry observation before final
+  expiry acceptance, within the reviewed session deadline; no clock/TTL changes.
+  Correct-but-expired code returns410/retirement, consumption fails, zero accounts.
+  Also verify previously verified proof cannot be submitted after original expiry.
+D Concurrent native consumption: two isolated PDO connections, same exact session
+  identity; first locks proof, second blocks/fails; commit first then reject second.
+  Inject rollback BEFORE commit: neither account nor consumption remains committed;
+  a later authorized same proof transaction may succeed while still valid. Do not
+  conflate rollback-safe reuse with reuse after committed submission.
+E One live registration email: fresh owned draft/current reviewed revision; fictional
+  data and approved purpose receipts; bind exact reviewed authorized mailbox, request
+  ID, challenge ID and session ID. Reserve quota durably before ONE dispatch.
+  Record TLS/AUTH/DATA separately from actual Inbox arrival, no content/debug dump.
+  Stop if delivery uncertain/missing or deadline reserve insufficient. No resend.
+F Owner enters one intentionally wrong SIX-DIGIT code guaranteed different from
+  received code (local entry only), then actual code before DB600s deadline.
+  Verify wrong code rejected and attempt increment committed, correct code verified,
+  challenge tied to owned current revision/email, first timestamp not extended.
+  Wrong-binding tests must not lock out the one valid live case; use fake cases.
+G Valid final submission: use existing request-id/idempotency contract. Verify proof
+  consumed, immutable submission committed, users increases exactly1, correct draft
+  linked to one PENDING account and no activation. Exact identical submission replay
+  may return its existing idempotent result, but creates no second account and does
+  not grant proof to another draft/request. Altered/foreign/new reuse is rejected.
+H Read-only final counts and sanitized audit comparison; ownership/unauthorized
+  review/activation denial; only documented graceful stop of exact owned HTTP/DB,
+  verify listeners/process generation gone and main XAMPP identity/baselines intact.
+  Preserve failures and all disposable evidence; no delete/reset/force-kill.
+
+SAFE EVIDENCE / STOP RULES
+Keep source/config digests, random nonsecret lab/draft/revision/request/challenge
+IDs, DB timestamps, safe error codes, mail attempt counts, numerical account and
+submission counts, verdicts and cleanup identity. Do not record OTPs, passwords,
+attempt secrets, session cookies, CSRF tokens, SMTP transcript, raw request bodies,
+OTP hash/verifier, ID images or full identity details. Owner enters the actual OTP
+only in the reviewed local UI, never chat/arguments/environment/logs.
+Any wrong identity, missing receipt, nonzero/timeout, unexpected message count,
+account count/status, missing authorization, resource/deadline uncertainty or
+unconfirmed cleanup => STOP and preserve; do not retry or silently change scope.
+
+APPROVAL BOUNDARY
+This document authorizes nothing. Current task prepared a test procedure and a
+read-only receipt readback only. It did not start a database, run native tests,
+send any email, change runtime gates, approve policy artifacts or modify application
+code. Main XAMPP/production/configurations/original APK and existing evidence are
+unchanged by this work. Production remains NO-GO.
+
+PREPARATION VERIFICATION
+Readback PowerShell parser: PASS. Non-owner refusal: tested under sandbox identity;
+it returns OWNER_CONTEXT_REQUIRED before opening any receipt. Actual receipt
+success path remains owner-operated/NOT TESTED. No live email or database tests
+run during this preparation. Accepted3155-entry manifest hash remains
+acd6b5f3f5a40bbfb38530a62159473b4e2c48d32dd9486e06b3ee11f6d3a37f.
+Only this procedure, the read-only readback and their supplemental checksum list
+are new; accepted application code and previous diagnostic artifacts unchanged.

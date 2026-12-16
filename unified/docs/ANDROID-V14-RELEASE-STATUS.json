@@ -1,0 +1,195 @@
+{
+  "status": "V14_SIGNED_APK_OWNER_PHYSICAL_CORE_PASS_BASIC_MANUAL_LOCAL_ACTIVE",
+  "updated_at": "2026-12-10T11:14:32.455025+00:00",
+  "expected_version_code": 14,
+  "build_authorized": true,
+  "new_eas_builds": 1,
+  "apk_built": true,
+  "production_r11_changed": false,
+  "official_website_download_changed": false,
+  "v13_signed_baseline_preserved": true,
+  "native_baseline": {
+    "status": "SIGNED_V13_NATIVE_AND_DEPENDENCY_BASELINE_PRESERVED",
+    "unchanged_native_files": 54,
+    "literal_official_package_and_version_transforms_accounted_for": true,
+    "okhttp_bom_and_urlconnection_preserved": true,
+    "exact_osgi_resource_exclusion_preserved": true,
+    "native_gradle_or_dependency_changes": 0,
+    "signing_material_read": false,
+    "v14_signed_apk_verified": true
+  },
+  "corrections": [
+    {
+      "module": "Complaint camera",
+      "root_cause": "The official identity-policy wrapper also blocked ordinary complaint photography.",
+      "correction": "Separate authenticated current-owner complaint capture admission;identity evidence remains locked.",
+      "proof": "mobile-v14-boundary-adapters-r2",
+      "physical_v14": "PASS_OWNER_REPORTED"
+    },
+    {
+      "module": "Camera return",
+      "root_cause": "Actual installed v7 StackRouter.navigate creates a fresh MainTabs route after Camera and loses the mounted complaint draft.",
+      "correction": "popTo the existing MainTabs route with owner-bound image parameters;camera capture waits for onCameraReady.",
+      "proof": "mobile-v14-camera-return-r4",
+      "physical_v14": "PASS_OWNER_REPORTED"
+    },
+    {
+      "module": "Complaint gallery",
+      "root_cause": "Broad media-library permission was required before the supported system image picker.",
+      "correction": "Use selected-image picker consent for ordinary complaint photos;serialize picker launches;preserve cancellation.",
+      "proof": "mobile-v14-boundary-adapters-r2",
+      "physical_v14": "PASS_OWNER_REPORTED"
+    },
+    {
+      "module": "Bottom navigation",
+      "root_cause": "Three hidden service routes still participated in tab item layout.",
+      "correction": "Render only four operational routes in the bar while retaining all seven navigator routes and mounted stacks.",
+      "proof": "mobile-v14-boundary-adapters-r2",
+      "physical_v14": "PASS_OWNER_REPORTED"
+    },
+    {
+      "module": "OroBot position",
+      "root_cause": "Absolute overlay could cover content.",
+      "correction": "Dedicated branded in-flow Home entry;existing chatbot and keyboard/focus protections retained.",
+      "physical_v14": "PASS_OWNER_REPORTED"
+    },
+    {
+      "module": "Appointment presentation",
+      "root_cause": "Calendar forced a vertical date list below400dp;confirmation used raw date/time strings;monthly API omitted display status.",
+      "correction": "Compact server-driven grid and optional date list;48dp columns;read-only slots with automatic assignment;formatted Approved confirmation. Additive monthly status distinguishes blocked/closed/holiday/no-slots without changing booking or claiming every zero is fully booked. Legacy R11 remains accepted.",
+      "verification": "Actual local calendar API plus component checks at320/360/375/390/412dp and font scales1/1.5/2;physical layout pending.",
+      "physical_v14": "PASS_OWNER_REPORTED"
+    },
+    {
+      "module": "Document availability",
+      "root_cause": "Resident could complete review before discovering missing approved requirements or current fee.",
+      "correction": "Catalogue availability explanation,refresh action,and disabled progression until both prerequisites exist;server guards retained.",
+      "production_state": "CONFIGURATION REQUIRED"
+    },
+    {
+      "module": "Restricted registration",
+      "root_cause": "Plain text restriction lacked a complete restricted-state layout.",
+      "correction": "Branded scrollable status card and Back to Login action;no activation.",
+      "production_state": "POLICY RESTRICTED"
+    },
+    {
+      "module": "Administrator registration intake",
+      "root_cause": "Email proof DTO omitted;isolated KYC metadata route was unwired;revision fields were plain long lists.",
+      "correction": "Bound current-revision consumed OTP proof;separate metadata-only synthetic admin admission;responsive labeled field cards.",
+      "verification": "Actual PHP/MariaDB and compiled desktop/mobile browser pass;pending fixture stays pending;provider/approval remain disabled."
+    }
+  ],
+  "verification": {
+    "initial_regression": "Initial adapter-import failures preserved;superseded by final complete sweep",
+    "final_mobile_regression": "525/525 pass across74files,no skipped cases or real network",
+    "actual_stack_router_and_camera_component": "Installed StackRouter and actual CameraScreen logic pass;native camera substituted",
+    "typescript": "PASS on final consolidated source",
+    "hermes_export": "PASS on frozen237-file candidate with official API and policy scope",
+    "actual_local_photo_multipart": "PASS;one fictional complaint,validated JPEG,owner/admin access,replay,corrupt rejection,notification",
+    "three_document_forms": "20 actual TypeScript/Axios/CSRF/PHP/MariaDB/admin checks pass under fictional policies;expiry failure preserved before renewal",
+    "calendar_api": "Actual authenticated monthly API status contract PASS;no new booking",
+    "admin_compiled_browser": "PASS at1440 and390px;development warning fully below header;no overflow/render exceptions/writes",
+    "production_appointment": "PASS for existing APT-00000011:phone,database,audit,notification,owner-confirmed admin display",
+    "physical_v14": "Owner PASS:install,startup,login,session,bottom tabs,OroBot placement,calendar,camera/gallery. Attachment upload and basic registration remain separate.",
+    "basic_manual_local": "52 actual HTTP checks;9 staff mounted tests;31 policy checks;35 notification checks;compiled1440/390 browser. Captured OTP only;no native basic registration or real Gmail delivery.",
+    "basic_admin_current_assets": "LOCALHOST-INSPECTION-R7-COMPILE.json;served and readback verified;actual compiled browser PASS."
+  },
+  "unresolved": [
+    "Physical v14 camera/gallery/file-URI upload and final UI acceptance",
+    "Native responsive layout acceptance at narrow widths and increased font scale",
+    "One separately authorized free v14 build,signature/package verification and physical acceptance",
+    "Approved real document requirements/fees/policy references and applicable authorized staff configuration",
+    "Institutional registration/KYC activation and remaining genuine facial/manual review/evidence lifecycle testing",
+    "Consolidated administrator/backend release acceptance and authorized deployment",
+    "TextBee integration deferred until physical v14 acceptance"
+  ],
+  "required_external_policy_input": {
+    "documents": "For each of Business Clearance,Barangay Certification,Certificate of Indigency:approved requirements,eligibility rules,policy reference/version,current fee or explicit approved free policy,authorized staff/cashier scope,pickup/payment instructions. Synthetic policies are not production approval.",
+    "registration_kyc": "Approved registration/identity scope,accepted document profiles,consent/evidence access/retention/key custody,authorized reviewers and activation criteria. Ordinary complaint photos confer no KYC authorization."
+  },
+  "candidate": {
+    "path": "releases/android-v14-20261210-r1",
+    "review_sha256": "36cc8ea7961b74e335ebafbaa3039e9f6331e6964966ebff633d2ee8b6affa97",
+    "source_files": 237,
+    "preflight_checks": 647,
+    "operator_guard_tests": 15,
+    "build_submitted": false,
+    "physical_tested": false
+  },
+  "website_backend_packet": {
+    "path": "releases/consolidated-web-backend-v14-20261210-r1",
+    "status": "CONSOLIDATED_OFFICIAL_WEB_BACKEND_PACKET_HELD_FOR_FINAL_ACCEPTANCE",
+    "deployment_authorized": false
+  },
+  "build_id": "bc20f6dc-4b9e-4ed9-b971-a19b4e1fd512",
+  "apk_verified": true,
+  "physical_acceptance": {
+    "status": "OWNER_REPORTED_V14_PHYSICAL_CORE_AND_CAPTURE_PASS",
+    "recorded_at": "2026-12-10T07:43:10.925921+00:00",
+    "build_id": "bc20f6dc-4b9e-4ed9-b971-a19b4e1fd512",
+    "apk_sha256": "35d5d4841ee65192fcf94f302b0fdda664c539faaba1ebcc6fef93b13f600c67",
+    "source": "Owner explicitly reported successful installed version14 physical test in this conversation.",
+    "checks": {
+      "installation": "PASS",
+      "startup": "PASS",
+      "login": "PASS",
+      "session_persistence": "PASS",
+      "bottom_navigation": "PASS",
+      "orobot_positioning": "PASS",
+      "appointment_calendar": "PASS",
+      "complaint_camera": "PASS",
+      "complaint_gallery": "PASS"
+    },
+    "limits": {
+      "physical_complaint_attachment_upload": "NOT TESTED",
+      "basic_registration": "POLICY RESTRICTED",
+      "real_registration_gmail_delivery": "NOT TESTED",
+      "official_publication": "NOT AUTHORIZED BY THIS ACCEPTANCE"
+    },
+    "production_r11_changed": false,
+    "additional_build_authorized": false
+  },
+  "approval_consumed": true,
+  "automatic_retry": false,
+  "basic_registration": {
+    "primary_design": "Basic OCR-Assisted KYC with Manual Administrator Verification",
+    "actual_local_http": "PASS",
+    "actual_http_checks": 52,
+    "staff_component_checks": 9,
+    "genuine_tesseract": true,
+    "encrypted_evidence_and_authorized_viewing": "PASS",
+    "captured_local_otp": "PASS",
+    "real_gmail_delivery": "NOT TESTED",
+    "facial_comparison_required": false,
+    "automatic_identity_approval": false,
+    "production_adapter": "NOT IMPLEMENTED_OR_AUTHORIZED",
+    "v14_backend_only_enablement": false,
+    "mobile_javascript_change_required": true,
+    "new_native_change_required": "NOT ESTABLISHED",
+    "additional_eas_build_started": false,
+    "actual_compiled_admin_decision": "PASS",
+    "mobile_followup_javascript": "IMPLEMENTED_TESTED_NOT_BUILT",
+    "mobile_followup_tests": 48,
+    "typescript": "PASS",
+    "native_basic_registration": "NOT TESTED"
+  },
+  "next_steps": [
+    "Preserve owner-accepted v14 startup/networking/capture/layout baseline.",
+    "Complete independent basic mobile navigation and approved production admission;do not mutate sealed v14.",
+    "Authorize controlled genuine registration Gmail delivery with a private test mailbox when ready.",
+    "Obtain one consolidated document/privacy/reviewer policy record.",
+    "Prepare TextBee privately;no live send or activation.",
+    "Hold final publication and deployment until remaining acceptance/authority is satisfied."
+  ],
+  "basic_followup_review": "releases/basic-manual-local-review-20261210-r2",
+  "basic_actual_browser_approval_and_fresh_login": "PASS",
+  "basic_mobile_affected_tests": 48,
+  "basic_mobile_typescript": "PASS",
+  "textbee_offline_contract": "PASS_NOT_WIRED_NO_LIVE_ACCEPTANCE",
+  "current_integration_report": "docs/V15-INTEGRATION-ACCEPTANCE-REPORT.txt",
+  "current_v15_evidence": "docs/verification/v15-integration-20261210-r1/ACCEPTANCE-STATUS.json",
+  "genuine_registration_gmail": "PASS_LOCAL_FICTIONAL_IDENTITY",
+  "physical_v14_attachment_upload_admin_view": "PASS_OWNER_REPORTED",
+  "textbee_status": "POSTPONED_BY_OWNER_NOT_V15_BLOCKER",
+  "v15_cloud_builds_started": 0
+}

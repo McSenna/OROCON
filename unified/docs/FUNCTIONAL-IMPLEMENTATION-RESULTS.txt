@@ -1,0 +1,69 @@
+FUNCTIONAL IMPLEMENTATION CLOSURE -- 2026-12-04
+Source-independent framework review completed; actual system acceptance PARTIAL.
+Production NO-GO. Genuine automatic registration approval mandatory, NOT accepted.
+
+Accepted2249-entry manifest verified and preserved before edits. Gesture CameraX/
+ML Kit/AWS sources and native dependency pins remain byte-for-byte unchanged.
+
+NEW ACTUAL FUNCTIONALITY
+- document-quality.v3: bounded candidate quadrilateral/edge support, perspective,
+  clipping, skew/card orientation connected to upload policy and safe feedback;
+  existing decoder/blur/exposure/detail/reflection measurements retained.
+- Actual bounded Tesseract OSD integrated with approved per-side extraction policy;
+  same25s processing budget. Real synthetic-text upright/90deg tests passed.
+  Generic geometry/reflection heuristics are not calibrated issued-ID accuracy.
+- Existing retention workflow writes external signed-chain tombstones BEFORE
+  erasure and preserves holds. Central reads and provider dispatch enforce current
+  journal. Guarded backup/restore/reconcile uses owned DB rows, AEAD/hash proof,
+  signed retention/journal-bound manifests, immutable audit, no overwrite, explicit
+  interrupted complete/partial/no-file reconciliation and anti-resurrection.
+  No general SQL-dump restore, production schedule or cloud deletion is claimed.
+- Guarded real snapshot import and signed sanitized receipt reuse RegistryProducer;
+  existing trusted approval consumption requires immutable use audit after nonce/
+  policy/revision/ownership/expiry validation. No registry or issuer facts fabricated.
+- Finance inspected and regression-tested: fees/unknown-vs-zero, exactly-once
+  receipts, current cashier settlement, full refund/void, ownership/PDF and analytics
+  preserved. No new official fiscal authority, fees, numbering or payment gateway.
+
+FOCUSED VERIFICATION (per-suite, overlapping counts NOT summed)
+Geometry/OSD parser30; actual Tesseract OSD2; encrypted recovery27; recovery boundary/
+failed-erasure14; registry46; prior frame19; GD quality31; retention admission28;
+registration boundary173; configuration102; definitive47; provider storage16;
+backup18; bounded Tesseract runner30; attestation15; finance66+19 additional;
+PDF155 total; analytics114 total; exchange194 total. Mobile15, PHP syntax27,
+TypeScript/lint PASS,237 scope checks/218 leaves PASS. Existing unchanged evidence
+reused; no new general campaign. All current selected checks exit0.
+Initial runner setup exit2 and fixture-cleanup warning retained; test-only process
+disabling/owned fixture cleanup corrected. No failing production operation occurred.
+New PHP/TS source diff and exact source hashes: FUNCTIONAL-SOURCE.diff/.json.
+
+93-ROW REVIEW
+Every ORIGINAL requirement description preserved; remaining items individually
+classified as external source specification, institutional policy approval,
+external configuration or deferred acceptance. No additional source-independent
+gap identified. This is NOT a blanket whole-system or operational PASS.
+Conditional source-specific issuer, eligibility, fiscal, remote/archive/storage
+adapters and optional broader assistant/gesture-assurance work remain dependent
+on ACTUAL approved specifications; they are not reclassified as mere testing.
+
+NEXT OWNER ACTION
+Complete FUNCTIONAL-EXTERNAL-APPROVAL-PACKAGE.txt with actual institution/controller/
+treasurer approvals and nonsecret references. Exact nine D02/D04 definitions remain
+unchanged and NOT APPROVED. Three disabled configuration templates contain no
+real data, secret or granted approval. No automatic launch/configuration/deployment.
+
+DEFERRED
+Native MariaDB/HTTP, full SQL/OS backup restoration, real-erasure/ACL/schedule,
+Android compilation/build/device, human UI, actual calibrated document/biometric
+positive/negative/uncertain and genuine no-admin automatic approval acceptance.
+Current AWS inline/no-OutputConfig/no-collection architecture has no fictitious
+session-deletion API; current external terms/opt-out/retention approval required.
+
+PRESERVATION
+Protected custody PASS:2388 sealed files,24 CheckpointB,178 original mobile files,
+135 prior before snapshots, original signed APK; tracked Git and SDK54 lock unchanged.
+Main XAMPP/production/VPS/DNS/firewall/writers not operated on. No genuine provider
+calls, source upload, APK/Gradle, MariaDB/HTTP startup or repeated RAM checks.
+Only fictional temporary files and SQLite memory fixtures used; Tesseract children
+closed by existing runner. No temporary database/HTTP services required cleanup.
+Future one integrated build remains in ianjames123/oroconnect-mobile.

@@ -1,0 +1,65 @@
+
+{
+  "cli": {
+    "version": ">= 24.7.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "cloud-staging": {
+      "developmentClient": false,
+      "distribution": "internal",
+      "environment": "preview",
+      "autoIncrement": true,
+      "android": { "buildType": "apk" },
+      "env": {
+        "OROCONNECT_CLOUD_STAGING_BUILD": "1",
+        "EXPO_PUBLIC_API_BASE_URL": "https://staging.oroconnect.tech/api/index.php",
+        "EXPO_PUBLIC_API_BASE": "https://staging.oroconnect.tech/api/index.php"
+      }
+    },
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "preview": {
+      "extends": "production",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "OROCONNECT_RELEASE_BUILD": "1",
+        "EXPO_PUBLIC_API_BASE_URL": "https://oroconnect.tech/api/index.php",
+        "EXPO_PUBLIC_API_BASE": "https://oroconnect.tech/api/index.php"
+      }
+    },
+    "staging": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "OROCONNECT_STAGING_BUILD": "1",
+        "EXPO_PUBLIC_API_BASE_URL": "https://oroconnect-staging.test:8443/index.php"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "developmentClient": false,
+      "environment": "production",
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "OROCONNECT_RELEASE_BUILD": "1"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

@@ -1,0 +1,61 @@
+R4 MULTIPART STOP -- 2026-12-07 -- NO CAMPAIGN RETRY
+
+OWNER-REPORTED SAVED RESULTS
+Lab a106585e0e946dfd. Initialization/seed/CSRF/policy/draft HTTP201 PASS.
+First failure: actual owned multipart national. RuntimeError, primary safe reason
+redacted. The last spawned PHP label is not itself a database error code.
+mysqladmin0, owned processes absent, both private ports closed, unit closed,
+production service generations unchanged and custody handoff verified.
+No further shutdown/compensation is indicated by those reported results.
+The sealed R4 campaign is consumed and must not be retried or modified.
+
+CONFIRMED SOURCE-LEVEL SETUP DEFECT
+The Linux driver creates private-images with mode0700 but never creates its
+.htaccess protection marker. Its setup PHP does not create that marker either.
+IdentityUploadService::root() REQUIRES a real .htaccess file and otherwise throws
+IdentityUploadException503. Complaint evidence storage also requires this file.
+The earlier backend/integration/tests/RunIntegration.py explicitly created:
+Require all denied
+Options -Indexes -ExecCGI
+That setup requirement was omitted during the Linux launcher port.
+This is a test/deployment initialization defect, not evidence the application's
+storage guard is wrong. Do not remove or weaken the storage requirement.
+Owner-reported metadata diagnostic PASS/exit0 confirms the marker absent, metadata
+null and private-images mode0700; files_changed0. Recorded mysqladmin0, owned
+processes absent, unit closed and production unchanged are reconfirmed.
+This confirms the missing storage prerequisite in the actual retained lab.
+The exact first HTTP response was not saved: image quality/decoder checks run
+before final storage and may fail independently. No historical HTTP503 is claimed.
+
+DIAGNOSTIC COVERAGE GAP
+R4 records expected-versus-actual errors in Client.post(). The multipart scenario
+uses Client.call(raw=...) followed by a separate assertion; therefore its response
+metadata is not necessarily in http_failure. Future correction must capture only
+safe status/route/allowlisted code for ALL request forms, including multipart,
+without retaining passwords, OTP values, request bodies, images or cookies.
+
+COMPLETED READ-ONLY ACTION -- DO NOT REPEAT
+tools/R4-UPLOAD-STORAGE.READONLY.COMMAND.txt verifies fixed R4 lab/source/receipt
+bindings, recorded graceful closure, systemd alias and canonical root-owned
+runtime device/inode, then inspects private-images and the marker metadata only.
+It reads no configuration secrets or identity images, creates nothing and makes
+no DB/network/service operation. Existing R4 files are never repaired in place.
+On any custody mismatch, stop; do not retry or adjust permissions.
+
+R5 CORRECTION PREPARED AFTER RETAINED-STATE CONFIRMATION
+Restore the existing fixed deny-file initialization in a FRESH, admitted private
+runtime using exclusive creation, restrictive permissions and durable write.
+Audit other shared storage/setup preconditions together, and test missing/wrong
+marker, pre-existing-state refusal and all multipart error metadata paths.
+Keep the shared upload/ownership/consent/quality/encryption/transaction guards.
+Any fresh native run requires its exact changed-source manifest/scope approval.
+Fresh review: verification/linux-native-storage-fix-20261207-r5/OWNER-NEXT.txt.
+Five harness changes, no backend/business/schema/dependency modifications.
+Mode0600 deny file is exclusive, descriptor-anchored/no-follow, UID/GID/inode/
+link/mode checked and fsynced before database startup. Partial failure is preserved.
+All Client.call responses, including multipart, retain safe status/route/code/type;
+driver records the last response even if a following assertion fails. No bodies,
+headers, credentials, OTPs or identity images are added to diagnostic receipts.
+No production, existing lab, model benchmark, SMTP test, APK or database change
+has occurred during this investigation. KYC and genuine OroBot remain in scope;
+their application-service/Android acceptance is not inferred from model benchmarks.

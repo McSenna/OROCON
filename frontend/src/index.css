@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Canonical OroConnect light-workspace system */
+    --oc-navy-950: #071120;
+    --oc-navy-900: #0a1628;
+    --oc-navy-800: #0f2040;
+    --oc-gold: #c8922a;
+    --oc-gold-strong: #a97721;
+    --oc-workspace: #f3f4f6;
+    --oc-card: #ffffff;
+    --oc-text: #0f2040;
+    --oc-muted: #64748b;
+    --oc-border: #e5e7eb;
+
+    /* Legacy aliases kept for backward compatibility */
+    --oc-bg: var(--oc-workspace);
+    --oc-accent: var(--oc-gold);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply antialiased;
+    background: var(--oc-workspace);
+    color: var(--oc-text);
+  }
+}
+
+@layer components {
+  /* White section card on light workspace */
+  .oc-card {
+    @apply rounded-xl border bg-white shadow-soft;
+    border-color: var(--oc-border);
+  }
+
+  .oc-title {
+    color: var(--oc-text);
+  }
+
+  .oc-subtitle {
+    color: var(--oc-muted);
+  }
+
+  .oc-input {
+    @apply w-full rounded-lg border bg-white px-3 py-2.5 text-sm transition duration-150 focus:outline-none focus:ring-2;
+    color: var(--oc-text);
+    border-color: #d1d5db;
+  }
+
+  .oc-input::placeholder {
+    color: #9ca3af;
+  }
+
+  .oc-input:focus {
+    border-color: var(--oc-gold);
+    box-shadow: 0 0 0 3px rgba(200, 146, 42, 0.18);
+  }
+
+  .oc-btn-primary {
+    @apply rounded-lg px-4 py-2.5 text-sm font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+    background: var(--oc-gold);
+    color: #0a1628;
+  }
+
+  .oc-btn-primary:hover {
+    background: #d9a637;
+  }
+
+  .oc-btn-secondary {
+    @apply rounded-lg border bg-white px-4 py-2.5 text-sm font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+    border-color: #d1d5db;
+    color: var(--oc-text);
+  }
+
+  .oc-btn-secondary:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+  }
+}
+
+@layer utilities {
+  .oc-border {
+    border-color: var(--oc-border);
+  }
+
+  .oc-bg-main {
+    background: var(--oc-workspace);
+  }
+
+  .oc-bg-card {
+    background: var(--oc-card);
+  }
+
+  .oc-text-main {
+    color: var(--oc-text);
+  }
+
+  .oc-text-muted {
+    color: var(--oc-muted);
+  }
+}

@@ -1,0 +1,164 @@
+VPS LOCAL KYC / OROBOT RESOURCE ASSESSMENT -- 2026-12-06
+READ-ONLY INSPECTION PASS. BENCHMARK/INSTALLATION/DEPLOYMENT NOT AUTHORIZED OR RUN.
+No new hosting plan, AWS service or paid AI subscription is required by this plan.
+
+ACTUAL COLLECTION / AUTHORIZATION BOUNDARY
+One SSH connection as the existing oroconnect user, UID1000, with existing private
+key used only by OpenSSH and strict saved-host-key verification. No key contents
+were displayed. No automatic retry. Host identity srv2145834 verified in Python.
+Remote command: timeout45s python3 -I -S -B -, source sent in memory over stdin.
+Inspector SHA256:264079bc1e4c63aa50715f45c6926fac2f4c8f636f03fc9437bdec4582adfd16
+Actual SSH exit0, empty stderr, expected completion marker received:
+OROCONNECT_VPS_RESOURCE_READONLY_CAPTURE_COMPLETE_NO_INSTALL
+The remote inspector wrote no files and made no application/provider HTTP request
+or database connection. Normal SSH authentication/audit effects are unavoidable.
+Read /proc resource/process-name counters, OS/package metadata, statvfs and fixed
+systemctl SHOW properties only. No SQL, application configuration, resident data,
+biometrics, logs, environment/command-line dumps, nftables or service actions.
+Saved local receipt:VPS-LOCAL-AI-RESOURCE-INSPECTION-20261206.json
+Receipt SHA256:cf4c731cff3cb84a7d5369084eb234ea32b883b18c46ec74f0b0f23abdf93611
+
+ACTUAL SNAPSHOT -- 2026-12-06 13:31:50 UTC / 21:31:50 PHILIPPINE TIME
+Duration:10.03s,6 samples; not a peak-load or performance test.
+Host:srv2145834. OS:Ubuntu24.04.5 LTS. Kernel6.8.0-149-generic.
+Architecture:x86_64; CPU affinity2 and online logical CPUs2.
+Selected CPU features:AVX,AVX2,FMA,SSE4.2. cgroup v2 present.
+Python3.12.3. No AI libraries were imported for inspection.
+
+Memory:
+  Total7940.88MiB; available7248.33MiB (about7.08GiB).
+  Lowest available in observed window7248.33MiB.
+  Swap total2048MiB; free2048MiB; used0MiB; cached0MiB.
+  Swap is not counted as usable model RAM or a reason to lower safety gates.
+CPU:
+  Busy7.59%; idle91.26%; iowait0%; hypervisor steal1.15%.
+  Load averages1/5/15min:0.083984375 /0.02294921875 /0.0048828125.
+  Inspection/SSH overhead is included; these are host-wide counters.
+Disk:
+  / and each checked /var,/var/www,/var/lib/mysql path reported available90.528GiB,
+  capacity95.822GiB; available inodes12,907,358. Do not add identical path capacities.
+Workloads:
+  Apache:active/running;6 processes; summed RSS113.8MiB; observed stable-process
+    CPU0% of one logical CPU. Service MemoryCurrent16,617,472bytes at query time.
+  MariaDB:active/running;1 mariadbd; summed RSS130.95MiB; observed stable-process
+    CPU0% of one logical CPU. Service MemoryCurrent111,161,344bytes at query time.
+  RSS sum double-counts shared pages and differs from cgroup accounting; neither
+    measure proves production peak demand. No database queries were made.
+  Apache package2.4.58-1ubuntu8.20; MariaDB10.11.14 package installed.
+  PHP CLI and Apache PHP8.3 module packages8.3.6 installed. No PHP-FPM processes
+    observed; php8.1-8.5-fpm units not-found. Actual web handler/config not inspected.
+  Nginx service not-found; no nginx process observed.
+  Ollama service not-found; no binary in /usr/bin or /usr/local/bin.
+  cv2/NumPy directories absent in inspected standard system Python locations.
+    Private virtual environments were not searched; absence server-wide not proved.
+  Process reads denied0. systemctl show exit0. dpkg-query exit1 because the query
+    included optional packages absent from its output; returned installed metadata
+    retained, missing packages not treated as installed or a failed SSH inspection.
+
+COMPATIBILITY VERDICT
+READY TO PREPARE A RESOURCE-CAPPED SYNTHETIC BENCHMARK; NOT DEPLOYMENT ACCEPTANCE.
+Observed x86_64/AVX2,Python3.12,glibc2.39,cgroup v2 and spare capacity make CPU-only
+OpenCV YuNet/SFace and quantized Qwen3-0.6B plausible on the existing plan.
+This is platform/resource inference, not a successful dependency/model load test.
+Use a private Python3.12 virtual environment and prebuilt CPU headless wheels;
+no PHP OpenCV extension, global pip/apt changes, CUDA or PyTorch stack required for
+YuNet/SFace. Exact compatible runtime/wheel/model versions and hashes remain to
+be selected and verified; do not install floating latest packages into production.
+Use the existing fixed-endpoint Ollama adapter for Qwen, preserving its digest
+admission, public-only input, bounded context/output and approved guide fallback.
+Ollama supports Linux amd64, local-only mode and explicit model concurrency limits.
+No GPU or latency assumption is made. Published Qwen Q4_K_M package is about523MB
+and OpenCV models338KB/36.9MB; those are artifact sizes, not peak process RAM.
+
+IMPORTANT LIMITATIONS
+This short quiet snapshot is not normal public-traffic/registration peak evidence.
+It does not validate application health, firewall state, future concurrent load,
+installed wheel compatibility, language fluency, biometric accuracy or PAD.
+All existing ingress/security/writer gates are preserved, not bypassed/reassessed.
+Do not conclude that more RAM resolves D02/D04, model provenance or consent.
+
+PROPOSED SYNTHETIC BENCHMARK -- ALL FUTURE SERVER WRITES NEED SEPARATE APPROVAL
+1 Review exact source/model/runtime artifact URLs, licenses, hashes and total size.
+  Stage only reviewed code and fictional fixtures under ONE private prefix outside
+  /var/www and /var/lib/mysql. Provisional disk budget5GiB plus20MiB sanitized logs;
+  if artifacts exceed budget, stop for review. No shared cache deletion or overwrite.
+  Do not run automatic curl-pipe-shell installers, apt upgrades, global pip installs,
+  default Ollama service installation or production configuration changes.
+2 Create a temporary isolated worker security context with no production DB grants,
+  SMTP/TextBee/AWS secrets, access to deployed application data or resident files.
+  Exact UID/private-prefix permissions and sandbox must be reviewed before setup.
+  Use existing cgroup v2 through one temporary resource-limited sandbox, no boot
+  enablement, existing-service restart or change to production unit properties.
+3 Apply these PROPOSED bounds to the benchmark tree, not Apache/PHP/MariaDB:
+  Shared parent MemoryMax2GiB,MemorySwapMax0,CPUQuota100% (one CPU of two),Nice10,
+  IOWeight10,TasksMax64. One inference job total, not one per model/provider.
+  Vision child initial MemoryHigh512MiB/MemoryMax768MiB,OpenCV/BLAS threads1.
+  Qwen initial MemoryHigh1536MiB/MemoryMax2GiB,threads1,num_ctx2048,num_predict256,
+  think=false,keep_alive0. CPU throttling can cause existing12s HTTP timeout:
+  measure that honestly; preserve fallback, do not silently extend runtime bounds.
+  Initial caps are experimental containment, not guaranteed model requirements.
+4 Before starting each benchmark job require >=4GiB host MemAvailable, enough disk
+  budget, no active existing benchmark and verified sandbox limits. This is stricter
+  than existing512MiB vision/1536MiB model guards; no existing threshold is lowered.
+  Reserve >=2GiB host available RAM for other workloads; monitor every2s, including
+  cgroup RSS/peak/events, available memory, CPU/iowait/steal and swap activity.
+  Stop issuing jobs and stop ONLY the identified benchmark tree if reserve drops
+  below2GiB, resource events/timeout/errors occur or existing service state changes.
+  Do not stop/reconfigure production to make the benchmark pass.
+5 Separate artifact retrieval from inference. Approved retrieval needs trusted TLS
+  and fixed official artifact scope; benchmark itself has no external network.
+  Ollama loopback only, no reverse proxy/public exposure, no cloud, no pulls during
+  inference. OLLAMA_NO_CLOUD=1,OLLAMA_NUM_PARALLEL=1,OLLAMA_MAX_LOADED_MODELS=1,
+  bounded queue. For isolated benchmark use a private network namespace containing
+  both runner and test driver, or an equivalently reviewed access boundary. Existing
+  production PHP/Android must not be pointed at it. No firewall changes required.
+6 Initial campaign maximum20min, testing<=15min, final5min cleanup. Begin vision
+  with licensed synthetic/blank/negative images: real model load, exactly-one-face
+  handling, alignment/comparison mechanics, bounded failures, latency/peak memory.
+  Cartoon images may correctly yield no face; never manufacture a passing score.
+  Unload vision before Qwen. Test public-only English/Filipino/Bicolano guidance,
+  exact current facts/citations, unsafe prompts, unavailable-model fallback and
+  fixed model-digest verification. Genuine fluency still needs human assessment.
+7 Record only sanitized operation IDs, artifact hashes, timings/resources, safe
+  failure codes and expected/actual results. No images, embeddings, passwords,
+  SMTP/SMS credentials or personal chat contents in logs. No real OTP/SMS or DB use.
+8 Stop only owned sandbox processes, verify their identities/listeners are gone,
+  check existing Apache/MariaDB stayed running and retained baselines still match.
+  Preserve receipts; no retry on unknown state and no removal of prior evidence.
+
+CONDITIONAL DEPLOYMENT AFTER BENCHMARK / ACCEPTANCE
+If measured caps and latency pass, prepare a separately approved private worker
+installation using the same tested/pinned artifacts. Reuse one official candidate
+and existing app/project. No public AI endpoint or separate resident database.
+Keep one shared job limit, guide fallback, resource reserve and confined data access.
+Reconcile authenticated PHP/mobile/admin adapters and private storage using existing
+contracts; no production wiring is authorized by this read-only inspection.
+Vision remains advisory; no approved/calibrated local PAD exists. Preserve pending
+and actual authorized staff checks; no false biometric_verified or activation.
+D02 issued-ID profiles and D04 notices/consent/access/retention/erasure still require
+approval before genuine processing. Separate authorized accuracy/PAD, native DB/
+HTTP, fresh-login and physical Android acceptance precede any genuine deployment.
+Benchmark failure means stop/retain safe fallback; not an automatic plan upgrade.
+
+PRESERVATION
+Read/hash verification of all55 entries in previous local implementation manifest
+722645cc135578ef53be736643588f79763c87169947e72d3aee647e852ef30e PASS,0 mismatches.
+Its accepted unified manifest reference remains
+acd6b5f3f5a40bbfb38530a62159473b4e2c48d32dd9486e06b3ee11f6d3a37f.
+No previous code, manifests or Gmail/TextBee/AWS evidence was rewritten. Current
+inspection and this plan are additive. No models/dependencies installed, services
+restarted, firewall/DNS changed, resident records/biometrics read or charges incurred.
+
+SINGLE NEXT OWNER ACTION
+Review these actual results and the proposed private synthetic benchmark scope.
+Separate approval of exact pinned artifacts, private destination, sandbox setup,
+resource bounds and stop/cleanup commands is required before any server write.
+Do not execute upstream installation commands or upload code based on this plan.
+
+OFFICIAL TECHNICAL REFERENCES CHECKED 2026-12-06
+https://docs.opencv.org/4.x/d0/dd4/tutorial_dnn_face.html
+https://pypi.org/project/opencv-python-headless/
+https://docs.ollama.com/linux
+https://docs.ollama.com/faq
+https://ollama.com/library/qwen3:0.6b
+https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html

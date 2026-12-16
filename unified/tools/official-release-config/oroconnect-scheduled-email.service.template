@@ -1,0 +1,35 @@
+[Unit]
+Description=OroConnect admitted scheduled email single pass
+After=mariadb.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=www-data
+Group=www-data
+EnvironmentFile=@REVIEWED_PRIVATE_WORKER_ENVIRONMENT@
+ExecStart=/usr/bin/php8.3 -d display_errors=0 -d log_errors=0 -d memory_limit=96M @IMMUTABLE_BACKEND_ROOT@/bin/scheduled-email-worker.php
+Restart=no
+RuntimeMaxSec=90
+TimeoutStopSec=5
+KillMode=control-group
+CPUQuota=10%
+CPUQuotaPeriodSec=100ms
+MemoryHigh=96M
+MemoryMax=128M
+MemorySwapMax=0
+TasksMax=32
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+SystemCallArchitectures=native
+StandardOutput=journal
+StandardError=null

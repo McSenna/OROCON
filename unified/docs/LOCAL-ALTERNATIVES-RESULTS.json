@@ -1,0 +1,23 @@
+{
+  "status": "PARTIAL_IMPLEMENTATION_OFFLINE_CHECKS_PASS",
+  "date": "2026-12-06",
+  "scope": "Additive isolated local KYC and OroBot infrastructure; synthetic-only",
+  "accepted_manifest_sha256": "acd6b5f3f5a40bbfb38530a62159473b4e2c48d32dd9486e06b3ee11f6d3a37f",
+  "accepted_entries_verified": 3155,
+  "accepted_mismatches": 0,
+  "new_php_assertions": {"total": 143, "LocalAlternativesTest": 127, "LocalOwnedEvidenceTest": 12, "LocalVisionProcessTest": 4, "final_failed": 0},
+  "preserved_regressions_rerun": {"total_assertions": 432, "KycFoundation": 84, "KycCapabilities": 123, "KycPolicyProfile": 62, "KycAwsSdk": 10, "OroBotConversation": 94, "OroBotAwsSdk": 59, "final_failed": 0},
+  "python": {"test_methods": 10, "failed": 0, "real_opencv": false},
+  "mobile": {"distinct_targeted_tests": 48, "local_flow_final": 7, "existing_tests": 41, "failed": 0, "physical_device": false},
+  "syntax": {"new_php_files": 9, "status": "PASS"},
+  "typescript": "PASS",
+  "new_mobile_source_lint": "PASS",
+  "initial_regression_issue": "Three preserved failed programs required GD absent in default PHP CLI. All three passed with per-process extension=gd; no php.ini changes.",
+  "php_existing_warning": "Duplicate mysqli module warning preserved; not an application failure",
+  "resources": {"available_laptop_mib": 433, "vision_required_available_mib": 512, "qwen_required_available_mib": 1536, "vps_resources": "Owner-reported 2vCPU 8GB; not connected or live verified"},
+  "safety": {"default_model_configuration": "DISABLED", "automatic_local_activation": false, "genuine_staff_activation": false, "live_provider_requests": 0, "model_downloads": 0, "package_installs": 0, "native_database_connections": 0, "sqlite": "disposable :memory: fixtures only", "vps_connections": 0, "emails": 0, "sms": 0, "production_operations": 0, "private_credentials_read": false, "apk_builds": 0},
+  "preserved": ["AWS code and 279-check evidence", "Gmail SMTP and OTP preparation", "TextBee credentials and consumed diagnostics", "Accepted unified files", "Original source and signed APK", "Main XAMPP and production services"],
+  "not_tested": ["Actual YuNet/SFace inference or accuracy", "PAD/liveness", "Actual Qwen inference or multilingual fluency", "Native MariaDB local staff locking", "Mounted Android camera/upload journey", "Development HTTP/admin composition", "Genuine identity or account approval", "Production deployment"],
+  "remaining": ["Exact licensed model and runtime artifacts pinned and benchmarked in a sufficiently provisioned isolated environment", "Reviewed model/dependency installation and deployment scope", "D02 profiles and D04 biometric privacy/retention and staff policy", "Trusted existing B2 private resolver and same-PDO runtime composition", "Authenticated development HTTP/mobile/admin wiring without bypassing admission", "Native OTP and local review/fresh-login acceptance", "Authorized held-out matching/PAD calibration and physical Android acceptance"],
+  "production": "NO-GO"
+}

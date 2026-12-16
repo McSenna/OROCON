@@ -1,0 +1,49 @@
+(
+if /usr/bin/timeout 15s /usr/bin/python3 -I -S -B - <<'OROCONNECT_BINDING_METADATA'
+import json, os, re, shlex, subprocess
+from pathlib import Path
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':
+        raise RuntimeError('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+    wanted={'OROCONNECT_ENV','OROCONNECT_DB_HOST','OROCONNECT_DB_PORT','OROCONNECT_DB_NAME','OROCONNECT_DB_USER'}
+    def properties():
+        p=subprocess.run(['/usr/bin/systemctl','show','apache2.service','--property=MainPID,InvocationID,ActiveState','--no-pager'],capture_output=True,text=True,timeout=4,check=True)
+        return dict(line.split('=',1) for line in p.stdout.splitlines() if '=' in line)
+    before=properties()
+    if before.get('ActiveState')!='active' or before.get('InvocationID')!='e87ce5eebe58490480805501aba4456d':
+        raise RuntimeError('APACHE_GENERATION_CHANGED_STOP')
+    pid=before.get('MainPID','')
+    if not pid.isdecimal() or int(pid)<2:raise RuntimeError('APACHE_PID_REQUIRED')
+    values=[]
+    def retain(source,key,value):
+        if key not in wanted:return
+        safe=value if re.fullmatch(r'[A-Za-z0-9_.:\-]{1,128}',value) else 'UNRESOLVED_OR_REDACTED'
+        values.append({'source':source,'key':key,'value':safe})
+    # Credentials may exist in this environment. Only five nonsecret keys can
+    # reach output. Never print the complete environment or an exception string.
+    with Path('/proc',pid,'environ').open('rb') as f:raw=f.read(1048577)
+    if len(raw)>1048576:raise RuntimeError('ENVIRONMENT_BOUND_STOP')
+    for item in raw.split(b'\0'):
+        key,sep,value=item.partition(b'=')
+        if sep and key.decode('ascii','ignore') in wanted:
+            retain('active_apache_parent',key.decode('ascii'),value.decode('utf-8','strict'))
+    del raw
+    with Path('/etc/apache2/envvars').open('rb') as f:raw=f.read(262145)
+    if len(raw)>262144:raise RuntimeError('ENVVARS_BOUND_STOP')
+    for line in raw.decode('utf-8','strict').splitlines():
+        m=re.match(r'^\s*(?:export\s+)?(OROCONNECT_(?:ENV|DB_HOST|DB_PORT|DB_NAME|DB_USER))\s*=(.*)$',line)
+        if not m:continue
+        tokens=shlex.split(m[2],comments=True)
+        retain('envvars_literal_not_shell_evaluated',m[1],tokens[0] if len(tokens)==1 else '')
+    del raw
+    if properties()!=before:raise RuntimeError('APACHE_GENERATION_CHANGED_STOP')
+    print(json.dumps({'status':'OFFICIAL_BINDING_METADATA_READ_ONLY','observations':values,'apache_generation_unchanged':True,'database_connections':0,'files_written':0,'services_started':False,'effective_request_database':'UNVERIFIED_UNTIL_CONFIRMED'},separators=(',',':')))
+except Exception as e:
+    code=str(e) if type(e) is RuntimeError and re.fullmatch(r'[A-Z_]{1,80}',str(e)) else 'METADATA_UNAVAILABLE_NO_CHANGES'
+    print(json.dumps({'status':'READ_ONLY_STOP','code':code,'files_written':0,'database_connections':0}))
+    raise SystemExit(1)
+OROCONNECT_BINDING_METADATA
+then oro_binding_exit=0; else oro_binding_exit=$?; fi
+printf 'OFFICIAL_BINDING_READONLY_EXIT_CODE=%s\n' "$oro_binding_exit"
+exit "$oro_binding_exit"
+)

@@ -1,0 +1,82 @@
+(
+set +x
+set +v
+set -eu
+test "$(/usr/bin/id -u):$(/usr/bin/hostname -s)" = '0:srv2145834'
+/usr/bin/timeout 15s /usr/bin/python3 -I -S -B - <<'ORO_POST_MAINTENANCE_READ_ONLY_ADMISSION'
+from pathlib import Path
+import hashlib,json,os,stat,subprocess
+assert os.geteuid()==0 and os.uname().nodename.split('.')[0]=='srv2145834','EXPECTED_ROOT_HOST_REQUIRED'
+for name,pin in {'/opt/oroconnect-release-runtime-20261208-r1/release_orobot.py':'40de63ca60c7548f62d67c04c814ed2a7b0a6dd2bc42e4584414c8399dd756c7','/etc/systemd/system/oroconnect-orobot.service':'1a7bb8214c13cfd6218c2e323f6c8a78027a79890d07bf1ac36a97c79ac0ea32'}.items():
+ p=Path(name);v=p.lstat();assert p.resolve()==p and stat.S_ISREG(v.st_mode)and v.st_uid==0 and v.st_nlink==1 and not v.st_mode&0o022 and hashlib.sha256(p.read_bytes()).hexdigest()==pin,'PUBLIC_RUNTIME_CUSTODY_STOP'
+for name,pin in {'oroconnect.conf':'89032c27132335dffbf033df170f0ee886aa5d363ac778b7abed7bfd06405e76','oroconnect-ssl.conf':'b11a35b3378be1dcbabf240ae63b9bfe0c833e26353a12a569c44dd6387dfc8b'}.items():
+ p=Path('/etc/apache2/sites-available')/name;v=p.lstat();assert p.resolve()==p and stat.S_ISREG(v.st_mode)and v.st_uid==0 and not v.st_mode&0o022,'VHOST_CUSTODY_STOP';raw=p.read_bytes();assert hashlib.sha256(raw.replace(b'/opt/oroconnect-official-release-20261209-r9',b'/opt/oroconnect-official-release-20261209-r8')).hexdigest()==pin,'EXACT_R9_ROUTING_REQUIRED'
+q=subprocess.run(['/usr/bin/systemctl','show','oroconnect-orobot.service','--property=ActiveState,InvocationID,CPUQuotaPerSecUSec,MemoryMax,MemorySwapMax,TasksMax,Restart','--no-pager'],capture_output=True,text=True,timeout=3,check=True);v=dict(x.split('=',1)for x in q.stdout.splitlines()if '='in x)
+assert all(v.get(k)==x for k,x in {'ActiveState':'active','InvocationID':'dc84deba1aac4215b7781d92be6029b5','CPUQuotaPerSecUSec':'1s','MemoryMax':'2147483648','MemorySwapMax':'0','TasksMax':'64','Restart':'no'}.items()),'UNCHANGED_NATIVE_QWEN_CAPS_REQUIRED'
+q=subprocess.run(['/usr/bin/journalctl','--since','2026-12-09 06:10:00 UTC','--until','2026-12-09 06:14:00 UTC','-t','needrestart','-o','json','--no-pager'],capture_output=True,text=True,timeout=4)
+records=[]
+for line in q.stdout.splitlines():
+ try:records.append(json.loads(line))
+ except ValueError:pass
+messages=[str(v.get('MESSAGE',''))for v in records]
+print(json.dumps({'status':'POST_MAINTENANCE_CUSTODY_AND_CURRENT_GENERATIONS_RECONCILED','exact_r9_vhost_reversal_matches':True,'runner_and_unit_hashes_unchanged':True,'resource_caps_unchanged':True,'needrestart_entries':len(records),'services_mentioned_by_needrestart':[n for n in ('apache2.service','mariadb.service','oroconnect-orobot.service')if any(n in m for m in messages)],'journal_exit_code':q.returncode,'raw_messages_printed':False,'database_connections':0,'files_changed':0},separators=(',',':')))
+ORO_POST_MAINTENANCE_READ_ONLY_ADMISSION
+for oro_core in apache2.service mariadb.service; do case "$oro_core" in apache2.service) oro_pin=9a8ba4d61d39412f9012d25aec7a5036 ;; mariadb.service) oro_pin=fc51c290c88f414f83d0c2473b117f3a ;; esac; test "$(/usr/bin/systemctl show "$oro_core" --property=InvocationID --value)" = "$oro_pin" || { printf '%s\n' 'AUDIT_SERVICE_GENERATION_CHANGED_STOP'; exit 1; }; done
+if /usr/bin/timeout --foreground 35s /usr/bin/php8.3 -d auto_prepend_file= -d auto_append_file= -d display_errors=0 -d log_errors=0 <<'ORO_DECLARED_RELATIONSHIPS_READ_ONLY'
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli')exit(2);
+$phase='LOCAL_SOCKET_READ_ONLY';$db=null;$started=microtime(true);
+try {
+    $db=new PDO('mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=oro_live_v2;charset=utf8mb4','root','',[
+        PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,
+        PDO::MYSQL_ATTR_MULTI_STATEMENTS=>false]);
+    $db->exec('SET SESSION max_statement_time=2');
+    $db->exec('SET SESSION TRANSACTION READ ONLY');
+    $db->exec('START TRANSACTION WITH CONSISTENT SNAPSHOT');
+    if($db->query('SELECT DATABASE()')->fetchColumn()!=='oro_live_v2')throw new RuntimeException('DATABASE_BINDING_REQUIRED');
+    $quote=static function(string $name):string{if(!preg_match('/^[A-Za-z0-9_]+$/D',$name))throw new RuntimeException('SCHEMA_IDENTIFIER_REQUIRED');return '`'.$name.'`';};
+    $bounded=static function()use($started):void{if(microtime(true)-$started>24)throw new RuntimeException('READ_ONLY_AUDIT_TIME_BOUND');};
+    $phase='FOREIGN_KEY_METADATA';$groups=[];
+    $rows=$db->query("SELECT TABLE_NAME,CONSTRAINT_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA='oro_live_v2' AND REFERENCED_TABLE_SCHEMA='oro_live_v2' ORDER BY TABLE_NAME,CONSTRAINT_NAME,ORDINAL_POSITION")->fetchAll(PDO::FETCH_ASSOC);
+    foreach($rows as $r)$groups[$r['TABLE_NAME'].'/'.$r['CONSTRAINT_NAME']][]=$r;
+    if(count($groups)>256)throw new RuntimeException('FOREIGN_KEY_BOUND');
+    $foreign=[];
+    foreach($groups as $key=>$columns){
+        $bounded();$phase='FOREIGN_KEY_AGGREGATE';$first=$columns[0];$match=[];$nonnull=[];
+        foreach($columns as $c){$match[]='p.'.$quote($c['REFERENCED_COLUMN_NAME']).'=c.'.$quote($c['COLUMN_NAME']);$nonnull[]='c.'.$quote($c['COLUMN_NAME']).' IS NOT NULL';}
+        $sql='SELECT COUNT(*) FROM '.$quote($first['TABLE_NAME']).' c WHERE '.implode(' AND ',$nonnull).' AND NOT EXISTS (SELECT 1 FROM '.$quote($first['REFERENCED_TABLE_NAME']).' p WHERE '.implode(' AND ',$match).')';
+        $foreign[]=['constraint'=>$key,'orphan_count'=>(int)$db->query($sql)->fetchColumn()];
+    }
+    $phase='UNIQUE_KEY_METADATA';$groups=[];
+    $rows=$db->query("SELECT TABLE_NAME,INDEX_NAME,COLUMN_NAME,SUB_PART FROM information_schema.STATISTICS WHERE TABLE_SCHEMA='oro_live_v2' AND NON_UNIQUE=0 ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX")->fetchAll(PDO::FETCH_ASSOC);
+    foreach($rows as $r)$groups[$r['TABLE_NAME'].'/'.$r['INDEX_NAME']][]=$r;
+    if(count($groups)>256)throw new RuntimeException('UNIQUE_KEY_BOUND');
+    $unique=[];$skipped=[];
+    foreach($groups as $key=>$columns){
+        $bounded();$phase='UNIQUE_KEY_AGGREGATE';$fields=[];$nonnull=[];
+        foreach($columns as $c){
+            if(!is_string($c['COLUMN_NAME'])){$skipped[]=$key;continue 2;}
+            $field=$quote($c['COLUMN_NAME']);$nonnull[]=$field.' IS NOT NULL';
+            $fields[]=$c['SUB_PART']===null?$field:'LEFT('.$field.','.(int)$c['SUB_PART'].')';
+        }
+        $sql='SELECT COUNT(*) FROM (SELECT '.implode(',',$fields).' FROM '.$quote($columns[0]['TABLE_NAME']).' WHERE '.implode(' AND ',$nonnull).' GROUP BY '.implode(',',$fields).' HAVING COUNT(*)>1) duplicate_groups';
+        $unique[]=['index'=>$key,'duplicate_key_groups'=>(int)$db->query($sql)->fetchColumn()];
+    }
+    $phase='READ_ONLY_CLOSURE';$db->exec('ROLLBACK');
+    $orphans=array_sum(array_column($foreign,'orphan_count'));$duplicates=array_sum(array_column($unique,'duplicate_key_groups'));
+    echo json_encode(['status'=>($orphans===0&&$duplicates===0&&$skipped===[])?'PASS':'REVIEW_REQUIRED','database'=>'oro_live_v2',
+        'foreign_keys_checked'=>count($foreign),'orphan_rows'=>$orphans,'foreign_key_results'=>$foreign,
+        'unique_indexes_checked'=>count($unique),'duplicate_unique_key_groups'=>$duplicates,'unique_key_results'=>$unique,'unsupported_expression_indexes'=>$skipped,
+        'snapshot_consistent'=>true,'constraint_nullable_semantics_preserved'=>true,'resident_values_printed'=>false,'application_rows_returned_to_client'=>0,
+        'database_connections'=>1,'database_writes'=>0,'migration_executed'=>false,'files_changed'=>0,'repair_executed'=>false,'identity_similarity_duplicates_tested'=>false],JSON_THROW_ON_ERROR),PHP_EOL;
+}catch(Throwable $e){
+    if($db instanceof PDO&&$db->inTransaction())$db->rollBack();
+    echo json_encode(['status'=>'READ_ONLY_AUDIT_STOP_NO_RETRY','phase'=>$phase,'code'=>$e instanceof RuntimeException&&!($e instanceof PDOException)?$e->getMessage():get_class($e),'resident_values_printed'=>false,'database_writes'=>0,'repair_executed'=>false]),PHP_EOL;exit(1);
+}
+ORO_DECLARED_RELATIONSHIPS_READ_ONLY
+then oro_audit_exit=0; else oro_audit_exit=$?; fi
+for oro_core in apache2.service mariadb.service; do case "$oro_core" in apache2.service) oro_pin=9a8ba4d61d39412f9012d25aec7a5036 ;; mariadb.service) oro_pin=fc51c290c88f414f83d0c2473b117f3a ;; esac; test "$(/usr/bin/systemctl show "$oro_core" --property=InvocationID --value)" = "$oro_pin" || { printf '%s\n' 'AUDIT_SERVICE_GENERATION_CHANGED_STOP'; exit 1; }; done
+printf 'PRODUCTION_RELATIONSHIP_CONTINUATION_EXIT_CODE=%s\n' "$oro_audit_exit"
+exit "$oro_audit_exit"
+)

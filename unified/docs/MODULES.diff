@@ -1,0 +1,865 @@
+--- a/backend/controllers/UnifiedServicesController.php
++++ b/backend/controllers/UnifiedServicesController.php
+@@ -34,8 +34,9 @@
+     private static function service(PDO $db): DocumentFinanceService
+     {
+         $c=UnifiedDevelopment::configuration();
+-        // No payment adapter is silently enabled. Institutional payment authority is an explicit remaining gate.
+-        return new DocumentFinanceService($db,new UnifiedServerAuthority($c['staff_capabilities']??[],null,$c['approved_service_policies']??[]));
++        // Missing configuration still denies settlement. Only admitted private
++        // server configuration may install the signed institutional-ledger adapter.
++        return new DocumentFinanceService($db,UnifiedServerAuthority::fromConfiguration($c));
+     }
+     public static function fees(): void
+     {self::respond(function(){self::user();$s=self::service(getDatabase());$rows=[];
+--- a/backend/services/DocumentFinanceService.php
++++ b/backend/services/DocumentFinanceService.php
+@@ -50,9 +50,8 @@
+     private function actor(int $id,?string $capability=null): array
+     {
+         $u=$this->q('SELECT id,role,verification_status FROM users WHERE id=?'.$this->lock(),[$id])->fetch(PDO::FETCH_ASSOC);
+-        if (!$u || $u['verification_status']==='suspended'
++        if (!$u || $u['verification_status']!=='verified'
+             || !in_array($u['role'],['admin','resident'],true)
+-            || ($u['role']==='resident' && $u['verification_status']!=='verified')
+             || ($capability!==null && ($u['role']!=='admin' || !$this->authority->permits($id,$capability)))) {
+             throw new DocumentWorkflowException('Document action not authorized.',403);
+         }
+@@ -186,7 +185,8 @@
+             $old=$this->q('SELECT * FROM document_receipt_events WHERE receipt_id=?',[$receipt])->fetch(PDO::FETCH_ASSOC);
+             if ($old) {if ($old['operation_key']!==$key || $old['payload_sha256']!==$hash) throw new DocumentWorkflowException('Receipt already reconciled.',409);return $this->receiptView($original);}
+             // Void requires a trusted reversal, too; it cannot erase a real payment.
+-            $p=$this->verifiedPayment($ledgerReference,$r,(int)$original['amount_centavos'],$kind,$receipt);
++            $originalBinding=array_replace($r,['user_id'=>$original['owner_user_id'],'resident_id'=>$original['resident_id']]);
++            $p=$this->verifiedPayment($ledgerReference,$originalBinding,(int)$original['amount_centavos'],$kind,$receipt);
+             $this->q('INSERT INTO document_receipt_events(id,receipt_id,kind,ledger_ref,evidence_sha256,actor_id,reason_code,operation_key,payload_sha256,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)',
+                 [bin2hex(random_bytes(16)),$receipt,$kind,$ledgerReference,$p['evidence_sha256'],$actor,$reasonCode,$key,$hash,self::now()]);
+             $this->event($actor,(int)$request,'receipt_'.$kind,['receipt_id'=>$receipt,'reason_code'=>$reasonCode]);
+@@ -206,7 +206,8 @@
+         $u=$this->actor($actor);$r=$this->request($request);
+         if ($u['role']!=='admin' && (int)($r['user_id']??0)!==$actor) throw new DocumentWorkflowException('Document request not found.',404);
+         $fee=$this->feeSnapshot($request);$receipt=$this->q('SELECT * FROM document_receipts WHERE request_id=?',[$request])->fetch(PDO::FETCH_ASSOC);
+-        $check=$this->q('SELECT outcome,reason_code,created_at FROM document_requester_checks WHERE request_id=? ORDER BY sequence_id DESC LIMIT 1',[$request])->fetch(PDO::FETCH_ASSOC);
++        $check=$this->q('SELECT outcome,reason_code,created_at,owner_user_id,resident_id FROM document_requester_checks WHERE request_id=? ORDER BY sequence_id DESC LIMIT 1',[$request])->fetch(PDO::FETCH_ASSOC);
++        if ($check && ($check['owner_user_id']!=$r['user_id'] || $check['resident_id']!=$r['resident_id'])) $check=null;
+         return ['request_id'=>$request,'fee_state'=>$fee===null?'historical_unconfigured':($fee['amount_centavos']===null?'unconfigured':'configured'),
+             'amount_centavos'=>$fee===null||$fee['amount_centavos']===null?null:(int)$fee['amount_centavos'],'currency'=>'PHP',
+             'requester_outcome'=>$check['outcome']??'not_checked','receipt'=>$receipt&&$receipt['owner_user_id']==$r['user_id']&&$receipt['resident_id']==$r['resident_id']?$this->receiptView($receipt):null];
+@@ -214,7 +215,7 @@
+     public function receipts(int $actor): array
+     {
+         $u=$this->actor($actor);$rows=$this->q('SELECT r.* FROM document_receipts r JOIN document_requests d ON d.id=r.request_id'
+-            .($u['role']==='admin'?'':' WHERE r.owner_user_id=? AND d.user_id=?').' ORDER BY r.created_at DESC,r.id DESC LIMIT 200',
++            .($u['role']==='admin'?'':' WHERE r.owner_user_id=? AND d.user_id=? AND (r.resident_id=d.resident_id OR (r.resident_id IS NULL AND d.resident_id IS NULL))').' ORDER BY r.created_at DESC,r.id DESC LIMIT 200',
+             $u['role']==='admin'?[]:[$actor,$actor])->fetchAll(PDO::FETCH_ASSOC);
+         return array_map(fn($r)=>$this->receiptView($r),$rows);
+     }
+@@ -222,7 +223,7 @@
+     {
+         if(!preg_match('/^[a-f0-9]{32}$/D',$id))throw new DocumentWorkflowException('Receipt not found.',404);
+         $u=$this->actor($actor);$r=$this->q('SELECT r.* FROM document_receipts r JOIN document_requests d ON d.id=r.request_id WHERE r.id=?'
+-            .($u['role']==='admin'?'':' AND r.owner_user_id=? AND d.user_id=?'),$u['role']==='admin'?[$id]:[$id,$actor,$actor])->fetch(PDO::FETCH_ASSOC);
++            .($u['role']==='admin'?'':' AND r.owner_user_id=? AND d.user_id=? AND (r.resident_id=d.resident_id OR (r.resident_id IS NULL AND d.resident_id IS NULL))'),$u['role']==='admin'?[$id]:[$id,$actor,$actor])->fetch(PDO::FETCH_ASSOC);
+         if(!$r)throw new DocumentWorkflowException('Receipt not found.',404);return $this->receiptView($r);
+     }
+     /** Must run inside existing status transaction with request row locked. */
+--- a/backend/services/DocumentLedgerInbox.php
++++ b/backend/services/DocumentLedgerInbox.php
+@@ -0,0 +1,89 @@
++<?php
++declare(strict_types=1);
++require_once __DIR__.'/DocumentFinanceService.php';
++require_once __DIR__.'/kyc/RegistrationRuntimeConfiguration.php';
++
++/** Transport for an institution-approved cashier/ledger producer, not a payment
++ * provider or permission to assert fictional settlement. Never called with an
++ * upload path, URL or paid Boolean from an applicant. Reads only; no dispatch.
++ */
++final class DocumentLedgerInbox
++{
++    private readonly string $root;
++    private readonly string $key;
++    public function __construct(private readonly array $policy, bool $syntheticLab)
++    {
++        if (($policy['contract']??null)!=='document-ledger-inbox.v1'
++            || ($policy['approved']??null)!==true
++            || ($policy['synthetic_only']??null)!==$syntheticLab
++            || !is_string($policy['approval_reference']??null)
++            || !preg_match('/^[A-Za-z0-9._:\/-]{1,120}$/D',$policy['approval_reference'])
++            || !is_string($policy['approval_sha256']??null)
++            || !preg_match('/^[a-f0-9]{64}$/D',$policy['approval_sha256'])
++            || !is_string($policy['issuer']??null)
++            || !preg_match('/^[A-Za-z0-9._-]{1,80}$/D',$policy['issuer'])
++            || !is_int($policy['max_age_seconds']??null)
++            || $policy['max_age_seconds']<1 || $policy['max_age_seconds']>3600
++            || !is_string($policy['directory']??null) || !is_string($policy['key_file']??null)) {
++            throw new RuntimeException('DOCUMENT_LEDGER_APPROVED_POLICY_REQUIRED');
++        }
++        $root=realpath($policy['directory']);
++        $norm=static fn(string $v):string=>strtolower(str_replace('\\','/',$v));
++        if (!$root || $norm($root)!==$norm($policy['directory']) || is_link($policy['directory'])
++            || !is_dir($root) || str_contains($norm($root),'/htdocs/')
++            || (PHP_OS_FAMILY!=='Windows' && (fileperms($root)&0077)!==0)) {
++            throw new RuntimeException('DOCUMENT_LEDGER_PRIVATE_DIRECTORY_REQUIRED');
++        }
++        $this->root=$root;
++        $this->key=RegistrationRuntimeConfiguration::privateBytes($policy['key_file'],32);
++        if (strlen($this->key)!==32) throw new RuntimeException('DOCUMENT_LEDGER_PRIVATE_KEY_REQUIRED');
++    }
++    public function resolve(string $reference,?int $now=null): ?array
++    {
++        if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,119}$/D',$reference)) return null;
++        $path=$this->root.DIRECTORY_SEPARATOR.hash('sha256',$reference).'.json';
++        if (!file_exists($path) && !is_link($path)) return null;
++        try {
++            $raw=RegistrationRuntimeConfiguration::privateBytes($path,16384);
++            $e=json_decode($raw,true,8,JSON_THROW_ON_ERROR);
++            // Canonical JSON rejects duplicate keys, lossy numbers and extra bytes.
++            // The producer uses exactly these PHP JSON flags and field ordering.
++            if (!is_array($e) || array_keys($e)!==['payload','hmac_sha256']
++                || json_encode($e,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE)!==$raw
++                || !is_string($e['payload']) || !is_string($e['hmac_sha256'])
++                || !preg_match('/^[a-f0-9]{64}$/D',$e['hmac_sha256'])
++                || !hash_equals(hash_hmac('sha256',$e['payload'],$this->key),$e['hmac_sha256'])) throw new RuntimeException();
++            $p=json_decode($e['payload'],true,4,JSON_THROW_ON_ERROR);
++            $fields=['contract','issuer','approval_sha256','synthetic_only','reference','kind','request_id',
++                'owner_user_id','resident_id','amount_centavos','currency','state','receipt_id',
++                'source_evidence_sha256','issued_at','expires_at'];
++            $now??=time();
++            if (!is_array($p) || array_keys($p)!==$fields
++                || json_encode($p,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE)!==$e['payload']
++                || $p['contract']!=='document-ledger-fact.v1' || $p['issuer']!==$this->policy['issuer']
++                || $p['approval_sha256']!==$this->policy['approval_sha256']
++                || $p['synthetic_only']!==$this->policy['synthetic_only'] || $p['reference']!==$reference
++                || !in_array($p['kind'],['payment','waiver','refund','void'],true)
++                || !is_int($p['request_id']) || $p['request_id']<1
++                || !is_int($p['amount_centavos']) || $p['amount_centavos']<0 || $p['amount_centavos']>2147483647
++                || $p['currency']!=='PHP' || $p['state']!=='settled'
++                || !is_string($p['source_evidence_sha256']) || !preg_match('/^[a-f0-9]{64}$/D',$p['source_evidence_sha256'])
++                || !is_int($p['issued_at']) || !is_int($p['expires_at'])
++                || $p['issued_at']>$now || $now>=$p['expires_at'] || $p['issued_at']<0
++                || $p['expires_at']-$p['issued_at']>$this->policy['max_age_seconds']
++                || $now-$p['issued_at']>$this->policy['max_age_seconds']) throw new RuntimeException();
++            foreach (['owner_user_id','resident_id'] as $k) if ($p[$k]!==null && (!is_int($p[$k]) || $p[$k]<1)) throw new RuntimeException();
++            if (in_array($p['kind'],['payment','waiver'],true)) {
++                if ($p['receipt_id']!==null || (($p['kind']==='waiver')!==($p['amount_centavos']===0))) throw new RuntimeException();
++            } elseif (!is_string($p['receipt_id']) || !preg_match('/^[a-f0-9]{32}$/D',$p['receipt_id'])) throw new RuntimeException();
++            // Bind the retained receipt to the complete signed fact. Do not expose
++            // the source evidence, issuer key, private paths or envelope to clients.
++            return ['reference'=>$reference,'kind'=>$p['kind'],'request_id'=>$p['request_id'],
++                'owner_user_id'=>$p['owner_user_id'],'resident_id'=>$p['resident_id'],
++                'amount_centavos'=>$p['amount_centavos'],'currency'=>'PHP','state'=>'settled',
++                'receipt_id'=>$p['receipt_id'],'evidence_sha256'=>hash('sha256',$e['payload'])];
++        } catch (Throwable) {
++            throw new DocumentWorkflowException('Trusted ledger evidence is unavailable or invalid.',503);
++        }
++    }
++}
+--- a/backend/services/DocumentWorkflowService.php
++++ b/backend/services/DocumentWorkflowService.php
+@@ -24,7 +24,7 @@
+                     log.id AS event_id,log.previous_status AS event_previous_status,
+                     log.new_status AS event_status,log.created_at AS event_created_at
+              FROM document_requests dr
+-             JOIN users viewer ON viewer.id=:actor_id AND viewer.role=:role
++             JOIN users viewer ON viewer.id=:actor_id AND viewer.role=:role AND viewer.verification_status=\'verified\'
+              LEFT JOIN document_request_status_log log ON log.document_request_id=dr.id
+              WHERE dr.id=:request_id'.$scope.'
+              ORDER BY log.created_at ASC,log.id ASC'
+@@ -98,8 +98,7 @@
+     {
+         $s=$pdo->prepare('SELECT id,role,verification_status FROM users WHERE id=:id FOR UPDATE');
+         $s->execute(['id'=>$id]); $actor=$s->fetch(PDO::FETCH_ASSOC);
+-        if (!$actor || $actor['role']!==$role || $actor['verification_status']==='suspended'
+-            || ($role==='resident' && $actor['verification_status']!=='verified')) {
++        if (!$actor || $actor['role']!==$role || $actor['verification_status']!=='verified') {
+             throw new DocumentWorkflowException('This account cannot perform this document action.',403);
+         }
+         return $actor;
+--- a/backend/services/ServiceAssistant.php
++++ b/backend/services/ServiceAssistant.php
+@@ -13,15 +13,17 @@
+     public function answer(string $question,callable $feeLookup): array
+     {
+         if(preg_match('//u',$question)!==1||preg_match_all('/./us',$question)>500||trim($question)==='')throw new DocumentWorkflowException('Ask a service question of 1–500 Unicode characters.');
++        if (count($this->entries)>100) throw new DocumentWorkflowException('Approved service guidance is unavailable.',503);
+         $matches=[];
+         foreach($this->entries as $entry) {
+             if(!is_array($entry)||($entry['approved']??null)!==true
+                 ||!is_string($entry['version']??null)||!preg_match('/^[A-Za-z0-9._-]{1,80}$/D',$entry['version'])
+-                ||!is_string($entry['text']??null)||strlen($entry['text'])>4000
+-                ||!array_key_exists($entry['service']??'',DocumentRequestCatalog::services())
++                ||!is_string($entry['text']??null)||strlen($entry['text'])>4000||trim($entry['text'])===''||preg_match('//u',$entry['text'])!==1
++                ||!is_string($entry['service']??null)||!array_key_exists($entry['service'],DocumentRequestCatalog::services())
+                 ||!is_string($entry['source_ref']??null)||!preg_match('/^[A-Za-z0-9._:\/-]{1,120}$/D',$entry['source_ref'])
++                ||!is_array($entry['keywords']??null)||!array_is_list($entry['keywords'])||count($entry['keywords'])>20
+                 ||($entry['sha256']??null)!==hash('sha256',$entry['text']))continue;
+-            foreach($entry['keywords']??[]as $word)if(is_string($word)&&strlen($word)>1&&stripos($question,$word)!==false){$matches[]=$entry;break;}
++            foreach($entry['keywords']as $word)if(is_string($word)&&strlen($word)>1&&strlen($word)<=80&&preg_match('//u',$word)===1&&stripos($question,$word)!==false){$matches[]=$entry;break;}
+         }
+         if($matches===[])return ['mode'=>'guide_unavailable','answer'=>'No approved guidance matches this question. Contact the barangay office for a confirmed answer.','sources'=>[],'provider_used'=>false];
+         $matches=array_slice($matches,0,3);$facts=[];
+--- a/backend/services/UnifiedAnalytics.php
++++ b/backend/services/UnifiedAnalytics.php
+@@ -24,7 +24,7 @@
+     public function dashboard(int $actor,string $from,string $to): array
+     {
+         $s=$this->db->prepare('SELECT role,verification_status FROM users WHERE id=?');$s->execute([$actor]);$u=$s->fetch(PDO::FETCH_ASSOC);
+-        if(!$u||$u['role']!=='admin'||$u['verification_status']==='suspended')throw new DocumentWorkflowException('Administrator access required.',403);
++        if(!$u||$u['role']!=='admin'||$u['verification_status']!=='verified')throw new DocumentWorkflowException('Administrator access required.',403);
+         $range=self::range($from,$to);
+         $groups=['accounts'=>$this->group('users','verification_status',$range),
+             'registration_intakes'=>$this->group('registration_intakes','workflow_state',$range),
+--- a/backend/services/UnifiedServerAuthority.php
++++ b/backend/services/UnifiedServerAuthority.php
+@@ -7,6 +7,20 @@
+  */
+ final class UnifiedServerAuthority implements DocumentFinanceAuthority
+ {
++    public static function fromConfiguration(array $configuration): self
++    {
++        $ledger=null;
++        if (array_key_exists('document_ledger',$configuration)) {
++            require_once __DIR__.'/DocumentLedgerInbox.php';
++            if (!is_array($configuration['document_ledger'])) throw new RuntimeException('DOCUMENT_LEDGER_POLICY_INVALID');
++            $synthetic=($configuration['environment']??null)==='isolated-development';
++            if (!$synthetic && !in_array($configuration['environment']??null,['genuine-development','official-release'],true)
++                && !isset($configuration['_official_release'])) throw new RuntimeException('DOCUMENT_LEDGER_RUNTIME_NOT_ADMITTED');
++            $inbox=new DocumentLedgerInbox($configuration['document_ledger'],$synthetic);
++            $ledger=$inbox->resolve(...);
++        }
++        return new self($configuration['staff_capabilities']??[],$ledger,$configuration['approved_service_policies']??[]);
++    }
+     public function __construct(private readonly array $grants=[],private readonly ?Closure $ledger=null,private readonly array $policies=[]) {}
+     public function permits(int $actor,string $capability): bool
+     {return in_array($capability,$this->grants[(string)$actor]??[],true);}
+--- a/backend/tests/UnifiedServicesCompletionTest.php
++++ b/backend/tests/UnifiedServicesCompletionTest.php
+@@ -0,0 +1,132 @@
++<?php
++declare(strict_types=1);
++// Synthetic-only SQLite transactions and private OS-temp signed test envelopes.
++require __DIR__.'/analytics-assistant.php';
++require_once __DIR__.'/../services/UnifiedServerAuthority.php';
++require_once __DIR__.'/../services/DocumentLedgerInbox.php';
++require_once __DIR__.'/../services/DocumentWorkflowService.php';
++$start=$checks;
++$now=time();$root=sys_get_temp_dir().DIRECTORY_SEPARATOR.'oroconnect-unified-ledger-test-'.bin2hex(random_bytes(8));
++if (!mkdir($root,0700)) throw new RuntimeException('PRIVATE_TEST_DIRECTORY_UNAVAILABLE');
++$keyPath=$root.DIRECTORY_SEPARATOR.'fictional.key';$key=random_bytes(32);
++$files=[];
++function privateTestFile(string $p,string $body): void {
++    global $files;
++    $h=fopen($p,'xb');if (!$h) throw new RuntimeException('EXCLUSIVE_TEST_FILE_REQUIRED');
++    try {if (fwrite($h,$body)!==strlen($body)) throw new RuntimeException('TEST_WRITE_FAILED');}finally{fclose($h);}
++    chmod($p,0600);$files[]=$p;
++}
++privateTestFile($keyPath,$key);
++$policy=['contract'=>'document-ledger-inbox.v1','approved'=>true,'synthetic_only'=>true,
++    'approval_reference'=>'SYNTHETIC-NOT-INSTITUTIONAL-APPROVAL','approval_sha256'=>hash('sha256','FICTIONAL-POLICY'),
++    'issuer'=>'fictional-cashier','max_age_seconds'=>60,'directory'=>$root,'key_file'=>$keyPath];
++$canonical=static fn($v)=>json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);
++$base=['contract'=>'document-ledger-fact.v1','issuer'=>$policy['issuer'],'approval_sha256'=>$policy['approval_sha256'],
++    'synthetic_only'=>true,'reference'=>'SYNTHETIC-settlement-90','kind'=>'payment','request_id'=>90,
++    'owner_user_id'=>2,'resident_id'=>1,'amount_centavos'=>15000,'currency'=>'PHP','state'=>'settled','receipt_id'=>null,
++    'source_evidence_sha256'=>hash('sha256','FICTIONAL-SOURCE-EVIDENCE'),'issued_at'=>$now-1,'expires_at'=>$now+30];
++$write=function(array $changes=[],?Closure $alter=null)use($base,$root,$key,$canonical):array {
++    $p=array_replace($base,$changes);$payload=$canonical($p);
++    $raw=$canonical(['payload'=>$payload,'hmac_sha256'=>hash_hmac('sha256',$payload,$key)]);
++    if ($alter) $raw=$alter($raw,$payload);
++    $path=$root.DIRECTORY_SEPARATOR.hash('sha256',$p['reference']).'.json';privateTestFile($path,$raw);return [$p,$raw];
++};
++try {
++    $inbox=new DocumentLedgerInbox($policy,true);
++    check($inbox->resolve('missing',$now)===null,'missing ledger fact cannot settle');
++    check($inbox->resolve('../../private',$now)===null,'reference never used as file path');
++    $made=$write();$fact=$inbox->resolve($base['reference'],$now);
++    check($fact['evidence_sha256']===hash('sha256',$canonical($made[0])),'complete signed fact retained by digest');
++    check(!str_contains(json_encode($fact),'fictional.key')&&!isset($fact['source_evidence_sha256']),'private source details omitted');
++    request($db,$s,90,$type);
++    $config=['environment'=>'isolated-development','document_ledger'=>$policy,
++        'staff_capabilities'=>[1=>['receipts.issue','receipts.reconcile']]];
++    $composed=new DocumentFinanceService($db,UnifiedServerAuthority::fromConfiguration($config));
++    $issued=$composed->issueReceipt(1,90,$base['reference'],'signed-receipt-0001');
++    check($issued['status']==='issued'&&$issued['amount_centavos']===15000,'runtime-composed signed fact issues exact synthetic receipt');
++    check($composed->issueReceipt(1,90,$base['reference'],'signed-receipt-0001')['id']===$issued['id'],'signed fact replay remains one receipt');
++    $db->exec('UPDATE document_requests SET resident_id=999 WHERE id=90');
++    check(!in_array($issued['id'],array_column($composed->receipts(2),'id'),true),'changed resident binding hides resident list record');
++    rejects(fn()=>$composed->ownedReceipt(2,$issued['id']),'changed resident binding blocks resident PDF',404);
++    check($composed->ownedReceipt(1,$issued['id'])['id']===$issued['id'],'admin retains historical financial audit access');
++    $write(['reference'=>'SYNTHETIC-refund-90','kind'=>'refund','receipt_id'=>$issued['id']]);
++    check($composed->changeReceipt(1,$issued['id'],'refund','SYNTHETIC-refund-90','clerical_error','signed-refund-0001')['status']==='refunded','reversal binds original receipt owner/resident despite later request change');
++    $db->exec('UPDATE document_requests SET resident_id=1 WHERE id=90');
++    $s->recordRequester(1,90,'verified','owner_matched','SYNTHETIC','signed-requester-0001');
++    $db->exec('UPDATE document_requests SET resident_id=999 WHERE id=90');
++    check($s->summary(2,90)['requester_outcome']==='not_checked','changed requester binding never displays stale verified outcome');
++    $db->exec('UPDATE document_requests SET resident_id=1 WHERE id=90');
++    $i=0;
++    foreach ([['issuer'=>'wrong-issuer'],['approval_sha256'=>str_repeat('a',64)],['synthetic_only'=>false],
++        ['request_id'=>'90'],['owner_user_id'=>true],['resident_id'=>0],['amount_centavos'=>'15000'],
++        ['amount_centavos'=>-1],['currency'=>'USD'],['state'=>'pending'],['kind'=>'unsupported'],
++        ['kind'=>'waiver'],['receipt_id'=>str_repeat('a',32)],['source_evidence_sha256'=>'bad'],
++        ['issued_at'=>$now+1],['expires_at'=>$now],['issued_at'=>$now-120],['expires_at'=>$now+1000]]as $change) {
++        $ref='SYNTHETIC-negative-'.++$i;$write(array_replace($change,['reference'=>$ref]));
++        rejects(fn()=>$inbox->resolve($ref,$now),'signed fact still must satisfy exact semantic constraint '.$i,503);
++    }
++    foreach (['tamper','duplicate','noncanonical','extra']as $mode) {
++        $ref='SYNTHETIC-envelope-'.$mode;
++        $write(['reference'=>$ref],function($raw,$payload)use($mode,$key,$canonical) {
++            return match($mode) {
++                'tamper'=>str_replace('fictional-cashier','changed-cashier',$raw),
++                'duplicate'=>'{"payload":"ignored",'.substr($raw,1),
++                'noncanonical'=>" \n".$raw,
++                'extra'=>$canonical(['payload'=>$payload,'hmac_sha256'=>hash_hmac('sha256',$payload,$key),'paid'=>true]),
++            };
++        });rejects(fn()=>$inbox->resolve($ref,$now),'invalid envelope '.$mode,503);
++    }
++    $ref='SYNTHETIC-payload-duplicate';
++    $write(['reference'=>$ref],function($raw,$payload)use($key,$canonical){$payload='{"state":"pending",'.substr($payload,1);return $canonical(['payload'=>$payload,'hmac_sha256'=>hash_hmac('sha256',$payload,$key)]);});
++    rejects(fn()=>$inbox->resolve($ref,$now),'signed duplicate payload keys rejected',503);
++    foreach ([['approved'=>false],['synthetic_only'=>false],['max_age_seconds'=>0],['max_age_seconds'=>3601],['directory'=>__DIR__]]as $change) {
++        rejects(fn()=>new DocumentLedgerInbox(array_replace($policy,$change),true),'policy bounds and private storage');
++    }
++    rejects(fn()=>new DocumentLedgerInbox($policy,false),'synthetic policy cannot enter genuine mode');
++    check(UnifiedServerAuthority::fromConfiguration(['environment'=>'isolated-development'])->payment('anything')===null,'missing ledger stays denied');
++    // A successful void is distinct from rejecting a second reversal. Exercise
++    // the real signed adapter, transaction, retained row and release gate.
++    request($db,$s,91,$type);
++    $s->recordRequester(1,91,'verified','owner_matched','SYNTHETIC','void-requester-0001');
++    $write(['reference'=>'SYNTHETIC-VOID-payment-91','request_id'=>91]);
++    $voidReceipt=$composed->issueReceipt(1,91,'SYNTHETIC-VOID-payment-91','void-receipt-0001');
++    $request91=$db->query('SELECT * FROM document_requests WHERE id=91')->fetch(PDO::FETCH_ASSOC);
++    $s->assertRelease($request91);check(true,'signed payment and current review satisfy gate before void');
++    rejects(fn()=>$composed->changeReceipt(1,$voidReceipt['id'],'void','SYNTHETIC-MISSING-REVERSAL','clerical_error','void-event-000001'),'void cannot erase payment without trusted reversal',409);
++    check($composed->ownedReceipt(2,$voidReceipt['id'])['status']==='issued','failed void preserves issued state');
++    $write(['reference'=>'SYNTHETIC-VOID-wrong-91','request_id'=>91,'kind'=>'void','receipt_id'=>str_repeat('f',32)]);
++    rejects(fn()=>$composed->changeReceipt(1,$voidReceipt['id'],'void','SYNTHETIC-VOID-wrong-91','clerical_error','void-event-000001'),'void proof must bind exact original receipt',409);
++    $write(['reference'=>'SYNTHETIC-VOID-91','request_id'=>91,'kind'=>'void','receipt_id'=>$voidReceipt['id']]);
++    $voided=$composed->changeReceipt(1,$voidReceipt['id'],'void','SYNTHETIC-VOID-91','clerical_error','void-event-000001');
++    check($voided['status']==='voided'&&$voided['amount_centavos']===15000,'trusted void preserves original amount');
++    check($composed->changeReceipt(1,$voidReceipt['id'],'void','SYNTHETIC-VOID-91','clerical_error','void-event-000001')['status']==='voided','same operation reconciles void idempotently');
++    $q=$db->prepare('SELECT COUNT(*) FROM document_receipt_events WHERE receipt_id=?');$q->execute([$voidReceipt['id']]);
++    check((int)$q->fetchColumn()===1,'void creates exactly one immutable reversal event');
++    $q=$db->prepare('SELECT payment_ref,amount_centavos FROM document_receipts WHERE id=?');$q->execute([$voidReceipt['id']]);$originalVoid=$q->fetch(PDO::FETCH_ASSOC);
++    check($originalVoid['payment_ref']==='SYNTHETIC-VOID-payment-91'&&(int)$originalVoid['amount_centavos']===15000,'void retains original financial source and row');
++    rejects(fn()=>$s->assertRelease($request91),'voided receipt blocks release',409);
++    rejects(fn()=>$composed->changeReceipt(1,$voidReceipt['id'],'refund','SYNTHETIC-VOID-91','clerical_error','void-event-000002'),'refund cannot apply after void',409);
++    check($composed->ownedReceipt(2,$voidReceipt['id'])['status']==='voided','owned payment read exposes actual void state');
++    $db->exec("INSERT INTO users VALUES(7,'admin','pending','2026-12-03 00:00:00')");
++    $authority->grants[7]=$authority->grants[1];
++    rejects(fn()=>$s->configureFee(7,$type,0,'SYNTHETIC','pending-admin-fee01'),'capability cannot authorize pending admin',403);
++    rejects(fn()=>$s->receipts(7),'pending admin cannot read financial records',403);
++    rejects(fn()=>(new UnifiedAnalytics($db))->dashboard(7,'2026-12-02','2026-12-03'),'pending admin cannot read aggregates',403);
++    $db->exec('ALTER TABLE document_requests ADD COLUMN updated_at DATETIME');
++    $db->exec('CREATE TABLE document_request_status_log(id INTEGER,document_request_id INTEGER,previous_status TEXT,new_status TEXT,created_at DATETIME)');
++    rejects(fn()=>DocumentWorkflowService::statusHistory($db,7,90,true),'pending admin cannot read request history',404);
++    check(DocumentWorkflowService::statusHistory($db,1,90,true)['request_id']===90,'verified admin history preserved');
++    $badEntry=['approved'=>true,'version'=>'v1','text'=>'Fictional approved guidance','service'=>[],
++        'source_ref'=>'SYNTHETIC','sha256'=>hash('sha256','Fictional approved guidance'),'keywords'=>['certification']];
++    check((new ServiceAssistant([$badEntry]))->answer('certification',fn()=>null)['sources']===[],'malformed service type excluded without exception');
++    $badEntry['service']=$type;$badEntry['keywords']='certification';
++    check((new ServiceAssistant([$badEntry]))->answer('certification',fn()=>null)['sources']===[],'incorrect keyword shape excluded');
++    $badEntry['keywords']=array_fill(0,21,'certification');
++    check((new ServiceAssistant([$badEntry]))->answer('certification',fn()=>null)['sources']===[],'keyword work bounded');
++    rejects(fn()=>(new ServiceAssistant(array_fill(0,101,[])))->answer('certification',fn()=>null),'corpus work bounded',503);
++    echo json_encode(['status'=>'PASS','additional_checks'=>$checks-$start,'total_checks'=>$checks,
++        'database'=>'SQLite in-memory synthetic','genuine_ledger_verified'=>false,'network_calls'=>0],JSON_THROW_ON_ERROR),PHP_EOL;
++} finally {
++    foreach ($files as $file) if(is_file($file)&&!is_link($file)) unlink($file);
++    rmdir($root);
++}
+--- a/frontend/src/pages/DocumentFinance.jsx
++++ b/frontend/src/pages/DocumentFinance.jsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useState } from 'react'
++import { useEffect, useRef, useState } from 'react'
+ import api from '../api/axios.js'
+ 
+ const operation = () => crypto.randomUUID().replaceAll('-', '')
+@@ -8,6 +8,8 @@
+ export default function DocumentFinance() {
+   const [services, setServices] = useState([]), [receipts, setReceipts] = useState([])
+   const [message, setMessage] = useState(''), [busy, setBusy] = useState(false)
++  const inFlight = useRef(false), uncertain = useRef(false)
++  const [mutationBlocked, setMutationBlocked] = useState(false)
+   const [fee, setFee] = useState({ document_type: '', amount_centavos: '', policy_ref: '' })
+   const [request, setRequest] = useState(''), [summary, setSummary] = useState(null)
+   const [outcome, setOutcome] = useState('manual_review'), [reason, setReason] = useState('policy_escalation'), [policy, setPolicy] = useState('')
+@@ -18,12 +20,18 @@
+     setServices(f.data.data.services); setReceipts(r.data.data.receipts)
+   }
+   useEffect(() => { let active = true; void load().catch(() => { if (active) setMessage('Could not load service finance. No values assumed.') }); return () => { active = false } }, [])
+-  const act = async work => {
+-    if (busy) return
++  const act = async (work, mutation = false) => {
++    if (inFlight.current || (mutation && uncertain.current)) return
++    inFlight.current = true
+     setBusy(true); setMessage('')
+     try { await work(); setMessage('Operation completed.'); await load() }
+-    catch (e) { setMessage(e.response?.data?.message || 'Operation unconfirmed. Reload server state; do not resubmit automatically.') }
+-    finally { setBusy(false) }
++    catch (e) {
++      if (mutation && (!e.response || e.response.status >= 500)) {
++        uncertain.current = true; setMutationBlocked(true)
++        setMessage('Operation unconfirmed. Further changes are blocked in this view. Read the server state and reconcile the operation before any new submission.')
++      } else setMessage(e.response?.data?.message || 'Read failed. No mutation was requested.')
++    }
++    finally { inFlight.current = false; setBusy(false) }
+   }
+   const requestId = () => { const id = Number(request); if (!Number.isSafeInteger(id) || id < 1) throw Error('Invalid request'); return id }
+   const download = async receipt => {
+@@ -36,29 +44,30 @@
+     <h1 className="text-2xl font-bold">Document fees, requester checks and payment records</h1>
+     <p>No fee schedule or cashier authority is preapproved. Ledger verification is server-owned. These payment records are not official tax receipts.</p>
+     <p role="status">{message}</p>
++    {mutationBlocked && <p role="alert">Further changes are blocked until the uncertain operation has been reconciled. Read-only checks remain available.</p>}
+     <table className="w-full"><thead><tr><th>Service</th><th>Current fee</th><th>Policy reference</th></tr></thead><tbody>{services.map(s => <tr key={s.document_type}><td>{s.document_type}</td><td>{money(s.fee?.amount_centavos)}</td><td>{s.fee?.policy_ref || 'Awaiting approval'}</td></tr>)}</tbody></table>
+-    <form onSubmit={e => { e.preventDefault(); void act(() => api.post('/admin/services/fees', { ...fee, amount_centavos: Number(fee.amount_centavos), operation_id: operation() })) }}>
++    <form onSubmit={e => { e.preventDefault(); void act(() => api.post('/admin/services/fees', { ...fee, amount_centavos: Number(fee.amount_centavos), operation_id: operation() }), true) }}>
+       <h2 className="font-bold">New fee version</h2>
+       <select aria-label="Document service" className={field} value={fee.document_type} required onChange={e => setFee({ ...fee, document_type: e.target.value })}><option value="">Choose service</option>{services.map(s => <option key={s.document_type}>{s.document_type}</option>)}</select>
+       <input aria-label="Fee in centavos" className={field} required type="number" min="0" max="2147483647" step="1" value={fee.amount_centavos} onChange={e => setFee({ ...fee, amount_centavos: e.target.value })} />
+       <input aria-label="Approved fee policy reference" className={field} required value={fee.policy_ref} onChange={e => setFee({ ...fee, policy_ref: e.target.value })} />
+-      <button disabled={busy}>Record approved fee version</button>
++      <button disabled={busy || mutationBlocked}>Record approved fee version</button>
+     </form>
+     <div><h2 className="font-bold">Request verification</h2><input className={field} aria-label="Document request ID" type="number" min="1" value={request} onChange={e => { setRequest(e.target.value); setSummary(null) }} />
+       <button disabled={busy} onClick={() => void act(async () => { const r = await api.get('/services/request-summary', { params: { request_id: requestId() } }); setSummary(r.data.data) })}>Load request finance</button>
+       {summary && <p>Fee: {money(summary.amount_centavos)}; requester: {summary.requester_outcome}; record: {summary.receipt?.status || 'None'}</p>}
+       <select className={field} aria-label="Requester outcome" value={outcome} onChange={e => { setOutcome(e.target.value); setReason(e.target.value === 'verified' ? 'owner_matched' : e.target.value === 'mismatch' ? 'identity_mismatch' : 'policy_escalation') }}><option value="manual_review">Escalate for manual review</option><option value="verified">Owner matched</option><option value="mismatch">Identity mismatch</option></select>
+       <input className={field} aria-label="Requester policy reference" value={policy} onChange={e => setPolicy(e.target.value)} />
+-      <button disabled={busy || !summary || !policy} onClick={() => void act(() => api.post('/admin/services/requester', { request_id: requestId(), outcome, reason_code: reason, policy_ref: policy, operation_id: operation() }))}>Record requester outcome</button>
++      <button disabled={busy || mutationBlocked || !summary || !policy} onClick={() => void act(() => api.post('/admin/services/requester', { request_id: requestId(), outcome, reason_code: reason, policy_ref: policy, operation_id: operation() }), true)}>Record requester outcome</button>
+     </div>
+     <div><h2 className="font-bold">Trusted payment record</h2>
+       <p>A configured trusted ledger adapter must verify the reference and exact fee. Entering a reference alone does not prove payment.</p>
+       <input className={field} aria-label="Trusted ledger reference" value={ledger} onChange={e => setLedger(e.target.value)} />
+-      <button disabled={busy || !summary || !ledger} onClick={() => void act(() => api.post('/admin/services/receipts', { request_id: requestId(), payment_reference: ledger, operation_id: operation() }))}>Issue verified payment record</button>
++      <button disabled={busy || mutationBlocked || !summary || !ledger} onClick={() => void act(() => api.post('/admin/services/receipts', { request_id: requestId(), payment_reference: ledger, operation_id: operation() }), true)}>Issue verified payment record</button>
+       <input className={field} aria-label="Receipt ID for reconciliation" value={receiptId} onChange={e => setReceiptId(e.target.value)} />
+       <select className={field} aria-label="Reconciliation kind" value={kind} onChange={e => setKind(e.target.value)}><option value="refund">Refund</option><option value="void">Void with trusted reversal</option></select>
+       <select className={field} aria-label="Reconciliation reason" value={reversalReason} onChange={e => setReversalReason(e.target.value)}>{['cancelled_request', 'duplicate_payment', 'clerical_error'].map(r => <option key={r}>{r}</option>)}</select>
+-      <button disabled={busy || !receiptId || !ledger} onClick={() => void act(() => api.post('/admin/services/receipts/reconcile', { receipt_id: receiptId, kind, ledger_reference: ledger, reason_code: reversalReason, operation_id: operation() }))}>Record trusted reconciliation</button>
++      <button disabled={busy || mutationBlocked || !receiptId || !ledger} onClick={() => void act(() => api.post('/admin/services/receipts/reconcile', { receipt_id: receiptId, kind, ledger_reference: ledger, reason_code: reversalReason, operation_id: operation() }), true)}>Record trusted reconciliation</button>
+     </div>
+     <h2 className="font-bold">Payment records</h2><p>Most recent 200. Original records and reversal history are retained.</p>
+     <table className="w-full"><thead><tr><th>Record</th><th>Request</th><th>Amount</th><th>State</th><th>Download</th></tr></thead><tbody>{receipts.map(r => <tr key={r.id}><td>{r.receipt_number}</td><td>{r.request_id}</td><td>{money(r.amount_centavos)}</td><td>{r.status}</td><td><button disabled={busy} onClick={() => void act(() => download(r))}>Download payment PDF</button></td></tr>)}</tbody></table>
+--- a/frontend/src/pages/DocumentFinance.race.test.jsx
++++ b/frontend/src/pages/DocumentFinance.race.test.jsx
+@@ -43,6 +43,18 @@
+     await screen.findByText(/Operation unconfirmed/)
+     expect(api.post).toHaveBeenCalledOnce()
+     expect(api.post.mock.calls[0][1]).not.toHaveProperty('paid')
++    expect(screen.getByRole('button', { name: 'Issue verified payment record' }).disabled).toBe(true)
++    fireEvent.click(screen.getByRole('button', { name: 'Issue verified payment record' }))
++    expect(api.post).toHaveBeenCalledOnce()
++    expect(screen.getByRole('button', { name: 'Load request finance' }).disabled).toBe(false)
++  })
++  it('does not issue two mutations when submit events arrive before React renders busy state', async () => {
++    api.post.mockImplementation(() => new Promise(() => {}))
++    render(<DocumentFinance />)
++    await screen.findByText('Barangay Certification', { selector: 'td' })
++    const form = screen.getByRole('button', { name: 'Record approved fee version' }).closest('form')
++    fireEvent.submit(form); fireEvent.submit(form)
++    expect(api.post).toHaveBeenCalledOnce()
+   })
+   it('downloads an authorized record through the existing credentialed API client without writing payment state', async () => {
+     const id = 'a'.repeat(32)
+--- a/tools/modules-checkpoint.py
++++ b/tools/modules-checkpoint.py
+@@ -0,0 +1,159 @@
++"""Pin this local unified continuation. Does NOT launch a lab or build/upload.
++
++--prepare verifies the accepted archive, records offline evidence and one fresh
++read-only native preflight after sealing. --finish incorporates any real native
++campaign receipt already collected; it never executes one or changes its receipt.
++"""
++from pathlib import Path
++import ast,csv,difflib,hashlib,json,os,subprocess,sys,zipfile
++
++R=Path(__file__).resolve().parents[1];D=R/'docs';V=D/'verification'
++sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
++dump=lambda p,v:p.write_text(json.dumps(v,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
++mode=sys.argv[1:]
++if mode not in [['--prepare'],['--finish']]:raise SystemExit('Explicit checkpoint mode required')
++archive=D/'checkpoints/unified-1813-20261203.zip'
++assert sha(archive)=='2e53293be1eb418a294011dcc5ff04666683bae60a6bc5b243d13dc3bb4be27f'
++if mode==['--prepare']:
++    assert sha(R/'SHA256SUMS.txt')=='d35f26c0cca501f4e3fb0494235c98fec57ba6f3e7b8b385471aa77852b399ae','Do not reconsume accepted checkpoint'
++    assert not (V/'MODULES-COMPLETION-SUMMARY.json').exists(),'Preserve prior continuation'
++for p in (R/'tools').glob('*.py'):ast.parse(p.read_text(encoding='utf-8'),filename=p.name)
++first=V/'modules-completion-20261203-184429-6ef344'
++focused=V/'modules-completion-20261203-220433-3d8bac'
++first_results=json.loads((first/'RESULTS.json').read_text())
++final_results=json.loads((focused/'RESULTS.json').read_text())
++assert all(x['exit_code']==0 for x in first_results[:5])
++assert all(x['exit_code']==0 for x in final_results)
++assert '"total_checks":149' in (first/'services-sqlite.txt').read_text()
++assert 'Tests  11 passed' in (focused/'admin-mounted.txt').read_text(encoding='utf-8')
++assert json.loads((V/'CUSTODY-current.json').read_text())['status']=='PASS'
++assert sha(R/'mobile/package-lock.json')=='3a3a5800492c12fd13926b99e6575c77e1b63ca321ce66299e030b04f4aad15c'
++
++if mode==['--prepare']:
++    tracker=D/'MASTER-COMPLETION.csv'
++    with tracker.open(encoding='utf-8',newline='')as f:reader=csv.DictReader(f);fields=reader.fieldnames;rows=list(reader)
++    for row in rows:
++        if row['module']=='01B':
++            row['status']='PARTIAL -- EXTERNAL SOURCE/POLICY AND GENUINE ACCEPTANCE REQUIRED'
++            row['remaining_gates']='Exact institutional source specification/producer; D02/D04 and external retention adapters; current native SQL/HTTP; provider/SMTP/calibration; APK/device/genuine automatic approval'
++        elif row['module']=='03':
++            row['implemented_or_reused']='Signed private ledger adapter/runtime composition; exact owner/resident receipt reads; original-binding reversal; uncertain-response UI guard; existing payment/PDF/print lifecycle'
++            row['remaining_gates']='Actual institution-approved ledger source/producer; official receipt policy; native SQL/HTTP/concurrency and device acceptance'
++        elif row['module']=='04':
++            row['implemented_or_reused']='Verified designated actor; immutable requester outcomes; exact current owner/resident binding; stale verified outcome hidden; existing release gate'
++        elif row['module']=='05':
++            row['implemented_or_reused']='Verified-admin-only real aggregates; Manila cohorts; exact financial totals and unknown-fee separation'
++        elif row['module']=='07':
++            row['implemented_or_reused']='Bounded version/hash-approved guide; strict source shapes; approved-fact provider interface and honest fallback'
++        elif row['module']=='08':
++            row['implemented_or_reused']='One app/router/auth/CSRF/config; native campaign extended with exclusive finance migration, three service lifecycles and owned HTTP finance reads; existing appointments/complaints retained'
++            row['remaining_gates']='Actual guarded native run; uncompleted broad admin suite; consolidated browser/device/genuine/old-account acceptance'
++    with tracker.open('w',encoding='utf-8',newline='')as f:writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader();writer.writerows(rows)
++    master=D/'MASTER-COMPLETION.txt'
++    prefix=('CURRENT UNIFIED CONTINUATION -- 2026-12-03\n'
++        'The latest owner instruction resumes independent Modules02-08 engineering.\n'
++        'MODULES-02-08-ENGINEERING.txt and verification/MODULES-COMPLETION-SUMMARY.json\n'
++        'supersede older statements that all module work is deferred or that no\n'
++        'ledger adapter exists. Registration is NOT complete; genuine automatic\n'
++        'approval remains mandatory. Production NO-GO. One unified candidate/app/Expo.\n'
++        'Exact institutional source request: REGISTRATION-AUTHORITY-SOURCE-REQUEST.txt.\n'
++        'Current source changes: MODULES-SOURCE-CHANGES.json and MODULES.diff.\n\n'
++        'HISTORICAL CHECKPOINT NARRATIVE BELOW (preserved, not current gate status):\n')
++    master.write_text(prefix+master.read_text(encoding='utf-8'),encoding='utf-8')
++
++skip={'node_modules','vendor','.git','.expo','.build','.build-private','dist','build','.gradle','.test-infrastructure','.codex-tmp','__pycache__','uploads','logs'}
++def files():
++    for directory,dirs,names in os.walk(R,followlinks=False):
++        dirs[:]=sorted(n for n in dirs if n not in skip and not os.path.islink(Path(directory)/n)and not os.path.isjunction(Path(directory)/n))
++        for name in sorted(names):
++            p=Path(directory)/name
++            if name=='SHA256SUMS.txt' or name.startswith('.env') or name.lower()in{'credentials.json','local.properties','debug.keystore'}:continue
++            if p.suffix.lower()in{'.jks','.keystore','.pem','.key','.p12','.pyc','.log'}or p.is_symlink():continue
++            yield p
++changes=[];patch=[]
++with zipfile.ZipFile(archive)as z:
++    old={name:pin for pin,name in(line.split('  ',1)for line in z.read('SHA256SUMS.txt').decode().splitlines())}
++    current={p.relative_to(R).as_posix():p for p in files()}
++    assert not set(old)-set(current),'An accepted path was removed'
++    assert all(sha(current[name])==pin for name,pin in old.items()if name.startswith('mobile/')),'Mobile source changed unexpectedly'
++    for name in sorted(set(old)|set(current)):
++        if name.startswith('docs/'):continue
++        p=current.get(name);pin=sha(p)if p else None
++        if pin==old.get(name):continue
++        changes.append({'path':name,'change':'modified' if name in old else 'added','before_sha256':old.get(name),'sha256':pin})
++        before=z.read(name)if name in old else b'';after=p.read_bytes()if p else b''
++        if max(len(before),len(after))<1048576:
++            try:patch.extend(difflib.unified_diff(before.decode('utf-8').splitlines(True),after.decode('utf-8').splitlines(True),fromfile='a/'+name,tofile='b/'+name))
++            except UnicodeError:pass
++dump(D/'MODULES-SOURCE-CHANGES.json',{'baseline_manifest_sha256':'d35f26c0cca501f4e3fb0494235c98fec57ba6f3e7b8b385471aa77852b399ae',
++    'baseline_archive_sha256':sha(archive),'changes':changes,'all_previous_paths_retained':True,'mobile_source_unchanged':True})
++(D/'MODULES.diff').write_text(''.join(patch),encoding='utf-8')
++
++summary={'engineering':'PARTIAL -- UNIFIED REGISTRATION AND MODULES02-08','production':'NO-GO',
++    'genuine_automatic_approval':'MANDATORY; NOT TESTED','independent_review':'NOT PERFORMED',
++    'accepted_checkpoint_preserved':{'manifest_entries':1813,'archive_sha256':sha(archive)},
++    'php_synthetic_sqlite':{'checks':149,'new_checks':50,'passed':149,'failed':0,'genuine_ledger':False,'network_calls':0},
++    'additional_guard_checks':{'finance_transactions':6,'document_transactions':4,'document_create_inert_pdo':79,'document_history':33,'native_resource_console':6},
++    'admin_focused':{'tests':11,'passed':11,'failed':0,'lint':'PASS','unified_build':'PASS','reports':str(focused.relative_to(R))},
++    'prior_run':{'report':str(first.relative_to(R)),'preserved_failures':['incomplete broad admin run timed out; AdminSelection case failed','default production build correctly refused missing HTTPS API configuration']},
++    'full_admin_suite':'NOT COMPLETED; focused rerun does not establish unrelated selection acceptance',
++    'mobile':{'source_unchanged_from_1813':True,'historical_full_suite_passed':437,'rerun':False,'physical_acceptance':'NOT TESTED'},
++    'native_db_http':'NOT TESTED','native_preflight_initial_observation':{'available_memory_mib':427,'required_memory_mib':512,'services_started':False,'status':'BLOCKED_NOT_STARTED'},
++    'new_native_services':'SOURCE PREPARED; actual migration/HTTP/status/receipt checks NOT TESTED',
++    'custody':json.loads((V/'CUSTODY-current.json').read_text()),'source_changes':len(changes),
++    'production_operations':False,'genuine_identity_data':False,'provider_calls':0,'cloud_uploads':0,'apk_changed':False,'main_xampp_database_connections':0}
++preflight=V/'MODULES-NATIVE-PREFLIGHT.json'
++if mode==['--finish'] and preflight.exists():summary['native_preflight_latest']=json.loads(preflight.read_text())
++selection=[]
++for folder in sorted(V.glob('modules-completion-*')):
++    results_path=folder/'RESULTS.json';log=folder/'admin-selection.txt'
++    if not results_path.exists() or not log.exists():continue
++    results=json.loads(results_path.read_text())
++    if any(x['name']=='admin-selection' and x['exit_code']==0 for x in results) and 'Tests  8 passed' in log.read_text(encoding='utf-8'):
++        selection.append({'report':str(folder.relative_to(R)),'tests':8,'passed':8,'log_sha256':sha(log)})
++if selection:
++    summary['admin_selection']=selection[-1]
++    summary['full_admin_suite']='PASS across two serial runs: 11 focused + 8 selection; not human browser acceptance'
++    summary['admin_configured_test_total']=19
++# Prefer actual later successful coverage reports without relabelling them native.
++for folder in sorted(V.glob('modules-completion-*')):
++    rp=folder/'RESULTS.json';log=folder/'services-sqlite.txt'
++    if not rp.exists() or not log.exists():continue
++    results=json.loads(rp.read_text())
++    if not any(x['name']=='services-sqlite' and x['exit_code']==0 for x in results):continue
++    lines=[json.loads(line)for line in log.read_text(encoding='utf-8').splitlines()if line.strip()]
++    body=lines[-1]
++    if body.get('status')=='PASS' and body.get('total_checks',0)>=149:
++        summary['php_synthetic_sqlite']={'checks':body['total_checks'],'new_checks':body['additional_checks'],
++            'passed':body['total_checks'],'failed':0,'genuine_ledger':False,'network_calls':0,
++            'report':str(folder.relative_to(R)),'log_sha256':sha(log)}
++resource_session=V/'NATIVE-RESOURCE-SESSION-20261203-2305.json'
++if resource_session.exists():
++    session=json.loads(resource_session.read_text());last=session['memory_observations'][-1]
++    summary['native_resource_session']={'path':str(resource_session.relative_to(R)),'sha256':sha(resource_session),
++        'observations':session['memory_observations'],'main_xampp_process':session['main_xampp_database']}
++    summary['native_preflight_latest']={'exit_code':last['exit_code'],'execution_mode':'--check-only',
++        'result':{'status':'BLOCKED_NOT_STARTED','available_memory_mib':last['available_memory_mib'],
++                  'required_memory_mib':512,'services_started':False,'blocker':'INSUFFICIENT_AVAILABLE_RAM'}}
++native=[]
++for path in sorted(V.glob('REGISTRATION-NATIVE-*.json')):
++    if path.name=='REGISTRATION-NATIVE-PREFLIGHT.json':continue
++    v=json.loads(path.read_text());native.append({'path':str(path.relative_to(R)),'sha256':sha(path),'result':v})
++if native:
++    summary['native_campaigns']=native
++    summary['native_db_http']='PASS'if all(v['result']['status']=='PASS'for v in native)else'FAIL/PARTIAL; preserve receipts and review'
++dump(V/'MODULES-COMPLETION-SUMMARY.json',summary)
++def seal():
++    body=''.join(sha(p)+'  '+p.relative_to(R).as_posix()+'\n'for p in sorted(files()))
++    (R/'SHA256SUMS.txt').write_text(body,encoding='utf-8',newline='\n')
++    for line in body.splitlines():pin,name=line.split('  ',1);assert sha(R/name)==pin,name
++    return len(body.splitlines())
++entries=seal()
++if mode==['--prepare']:
++    p=subprocess.run([sys.executable,'-B',R/'tools/registration-native-lab.py','--check-only'],cwd=R,capture_output=True,text=True,timeout=40)
++    try:result=json.loads(p.stdout)
++    except json.JSONDecodeError:result={'status':'STOP_PREFLIGHT_UNCONFIRMED','output':p.stdout,'error':p.stderr}
++    observation={'exit_code':p.returncode,'execution_mode':'--check-only','result':result}
++    dump(preflight,observation);summary['native_preflight_latest']=observation;dump(V/'MODULES-COMPLETION-SUMMARY.json',summary);entries=seal()
++print(json.dumps({'status':'CHECKSUM_PINNED_NOT_RELEASE_APPROVAL','entries':entries,'manifest_sha256':sha(R/'SHA256SUMS.txt'),
++    'source_changes':len(changes),'native_preflight':summary.get('native_preflight_latest'),'production':'NO-GO'}),flush=True)
+--- a/tools/modules-completion-checks.py
++++ b/tools/modules-completion-checks.py
+@@ -0,0 +1,65 @@
++"""Offline Modules02-08 regression evidence; no server, external provider or DB service.
++
++SQLite is memory-only. PHP tests create/delete only exclusive synthetic OS-temp
++fixtures. Does not run the memory-gated MariaDB campaign or any older launcher.
++"""
++from pathlib import Path
++import json, os, subprocess, sys, time
++
++ROOT=Path(__file__).resolve().parents[1]
++OUT=ROOT/'docs'/'verification'/('modules-completion-'+time.strftime('%Y%m%d-%H%M%S')+'-'+os.urandom(3).hex())
++OUT.mkdir(exist_ok=False)
++PHP='C:/xampp/php/php.exe'
++NODE='C:/Program Files/nodejs/node.exe'
++results=[]
++def run(name,args,cwd=ROOT,timeout=180,env=None):
++    with (OUT/(name+'.txt')).open('xb') as log:
++        try:
++            code=subprocess.run(list(map(str,args)),cwd=cwd,stdout=log,stderr=subprocess.STDOUT,timeout=timeout,env=env).returncode
++        except subprocess.TimeoutExpired:
++            code='TIMEOUT'
++    result={'name':name,'exit_code':code,'status':'PASS' if code==0 else 'FAIL'}
++    results.append(result)
++    (OUT/'RESULTS.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(result),flush=True)
++
++flags=[PHP,'-n','-d','extension_dir=C:/xampp/php/ext','-d','extension=pdo_sqlite',
++       '-d','extension=mbstring','-d','extension=fileinfo','-d','extension=gd','-d','extension=openssl']
++if sys.argv[1:]==['--native-coverage-only']:
++    run('services-sqlite',flags+[ROOT/'backend/tests/UnifiedServicesCompletionTest.php'])
++    run('native-resource-console-guards',[sys.executable,'-B',ROOT/'tools/registration-harness-tests.py'])
++    bad=[]
++    paths=['backend/tests/UnifiedServicesCompletionTest.php','tools/unified-services-native.php','tools/registration-native.php']
++    for name in paths:
++        p=subprocess.run([PHP,'-n','-l',str(ROOT/name)],capture_output=True,text=True,timeout=20)
++        if p.returncode:bad.append({'path':name,'output':p.stdout+p.stderr})
++    (OUT/'SYNTAX.json').write_text(json.dumps({'files':len(paths),'failures':bad},indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({'report':str(OUT.relative_to(ROOT)),'syntax_files':len(paths),'syntax_failures':len(bad)}),flush=True)
++    raise SystemExit(1 if bad or any(r['exit_code']!=0 for r in results) else 0)
++if sys.argv[1:]==['--selection-only']:
++    run('admin-selection',[NODE,ROOT/'frontend/node_modules/vitest/vitest.mjs','run',
++        'src/pages/AdminSelection.race.test.jsx','--maxWorkers=1','--configLoader=runner'],ROOT/'frontend',180)
++    raise SystemExit(0 if all(r['exit_code']==0 for r in results) else 1)
++if sys.argv[1:] not in [[],['--browser-only']]: raise SystemExit('Unsupported test selection')
++if sys.argv[1:]!=['--browser-only']:
++    run('services-sqlite',flags+[ROOT/'backend/tests/UnifiedServicesCompletionTest.php'])
++    for name in ['finance-transaction-guards','DocumentWorkflowTransactionGuardTest','DocumentCreateLockingTest','DocumentStatusHistoryTest']:
++        run(name,[PHP,'-n',ROOT/('backend/tests/'+name+'.php')])
++run('admin-mounted',[NODE,ROOT/'frontend/node_modules/vitest/vitest.mjs','run',
++    'src/pages/DocumentFinance.race.test.jsx','src/pages/RegistrationIntakeReview.test.jsx',
++    'src/api/unifiedEndpoint.test.js','--maxWorkers=1','--configLoader=runner'],ROOT/'frontend',240)
++run('admin-lint-changed',[NODE,ROOT/'frontend/node_modules/eslint/bin/eslint.js','src/pages/DocumentFinance.jsx','src/pages/DocumentFinance.race.test.jsx'],ROOT/'frontend')
++env=dict(os.environ);env['VITE_API_BASE_URL']='http://127.0.0.1:33939/api/index.php'
++run('admin-build',[NODE,ROOT/'frontend/node_modules/vite/bin/vite.js','build','--mode','unified','--configLoader=runner'],ROOT/'frontend',240,env)
++bad=[]
++paths=['backend/services/DocumentLedgerInbox.php','backend/services/UnifiedServerAuthority.php',
++       'backend/services/DocumentFinanceService.php','backend/services/ServiceAssistant.php',
++       'backend/services/UnifiedAnalytics.php','backend/services/DocumentWorkflowService.php',
++       'backend/controllers/UnifiedServicesController.php','backend/tests/UnifiedServicesCompletionTest.php',
++       'tools/registration-native.php','tools/unified-services-native.php']
++for name in paths:
++    p=subprocess.run([PHP,'-n','-l',str(ROOT/name)],capture_output=True,text=True,timeout=20)
++    if p.returncode:bad.append({'path':name,'output':p.stdout+p.stderr})
++(OUT/'SYNTAX.json').write_text(json.dumps({'files':len(paths),'failures':bad},indent=2)+'\n',encoding='utf-8')
++print(json.dumps({'report':str(OUT.relative_to(ROOT)),'syntax_files':len(paths),'syntax_failures':len(bad)}),flush=True)
++raise SystemExit(1 if bad or any(r['exit_code']!=0 for r in results) else 0)
+--- a/tools/preserve-accepted-1813.py
++++ b/tools/preserve-accepted-1813.py
+@@ -0,0 +1,18 @@
++"""Verify and archive the owner-accepted1813 checkpoint before continuing work."""
++from pathlib import Path
++import hashlib,json,zipfile
++r=Path(__file__).resolve().parents[1];m=r/'SHA256SUMS.txt';sha=lambda b:hashlib.sha256(b).hexdigest()
++pin='d35f26c0cca501f4e3fb0494235c98fec57ba6f3e7b8b385471aa77852b399ae'
++assert sha(m.read_bytes())==pin,'ACCEPTED_MANIFEST_MISMATCH'
++lines=m.read_text(encoding='utf-8').splitlines();assert len(lines)==1813
++for line in lines:
++ digest,name=line.split('  ',1);p=r/name;assert p.resolve().is_relative_to(r.resolve())and sha(p.read_bytes())==digest,name
++archive=r/'docs/checkpoints/unified-1813-20261203.zip'
++with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED)as z:
++ for line in lines:
++  name=line.split('  ',1)[1];z.write(r/name,name)
++ z.write(m,'SHA256SUMS.txt')
++with zipfile.ZipFile(archive)as z:assert z.testzip()is None
++receipt={'status':'PASS','entries':1813,'manifest_sha256':pin,'archive_sha256':sha(archive.read_bytes()),'production_operations':False}
++(r/'docs/checkpoints/unified-1813-VERIFIED.json').open('x',encoding='utf-8').write(json.dumps(receipt,indent=2)+'\n')
++print(json.dumps(receipt))
+--- a/tools/registration-native-lab.py
++++ b/tools/registration-native-lab.py
+@@ -28,7 +28,7 @@
+     for line in entries:
+         pin,name=line.split('  ',1);p=ROOT/name
+         if not p.resolve().is_relative_to(ROOT.resolve())or sha(p)!=pin:raise RuntimeError('SOURCE_MANIFEST_MISMATCH')
+-    for p in ['tools/registration-native.php','tools/registration-native-lab.py','tools/registration_http_scenario.py']:
++    for p in ['tools/registration-native.php','tools/registration-native-lab.py','tools/registration_http_scenario.py','tools/unified-services-native.php']:
+         if not any(n.endswith('  '+p)for n in entries):raise RuntimeError('CURRENT_HARNESS_NOT_CHECKSUM_PINNED')
+     return len(entries)
+ def preflight():
+@@ -121,8 +121,19 @@
+         scenario.check(new_attempt['revision']==2 and new_attempt['attempt_id']!=old_attempt['attempt_id'],'replaced evidence requires distinct fresh KYC attempt')
+         corrected_codes=race(corrected,new_attempt,['race-approve','race-correct']);case=json.loads(php('case-proof',corrected))
+         scenario.check(0 in corrected_codes and ((case['status']=='verified'and case['approval_receipts']==1)or(case['status']=='pending'and case['approval_receipts']==0)),'concurrent correction/approval has exactly one consistent terminal decision')
+-        php('schema-constraints',intake);php('retention',intake);php('rollback');counts=json.loads(php('counts'))
+-        report.update({'status':'PASS','initial_counts':initial,'final_counts':counts,'http_checks':scenario.CHECKS,'native_approval_worker_exit_codes':codes,'correction_approval_worker_exit_codes':corrected_codes,'genuine_acceptance':'NOT TESTED'})
++        php('schema-constraints',intake);php('retention',intake);php('rollback')
++        services=json.loads(php('services'));scenario.check(services['status']=='PASS','native shared document/payment workflow')
++        account=json.loads((lab/'accounts.json').read_text())['resident'];service_client=scenario.Client();service_client.bootstrap()
++        service_client.post('login',{'email':account['email'],'password':account['password']});service_client.bootstrap()
++        status,body,_=service_client.call('services/receipts');scenario.check(status==200 and len(body['data']['receipts'])==len(services['records'])==5,'native HTTP owned five payment records including refund and void')
++        expected_states={r['receipt_id']:r.get('status','issued')for r in services['records']}
++        scenario.check({r['id']:r['status']for r in body['data']['receipts']}==expected_states,'native HTTP exact retained refund/void states')
++        status,body,_=service_client.call('services/fees');scenario.check(status==200 and len(body['data']['services'])==3,'native HTTP canonical three-service fee catalog')
++        record=services['records'][0]
++        status,body,_=service_client.call('services/request-summary?request_id='+str(record['request_id']));scenario.check(status==200 and body['data']['receipt']['id']==record['receipt_id'],'native HTTP exact owned receipt binding')
++        status,body,_=service_client.call('admin/services/analytics?from=2026-12-03&through=2026-12-03');scenario.check(status==403,'native HTTP resident denied admin analytics')
++        counts=json.loads(php('counts'))
++        report.update({'status':'PASS','initial_counts':initial,'final_counts':counts,'http_checks':scenario.CHECKS,'native_service_checks':services,'native_approval_worker_exit_codes':codes,'correction_approval_worker_exit_codes':corrected_codes,'genuine_acceptance':'NOT TESTED'})
+     except BaseException as exc:
+         report.update({'status':'FAIL_PRESERVE_STATE','safe_error':type(exc).__name__,'failure_condition':str(exc)if isinstance(exc,RuntimeError)and all(ch.isupper()or ch in '_0123456789'for ch in str(exc))else'PRIVATE_LOG_REVIEW_REQUIRED'})
+     finally:
+--- a/tools/registration-native.php
++++ b/tools/registration-native.php
+@@ -27,6 +27,7 @@
+         if($before!==$db->query('SELECT name FROM users WHERE id=1')->fetchColumn())throw new RuntimeException('ROLLBACK_FAILED');
+         echo '{"status":"PASS","actual_mariadb_rollback":true}',PHP_EOL;exit;
+     }
++    if($mode==='services'){require __DIR__.'/unified-services-native.php';exit;}
+     $id=$argv[2]??'';RegistrationIntakePersistenceData::hex($id,32);
+     $q=$db->prepare('SELECT user_id,current_revision,verification_log_id FROM registration_intakes WHERE public_id=?');$q->execute([$id]);$case=$q->fetch(PDO::FETCH_ASSOC);
+     if(!$case)throw new RuntimeException('NATIVE_OWNED_CASE_REQUIRED');$owner=(int)$case['user_id'];
+--- a/tools/unified-services-native.php
++++ b/tools/unified-services-native.php
+@@ -0,0 +1,101 @@
++<?php
++declare(strict_types=1);
++/** Called only by the admitted synthetic native driver, on its existing fresh
++ * disposable DB. No independent launcher, public route, real payment or provider.
++ */
++if(PHP_SAPI!=='cli'||!isset($db,$c,$root)||($mode??null)!=='services'
++    ||($c['environment']??null)!=='isolated-development'||($c['provider_dispatch_enabled']??null)!==false
++    ||($c['mail_transport']??null)!=='fake')throw new RuntimeException('NATIVE_SERVICES_CONTEXT_REQUIRED');
++Module01AProfile::verify($db);
++require_once __DIR__.'/../backend/migrations/UnifiedDocumentSchema.php';
++require_once __DIR__.'/../backend/services/DocumentWorkflowService.php';
++require_once __DIR__.'/../backend/services/UnifiedServerAuthority.php';
++require_once __DIR__.'/../backend/services/UnifiedAnalytics.php';
++$checks=[];$check=static function(bool $pass,string $name)use(&$checks):void{
++    $checks[]=['check'=>$name,'status'=>$pass?'PASS':'FAIL'];if(!$pass)throw new RuntimeException('NATIVE_SERVICES_CHECK_FAILED');
++};
++// A partially applied migration is preserved and fails; never CREATE IF NOT
++// EXISTS, repair, drop, reset, or retry this phase against existing finance data.
++$count=(int)$db->query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('document_fee_versions','document_request_fees','document_requester_checks','document_receipts','document_receipt_events','document_finance_audit')")->fetchColumn();
++$check($count===0,'all six additive finance tables absent before exclusive migration');
++foreach(UnifiedDocumentSchema::statements('mysql')as $sql)$db->exec($sql);
++$admin=$db->query("SELECT id FROM users WHERE email='admin@fixture.invalid' AND role='admin' AND verification_status='verified'")->fetchColumn();
++$resident=$db->query("SELECT id FROM users WHERE email='resident@fixture.invalid' AND role='resident' AND verification_status='verified'")->fetchColumn();
++$check($admin!==false&&$resident!==false,'original fictional verified seed accounts retained');
++$admin=(int)$admin;$resident=(int)$resident;
++$q=$db->prepare("INSERT INTO residents(user_id,first_name,last_name,masterlist_status,verification_status,record_source) VALUES(?,'SYNTHETIC','LEGACY FIXTURE','active','verified','synthetic_test')");$q->execute([$resident]);$residentId=(int)$db->lastInsertId();
++$directory=$root.DIRECTORY_SEPARATOR.'service-ledger';if(!mkdir($directory,0700))throw new RuntimeException('NATIVE_LEDGER_DIRECTORY_ALREADY_PRESENT');
++$key=random_bytes(32);$keyFile=$directory.DIRECTORY_SEPARATOR.'fictional.key';$f=fopen($keyFile,'xb');if(!$f)throw new RuntimeException('NATIVE_EXCLUSIVE_KEY_REQUIRED');try{if(fwrite($f,$key)!==32||!fflush($f))throw new RuntimeException('NATIVE_KEY_WRITE_FAILED');}finally{fclose($f);}chmod($keyFile,0600);
++$policy=['contract'=>'document-ledger-inbox.v1','approved'=>true,'synthetic_only'=>true,
++    'approval_reference'=>'SYNTHETIC-TEST-NOT-INSTITUTIONAL-AUTHORITY','approval_sha256'=>hash('sha256','FICTIONAL-CASHIER-POLICY'),
++    'issuer'=>'fictional-native-cashier','max_age_seconds'=>120,'directory'=>$directory,'key_file'=>$keyFile];
++$finance=new DocumentFinanceService($db,UnifiedServerAuthority::fromConfiguration(['environment'=>'isolated-development',
++    'document_ledger'=>$policy,'staff_capabilities'=>[$admin=>['fees.configure','requester.verify','receipts.issue','receipts.reconcile']],
++    'approved_service_policies'=>['fees.configure'=>['SYNTHETIC-POLICY'],'requester.verify'=>['SYNTHETIC-POLICY']]]));
++$json=static fn($v)=>json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);
++$ledger=function(string $ref,int $request,int $amount,string $kind,?string $receipt=null)use($json,$key,$policy,$directory,$resident,$residentId):void{
++    $now=time();$payload=$json(['contract'=>'document-ledger-fact.v1','issuer'=>$policy['issuer'],'approval_sha256'=>$policy['approval_sha256'],
++        'synthetic_only'=>true,'reference'=>$ref,'kind'=>$kind,'request_id'=>$request,'owner_user_id'=>$resident,'resident_id'=>$residentId,
++        'amount_centavos'=>$amount,'currency'=>'PHP','state'=>'settled','receipt_id'=>$receipt,
++        'source_evidence_sha256'=>hash('sha256','FICTIONAL-'.$ref),'issued_at'=>$now,'expires_at'=>$now+120]);
++    $body=$json(['payload'=>$payload,'hmac_sha256'=>hash_hmac('sha256',$payload,$key)]);
++    $f=fopen($directory.DIRECTORY_SEPARATOR.hash('sha256',$ref).'.json','xb');if(!$f)throw new RuntimeException('NATIVE_EXCLUSIVE_LEDGER_RECORD_REQUIRED');
++    try{if(fwrite($f,$body)!==strlen($body)||!fflush($f))throw new RuntimeException('NATIVE_LEDGER_WRITE_FAILED');}finally{fclose($f);}
++};
++$records=[];
++foreach(array_keys(DocumentRequestCatalog::services())as $i=>$type){
++    $db->prepare('INSERT INTO document_types(name,is_active) VALUES(?,1)')->execute([$type]);
++    $amount=$type==='Certificate of Indigency'?0:12500;
++    $fee=$finance->configureFee($admin,$type,$amount,'SYNTHETIC-POLICY','native-fee-'.str_repeat((string)$i,20));
++    $business=$type==='Barangay Business Clearance'?['application_type'=>'new','business_name'=>'SYNTHETIC ONLY',
++        'business_location'=>'FICTIONAL LOCATION','owner_manager'=>'FICTIONAL OWNER','postal_address'=>'FICTIONAL ADDRESS']:[];
++    $created=DocumentWorkflowService::create($db,$admin,$resident,$residentId,$type,'FICTIONAL TEST PURPOSE',$business,'walk_in',
++        'native-request-'.str_repeat((string)$i,20),'other','FICTIONAL TEST PURPOSE',$fee['id']);
++    $id=(int)$created['request']['id'];$check($finance->summary($resident,$id)['amount_centavos']===$amount,'native creation transaction retains exact fee snapshot '.$i);
++    $finance->recordRequester($admin,$id,'verified','owner_matched','SYNTHETIC-POLICY','native-check-'.str_repeat((string)$i,20));
++    DocumentWorkflowService::updateStatus($db,$admin,$id,'approved','pending','FICTIONAL TEST');
++    try{DocumentWorkflowService::updateStatus($db,$admin,$id,'ready_for_pickup','approved','');throw new RuntimeException('NATIVE_MISSING_PAYMENT_BYPASSED');}
++    catch(DocumentWorkflowException $e){$check($e->httpStatus===409,'native release blocked without trusted payment '.$i);}
++    $ref='SYNTHETIC-NATIVE-PAYMENT-'.$i;$ledger($ref,$id,$amount,$amount===0?'waiver':'payment');
++    $receipt=$finance->issueReceipt($admin,$id,$ref,'native-receipt-'.str_repeat((string)$i,20));
++    $check($finance->issueReceipt($admin,$id,$ref,'native-receipt-'.str_repeat((string)$i,20))['id']===$receipt['id'],'native receipt replay is idempotent '.$i);
++    DocumentWorkflowService::updateStatus($db,$admin,$id,'ready_for_pickup','approved','FICTIONAL TEST');
++    DocumentWorkflowService::updateStatus($db,$admin,$id,'released','ready_for_pickup','FICTIONAL TEST');
++    $history=DocumentWorkflowService::statusHistory($db,$resident,$id,false);
++    $check($history['current_status']==='released'&&$history['history_matches_current_status'],'native requester/payment/status/audit workflow '.$i);
++    $records[]=['request_id'=>$id,'receipt_id'=>$receipt['id'],'amount_centavos'=>$amount];
++}
++// Two additional original payments exercise actual native reversal transactions,
++// not just replay rejection. The original three-service histories stay intact.
++$type='Barangay Certification';$fee=$finance->fee($type);
++foreach(['refund','void'] as $kind){
++    $op='native-'.$kind.'-'.str_repeat('a',20);
++    $created=DocumentWorkflowService::create($db,$admin,$resident,$residentId,$type,'FICTIONAL REVERSAL TEST',[],'walk_in',
++        $op.'-request','other','FICTIONAL REVERSAL TEST',$fee['id']);
++    $id=(int)$created['request']['id'];
++    $finance->recordRequester($admin,$id,'verified','owner_matched','SYNTHETIC-POLICY',$op.'-review');
++    $payment='SYNTHETIC-NATIVE-ORIGINAL-'.$kind;$ledger($payment,$id,12500,'payment');
++    $receipt=$finance->issueReceipt($admin,$id,$payment,$op.'-receipt');
++    DocumentWorkflowService::updateStatus($db,$admin,$id,'approved','pending','FICTIONAL REVERSAL TEST');
++    DocumentWorkflowService::updateStatus($db,$admin,$id,'ready_for_pickup','approved','FICTIONAL REVERSAL TEST');
++    try{$finance->changeReceipt($admin,$receipt['id'],$kind,'SYNTHETIC-MISSING-REVERSAL','clerical_error',$op.'-reverse');throw new RuntimeException('NATIVE_UNTRUSTED_REVERSAL_ADMITTED');}
++    catch(DocumentWorkflowException $e){$check($e->httpStatus===409,'native '.$kind.' requires trusted reversal');}
++    $ref='SYNTHETIC-NATIVE-REVERSAL-'.$kind;$ledger($ref,$id,12500,$kind,$receipt['id']);
++    $reversed=$finance->changeReceipt($admin,$receipt['id'],$kind,$ref,'clerical_error',$op.'-reverse');
++    $state=$kind==='refund'?'refunded':'voided';
++    $check($reversed['status']===$state&&$reversed['amount_centavos']===12500,'native '.$kind.' retains original amount');
++    $check($finance->changeReceipt($admin,$receipt['id'],$kind,$ref,'clerical_error',$op.'-reverse')['status']===$state,'native '.$kind.' idempotent reconciliation');
++    $q=$db->prepare('SELECT COUNT(*) FROM document_receipt_events WHERE receipt_id=?');$q->execute([$receipt['id']]);
++    $check((int)$q->fetchColumn()===1,'native '.$kind.' exactly one reversal event');
++    try{DocumentWorkflowService::updateStatus($db,$admin,$id,'released','ready_for_pickup','');throw new RuntimeException('NATIVE_REVERSED_RELEASE_ADMITTED');}
++    catch(DocumentWorkflowException $e){$check($e->httpStatus===409,'native '.$kind.' blocks document release');}
++    $records[]=['request_id'=>$id,'receipt_id'=>$receipt['id'],'amount_centavos'=>12500,'status'=>$state];
++}
++$q=$db->prepare('SELECT COUNT(*) FROM users WHERE id IN (?,?) AND verification_status=\'verified\'');$q->execute([$admin,$resident]);
++$check((int)$q->fetchColumn()===2,'seed account eligibility unchanged');
++$today=(new DateTimeImmutable('now',new DateTimeZone('Asia/Manila')))->format('Y-m-d');
++$analytics=(new UnifiedAnalytics($db))->dashboard($admin,$today,$today);
++$check($analytics['financial']['issued_count']===5&&$analytics['financial']['issued_centavos']===50000
++    &&$analytics['financial']['refunded_centavos']===12500&&$analytics['financial']['voided_centavos']===12500
++    &&$analytics['financial']['net_centavos']===25000,'native analytics matches actual five financial records and reversals');
++echo json_encode(['status'=>'PASS','checks'=>$checks,'records'=>$records,'genuine_payment_authority'=>false,'seed_account_statuses_preserved'=>true],JSON_THROW_ON_ERROR),PHP_EOL;

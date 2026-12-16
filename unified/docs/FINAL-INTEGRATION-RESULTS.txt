@@ -1,0 +1,158 @@
+FINAL FEATURE13 UNIFIED INTEGRATION -- 2026-12-06
+Same development/defense2/unified candidate. Production NO-GO.
+
+VERDICT
+PASS -- identified source-independent integration corrections and lightweight
+synthetic verification. Ready to proceed to the named configuration/source inputs
+and separately authorized consolidated acceptance. This is NOT acceptance of
+genuine automatic registration, native DB/HTTP, Android or a production release.
+Conditional source-specific engineering remains open; no all-engineering-complete
+claim for unknown issuer, document, backup or institutional protocols.
+
+ACCEPTED BASELINE
+All3065 manifest entries verified before editing; manifest SHA256:
+0cee6c3c92a761690be0de912672da0571a26d63d543da93ef7bffab8018a888
+Preserved text/native/source archive docs/checkpoints/final-integration-before-20261206.zip
+SHA256108a96182da18de6f4d70f56bd80f22f456845397f6b35a9a71aad05450b44c7.
+Existing large historical archives/binaries remain hash-protected, not recopied.
+Exact changed/new files and source diff: FINAL-INTEGRATION-SOURCE.json/.diff.
+Final manifest and independently reread entry count/hash: SHA256SUMS.txt and
+the finalizer's output. The manifest does not contain itself.
+
+CONFIRMED CORRECTIONS
+1. New intake submit/resubmit/automatic approval previously recorded state and
+   operation receipts without resident in-app notices. Added queueRegistration
+   through SAME ResidentNotificationService/user_notifications/admin audit. It
+   derives owner from intake/current revision/state, whitelists messages, requires
+   the registration transaction, and uses intake/revision/event dedupe under the
+   existing parent locks. Notice/audit failure propagates to roll back transition;
+   replay remains one notice. No new table, route, external dispatch or secret.
+   No biometric scores/evidence/reasons/OTP in public notices. Approval tells the
+   applicant to sign in again. Existing status-only capability and auth_version
+   increment still prevent pending sessions becoming normal resident sessions.
+2. MainActivity previously relied on per-screen secure leases. Native host now
+   owns FLAG_SECURE before startup render and reasserts before resume, covering
+   Welcome/loading/headers/navigation intervals and all screens. Existing lease
+   restoration respects its secure baseline. Separate secure KYC activity,
+   CameraX/MLKit/Amplify and explicit PDF print/export unchanged. Physical NOT TESTED.
+3. Old OCR adapter contract test eval omitted the newer global orientation-aware
+   interface import. Added that import; engine behavior unchanged. Correct test
+   runtime intentionally disables proc_open and loads no PDO driver.
+4. Old admin session-expiry fixture omitted admitted local endpoint/origin at
+   module evaluation, so correct isolation cancellation prevented the fake401
+   from reaching redirect assertions. Fixture now supplies ONLY admitted synthetic
+   values before import. New negative proves an unadmitted endpoint cannot call a
+   custom transport. Application auth/CSRF implementation was not weakened/changed.
+5. Deferred native services harness still expected advance payment/free waiver
+   receipts and omitted new appointment/complaint workflows. Revised its guarded
+   future service phase for actual eligible automatic document approval, prepare
+   before cash, pickup proof, positive physical cash, zero without receipt, owned
+   refund/void, appointment receipt/cancel, complaint receipt/handling/history and
+   actual aggregate totals. HTTP expectations now exclude free receipts and use
+   real owner path parameters; add notification/service/CSRF checks. No new native
+   launcher or execution. AST checks confirm original resource/preflight/isolation
+   guards and graceful cleanup finalizers unchanged. Actual native execution remains
+   NOT TESTED; source/fake-transport checks are not a native harness PASS.
+
+CURRENT ACTUAL RESULTS -- docs/verification/final-integration-20261206-r1/
+-32 new registration-notice SQLite checks PASS: owned target, current revision,
+ state, event whitelist, idempotence, next revision, fresh-login message, account/
+ notice/audit rollback and privacy. Orchestrator links checked; real native
+ activation transaction with these notices remains deferred.
+-13 additional same-DB integrated checks PASS,324 including311 inherited: existing
+ document/cash/release/reporting + appointments + complaint full history + notices
+ + actual aggregates/OroBot, pending-service denial. Restoring a pre-existing
+ verified fixture is explicitly NOT a genuine automatic approval demonstration.
+-31 migration consistency checks PASS, no DB connection. Finance SQL mirror,
+ actual generators/enums/old-schema branch checked. Native DDL not executed.
+-20 harness AST/source/fake-transport checks PASS; no socket/process/DB started.
+-12 selected backend pure/SQLite suites PASS, including145 complaint checks,
+ current appointment/document/free/cash/refund/void/requester/records/XLSX/OroBot.
+ Several suites inherit each other; do NOT sum their totals as unique tests.
+-Registration:155 strict JSON +406 field checks,102 completion/admission checks,
+ A2 metadata/evidence/parser,84 KYC metadata foundation,129 approval policy and
+ OTP/binding adapters PASS. Ten mocked OCR engine checks PASS after import fix.
+ Genuine PAD/comparison/automatic activation and real SMTP are NOT TESTED.
+-480 full mobile tests PASS,0 failed/skipped; TypeScript and changed security/
+ navigation/test lint PASS. Eight selected protection/lifecycle checks PASS;
+ three are native source-composition checks, not Kotlin/device execution.
+-Full admin run:232 PASS/1 FAIL of233 across39 files. Only failure was the fixture
+ described above. Corrected focused rerun:6 PASS (4 CSRF/session cases +2 endpoint
+ cases). Thus38 unaffected files/230 passing cases plus corrected4 CSRF cases
+ are verified; repeated endpoint cases are not counted twice. No final full rerun
+ after fixture-only correction. Admin changed/workflow lint PASS.
+-Eight PHP syntax checks PASS, including changed application, tests and future
+ native PHP phase. Python sources parse through offline AST checks.
+-Exact226 allowed mobile leaves/hashes/sizes and installed+locked SDK54 alignment
+ checked locally; package.json/lockfile/eas/app configuration/allowlist unchanged.
+ No archive generated/uploaded; no native/Metro/Gradle/EAS build or APK install.
+
+RETAINED NON-PASS RUNS
+backend-r1 selected an old native DocumentWorkflowAtomicityTest: its execution
+gate rejected BEFORE database access. It is deferred, not bypassed/retried or
+called a business defect. Corrected runner excludes it; applicable current
+transaction/atomicity cases are covered by the admitted offline service suites.
+registration-r1 engine test initially refused because proc_open was enabled;
+contract-r1 then exposed missing interface import; contract-r2 PASS after fix.
+Integration fixture r1 used an exception helper for a different service type;
+r2 inherited a settings variable named like finance; both fixture errors fixed;
+r3 PASS. All logs retained. Initial admin failure and focused correction retained.
+No unresolved application failure identified by current local checks. Native,
+provider, device and source-specific discoveries may require targeted corrections.
+
+REGISTRATION / SECURITY CONNECTIONS REVIEWED
+ID-first intake -> owned private image/quality/Tesseract/profile provenance ->
+review/correction/versioned consent -> consumed email OTP -> immutable pending
+submission -> current KYC/authority/threshold/eligibility/duplicate policy -> one
+server-owned activation transaction -> auth_version increment -> FRESH normal
+login -> verified services. Mock scores cannot approve genuine accounts. No mobile
+approval authority. Legacy name/manual shortcuts remain blocked for new intake.
+Same-account D06 revisions require fresh evidence/OTP/KYC; original IDs/passwords/
+snapshots are preserved. Actual current locks/native races remain unaccepted.
+Session revalidates live credential version/status, pending capability is separate;
+normal logout/account epochs/late-response suppression and CSRF clients retained.
+Router/controller/service ownership reviewed; no additional unconnected route
+identified in this review. Actual admitted HTTP/session behavior still deferred.
+
+OTHER MODULES RETAINED
+Exactly three document services, current admin price/read-only resident quote,
+saved profile/fee/policy snapshots, genuine stored-fact/signed-source eligibility
+ports, original PDF renderers, prepare/print then pickup proof/cash/release. Free
+uses explicit zero with no paid receipt. No external ledger/gateway required.
+Appointments use date-only earliest eligible same-date slot, current saved schedule,
+capacity/ownership/idempotence/cancel/reschedule/attendance/no_show and notices.
+Complaints automatically acknowledge receipt, never allegations; staff reasoned
+investigation/response/resolution/closure with owned evidence/history/notices.
+Actual SQL records/analytics/XLSX distinguish cash/refund/void/expected fees and
+current snapshots from recorded historical events. No activity/count backfill.
+OroBot real grounded-generation adapter + truthful no-AI fallback, current workflow/
+fee facts, custom mascot/motion/Home button/allowed navigation remain. No live AI.
+Document pickup/appointment/complaint in-app outbox reservations, authorized TextBee
+send gates and accepted/unknown-not-delivered status retained; no genuine message.
+
+REMAINING / NEXT
+See FINAL-ORIGINAL-13-CLOSURE.csv for exact original13 mapping, preserving93
+underlying requirement identities and nine original D02/D04 definitions/statuses.
+FINAL-CONFIGURATION-CHECKLIST.txt is the single current configuration/authority
+checklist; no recommendations are approvals. Unknown actual issuer/source/backup/
+layout/template protocols may require adapters/mappings once specifications exist.
+FINAL-INTEGRATION-MIGRATIONS.txt and FINAL-MIGRATION-ORDER.json: ordered plan, backup/restore/
+history-preserving rollback; deployed schema UNOBSERVED. Nothing applied.
+FINAL-SCREEN-PROTECTION.txt: exact host/KYC coverage, external-window exceptions.
+FINAL-EAS-READINESS.txt: current exact source root/profiles, privacy/allowance/
+signer/ABI/build requirements. One existing Expo project; public-download setting
+not changed, quota/auth not freshly observed, no sensitive upload approved.
+CONSOLIDATED-ACCEPTANCE.txt: one authorized native/HTTP/browser/device/provider
+campaign after configuration/source-specific work. Genuine no-admin automatic
+approval AND failed/uncertain pending/manual results are mandatory, not waived.
+
+CUSTODY / CLEANUP
+Hash-only custody PASS:2388 sealed files,24 Checkpoint B files,178 original mobile
+files,135 previous snapshots;70/267/442 pinned package manifests; original tracked
+Git state; original nine decisions and SDK54 lock unchanged. Original APK SHA256
+ea57c366ee733b2a9ca67d52beabf52ecedda14c425a908d7eb9ed79dd5b7bb9.
+Only authorized unified files changed. No temporary DB/HTTP service started, so
+none needed shutdown. No main XAMPP/prod connection, process/service/writer/firewall/
+DNS operation, genuine provider/SMS/SMTP, signing change, source transfer or build.
+Main database data/health was NOT queried; noninterference is based on zero access
+and protected source/evidence hashes, not a new database-health observation.

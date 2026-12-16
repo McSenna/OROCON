@@ -1,0 +1,31 @@
+DRAFT FOR INSTITUTIONAL REVIEW — NOT APPROVED — DOES NOT ENABLE PROCESSING
+Version: review-draft-20261208-r1
+
+The institution must nominate authorized reviewer user IDs/roles, supervisor,
+approval reference, training, effective/expiry dates and separation of duties.
+An application administrator role alone does not establish institutional authority
+to make biometric or residency decisions.
+
+Proposed case procedure for approval:
+1. Authenticate staff, validate current role and account credential version.
+2. Open the exact pending account, current intake revision, evidence and consent.
+   Confirm case ownership, expiry, challenge binding and absence of replay.
+3. Read the approved ID profile/issuer-authentication procedure. Compare OCR with
+   permitted visible fields and corrections. A readable ID is not authenticated.
+4. Inspect genuine face detection/comparison evidence and capture quality. A low
+   quality, mismatch, non-finite result, model failure or missing evidence cannot
+   be converted into a passing score; request correction or escalate.
+5. Evaluate identity and residency separately using approved official records and
+   authorized in-person checks. Record the source/reference; do not infer residency
+   from facial similarity, email control or a name-only masterlist match.
+6. Check duplicates without creating an unapproved facial-search database. Record
+   ambiguity and resolve through the institution's approved procedure.
+7. Approve, reject or request correction only with required facts and authority;
+   use transaction/concurrency guards and an audit reason. Incomplete evidence
+   remains pending. Do not bulk activate accounts or lower thresholds for defense.
+8. Notify through approved channels without including ID images, biometric values
+   or excessive personal details; provide correction/review/appeal contact.
+
+Before KYC approval exists, the core-services release must reject these identity
+review/activation operations. Existing masterlist management remains subject to its
+own access controls; it must not become a shortcut to new account verification.

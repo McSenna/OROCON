@@ -1,0 +1,62 @@
+OROCONNECT - PRIVATE LOCAL TESTING
+
+Open the administrator website: http://127.0.0.1:33940/login
+The website is an administrator portal. It does not contain a resident web app.
+The dedicated resident account is for the local mobile client and local API.
+Current mobile/native launch acceptance is pending; Metro is paused to conserve RAM.
+Neither the older nor production v11 APK points to this isolated database.
+
+PRIVATE ACCOUNT ACCESS (Windows PowerShell)
+& 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' -I -S -B 'C:\xampp\htdocs\oroconnect\development\defense2\unified\tools\local-development\local-test-access.py'
+
+This opens credentials in a private Notepad file outside htdocs. Separate random
+passwords are retained for admin@fixture.invalid and resident@fixture.invalid.
+No production account, DEMO login or authentication check is changed.
+
+TEST EMAIL / OTP
+Sign in normally. When the administrator asks for its email OTP, run:
+& 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' -I -S -B 'C:\xampp\htdocs\oroconnect\development\defense2\unified\tools\local-development\local-test-access.py' --inbox admin@fixture.invalid
+
+For a new fictional registration use a UNIQUE address such as
+your-test-01@fixture.invalid and use --inbox your-test-01@fixture.invalid.
+Rerun the inbox command after requesting a NEW code; the open file is a snapshot.
+Newest first. Codes still expire and have normal attempt/replay limits.
+No SMTP/Gmail delivery occurs. Never send these passwords/codes to chat.
+Password recovery uses captured local email too. If you change either dedicated
+account's password, remember it privately: the original account file is a setup
+receipt and does not automatically learn a password chosen in the app.
+
+WHAT CAN BE TESTED
+- Administrator login/OTP, pages, tables, filters, reports and forms.
+- Existing fictional appointments: approval, conflicts, reschedule and cancellation.
+- Three document types, quote acknowledgments and automatic approval under the
+  labeled SYNTHETIC-POLICY only. Zero TEST amounts are not approved official fees.
+- Complaint receipt, staff review, status history and in-app notifications.
+- Registration: labeled fictional image -> genuine Tesseract -> review -> test
+  email OTP -> pending intake -> administrator queue, through the local client/API.
+- Realistic authentication, session, CSRF, ownership and permission failures.
+
+LIMITATIONS THAT ARE NOT BYPASSED
+- Identity UI remains policy-locked in the standard admin shell. No real National
+  ID or selfie. Native capture, YuNet/SFace end-to-end comparison and authorized
+  review activation are still pending. Synthetic registration never grants an
+  automatic identity approval. No fabricated face scores or anti-spoofing claims.
+- OroBot may show its truthful guide/unavailable response locally. The genuine
+  production Qwen acceptance is preserved; this 4 GB laptop has no admitted Qwen
+  service and local requests are never forwarded to production.
+- In-app notifications are testable. Scheduled external delivery and real Gmail
+  delivery are not activated. No SMS/paid service.
+- Document issuance/signing, real payments and institutional approvals are absent.
+- All personal mobile screen testing still requires a working local client on a
+  supported device/emulator. These accounts do not fix the separate APK crash.
+
+ISOLATION
+The local schema and datadir are private, fictional, loopback-only port 33975.
+Production R11, residents, attachments, accounts, policies and signing key remain
+untouched. Use FICTIONAL/TEST labels in every new request. Do not import real data.
+Keep the private Notepad windows out of screenshots/screen sharing; close them
+after use. No private files are served by the local web server.
+
+Services expire after the bounded session or stop on sustained memory pressure.
+Do not reset the database. Report an unavailable page; preserved data can be
+resumed explicitly. No new EAS build or production deployment is needed here.

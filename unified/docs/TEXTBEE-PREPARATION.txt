@@ -1,0 +1,161 @@
+TEXTBEE SMS -- OFFLINE PREPARATION ONLY -- 2026-12-06
+No SMS, authenticated provider request, database/service startup or configuration
+change is authorized/executed by this package. Production remains NO-GO.
+
+PRESERVED CHECKPOINTS
+Gmail authentication/acceptance/Inbox/receipt reconciliation remain COMPLETE for
+reference d1d5c8d7a9b8430c2285b61fce37b024. No resend or new Gmail App Password.
+Native registration OTP acceptance POSTPONED: owner-reported475MiB vs required512.
+No new RAM observation/startup/retry or change to OTP preparation/manifests.
+
+ACTUAL EXISTING CONFIGURATION
+backend/config/sms.php -> NotificationConfig::sms() -> process environment overrides
+OROCONNECT_SMS_API_KEY/DEVICE_ID; otherwise backend/config/notifications.local.php.
+Legacy local file exists, ignored by Git, config/.htaccess says Require all denied.
+These are local source facts, not deployed HTTP/production observations.
+Actual no-network structure probe: key configured/format plausible; device identifier
+configured/24hex format valid; both sourced from legacy local file in this shell.
+No key, key hash, full device ID, SMTP password or SMS message history was printed.
+The parser accepts only a literal returned array, refuses executable content and
+duplicate keys, and returns only SMS fields internally. No PHP config is executed.
+
+PRIVATE STORAGE / CREDENTIAL BLOCKER
+Legacy file is inside webroot with INHERITED permissions including broad local
+read/write access; owner SID ends1003, not the normal USER SID ending1001. This is
+not a reviewed USER-only private credential binding. No ACL/owner/file changed.
+Unified backend/config/notifications.local.php does NOT exist; no existing reviewed
+private unified TextBee binding was identified. Do not copy the whole SMTP/SMS file.
+Owner confirms configured TextBee key is STILL the key shared earlier in chat.
+It cannot be treated as unexposed just because it remains syntactically valid.
+Different existing unexposed authorized key may be reused; otherwise replace ONE
+TextBee key on the SAME account. Do not create another account/service.
+No key generated, revoked, stored elsewhere or switched during this preparation.
+Coordinate migration: identify backend, worker and Android gateway key consumers;
+keep old key during transition, privately bind replacement, verify read-only device
+authentication and migrate consumers under separate exact authorization. Revoke
+only after every intended consumer has switched. Revocation may break the gateway
+itself if the app still uses the old key. Do not disable a working consumer blindly.
+Production inventory is unavailable; do not assume local config equals production.
+
+EXISTING SMS CONSUMERS -- SOURCE FACTS, NOT LIVE SUCCESS
+- Legacy registration welcome in AuthController; not proof current intake sends it.
+- VerificationService approval/review notifications via SMSService helpers.
+- DocumentController -> DocumentPickupNotification -> documentPickupSender.
+- AppointmentController -> AppointmentConfirmation -> appointmentSender.
+- ComplaintController -> ResidentNotificationService -> complaintSender.
+- ResidentNotificationService generic notifications and authorized staff retry in
+  NotificationController; original generic send defaults maxRetries3.
+- CLI backend/test-sms.php is an EXISTING SEND entry, NOT a safe preflight.
+  It can load audit/database code; do NOT execute it for this standalone test.
+Unified generic SMS is denied by default. Document/appointment/complaint senders
+require separate approved server scopes, expiry, integrity reference and process
+gate. No runtime flag or approval record was enabled/invented. In-app notification
+and provider queue acceptance remain separate from handset-delivery evidence.
+
+PROVIDER CONTRACT REVIEW
+Official public docs inspected2026-12-06, no key/account API call:
+https://textbee.dev/docs/api-reference
+https://textbee.dev/openapi.json
+https://textbee.dev/docs/devices
+https://textbee.dev/docs/sending-sms/sending-sms
+https://textbee.dev/docs/sending-sms/delivery-status
+Current published send contract is POST /api/v1/gateway/send-sms with explicit
+deviceId plus recipients/message. Existing SMSService uses the older URL
+/api/v1/gateway/devices/{deviceId}/send-sms and omits deviceId from the body.
+Older endpoint compatibility is UNVERIFIED; absence from current public schema
+does not prove it is removed. No POST was used as a compatibility probe. No
+automatic route fallback is permitted (risk of duplicate sends). A minimal
+isolated transport alignment may be needed after review; no application edit now.
+Existing parser requires a positive JSON success flag, rejects malformed/negative
+responses and labels success as gateway acceptance, not handset delivery.
+
+DEVICE / RECIPIENT
+Owner authorizes one recipient ending6607, recipient authorization ONLY. Exact
+E164 recipient is bound by SHA256 in TEXTBEE-ONE-SMS.disabled.json; no plaintext
+number is added to source or diagnostics. Owner reports gateway available; exact
+phone/model, SIM/slot, permissions, signal/allowance, connectivity and last-heartbeat
+state remain UNVERIFIED. Configured ID alone does not prove device ownership.
+No Android settings, registration, gateway key or installed APK changed.
+
+READ-ONLY PREFLIGHT -- PREPARED
+tools/textbee-preflight.ps1 validates the supplemental source manifest, reports
+nonsecret local-file ACL/binding metadata, and invokes the bounded literal parser
+with no PDO driver/cURL/transport/process/network functions. Reads existing local
+configuration internally; no raw values, config dump or key hash is output.
+No attempt, private directory, provider request, DB connection or SMS is created.
+Success markers:
+TEXTBEE_OFFLINE_PREFLIGHT_COMPLETE_NOT_AUTHENTICATED_NO_SMS
+TEXTBEE_PREFLIGHT_COMPLETE_NOT_SEND_READY_NO_NETWORK
+TEXTBEE_PREFLIGHT_EXIT_CODE=0
+Exit0 means local structure/source checks completed; NOT valid key authentication,
+private storage readiness, enabled gateway, SIM readiness or permission to send.
+Exact owner PowerShell command is supplied with the pinned manifest in the report.
+
+NEXT AUTHENTICATED READ-ONLY CHECK -- NOT EXECUTABLE YET
+After private unexposed key binding, prepare/review exactly ONE HTTPS GET to
+https://api.textbee.dev/api/v1/gateway/devices/<configured-device-id>.
+x-api-key in header from private storage only; certificate/hostname validation,
+no redirects/proxy forwarding/retry, connection/total/body bounds, no raw response
+or headers/logged secret. Select only booleans/approved metadata from matching
+device ID, enabled state, heartbeat/permission/SIM fields; no message history.
+HTTP200 with expected owned device establishes API authentication/device binding.
+401/403/404/missing fields/unknown state => STOP, no send, preserve safe result.
+Heartbeat is an observation, not proof of current radio/credit/delivery readiness.
+Do not send with the exposed key merely to see whether it still works.
+
+ONE GENUINE SMS -- PROPOSED ONLY; SEPARATE EXACT APPROVAL REQUIRED
+One owner-authorized E164 number, one explicit registered gateway, one approved
+SIM/slot, one current reviewed route; no default-device fallback/scheduling/bulk.
+Body: OroConnect SMS delivery test. Reference: <random32hex>. No action is required.
+Plain ASCII below160 GSM7 characters; no OTP/identity/complaint/application data.
+Confirm SIM allowance or owner's consent to the applicable one-message carrier
+charge; no new subscription/account/purchase is assumed.
+The private test controller must exclusively reserve ATTEMPT before dispatch and
+write sanitized RESULT: source/config pins, reference, masked recipient/hash,
+HTTP status, accepted boolean, batch identifier, uncertainty and message count.
+No main XAMPP/application notification audit write for the standalone diagnostic.
+No retries, second route, resend, automatic worker or fallback. A timeout/unknown
+outcome consumes the attempt; do not assume the SMS was not queued or delivered.
+Request approval only after unexposed private binding, device/SIM readiness,
+recipient, source/route and exclusive receipt location have been reviewed.
+No send-mode script/flag is provided now while those concrete blockers remain.
+
+ACCEPTANCE DEFINITIONS
+API authentication: observed authenticated device GET200, correct owned device.
+Message acceptance: positive JSON success and validated one-recipient batch after
+the ONE approved POST, not just HTTP200. Store batch ID; no delivery inference.
+Carrier sent/delivered: exact-batch/device status readback (separately scoped,
+bounded GET only, not account message-history sweep). sent is not delivered.
+Actual receipt: owner sees exact test reference on intended handset. Gateway's
+own Sent entry alone is insufficient. Delivery reports depend on carrier support.
+End-to-end OroConnect notification: later isolated native/HTTP case must bind
+actual owned document ready state or approved service event to one outbox/audit
+record, one provider dispatch and handset observation. Standalone test cannot
+establish this integration or satisfy registration email OTP/KYC acceptance.
+
+OFFLINE RESULTS
+PASS22 new literal-parser/redaction/override/invalid-input checks.
+PASS67 existing NotificationConfigSecurity configuration/transport checks: fake
+PHPMailer/cURL/audit only, no real key in fixtures and no network/cURL/PDO driver.
+PASS247 DocumentAutomation (includes its prerequisite suites, counted once total),
+PASS78 AppointmentAutomation, PASS145 ComplaintAutomation: synthetic SQLite/memory
+PDO and fake senders, scope-denial/ownership/dedupe/uncertain-outcome behavior.
+PASS7 RegistrationNotificationCapture: provider containment/default denial.
+TOTAL566 passing assertions in six suites; no native MariaDB or genuine provider.
+Complaint initially failed because this execution command omitted fileinfo; then
+proc_open was disabled while its test requires a fixed synthetic GD decoder child.
+Corrected TEST CLI flags (not app code) allowed that fixture; final145 PASS.
+ADDITIONAL SUITE FAIL: NotificationAuditAcknowledgementTest cannot build its
+temporary fixture: current ResidentNotificationService imports VerificationService
+but the copied fixture omits that file. Raw-secret diagnostics are not present.
+This is an existing test-harness mismatch, not proof of SMS provider failure.
+Do not claim audit persistence acceptance until that harness/native case is fixed
+and tested under separately reviewed scope. Original harness left unchanged.
+All actual authentication/registered-device/provider/SMS delivery checks NOT TESTED.
+
+PRESERVATION
+Only supplemental TextBee preparation/test/doc/evidence files are added. Accepted
+application sources, working configs, private Gmail files, original mobile/APK,
+production, services, main XAMPP DB and prior OTP/SMTP evidence are not changed.
+No native resource check or database startup was run. Do not enable generic SMS
+or global retry workers merely to demonstrate the one-recipient diagnostic.

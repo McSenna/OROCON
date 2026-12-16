@@ -1,0 +1,51 @@
+DRAFT FOR INSTITUTIONAL REVIEW — NOT APPROVED — DOES NOT ENABLE PROCESSING
+Version: review-draft-20261208-r1
+
+Proposed notice text — complete and approve all bracketed fields before display.
+
+Controller: [institution/legal entity and office address]. Privacy contact:
+[DPO name/role, official contact and rights-request channel].
+
+Purposes and proposed data flow:
+- Registration: declared account/contact information, email OTP and eligibility
+  checks; OTP delivery uses the authorized Gmail SMTP mailbox. OTP proves control
+  of the mailbox, not identity or residency.
+- Document OCR: only approved National ID images/fields needed for the declared
+  verification purpose, extracted locally by Tesseract; applicants can correct
+  transcription. OCR does not authenticate a government document.
+- Facial comparison: an approved ID portrait and guided selfie are processed by
+  local YuNet/SFace. The resulting similarity is an advisory comparison requiring
+  authorized review. Gestures do not establish validated anti-spoofing.
+- Review: authorized staff assess identity, residency and duplicate-account facts
+  using the approved procedure. The account stays pending until a lawful,
+  authorized decision is recorded. No automated activation is proposed here.
+
+For each purpose the institution must fill in: lawful basis; exact required and
+optional fields; why less intrusive data are insufficient; recipient/processor
+roles; retention trigger and duration; consequences of declining; available
+in-person alternative and review/appeal route. A privacy notice is not consent.
+
+Hosting: existing Ubuntu VPS in Kuala Lumpur, Malaysia [confirm provider contract,
+processor terms, location, safeguards and approved cross-border arrangements].
+Local facial inference must not send ID images, embeddings or selfies to AWS,
+OroBot, Gmail or TextBee. Gmail receives only the recipient and OTP message needed
+for delivery. OroBot receives approved public service facts and constrained
+requests, never resident records, IDs, images, raw private conversations or keys.
+TextBee delivery is postponed and must not be represented as available.
+
+Explain applicable access, correction, objection, erasure/blocking, complaint and
+other rights through [approved DPO channel], including lawful limitations and
+identity checks for requests. State the institution's approved response process.
+
+If the institution determines consent is the appropriate basis, present separate,
+unchecked choices for ID/OCR and facial capture/processing after their notices.
+Record notice version/hash, purpose, affirmative decision, time and bound draft.
+Explain withdrawal and alternatives without claiming withdrawal erases legally
+required records. Never bundle an optional biometric purpose into unrelated
+barangay services. [Approve accessible English/Filipino/Bicolano wording and the
+procedure applicable to minors or persons requiring an authorized representative.]
+
+Security summary for the final notice: authenticated scoped access, encrypted
+private evidence, HTTPS, server-controlled challenges, audit trails and approved
+deletion. Do not claim zero risk, document authenticity, validated liveness or
+commercial face-recognition accuracy.

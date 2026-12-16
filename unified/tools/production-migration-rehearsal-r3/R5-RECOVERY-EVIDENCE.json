@@ -1,0 +1,24 @@
+{
+  "provenance": "OWNER_RETURNED_CUSTODY_VERIFIED_SAVED_READBACK",
+  "readback_exit_code": 0,
+  "worker_sha256": "e91d0ade4df16ff632c5556fe7b8f272316854f40d75f2b8760c55249399ac36",
+  "schema_sha256": "45f7c1c2e8693bff5607a797f477b4feca5e4f538bd91d3b690acb6c7a888a58",
+  "database_artifact": {
+    "sha256": "0665cf14ebf053f28ed14960c1a660956d8dc6999e15d756a0cffa8d016de850",
+    "bytes": 97985
+  },
+  "application_artifact": {
+    "sha256": "7ac9e9df5f77eec39b85236af6b80fb482221c59ee627801542b22015da7e36b",
+    "bytes": 34213736
+  },
+  "backup_pass": true,
+  "restoration_pass": true,
+  "table_integrity_checks": 28,
+  "schema_fingerprint_matches": true,
+  "application_archive_integrity_verified": true,
+  "both_units_closed": true,
+  "production_generations_unchanged": true,
+  "live_writes_paused": false,
+  "atomic_database_file_snapshot_established": false,
+  "repeat_recovery_requested": false
+}

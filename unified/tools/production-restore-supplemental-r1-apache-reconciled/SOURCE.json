@@ -1,0 +1,10 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "source_sha256": "bd0ca15d1944c76fea17a6f5e495bec8e519e649a1f9a8a99d378323f72ab5b1",
+  "source_bytes": 36246,
+  "database": "oro_live_v2",
+  "root": "/root/oroconnect-backups/official-upgrade-20261208-r3-restore-s1",
+  "new_permanent_database": false,
+  "deployment_authorized": false,
+  "production_restore_authorized": false
+}

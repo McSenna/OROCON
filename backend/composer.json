@@ -1,0 +1,7 @@
+{
+    "require": {
+        "phpmailer/phpmailer": "^7.0",
+        "setasign/fpdi": "2.6.8",
+        "tecnickcom/tcpdf": "6.8.2"
+    }
+}

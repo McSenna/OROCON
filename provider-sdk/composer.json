@@ -1,0 +1,11 @@
+{
+  "name": "oroconnect/kyc-provider-sdk",
+  "private": true,
+  "require": {
+    "aws/aws-sdk-php": "3.409.1"
+  },
+  "config": {
+    "allow-plugins": false,
+    "preferred-install": "dist"
+  }
+}

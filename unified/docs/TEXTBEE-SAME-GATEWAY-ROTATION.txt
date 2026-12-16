@@ -1,0 +1,114 @@
+SAME TEXTBEE GATEWAY -- PRIVATE KEY / GET-ONLY PREPARATION -- 2026-12-06
+Existing realme RMX3771 / device6a9f8aa5ccb6c727097b1473. One active device;
+no registration, deletion, disconnect/reconnect, app update or plan change.
+Owner's latest clarification: phone NOT CURRENTLY AVAILABLE; app version and
+in-place key update controls cannot yet be inspected. Preserve earlier evidence;
+the previous "available, details to follow" is not current verified readiness.
+Owner pasted a phone-associated key in chat; it is exposed too. Do not reuse it
+or assume it is identical to the earlier exposed backend key. No secret values,
+key hashes, private key contents or phone message history are recorded here.
+
+DOCUMENTED ROTATION BEHAVIOR / LIMIT
+Official references checked2026-12-06:
+https://textbee.dev/docs/getting-started/api-keys
+https://textbee.dev/docs/getting-started/reconnecting-an-old-device
+https://textbee.dev/docs/devices
+Adding a normal integration API key is distinct from registering a device.
+Use the SAME TextBee account and Device ID. No second active-device slot is needed
+for a backend key. Leave all existing keys and the gateway connection unchanged.
+Revoking an API key used by a phone can stop its connection. Newer app sign-in
+connections use device-specific keys; legacy API-key connections need separate
+care. Keeping a Device ID/history is supported, but that is not proof of an
+uninterrupted credential transition. We cannot promise zero interruption for
+this phone without its actual app version and supported controls.
+No reconnect instruction is authorized under the owner's no-disconnection rule.
+Full retirement of all exposed credentials remains BLOCKED until the phone and
+other consumers can safely migrate under an approved, supported procedure.
+Keeping old keys active temporarily avoids deliberate disruption; it does not
+resolve their exposure or prove absence of unauthorized use.
+
+PREPARED PRIVATE STORAGE -- OWNER-OPERATED ONLY
+tools/textbee-private.ps1 accepts CheckOnly, StoreReplacement, VerifyGateway.
+No action supports sending SMS or changing a device/key on TextBee.
+Require Windows PowerShell5.1, normal USER SID ending1001, token owner=same SID,
+not elevated, expected profile; checksum-pinned source. Reuse only the previously
+reviewed SMTP helper's ACL/path function declarations, never its main/password code.
+No request to weaken ACLs or take ownership as Administrator.
+
+Fresh exclusive path (not created during preparation):
+C:/Users/USER/AppData/Local/oroconnect-unified-textbee/
+  api-key.txt -- NEW UNEXPOSED key, hidden entry twice, case preserved; no space/
+    Unicode/control normalization. No old key automatically copied or used.
+  binding.json -- same device/model, private key PATH ONLY, authorized recipient
+    hash ending6607, production/device mutation/revocation/SMS all disabled.
+USER-owned, inheritance removed, sole USER FullControl ACE, no reparse ancestors.
+CreateNew/no overwrite, flush and post-verify. Any existing/partial directory =>
+STOP preserve; never delete/overwrite/retry without inspecting its metadata first.
+Only binding.json (nonsecret metadata) is hashed/output, NEVER the key file.
+No original notifications.local.php, consumers or production configuration changed.
+This binding is for the local diagnostic, NOT activation of unified notification
+providers or a production credential switch. Existing admission gates stay intact.
+
+OWNER SEQUENCE
+1 Run the pinned helper with -Action CheckOnly using the exact command supplied in
+  the report. It checks source/context/destination absence only; no hidden prompt,
+  key read, write, provider request, attempt reservation or SMS. Require:
+  TEXTBEE_PRIVATE_STORAGE_PREFLIGHT_PASS_NO_FILES_NO_NETWORK and exit0.
+2 In the EXISTING TextBee dashboard, API Keys -> Generate API Key. Create ONE
+  integration replacement, retain it privately. Do not Add device, Disconnect,
+  Reconnect, delete, revoke, upgrade or paste the key in chat/source/arguments.
+  If a different unexposed authorized key already exists, reuse it instead.
+  Do not confuse your own integration API key with a device sign-in credential.
+3 After new unshared key readiness and successful check-only, normal USER may run
+  the SAME pinned helper with -Action StoreReplacement
+  -ReplacementConfirmedUnshared. Hidden key entry occurs only in that console.
+  Readiness confirmation is an owner assertion; the helper cannot prove a key
+  has never been shared. Do not enter either key pasted in chat.
+  Require TEXTBEE_PRIVATE_KEY_STORED_SAME_DEVICE_NO_NETWORK, exit0 and actual
+  TEXTBEE_BINDING_SHA256=<nonsecret64hex>. Report markers/hash only, never key.
+4 Owner has authorized read-only gateway verification AFTER secure setup. Use
+  -Action VerifyGateway -BindingSha256 <ACTUAL_STORAGE_BINDING_HASH> with the
+  same source manifest pin. No guessed or fixture hash and no blanket dispatch flag.
+  The exact populated command can be given after the real binding hash is known.
+
+ONE READ-ONLY GATEWAY REQUEST
+Exactly one GET https://api.textbee.dev/api/v1/gateway/devices/6a9f8aa5ccb6c727097b1473
+using NEW private key in x-api-key header. TLS1.2/default certificate validation;
+reject custom validation callback; redirects, proxies, cookies and default
+credentials disabled; total cancellation15s, body32KiB; no automatic retry.
+No account SMS-history access. Explicit identity/model/boolean shape validation.
+GET-ATTEMPT.json is exclusively reserved BEFORE reading key or dispatching request.
+GET-RESULT.json contains only HTTP status, authentication/device/model matches,
+enabled flag, safe failure code, counts and untested delivery/radio states.
+Existing/partial GET receipt consumes the attempt; preserve it, no automatic retry.
+No raw response/header/error/secret/body dumps. CLR header strings cannot be
+guaranteed physically zeroed; never put credentials in argv/environment/logs.
+200 plus exact device/model validation => TEXTBEE_EXISTING_DEVICE_AUTHENTICATED_NO_SMS,
+exit0. Disabled device may still authenticate; enabled alone is not radio readiness.
+401/403/404/429/timeout/unknown response => STOP, no SMS or fallback.
+This GET can inspect the account record while the phone is unavailable; it does
+not establish phone connectivity, SIM allowance, key migration or SMS delivery.
+
+GATEWAY TRANSITION / GENUINE SMS REMAIN SEPARATE
+When phone returns, INSPECT ONLY its TextBee version and any in-place key-update
+control preserving the current Device ID. Do not assume that control exists.
+Until its behavior is confirmed, do not revoke its key or change its connection.
+Any necessary phone transition needs review consistent with the no-disconnect
+constraint. Production consumers also require their own inventory/adoption proof.
+Only after private binding, device/SIM/readiness, route review and exact message/
+budget/recipient approval, prepare ONE genuine SMS. Current helper maxSMS=0; no
+send mode. Existing authorized recipient ends6607. API authentication, queue
+acceptance and actual handset receipt must be reported separately.
+
+OFFLINE VERIFICATION / ACTUAL STATUS
+32 PASS checks: opaque-key boundaries/case/no normalization, confirmation mismatch,
+same-device disabled binding, response whitelist, wrong device/model/boolean and
+HTTP error handling, real Windows ACLs with FICTIONAL files in disposable workspace,
+exclusive create/no overwrite, one GET/no POST/redirect/proxy and bounds guards.
+No actual key read or private destination created. No authenticated API request,
+SMS, account key creation/revocation, Android/device change or database connection.
+Actual hidden key entry and .NET HTTPS request NOT TESTED; normal USER must execute.
+Earlier566 passing offline notification assertions are reused; one known audit
+fixture dependency failure remains open. No unrelated tests were rerun.
+Gmail evidence,3155-entry accepted baseline, OTP and prior TextBee preparation
+manifests remain unchanged. Main XAMPP/production/original APK untouched.

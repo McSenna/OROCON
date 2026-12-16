@@ -1,0 +1,31 @@
+R3 EVIDENCE BOUNDARIES
+
+50 local offline tests PASS using fictional metadata/fixtures/doubles, not actual
+Linux devices or production records. Exact -I -S -B invocations are recorded.
+Five Bash syntax checks and harmless local source-hash prefix passed.
+Earlier two local test errors were nested autospec fixture collisions, preserved
+outside this package. Fixed fixtures reran all18 focused mask tests successfully.
+
+Owner-provided prior VPS output verified R2 actual fictional GPG checks, hidden
+passphrase inputs, source-scope guard stop, unit closure and unchanged production
+generations. Read-only metadata identified exactly two root-owned direct links
+to /dev/null; both ciphertext artifact paths were absent. This does NOT prove
+a production backup or restoration. R1/R2 remain consumed; do not retry them.
+
+R3 exact-link exception, canonical parent/device checks and earlier archive
+admission are NOT YET VERIFIED on VPS. The actual private-device major/minor is
+checked at execution; any mismatch stops without changing devices/permissions.
+Only link metadata is archived. No service is masked/unmasked/restarted.
+No arbitrary /dev/null links or external files are accepted.
+
+Actual Linux R3 encryption checks must pass again before phrase/data. Private
+RAM-only MariaDB restoration, full SQL import/fingerprint/count/QUICK checks,
+private shutdown and unit closure remain unexecuted. No migration or live restore
+is included. Off-host recovery, operational app restore/migration rehearsal,
+final controlled write window/fresh backup or delta, genuine runtime composition,
+Gmail registration OTP/device/hosted acceptance and same-project APK build remain
+separate release gates. No genuine model benchmark or SMTP diagnostic is repeated.
+
+Production remains NO-GO. Protect offline passphrase custody and encrypted files;
+never paste secrets, dump contents or private configurations. No automatic retry,
+force kill, deletion, production record overwrite or account activation.

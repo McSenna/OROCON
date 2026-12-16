@@ -1,0 +1,95 @@
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { beforeEach, expect, it, vi } from 'vitest'
+import { MemoryRouter } from 'react-router-dom'
+import Residents from './Residents.jsx'
+import NotificationDetailModal from '../admin/notifications/NotificationDetailModal.jsx'
+
+const { api } = vi.hoisted(() => ({ api: { get: vi.fn(), post: vi.fn() } }))
+vi.mock('../api/axios.js', () => ({ default: api }))
+const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no }); return { promise, resolve, reject } }
+const resident = (id, name) => ({ id, first_name: name, last_name: 'Synthetic', display_name: name, masterlist_status: 'active', update_token: 'synthetic-token' })
+const a = resident(1, 'Alpha')
+const b = resident(2, 'Beta')
+const envelope = (row) => ({ data: { success: true, data: { resident: row } } })
+const detail = (id) => ({ data: { success: true, data: { root_id: id, timeline: [{ id, type: 'email', status: 'success', recipient: 'synthetic@capture.invalid', message: 'Synthetic message ' + id }] } } })
+beforeEach(() => { api.get.mockReset(); api.post.mockReset() })
+
+async function mountResidents() {
+  api.get.mockResolvedValueOnce({ data: { success: true, data: { residents: [a, b] } } })
+  const view = render(<MemoryRouter><Residents /></MemoryRouter>)
+  await screen.findAllByRole('button', { name: 'Edit resident', exact: true })
+  return view
+}
+it('keeps the latest selected resident when edit responses resolve out of order', async () => {
+  await mountResidents()
+  const old = deferred(), current = deferred()
+  api.get.mockReturnValueOnce(old.promise).mockReturnValueOnce(current.promise)
+  const edit = screen.getAllByRole('button', { name: 'Edit resident', exact: true })
+  fireEvent.click(edit[0]); fireEvent.click(edit[1])
+  await act(async () => current.resolve(envelope(b)))
+  expect(screen.getByRole('textbox', { name: /^First name/ }).value).toBe('Beta')
+  await act(async () => old.resolve(envelope(a)))
+  expect(screen.getByRole('textbox', { name: /^First name/ }).value).toBe('Beta')
+})
+it('does not replace a newly opened create form with a pending edit', async () => {
+  await mountResidents()
+  const old = deferred(); api.get.mockReturnValueOnce(old.promise)
+  fireEvent.click(screen.getAllByRole('button', { name: 'Edit resident', exact: true })[0])
+  fireEvent.click(screen.getByRole('button', { name: 'Add Resident', exact: true }))
+  await act(async () => old.resolve(envelope(a)))
+  expect(screen.getByRole('textbox', { name: /^First name/ }).value).toBe('')
+})
+it('ignores an edit completion after the editor has been closed', async () => {
+  await mountResidents()
+  api.get.mockResolvedValueOnce(envelope(b))
+  const edit = screen.getAllByRole('button', { name: 'Edit resident', exact: true })
+  fireEvent.click(edit[1])
+  await screen.findByRole('button', { name: 'Cancel', exact: true })
+  const old = deferred(); api.get.mockReturnValueOnce(old.promise)
+  fireEvent.click(edit[0])
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel', exact: true }))
+  await act(async () => old.resolve(envelope(a)))
+  expect(screen.queryByRole('dialog')).toBeNull()
+})
+it('does not report a superseded edit error over the current selection', async () => {
+  await mountResidents()
+  const old = deferred(); api.get.mockReturnValueOnce(old.promise).mockResolvedValueOnce(envelope(b))
+  const edit = screen.getAllByRole('button', { name: 'Edit resident', exact: true })
+  fireEvent.click(edit[0]); fireEvent.click(edit[1])
+  await screen.findByRole('button', { name: 'Cancel', exact: true })
+  await act(async () => old.reject(new Error('Stale resident error')))
+  expect(screen.queryByText('Stale resident error')).toBeNull()
+  expect(screen.getByRole('textbox', { name: /^First name/ }).value).toBe('Beta')
+})
+it.each(['success', 'failure'])('ignores notification detail %s after selecting another notification', async (outcome) => {
+  const old = deferred()
+  api.get.mockReturnValueOnce(old.promise).mockResolvedValueOnce(detail(2))
+  const view = render(<NotificationDetailModal notificationId={1} open onClose={() => {}} />)
+  view.rerender(<NotificationDetailModal notificationId={2} open onClose={() => {}} />)
+  await screen.findByText('Synthetic message 2')
+  await act(async () => outcome === 'success' ? old.resolve(detail(1)) : old.reject(new Error('Stale notification error')))
+  expect(screen.getByText('Synthetic message 2')).toBeTruthy()
+  expect(screen.queryByText('Synthetic message 1')).toBeNull()
+  expect(screen.queryByText('Stale notification error')).toBeNull()
+})
+it('keeps reopened notification details independent from a request made before closing', async () => {
+  const old = deferred()
+  api.get.mockReturnValueOnce(old.promise).mockResolvedValueOnce(detail(2))
+  const view = render(<NotificationDetailModal notificationId={1} open onClose={() => {}} />)
+  view.rerender(<NotificationDetailModal notificationId={1} open={false} onClose={() => {}} />)
+  view.rerender(<NotificationDetailModal notificationId={2} open onClose={() => {}} />)
+  await screen.findByText('Synthetic message 2')
+  await act(async () => old.resolve(detail(1)))
+  expect(screen.getByText('Synthetic message 2')).toBeTruthy()
+})
+it('clears the previous root on a new notification failure and preserves the empty state', async () => {
+  api.get.mockResolvedValueOnce(detail(1)).mockRejectedValueOnce(new Error('Current detail unavailable'))
+  const view = render(<NotificationDetailModal notificationId={1} open onClose={() => {}} />)
+  await screen.findByText('Synthetic message 1')
+  view.rerender(<NotificationDetailModal notificationId={2} open onClose={() => {}} />)
+  await screen.findByText('Current detail unavailable')
+  expect(screen.queryByText(/Root #1/)).toBeNull()
+  api.get.mockResolvedValueOnce({ data: { success: true, data: { root_id: 3, timeline: [] } } })
+  view.rerender(<NotificationDetailModal notificationId={3} open onClose={() => {}} />)
+  await waitFor(() => expect(screen.getByText('No timeline data.')).toBeTruthy())
+})

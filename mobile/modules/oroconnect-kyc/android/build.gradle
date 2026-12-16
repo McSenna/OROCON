@@ -1,0 +1,26 @@
+buildscript {
+  def hostKotlin = rootProject.ext.has('kotlinVersion') ? rootProject.ext.kotlinVersion : '2.1.20'
+  def reviewedProfile = new groovy.json.JsonSlurper().parse(file('../native-build-profile.json'))
+  if (hostKotlin != reviewedProfile.kotlin) throw new GradleException('Apply the reviewed isolated KYC native compiler profile before building this module')
+  repositories { mavenCentral() }
+  dependencies { classpath("org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:${hostKotlin}") }
+}
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+group = 'expo.modules.oroconnectkyc'
+version = '0.1.0'
+android {
+  namespace 'expo.modules.oroconnectkyc'
+  defaultConfig { minSdkVersion 24; versionCode 1; versionName '0.1.0' }
+  buildFeatures { compose true }
+}
+dependencies {
+  // Candidate pinned to official release_liveness_v1.13.0, NOT stale quick-start1.5.
+  // Requires the reviewed SDK54 native compiler profile; do not skip metadata checks.
+  implementation 'com.amplifyframework.ui:liveness:1.13.0'
+  implementation platform('androidx.compose:compose-bom:2026.06.00')
+  implementation 'androidx.compose.material3:material3'
+  implementation 'androidx.activity:activity-compose:1.6.1'
+}

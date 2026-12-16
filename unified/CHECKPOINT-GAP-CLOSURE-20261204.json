@@ -1,0 +1,9 @@
+{
+  "status": "CHECKSUM_PINNED_ENGINEERING_NOT_RELEASE_APPROVAL",
+  "manifest_entries": 2104,
+  "manifest_sha256": "ae3ac09ea238a24b18718fe659fd87fc6d86ba9229d14f8d27cfaf54d6273f4f",
+  "previous_manifest_sha256": "3b58ba17647e4339b4076ac0ad40a66bcb44ff2c9f1461ead319a625c18944d3",
+  "report": "docs/GAP-CLOSURE-RESULTS.txt",
+  "open_category_a": 0,
+  "production": "NO-GO"
+}

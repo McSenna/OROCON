@@ -1,0 +1,492 @@
+CURRENT2026-12-12: AUTHORIZED CORE WEBSITE/BACKEND DEPLOYED; LIVE API ACCEPTANCE PASS.
+Existing official https://oroconnect.tech and API now serve the exact reviewed
+/opt/oroconnect-official-release-20261211-v17-r1 source. Root operator returned
+V17_CORE_RELEASE_API_ACCEPTANCE_PASS_WEBSITE_OPEN, exit0. Normal admin Gmail OTP,
+retained new admin/resident sessions, authorized core reads, reports/activity/
+notifications, resident histories/catalogue, resident denial of admin access and
+logout of both new test sessions PASS. No service transactions created.
+No migration, live database restore, account/data deletion, configuration edit,
+registration/TextBee activation, fee write, APK build or download replacement.
+Original R11 and successful encrypted backup/full isolated restore preserved.
+
+Independent postdeployment evidence:
+verification/v17-core-release-owner-deployment-pass-20261212-r1.json
+verification/v17-core-postdeployment-public-20261212-r2.json (11 HTTPS checksPASS)
+verification/v17-core-postdeployment-native-metadata-20261212-r1.json
+Exact new HTML/JS/CSS, anonymous access denial and disabled registration verified.
+Both live vhosts match reviewed v17 hashes; Apache/MariaDB active with original
+accepted InvocationIDs. Maintenance active/loopback flags absent. Old flag
+preserved. Existing download alias unchanged. Initial network-sandbox read-only
+failure retained separately; approved network-access continuationPASS.
+
+EXISTING OWNER AUTHORIZATION
+Application review:2de7e8a65f4fb6dfcf88722c0140efda058016ea2ba964d4b9954799cef8346c.
+Executed corrected TOOL review:00861fd57d9ee5c495efd7383f656c6697d13b457998649ff7a4d7faab5ec9ca.
+Application670-file source unchanged. The two prior 422s were invalid smoke
+requests (activity limit1 and missing document-history pathID), not accepted app
+defects. Failed attempts were rolled back; all packets/receipts remain preserved.
+Current control:/root/oroconnect-backups/v17-core-release-resident-scope-correction-20261212-r1.
+Source-only manual rollback, ONLY if genuinely required:
+../releases/v17-core-release-resident-scope-correction-20261212-r1/ROLLBACK-ONLY-IF-REQUIRED.COMMAND.txt
+SHA256:9a105dd71d1297fed904e5fecd87facb224c8b5bd0b4bcb0de56f2b00e5b9523.
+Do not rerun any deployment/backup/continuation command after success.
+
+REMAINING PARTICIPATION
+Owner browser visual check of existing authorized admin screens and affected v17
+phone check against this updated backend. API-read acceptance does not certify
+camera UI, PDF generation/printing, transaction mutations or native rendering.
+No duplicate booking/fake complaint/identity evidence upload is needed. Preserve
+prior accepted camera/upload/admin-view, booking and genuine Gmail evidence.
+Registration and TextBee stay postponed. Document fees known:Certification70PHP,
+IndigencyFREE0PHP,BusinessClearance150PHP; not written by this core-only release.
+Remaining institutional document/registration approvals are not invented.
+Official APK download replacement requires applicable acceptance/authorization;
+retain verified signed v17 and original signing identity, no new build.
+Earlier handoffs below are historical and MUST NOT be rerun.
+
+CURRENT2026-12-12: SECOND INVALID SMOKE REQUEST CORRECTED; R11 REOPENED.
+Owner returned NORMAL_RESIDENT_AUTH / SMOKE_RESIDENT_DOCUMENT_HISTORY_HTTP_422.
+Exact staged router requires documents/my-requests/{numeric_user_id}; the tool
+omitted it. Confirmed request-only defect. All admin checks and resident login,
+session, appointment/complaint histories preceded this stop. R11 rollbackPASS;
+no data restore/deletion, no registration/SMS or APK download changes.
+Corrected tool appends authenticated uid and uses fresh exclusive receipts;
+activity limit10 retained. All19 smoke routes checked against actual staged PHP
+routing/policy code;3 ownership cases and9 prior-state guardsPASS. Full live
+release acceptance remains pending; no new attempt has started.
+Use ONE manual continuation under existing application-release authorization:
+../releases/v17-core-release-resident-scope-correction-20261212-r1/CONTINUE-OWNED-HISTORY-CHECK-ONCE.COMMAND.txt
+Application payload/vhosts/private config/APK remain unchanged. Original packets,
+failed receipts and current backup/restore evidence retained. Private existing
+credentials and ONE fresh normal admin Gmail OTP required. No automatic retry.
+Earlier handoffs below are historical state; do not rerun them.
+
+CURRENT 2026-12-12: CORE RELEASE ROLLED BACK SUCCESSFULLY AFTER SMOKE-TOOL ERROR.
+Owner returned SMOKE_ADMIN_ACTIVITY_HTTP_422. R11 restored/reopened true,
+manual recovery false. No data restore/deletion, reg/SMS activation or APK change.
+Confirmed cause: exact staged activity listing rejects limit1. Corrected tool
+uses supported limit10; the application670-file candidate remains unchanged.
+Eight actual staged PHP parameter-contract cases and10 prior-stop guard cases
+PASS. Two-place operator diff verified: limit query and new exclusive receipt
+root. Original operator/manifest and failed production receipts remain preserved.
+Next one manual corrected attempt under existing core-release authorization:
+../releases/v17-core-release-activity-correction-20261212-r1/CONTINUE-AFTER-422-CORRECTION-ONCE.COMMAND.txt
+Review notes and corrected tool manifest are in the same folder. Actual new
+release acceptance remains pending; do not run old deployment/continuation again.
+Private credentials and a fresh normal admin Gmail OTP are required since no
+credentials/cookies were stored. No automatic retry/resend; preserve any stop.
+Earlier handoffs below are historical state.
+
+CURRENT 2026-12-12: ROOT DIAGNOSTIC PASS; EXACT LEGACY FLAG CONTINUATION READY.
+R11 is open HTTPS200, routes and service generations match, no release/login
+attempt exists. The sole blocker is the observed root0444 December8 localhost
+flag; active is absent. Preserve the exact old flag before continuing the
+UNCHANGED authorized operator, using the one-time handoff:
+../releases/v17-core-release-legacy-gate-continuation-20261212-r1/PRESERVE-OLD-FLAG-AND-CONTINUE-ONCE.COMMAND.txt
+Ten affected offline safety checks PASS. No live continuation has run.
+Use existing core-release authorization; no new build/backup/activation/publication.
+Do not rerun the old staging wrapper or remove unknown flags manually.
+Older handoffs below record historical state.
+
+CURRENT UPDATE: EXACT CORE RELEASE AUTHORIZED; PREFLIGHT STOP PRESERVED.
+Owner authorized manifest2de7e8a65f4fb6dfcf88722c0140efda058016ea2ba964d4b9954799cef8346c.
+Root returned EXISTING_GATE_MUST_BE_OPEN, exit1. The exact sealed operator stops
+before credential input, ATTEMPT creation or route switch at this condition.
+Do NOT rerun the deployment or remove existing maintenance flags blindly.
+Pending: root read-only flag/custody/route/attempt diagnostic at
+../releases/v17-core-release-gate-diagnostic-20261211-r1/INSPECT-EXISTING-GATE-NO-CHANGES.COMMAND.txt
+No new backup, APK build, registration/SMS activation or publication.
+Earlier readiness/approval handoffs below are historical state.
+
+OROCONNECT V17 - COORDINATED VPS DEPLOYMENT: CURRENT EXECUTION HANDOFF
+2026-12-11. Existing domain/API/production database; no architecture change.
+
+CURRENT: SOURCE-ONLY ROUTE PREVIEW PASS; EXACT CORE RELEASE READY FOR APPROVAL.
+Owner returned V17_CORE_CUTOVER_PREVIEW_EXIT_CODE0. Native full-config syntax
+PASS, test unit closed, current private policy valid throughout December12,
+R11 routes/core generations and download alias unchanged. Record:
+verification/v17-core-route-preview-owner-pass-20261211-r1.json.
+The12 checked critical source members contain9 identical files and3 differences.
+Exact-hash historical local source recovered all3 R11 originals. Affected core
+security/cookie behavior matches; local OroBot core branch retains behavior;
+appointment change is only calendar presentation, with8 affected checks PASS.
+Details: verification/v17-core-source-review-20261211-r3/RESULT.json.
+
+CONCRETE CORE RELEASE PACKET (NOT AUTHORIZED OR EXECUTED)
+../releases/v17-core-release-20261211-r1/REVIEW-NOTES.txt
+Review manifest2de7e8a65f4fb6dfcf88722c0140efda058016ea2ba964d4b9954799cef8346c.
+Ten offline operator/rollback/private-input checks PASS; source-only switch and
+normal private admin/resident HTTPS acceptance are prepared. The operation
+requires one exact owner release authorization, then existing root-console
+execution during a brief maintenance window with staff writes paused.
+Normal administrator Gmail OTP is requested once and entered only privately.
+No credentials/OTP/cookies/response records are printed or saved. Normal login,
+OTP and access/audit writes are expected; no service record or DB migration.
+On failed required smoke checks restore R11 source/routes and reopen only after
+verification. Unknown route changes require preserved manual recovery. Retain
+all production rows, sessions outside the new test sessions, keys and runtime.
+Public registration/TextBee remain disabled. Fees and official APK download are
+NOT changed. No build or fresh backup is included. Browser visuals and affected
+physical v17 acceptance remain distinct; publication is a later reviewed step.
+
+All earlier pending/root handoffs below are history and MUST NOT be rerun.
+
+LATEST ROOT RESULT: CORE NATIVE APACHE PASS, EXIT0. DO NOT RERUN.
+The owner returned21 component checks PASS under actual www-data Apache2/PHP8.3.6:
+unchanged core private configuration and disabled identity gates, packaged
+mail/PDF autoload, genuine PHP multipart/GD, read-only five-table metadata and
+compiled admin entry readability. Nonce-less requests denied; HTTP200 for exact
+fictional fixture; parent closed gracefully; cleanup and unit closure confirmed.
+R11 routes and core service generations unchanged; no data/DDL/activation/SMS or
+download change. Receipt: verification/v17-core-apache-owner-pass-20261211-r4.json.
+This supersedes older pending/failed component handoffs below, which are history.
+Next is coordinated CORE-ONLY cutover preparation and its release authorization.
+Authenticated target-release smoke checks and exact v17 core acceptance remain
+separate; do not treat component PASS as an already deployed application.
+
+CURRENT NEXT STEP: SOURCE-ONLY CORE VHOST PREVIEW, NO LIVE SWITCH.
+../releases/v17-core-cutover-preview-20261211-r1/PREVIEW-CORE-ROUTES-NO-CUTOVER.COMMAND.txt
+SHA256:68fefd3ef986d50e3e08ad3841f605cff4a2bfebc898f533f826f87f8ee201ac
+The existing pinned vhost layout was read under the ordinary SSH account.
+The fixed /downloads/ alias points to /var/www/oroconnect-downloads/current/ and
+stays unchanged. Proposed website/API edit changes only the exact R11 source
+prefix to the already staged v17 root. It preserves private runtime configuration,
+Gmail/OroBot bindings, TLS/access/session directives and current maintenance rules.
+No migrations, fee writes, registration/TextBee activation or APK publication.
+The preview checks full native Apache syntax using read-only vhost copies in a
+private namespace; it does not install routes or reload/start the main service.
+It reports12 critical source hash comparisons and whether current core-policy
+validity covers the entire December12 defense day. Root execution pending.
+After this readback, assess any source differences and finish the exact guarded
+cutover/rollback package before the one consolidated production authorization.
+
+CURRENT OWNER PRIORITY: STABLE DEFENSE RELEASE; REGISTRATION ACTIVATION POSTPONED.
+Public registration, real-ID/photo admission, automated biometrics and automatic
+identity activation stay disabled; TextBee remains postponed. Preserve completed
+registration source and v17 for post-defense acceptance. No further APK build.
+
+Fresh live read-only check PASS: official HTML/JS/CSS HTTP200, six protected
+API boundaries HTTP401 with failure JSON, R11 route hashes and Apache/MariaDB
+accepted service generations match. This is availability/access-boundary
+verification, NOT a fresh authenticated workflow or database-record acceptance.
+Receipt: verification/defense-stable-live-20261211-r1.json.
+
+The closed test's shared-process-group defect was REPRODUCED using disposable
+non-root native Apache fixtures. Inherited group signals supervisor; separate
+session prevents it. Both fixture Apache parents closed. No application, private
+config, DB or main-service operation. Receipt:
+verification/v17-apache-process-group-fixture-20261211-r1.json.
+Corrected core component handoff, fresh test unit and final cleanup/result checks:
+../releases/v17-core-apache-20261211-r4/CLOSED-CORE-APACHE-ONCE.COMMAND.txt
+SHA256:86381de12a98f13e81938ff9bc6f22fea2eac1776ca0369f892c524a8e5bedc0
+R4 narrows the temporary probe to core configuration, mail/PDF autoload, native
+multipart/GD, read-only schema metadata and admin entry readability. It runs no
+registration, OCR, biometric or email/SMS delivery operation. Earlier unexecuted
+R3 preparation is preserved, superseded by this core-only scope.
+Root execution pending. The earlier saved PHP detail diagnostic is superseded;
+do not run that pending command. No production release can be inferred from
+tooling tests. If essential source/native/auth/compatibility gates fail, retain R11.
+Confirmed document fee handoff: ../releases/DOCUMENT-FEES-OWNER-CONFIRMED-20261211.json.
+Certification70; Indigency explicitly0; BusinessClearance150 (PHP). Not yet live.
+
+CURRENT CLOSED APACHE RESULT: STOP PRESERVED; DO NOT RERUN THE R2 COMMAND.
+Owner returned V17_CLOSED_APACHE_EXIT_CODE1. All670 source file checks passed
+and54 inactive root:www-data directory modes were corrected to0750. The unit
+closed with exit1 and component:null; no component acceptance is established.
+R11 routes/core service generations are unchanged and the private runtime top
+was secured. No migration, registration activation or public release occurred.
+The successful generation4 encrypted backup and isolated restore remain PASS.
+Next is saved-log diagnosis only:
+releases/v17-closed-apache-diagnostic-20261211-r1/INSPECT-SAVED-CLOSED-APACHE.COMMAND.txt
+This reads the fixed failed unit's saved logs and bounded journal, with safe
+labels only. It starts no unit, requests no passphrase, connects to no database,
+and changes no files. Root execution is pending. The cause is not yet established.
+The earlier handoff below is historical and must not be executed again.
+
+OWNER EVIDENCE
+The owner confirms installing the verified v17 APK. Record installation PASS.
+This statement does not establish complete native registration, update data
+retention, current login/session or new face-photo acceptance. No rebuild needed.
+APK SHA25678c8db8b6d8abac2c86a6c521a513a3b6eb60535a8fde59f2e0571e374be68e0.
+
+CURRENT DEPLOYMENT ACCESS CHECK
+Existing host/account confirmed. Apache/MariaDB active; both R11 routing hashes
+match their reviewed generation. Existing SSH uid1000 cannot write /opt, access
+the protected release/backups or use passwordless sudo. No credentials, private
+configuration or database rows were read by this check. Root console is required
+for the next protected operation; do not change grants, permissions or SSH keys.
+
+COMPLETED ROOT OPERATION: INACTIVE SOURCE STAGING + CURRENT METADATA
+Owner root-console receipt confirms STAGE_EXIT_CODE0. All670 runtime files are
+staged inactive at /opt/oroconnect-official-release-20261211-v17-r1. Existing
+registration base tables are present/InnoDB; parent revision ID is compatible.
+New photo/PDF tables are absent. No DDL or live route/config/service change.
+
+NEXT ROOT OPERATION: CURRENT ENCRYPTED BACKUP + ISOLATED RESTORE, RETURN TO R11
+CURRENT RESULT: R6 BACKUP AND ISOLATED RESTORE PASS; R11 REOPENED.
+Owner returned V17_NEW_PASSPHRASE_RECOVERY_EXIT_CODE0 and both PASS/CLOSED_WORKER
+receipts. New successful generation4 is
+/root/oroconnect-backups/v17-current-recovery-20261211-r4.
+Encrypted integrity and actual isolated restore PASS; both units closed; private
+RAM runtime empty; R11 routes and core service generations preserved. No manual
+reopen is required. Previous encrypted files and failed receipts stay preserved.
+DO NOT repeat recovery, input checks, GPG tests or the APK build.
+
+Next: scoped closed Ubuntu Apache composition acceptance against the exact
+staged670-file backend/admin release, retaining current production configuration
+and identity restrictions. Current old source is still R11; no DDL, release
+switch, registration activation, SMS or website APK publication has occurred.
+Prepared handoff: releases/v17-closed-apache-20261211-r2/CLOSED-APACHE-ONCE.COMMAND.txt
+SHA256:4c94f044688309cbda2ac6f855613e37695e3e73a463e20ec8aad7494dbe8894
+Twenty-three offline checks and an ACTUAL native Apache syntax check pass.
+Actual SSH metadata confirms all4 existing vhost environment bindings and the
+inactive release root uid0/gid33/mode0700. The private umask masked intended0750.
+The root operation first verifies ALL670 file hashes/custody and the exact
+directory set, then corrects ONLY root:www-data inactive directories700->750.
+Private configuration, key, evidence, backup and existing R11 modes are unchanged.
+It probes actual www-data traversal, then runs one resource-bounded temporary
+Apache process on127.0.0.1:33941 with a fixed nonce and synthetic text PNG.
+The staged real PHP/Composer/source, actual unchanged core configuration,
+multipart upload, ephemeral-key GCM domains, Tesseract and read-only native PDO
+schema metadata are checked together with the exact compiled admin entry.
+It creates no public route, database/table/account/transaction, email or SMS.
+No maintenance, backup, migration, main-service restart or cutover is performed.
+Return sanitized JSON and V17_CLOSED_APACHE_EXIT_CODE; preserve any stop.
+The first unexecuted closed-SAPI packet is retained; R2 moves MPM settings after
+module loading, with actual generated native syntax PASS. No root run occurred.
+This remains COMPONENT acceptance: full admitted registration HTTP, genuine
+Gmail, staff manual decision, browser rendering and Android capture require
+their actual separately scoped acceptance; no PASS is inferred or fabricated.
+Keep the actual controller decision and native Android registration acceptance
+separate. A successful backup does not approve collection or document issuance.
+Check legitimate writes since this snapshot when preparing the final cutover;
+do not automatically overwrite the live DB with any earlier backup.
+
+HISTORY: OWNER CHOICE AND RECOVERY COMMAND BELOW ARE CONSUMED. DO NOT RERUN.
+CURRENT OWNER CHOICE: USE FRESH BACKUP; R6 ROOT EXECUTION PENDING.
+The owner explicitly chooses the reviewed r6 procedure because the original
+phrase is uncertain. Preserve prior encrypted files and all failed receipts.
+Do not run the optional confirmed-candidate command or any consumed command.
+
+Selected command:
+releases/v17-current-recovery-20261211-r6/NEW-SAVED-PASSPHRASE-BACKUP.COMMAND.txt
+SHA256:079b00be1cae446a684b175fb7e6530b7545c355e0f987a4c332ba9926838d52
+All6 sealed members and embedded worker/controller hashes match. Syntax PASS.
+Previously passed regression checks are reused; no unrelated test was rerun.
+
+Save a NEW unique20-256-character printable ASCII phrase EXACTLY offline, labelled
+generation4. Keep it available. Enter/confirm it for backup, then REUSE/confirm
+the SAME saved generation4 value for restore. Never send it in chat, arguments
+or environment variables. Hidden typing displays nothing. Press Enter each time.
+Run ONCE during the planned temporary maintenance window with no staff writes.
+Return final sanitized JSON and V17_NEW_PASSPHRASE_RECOVERY_EXIT_CODE. Preserve
+any stop without rerunning. If manual_reopen_required:true, use r6's reviewed
+REOPEN-ONLY command after test units close. Root/private input remain required.
+
+No new backup/restore execution or acceptance is claimed until the root result
+arrives. This selected operation returns to R11; it does not migrate, deploy,
+activate registration, send SMS, publish an APK or rebuild. The staged670-file
+backend/admin payload and signed v17 remain unchanged. After recovery passes,
+continue the scoped native closed application/registration acceptance and
+reviewed coordinated cutover gates; institutional processing approval is separate.
+
+HISTORY: EARLIER OPTIONS/RESULTS BELOW ARE NOT CURRENT EXECUTION INSTRUCTIONS.
+CURRENT ACTION: RESTORE-ONLY R1 STOPPED AT DECRYPTION; DO NOT RERUN.
+Owner reports DATABASE_DECRYPTION_AND_GZIP_INTEGRITY with GPG_BAD_SESSION_KEY
+and GPG_DECRYPTION_FAILED. The backup remains preserved, unit closed and R11
+generations unchanged. No disposable DB initialization was reached.
+The exact original offline phrase is uncertain. No secret was received.
+
+Actual Linux GPG regression:9 checks PASS using fictional data and the exact
+backup and restore helpers. Exact bytes decrypt across separate GPG homes;
+ASCII special characters/spaces and Unicode work. Wrong fixture phrase
+reproduces the exact reported signals. No handling defect was reproduced.
+Physical console input bytes are not observed; a mismatch is the leading
+explanation. No key guessing, normalization or security relaxation is added.
+
+Prepared alternatives (neither executed):
+A. releases/v17-restore-only-20261211-r2
+   CHECK-CANDIDATE-AND-RESTORE.COMMAND.txt
+   ONE explicit existing candidate, entered twice identically. No maintenance.
+   If decryption passes, the same bytes drive the isolated RAM-only restore.
+   On failure preserve result; no automatic second candidate or fallback.
+B. releases/v17-current-recovery-20261211-r6
+   NEW-SAVED-PASSPHRASE-BACKUP.COMMAND.txt
+   Only after owner chooses new backup because old phrase recovery is abandoned.
+   NEW generation4; preserve old successful encrypted files and all failures.
+   Save new20-256-character printable ASCII phrase EXACTLY offline first;
+   enter/confirm for backup and reuse/confirm that saved generation4 value for
+   restore. Temporary maintenance is necessary for that new consistent snapshot.
+Both reuse the reviewed engine.12 affected offline checks pass; existing
+isolation and35 restore-only checks are preserved, not rerun. Public app,
+configuration, database, registration, TextBee and APK remain unchanged.
+
+HISTORY: PRIOR PREPARATION/RESULT BELOW IS NOT AN INSTRUCTION TO RERUN.
+CURRENT ACTION: R5 BACKUP PASSED; RESTORE-ONLY HANDOFF PENDING.
+The owner reports successful encrypted backup and failed isolated restore.
+The subsequent root read-only diagnostic EXIT_CODE0 verifies ALL3 ciphertext
+hashes against the successful receipt, both collected units, empty private
+runtime and exact restored R11 hashes. Preserve that successful snapshot.
+Do NOT rerun r5 recovery, create another backup or repeat maintenance now.
+
+Restore stopped in RAM_ONLY_RESTORATION with PIPELINE_EXIT_0_2. The old engine
+discarded pipeline stderr; its saved journal has no classified cause signal.
+This does not establish a bad passphrase, corrupt backup or MariaDB defect.
+The reviewed restore-only worker adds precise stages and sanitized failure
+classifications without raw diagnostics, arguments, SQL or resident values.
+Thirty-five offline checks pass. It binds the original ciphertext read-only,
+uses a new exclusive restore root/unit and restores only to bounded private
+tmpfs via the exact disposable Unix socket. No maintenance, backup, live DB
+connection, current-live-count comparison, DDL or application change.
+
+Packet: releases/v17-restore-only-20261211-r1
+Command: RESTORE-ONLY-SAVED-BACKUP.COMMAND.txt
+SHA256:b3f8c8a9fc2dc0ff537c6d2171b0ba27d89e77c660e82a2179440bd5a5d78702
+Run ONCE; reuse the SAME successful backup passphrase at the hidden prompt.
+Do not create a new phrase. Return sanitized JSON/V17_RESTORE_ONLY_EXIT_CODE.
+Preserve any stop without rerunning. This uses no maintenance/reopen operation.
+Actual isolated restore remains pending; no migration/cutover/activation claimed.
+This verifies the saved snapshot; final cutover must preserve subsequent writes.
+
+HISTORY: R5 PREPARATION BELOW WAS EXECUTED; DO NOT RERUN.
+CURRENT R5 PREPARATION: OWNER CONFIRMED SHORT/BLANK ENTRY; ROOT RUN PENDING.
+No passphrase was disclosed. No hidden-input defect is established. Keep the
+20-256 UTF-8 byte requirement and confirmation unchanged. Use20-256 printable
+ASCII characters saved offline, enter twice for backup and reuse for restore.
+Nothing is displayed while typing. Never send the phrase in chat.
+
+The reviewed r5 packet reuses the exact r4 worker/controller with ONLY fresh
+generation3 root/unit/gate bindings. Twenty-three offline checks pass: exact
+prior input-stop proof, denied unsafe prior states, unchanged source and input
+boundaries. The command requires saved HIDDEN_INPUT/LENGTH failure, no private
+backup ciphertext, no restore attempt, closed units and exact restored R11.
+It preserves the entire failed generation2 and all consumed markers.
+Packet: releases/v17-current-recovery-20261211-r5
+Command: BACKUP-RESTORE-AFTER-INPUT-STOP.COMMAND.txt
+SHA256:6fa5a47945a282a1c4cddb3c13ae8eaf955ba09ce8e81131170540b1ce1c8f0e
+Execute ONCE in the planned temporary maintenance window with no staff writes.
+Return sanitized JSON and V17_INPUT_RECOVERY_EXIT_CODE. Preserve any stop.
+Only use r5's REOPEN-ONLY command if manual_reopen_required:true after units close.
+Preparation is not actual backup/restore or deployment acceptance. R11 remains
+live, registration restricted, TextBee postponed and official download unchanged.
+
+PRESERVED PREVIOUS RESULT
+CURRENT R4 RESULT: DO NOT RERUN.
+The corrected gate and actual503 write closure passed. Native recovery unit,
+resource/network admission and fictional GPG integrity preflight passed. The
+backup stopped at HIDDEN_INPUT with BACKUP_PASSPHRASE_LENGTH_REQUIRED, BEFORE
+database dump/private backup. Unit closure and exact R11 route restoration pass;
+manual_reopen_required:false. No current backup/restore or deployment is PASS.
+Old generation2 source, synthetic crypto fixture and failed attempt are preserved.
+Owner now confirms short/blank entry; the engine requirement remains unchanged.
+Do not request, print, recover or paste the passphrase in chat. A fresh explicitly
+reviewed operation is needed after diagnosing input; no automatic backup retry.
+
+PRESERVED R4 PREPARATION (EXECUTED AND STOPPED AT INPUT)
+CURRENT R4 SUPERSEDES THE STOPPED R2/R3 COMMANDS BELOW.
+R3 reached a temporary maintenance attempt but the HTTPS503 check failed before
+any backup unit. It restored the exact R11 routes; owner JSON confirms no manual
+reopen is needed. Read-only SSH independently confirms both restored hashes and
+the nonsecret gate's actual0700 mode: umask0077 masked mkdir0755.
+
+R4 explicitly chmods ONLY the nonsecret root-owned flag directory0755 and marker
+0444, verifies ownership/modes and requires actual www-data test-f/test-r BEFORE
+writing a vhost. Private backup/config/key permissions are not changed. Native
+Linux umask regression passes; eleven affected guard/status checks pass. Existing
+logical-datadir, encryption/restore/resource/rollback guards remain preserved.
+
+Use releases/v17-current-recovery-20261211-r4/
+BACKUP-RESTORE-VERIFIED-GATE.COMMAND.txt
+SHA256aa39cac07e703b7170a24286b8cee7b8e1ffe19dade88acea609555bf1754e43.
+It verifies the saved failed-window/R11 rollback and absence of any backup attempt,
+preserves the complete old generation, and uses a fresh generation2 root/unit.
+Run ONCE at the intended write-free maintenance window. Keep console open; enter
+the passphrase privately. Return final JSON + V17_VERIFIED_GATE_RECOVERY_EXIT_CODE.
+Use only this r4 folder's REOPEN-ONLY command if manual_reopen_required:true.
+No backup/restore, migration, registration activation or publication is yet PASS.
+
+PRESERVED R2/R3 ADMISSION HISTORY - DO NOT RUN THESE COMMANDS AGAIN
+R2 stopped BEFORE baseline/backup/maintenance at PRIVATE_STORAGE_BACKUP_SCOPE_
+REVIEW_REQUIRED. Preserve that root folder/source; DO NOT rerun R2.
+R11's private_datadir is the live MariaDB directory; the original archive check
+wrongly treated it as evidence storage. R3 verifies this exact binding against
+native SELECT @@datadir and uses the logical dump. It does not archive raw live
+database files or expand the file-archive bounds. Other private paths still fail
+closed outside their approved scope. Eleven affected checks pass; existing
+worker/crypto/resource/maintenance/reopen functions and prior guards are reused.
+
+Use releases/v17-current-recovery-20261211-r3/
+CONTINUE-PREBACKUP-STORAGE-CORRECTION.COMMAND.txt
+SHA256543243dd570e7ff2efe541326c50f4a4efb7025858614d45b351c96c46e7df6b.
+It refuses any started baseline/attempt/window/runtime/unit state, preserves the
+old source/stop, and continues the unused one-backup/one-restore operation.
+This requires a temporary maintenance window with no staff writes and hidden
+passphrase entry. The operator freezes the current schema/private bindings,
+reuses the pinned accepted R5 engine, includes private uploads/keys/current source,
+PHP sessions and encrypted database account grants, verifies restoration only in
+a RAM/socket-only database, and restores original R11 routes. No DDL, activation,
+production DB restore, SMS or APK change. Keep the console open. Return final
+JSON plus V17_CURRENT_RECOVERY_CONTINUATION_EXIT_CODE; preserve a stop without
+rerunning.
+The separately pinned REOPEN-ONLY-IF-NEEDED command is available in that folder
+for a result reporting manual_reopen_required; it requires test units closed.
+Offline38 guard checks and native Linux preview of BOTH actual vhosts passed.
+R11's existing503 guards are preserved; one additional temporary guard is added.
+The stopped original preview and Windows path-test receipt remain historical;
+neither was a backup/restore attempt or production mutation. Actual native GPG,
+systemd and current restore execution remain PENDING until the root result.
+
+PRESERVED STAGING HANDOFF (ALREADY COMPLETED - DO NOT RUN AGAIN)
+Owner-authorized private upload completed successfully; no root operator ran.
+Remote archive: /home/oroconnect/oroconnect-v17-inactive-staging-20261211-r1.tar
+36,495,360 bytes; verified SHA256:
+ee346ead0c8476811b88c702d1449ed8ed3a75054458b12dc40d77469356f2e8.
+releases/v17-vps-inactive-staging-20261211-r1/STAGE-AND-PREFLIGHT.COMMAND.txt
+SHA256b21a34fda4ab68e0c933275363534b3409b30a1755a70cf860315ba06d5a0ece.
+It validates the private owner transfer and exact reviewed runtime, exclusively
+stages670 files at /opt/oroconnect-official-release-20261211-v17-r1, verifies
+unchanged live route/service generations, and returns selected registration/PDF
+schema plus prior backup-file custody metadata. Seventeen malformed archive
+cases were denied offline; exact670-file archive verification passed.
+
+This operation does NOT create a current backup, execute DDL, access resident or
+transaction values, load private configuration, start services/listeners, change
+live routing, dispatch mail/SMS, publish an APK or enable registration. Preserve
+any stop or partial stage without rerunning/deleting its attempt marker.
+
+SUBSEQUENT GATES - USE THE RESULT, DO NOT GUESS CURRENT STATE
+1. Bind fresh encrypted backup/restore and write-closure operations to current
+   schema/config/service generation. Historical R5/R11 backup operators are
+   pinned to older generations and must not be run as current backup commands.
+   Coordinate the short write-free window, preserve keys/uploads/config/session
+   state, privately enter the existing backup passphrase, verify ciphertext and
+   isolated restore. No live database restore or automatic DROP in rollback.
+2. Complete the ONE controller decision and approved attachments, using
+   REGISTRATION-OFFICIAL-DECISION-ONE-PAGE-20261211.txt. Six groups remain:
+   eligibility/Masterlist; ID+ordinary camera photo/OCR; notices; retention/access/
+   keys; named manual reviewers/activation; Gmail Review-OTP operating limits.
+   Technical deployment permission does not fabricate these processing approvals.
+3. Complete reviewed closed Apache application/storage/recovery/Gmail acceptance
+   and native v17 registration under the authorized closed test scope. No
+   receipt flag may be set true just to start the first test. Existing local
+   photo workflow and scoped Ubuntu/Apache component results remain preserved.
+4. Apply only separately reviewed necessary additive migrations after current
+   compatibility/backup and explicit cutover checks. Registration deployment
+   does not automatically authorize PDF/scheduled-email migrations or issuance.
+5. Activate the approved basic-ocr-manual-registration configuration coherently
+   with the reviewed administrator/backend release. Preserve credentials, normal
+   admin OTP/permissions, sessions, accounts, uploads, journal and current keys.
+   Keep TextBee, automated biometrics and automatic identity activation disabled.
+6. Confirm actual availability/API admission in v17; complete ID/OCR, camera
+   photo, Review Gmail OTP, pending intake, protected admin review, manual
+   activation and fresh login/session. Record actual results, not HTTP200 alone.
+7. Publish the exact signed APK only after required physical acceptance and
+   consolidated official release authorization. Official download unchanged now.
+
+IMMUTABLE RELEASE REFERENCES
+Backend/admin R6manifest53016819bf931e9121064967537f1b045f9a3a73b198e50642ec7ebe1e316e6c.
+Payload SHA256d0daa810b94415495da35fbc6a86574213a8aab38c9c3124b6feaa494c4154db.
+Inactive activation R2manifest9df0131a15567b7d5f16477dcd357027b33925d750f343e88d4af30f65a42cdc.
+Use the current staging path above for subsequent exact source binding; the
+historical planned /opt/...-final path in sealed R6 is not yet installed/routed.
+Keep R11 live until the required backup/acceptance/activation checks pass.

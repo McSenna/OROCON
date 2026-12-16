@@ -1,0 +1,75 @@
+SMTP PRIVATE_DIRECTORY FAILURE -- 2026-12-06 -- NO SECRET CONTENT READ
+
+ACTUAL FINDINGS
+Reported code SMTP_PRIVATE_OWNER_REQUIRED occurred after both hidden entries
+normalized and matched, but BEFORE private ACL application or password-file write.
+Current private directory exists and is EMPTY; smtp-app-password.txt is ABSENT.
+Directory is not a reparse point; owner is BUILTIN/Administrators SID S-1-5-32-544.
+Directory creation UTC ticks639321297851996125; DACL inheritance remains enabled.
+Inherited ALLOW rules: local SID ending1002 ReadAndExecute/Synchronize; SYSTEM,
+Administrators and USER (SID ending1001) FullControl. No password was stored under
+these inherited permissions. This partial state has NOT been changed.
+User profile/AppData/Local owner is JENNIE/USER,
+SID S-1-5-21-525161491-3375695521-667585846-1001.
+
+OWNERSHIP CHECK IS CORRECT
+Set-OroSmtpPrivateAcl compares GetOwner(SecurityIdentifier).Value to the executing
+WindowsIdentity.User.Value. It does NOT compare account display names. Group SID
+S-1-5-32-544 is not the USER account SID; accepting it would weaken the check.
+The stopped helper preserved security by not writing the password.
+An Administrators-owned newly created directory is consistent with an elevated
+token/default-owner policy. The exited helper's token cannot be inspected now;
+the exact prior elevation state is UNVERIFIED, not asserted as fact.
+Our read-only process is JENNIE/CodexSandboxOffline, SID ending1003, non-elevated,
+token owner ending1003. It is NOT the owner's interactive PowerShell session.
+Win32_Process owner/elevation inspection via local CIM was unavailable. No remote
+connection, privilege escalation, ownership takeover or ACL repair was attempted.
+Earlier synthetic ACL tests ran in the sandbox identity; they cannot establish
+the interactive USER token's default ownership behavior.
+
+RECOVERY -- NO NEW STORAGE HELPER OR OWNERSHIP BYPASS
+Preserve the empty Administrators-owned directory by a bounded rename within the
+same AppData/Local parent, then run the EXISTING unchanged recovery helper in a
+normal non-elevated USER PowerShell. Do not use Run as administrator or an already
+elevated terminal tab. Do not delete the directory, take ownership or grant broader
+permissions. The replacement password itself needs no regeneration for this error.
+
+Exact reviewed owner command: SMTP-OWNER-RECOVERY.COMMAND.txt
+SHA256 c72ec22f237d63b164caa2af1d1711ec5aa4e97d35a7c434694fc16dc1089cc2
+Existing storage helper SHA256 remains:
+8160732fd8eb3098179b844c3a8e23531bd210b2f6e91c50e152fa20a550fc39
+
+The owner command first verifies helper pin, actual USER/profile SID, non-elevated
+role and token-owner equality. A wrong user/elevated/group-owner token stops BEFORE
+any mutation or hidden prompt. It checks canonical same-parent paths, absence of
+reparse ancestors, exact reviewed directory creation generation, owner, ACL digest,
+empty contents and absent preservation destination. It does NOT read file contents.
+It uses Directory.Move, which refuses an existing destination; no overwrite/delete.
+Preservation path:
+C:/Users/USER/AppData/Local/oroconnect-unified-registration-mail.empty-owner-mismatch-20261206
+After rename it verifies preserved creation/ACL/empty state, then runs existing
+helper -CheckOnly and captures its exit immediately. Only exit0 proceeds to the
+same helper's hidden input/storage. Its normal owner/private-ACL checks stay intact.
+No actual rename, owner change, password entry or storage was executed by Codex.
+
+OWNER EXECUTION -- ONE PASTE IN NORMAL USER WINDOWS POWERSHELL
+& { $c='C:\xampp\htdocs\oroconnect\development\defense2\unified\docs\SMTP-OWNER-RECOVERY.COMMAND.txt'; if ((Get-FileHash -LiteralPath $c -Algorithm SHA256).Hash -ne 'c72ec22f237d63b164caa2af1d1711ec5aa4e97d35a7c434694fc16dc1089cc2') { throw 'STOP: owner recovery command hash mismatch' }; & ([ScriptBlock]::Create([IO.File]::ReadAllText($c))) }
+
+Require SMTP_OWNER_CONTEXT_VERIFIED_NON_ELEVATED_USER,
+SMTP_EMPTY_DIRECTORY_PRESERVED_NO_CONTENT_CHANGED,
+PRIVATE_SMTP_STORAGE_PREFLIGHT_PASS_NOT_STORED / SMTP_STORAGE_PREFLIGHT_EXIT_CODE=0,
+then PRIVATE_SMTP_PASSWORD_STORED_ACL_VERIFIED_NO_EMAIL,
+SMTP_AUTHENTICATION_NOT_TESTED / SMTP_STORAGE_EXIT_CODE=0.
+Enter only the existing replacement password in the two hidden prompts; never
+send it through chat, arguments, logs or a screenshot. Report only safe markers,
+phase/code/exit status. On any failure, stop/preserve state. Do not rerun the owner
+command or delete/rename more files: the preservation path itself records progress.
+
+VERIFICATION
+Owner command syntax PASS. Its read-only identity prefix correctly refuses the
+actual sandbox account before any mutation. Disposable workspace tests PASS:
+Directory.Move refuses an existing destination and preserves source/destination;
+successful empty-directory rename preserves creation time and ACL exactly.
+Real USER execution, rename and new private storage remain NOT TESTED.
+Storage helper source, original credential config, production, APK and databases
+remain unchanged. SMTP disabled; no email/provider/authentication call performed.

@@ -1,0 +1,271 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
+
+/**
+ * This is the configuration block to customize your React Native Android app.
+ * By default you don't need to apply any configuration, just uncomment the lines you need.
+ */
+react {
+    entryFile = file(["node", "-e", "require('expo/scripts/resolveAppEntry')", projectRoot, "android", "absolute"].execute(null, rootDir).text.trim())
+    reactNativeDir = new File(["node", "--print", "require.resolve('react-native/package.json')"].execute(null, rootDir).text.trim()).getParentFile().getAbsoluteFile()
+    hermesCommand = new File(["node", "--print", "require.resolve('react-native/package.json')"].execute(null, rootDir).text.trim()).getParentFile().getAbsolutePath() + "/sdks/hermesc/%OS-BIN%/hermesc"
+    codegenDir = new File(["node", "--print", "require.resolve('@react-native/codegen/package.json', { paths: [require.resolve('react-native/package.json')] })"].execute(null, rootDir).text.trim()).getParentFile().getAbsoluteFile()
+
+    enableBundleCompression = (findProperty('android.enableBundleCompression') ?: false).toBoolean()
+    // Use Expo CLI to bundle the app, this ensures the Metro config
+    // works correctly with Expo projects.
+    cliFile = new File(["node", "--print", "require.resolve('@expo/cli', { paths: [require.resolve('expo/package.json')] })"].execute(null, rootDir).text.trim())
+    bundleCommand = "export:embed"
+
+    /* Folders */
+     //   The root of your project, i.e. where "package.json" lives. Default is '../..'
+    // root = file("../../")
+    //   The folder where the react-native NPM package is. Default is ../../node_modules/react-native
+    // reactNativeDir = file("../../node_modules/react-native")
+    //   The folder where the react-native Codegen package is. Default is ../../node_modules/@react-native/codegen
+    // codegenDir = file("../../node_modules/@react-native/codegen")
+
+    /* Variants */
+    //   The list of variants to that are debuggable. For those we're going to
+    //   skip the bundling of the JS bundle and the assets. By default is just 'debug'.
+    //   If you add flavors like lite, prod, etc. you'll have to list your debuggableVariants.
+    // debuggableVariants = ["liteDebug", "prodDebug"]
+
+    /* Bundling */
+    //   A list containing the node command and its flags. Default is just 'node'.
+    // nodeExecutableAndArgs = ["node"]
+
+    //
+    //   The path to the CLI configuration file. Default is empty.
+    // bundleConfig = file(../rn-cli.config.js)
+    //
+    //   The name of the generated asset file containing your JS bundle
+    // bundleAssetName = "MyApplication.android.bundle"
+    //
+    //   The entry file for bundle generation. Default is 'index.android.js' or 'index.js'
+    // entryFile = file("../js/MyApplication.android.js")
+    //
+    //   A list of extra flags to pass to the 'bundle' commands.
+    //   See https://github.com/react-native-community/cli/blob/main/docs/commands.md#bundle
+    // extraPackagerArgs = []
+
+    /* Hermes Commands */
+    //   The hermes compiler command to run. By default it is 'hermesc'
+    // hermesCommand = "$rootDir/my-custom-hermesc/bin/hermesc"
+    //
+    //   The list of flags to pass to the Hermes compiler. By default is "-O", "-output-source-map"
+    // hermesFlags = ["-O", "-output-source-map"]
+
+    /* Autolinking */
+    autolinkLibrariesWithApp()
+}
+
+/**
+ * Set this to true in release builds to optimize the app using [R8](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization).
+ */
+def enableMinifyInReleaseBuilds = (findProperty('android.enableMinifyInReleaseBuilds') ?: false).toBoolean()
+
+/**
+ * The preferred build flavor of JavaScriptCore (JSC)
+ *
+ * For example, to use the international variant, you can use:
+ * `def jscFlavor = 'org.webkit:android-jsc-intl:+'`
+ *
+ * The international variant includes ICU i18n library and necessary data
+ * allowing to use e.g. `Date.toLocaleString` and `String.localeCompare` that
+ * give correct results when using with locales other than en-US. Note that
+ * this variant is about 6MiB larger per architecture than default.
+ */
+def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
+
+def oroOfficialRelease = System.getenv('OROCONNECT_OFFICIAL_RELEASE_BUILD') == '1'
+def oroReleasePin = System.getenv('EXPO_PUBLIC_RELEASE_APPROVAL_SHA256') ?: 'disabled'
+def oroReleaseTask = gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }
+if (oroOfficialRelease && Integer.parseInt(System.getenv('OROCONNECT_RELEASE_VERSION_CODE') ?: '0') <= 10) throw new GradleException('Official update version must exceed preserved version10.')
+def oroPublicDemo = System.getenv('OROCONNECT_PUBLIC_DEMO_BUILD') == '1' && System.getenv('EAS_BUILD_PROFILE') == 'public-demo'
+    && System.getenv('EXPO_PUBLIC_LOCAL_EXPO_GO') == 'public-demo' && System.getenv('EXPO_PUBLIC_UNIFIED_API_BASE') == 'https://srv2145834.hstgr.cloud/api/index.php'
+    && Integer.parseInt(System.getenv('OROCONNECT_RELEASE_VERSION_CODE') ?: '0') > 19 && !oroOfficialRelease
+if (oroReleaseTask && !oroPublicDemo && (!oroOfficialRelease || !(oroReleasePin ==~ /[a-f0-9]{64}/) || System.getenv('EAS_BUILD_PROFILE') != 'consolidated-release')) {
+    throw new GradleException('Official consolidated release approval is required; debug signing is forbidden for release.')
+}
+def oroSigning = new Properties()
+if (oroReleaseTask) {
+    def oroSigningPath = System.getenv('OROCONNECT_RELEASE_SIGNING_PROPERTIES')
+    if (System.getenv('EAS_BUILD') == 'true' && !oroSigningPath) {
+        // EAS restores remote credentials BEFORE Gradle. This file is excluded
+        // from source upload and must never be created/committed by this project.
+        def oroRemote = rootProject.file('../credentials.json')
+        if (!oroRemote.isFile() || java.nio.file.Files.isSymbolicLink(oroRemote.toPath())) throw new GradleException('Existing EAS remote credentials required; no key generation fallback.')
+        def oroCredentials = new groovy.json.JsonSlurper().parse(oroRemote)?.android?.keystore
+        if (!(oroCredentials instanceof Map) || !['keystorePath','keystorePassword','keyAlias'].every { oroCredentials[it] instanceof String && oroCredentials[it] }) throw new GradleException('Invalid private EAS credential structure.')
+        def oroStore = new File(oroCredentials.keystorePath)
+        if (!oroStore.isAbsolute()) oroStore = new File(rootProject.projectDir.parentFile, oroCredentials.keystorePath)
+        oroSigning.setProperty('storeFile', oroStore.canonicalPath)
+        oroSigning.setProperty('storePassword', oroCredentials.keystorePassword)
+        oroSigning.setProperty('keyAlias', oroCredentials.keyAlias)
+        oroSigning.setProperty('keyPassword', oroCredentials.keyPassword ?: oroCredentials.keystorePassword)
+    } else {
+        if (!oroSigningPath) throw new GradleException('Reviewed private signing-properties mount required; do not generate replacement production keys.')
+        def oroSigningFile = new File(oroSigningPath).canonicalFile
+        if (!oroSigningFile.isFile() || java.nio.file.Files.isSymbolicLink(new File(oroSigningPath).toPath()) || oroSigningFile.path.startsWith(rootProject.projectDir.parentFile.canonicalPath + File.separator)) throw new GradleException('Signing properties must be outside the source upload.')
+        oroSigningFile.withInputStream { oroSigning.load(it) }
+    }
+    if (!['storeFile','storePassword','keyAlias','keyPassword'].every { oroSigning.getProperty(it) }) throw new GradleException('Incomplete private signing mount.')
+    def oroStoreFile = new File(oroSigning.getProperty('storeFile'))
+    if (!oroStoreFile.isAbsolute() || !oroStoreFile.isFile() || java.nio.file.Files.isSymbolicLink(oroStoreFile.toPath())) throw new GradleException('Existing canonical keystore required.')
+    try {
+        def oroStore = java.security.KeyStore.getInstance(java.security.KeyStore.getDefaultType())
+        oroStoreFile.withInputStream { oroStore.load(it, oroSigning.getProperty('storePassword').toCharArray()) }
+        def oroAlias = oroSigning.getProperty('keyAlias')
+        def oroCertificate = oroStore.getCertificate(oroAlias)
+        def oroDigest = oroCertificate == null ? '' : java.security.MessageDigest.getInstance('SHA-256').digest(oroCertificate.encoded).encodeHex().toString()
+        if (!oroStore.isKeyEntry(oroAlias) || oroDigest != 'f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b') throw new GradleException('Preserved official signing certificate required.')
+    } catch (Exception ignored) { throw new GradleException('Existing official signing credentials could not be verified. No replacement keys permitted.') }
+}
+android {
+    compileOptions { coreLibraryDesugaringEnabled true }
+    ndkVersion rootProject.ext.ndkVersion
+
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace 'com.oroconnect.mobile.kycdev'
+    defaultConfig {
+        applicationId 'com.oroconnect.mobile'
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 20
+        manifestPlaceholders.oroRegistrationReleasePin = oroOfficialRelease ? oroReleasePin : 'disabled'
+        manifestPlaceholders.oroApplicationLabel = oroOfficialRelease ? 'OroConnect' : 'OroConnect KYC Development'
+        manifestPlaceholders.oroApplicationScheme = oroOfficialRelease ? 'oroconnect' : 'oroconnect-kycdev'
+        versionName "1.0.0"
+
+        buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
+    }
+    signingConfigs {
+        release {
+            if (oroReleaseTask) {
+                storeFile file(oroSigning.getProperty('storeFile'))
+                storePassword oroSigning.getProperty('storePassword')
+                keyAlias oroSigning.getProperty('keyAlias')
+                keyPassword oroSigning.getProperty('keyPassword')
+            }
+        }
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            // Existing signing identity only, mounted privately after owner review.
+            signingConfig signingConfigs.release
+            def enableShrinkResources = findProperty('android.enableShrinkResourcesInReleaseBuilds') ?: 'false'
+            shrinkResources enableShrinkResources.toBoolean()
+            minifyEnabled enableMinifyInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            def enablePngCrunchInRelease = findProperty('android.enablePngCrunchInReleaseBuilds') ?: 'true'
+            crunchPngs enablePngCrunchInRelease.toBoolean()
+        }
+    }
+    packagingOptions {
+        resources {
+            // These four dependencies publish the same JVM/OSGi supplemental
+            // manifest. Android does not use an OSGi container. Exclude only
+            // this metadata path; retain cookie classes and service descriptors.
+            excludes += 'META-INF/versions/9/OSGI-INF/MANIFEST.MF'
+        }
+        jniLibs {
+            def enableLegacyPackaging = findProperty('expo.useLegacyPackaging') ?: 'false'
+            useLegacyPackaging enableLegacyPackaging.toBoolean()
+        }
+    }
+    androidResources {
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~'
+    }
+}
+
+// Apply static values from `gradle.properties` to the `android.packagingOptions`
+// Accepts values in comma delimited lists, example:
+// android.packagingOptions.pickFirsts=/LICENSE,**/picasa.ini
+["pickFirsts", "excludes", "merges", "doNotStrip"].each { prop ->
+    // Split option: 'foo,bar' -> ['foo', 'bar']
+    def options = (findProperty("android.packagingOptions.$prop") ?: "").split(",");
+    // Trim all elements in place.
+    for (i in 0..<options.size()) options[i] = options[i].trim();
+    // `[] - ""` is essentially `[""].filter(Boolean)` removing all empty strings.
+    options -= ""
+
+    if (options.length > 0) {
+        println "android.packagingOptions.$prop += $options ($options.length)"
+        // Ex: android.packagingOptions.pickFirsts += '**/SCCS/**'
+        options.each {
+            android.packagingOptions[prop] += it
+        }
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    // Amplify aws-predictions 2.42.0 requires core 5.4.0. RN 0.81.5's
+    // transitive URLConnection 4.9.2 references the removed internal.Util and
+    // crashes when a session cookie is loaded. Keep the provider and align the
+    // entire Square family, including the JavaNetCookieJar compatibility shim.
+    // See tools/tests/NativeCookieRegression.java for the exact negative case.
+    implementation(enforcedPlatform('com.squareup.okhttp3:okhttp-bom:5.4.0'))
+    implementation('com.squareup.okhttp3:okhttp-urlconnection:5.4.0')
+    // The version of react-native is set by the React Native Gradle Plugin
+    implementation("com.facebook.react:react-android")
+
+    def isGifEnabled = (findProperty('expo.gif.enabled') ?: "") == "true";
+    def isWebpEnabled = (findProperty('expo.webp.enabled') ?: "") == "true";
+    def isWebpAnimatedEnabled = (findProperty('expo.webp.animated') ?: "") == "true";
+
+    if (isGifEnabled) {
+        // For animated gif support
+        implementation("com.facebook.fresco:animated-gif:${expoLibs.versions.fresco.get()}")
+    }
+
+    if (isWebpEnabled) {
+        // For webp support
+        implementation("com.facebook.fresco:webpsupport:${expoLibs.versions.fresco.get()}")
+        if (isWebpAnimatedEnabled) {
+            // Animated webp support
+            implementation("com.facebook.fresco:animated-webp:${expoLibs.versions.fresco.get()}")
+        }
+    }
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation jscFlavor
+    }
+}
+
+// Fail before compiling/packaging if a future native dependency reintroduces
+// the v11/v12 cookie ABI conflict. This resolves metadata, never credentials.
+def oroNetworkRuntimeCheck = tasks.register('verifyOroNetworkRuntime') {
+    group = 'verification'
+    description = 'Reject mixed OkHttp release runtime artifacts (native cookie crash regression).'
+    doLast {
+        def result = configurations.releaseRuntimeClasspath.incoming.resolutionResult
+        def unresolved = result.allDependencies.findAll { it instanceof org.gradle.api.artifacts.result.UnresolvedDependencyResult }
+        if (!unresolved.empty) throw new GradleException('Release networking dependency resolution is incomplete.')
+        def square = result.allComponents.collect { it.moduleVersion }.findAll { it?.group == 'com.squareup.okhttp3' }
+        def names = square.collect { it.name }.toSet()
+        if (!names.containsAll(['okhttp', 'okhttp-android', 'okhttp-urlconnection', 'okhttp-java-net-cookiejar']) ||
+            names.contains('okhttp-jvm') || square.any { it.version != '5.4.0' }) {
+            throw new GradleException('Aligned OkHttp 5.4.0 Android core and cookie artifacts are required; refusing a mixed runtime.')
+        }
+        println('OROCONNECT_RELEASE_OKHTTP_ANDROID_COOKIE_ALIGNMENT_PASS')
+    }
+}
+tasks.named('preBuild').configure { dependsOn(oroNetworkRuntimeCheck) }

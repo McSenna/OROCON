@@ -1,0 +1,99 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 25s /usr/bin/python3 -I -S -B - <<'ORO_DOCUMENT_FINGERPRINT_READONLY'
+from pathlib import Path
+import hashlib,json,os,stat,subprocess
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+    def generations():
+        values={}
+        for name in ('apache2.service','mariadb.service'):
+            r=subprocess.run(['/usr/bin/systemctl','show',name,'--property=ActiveState,InvocationID','--no-pager'],capture_output=True,text=True,timeout=3,check=True)
+            v=dict(line.split('=',1)for line in r.stdout.splitlines()if '='in line)
+            if v.get('ActiveState')!='active':raise RuntimeError('PRODUCTION_SERVICE_NOT_ACTIVE')
+            values[name]=v['InvocationID']
+        return values
+    before=generations()
+    p=Path('/var/www/oroconnect/backend-next/controllers/DocumentController.php');s=p.lstat()
+    if p.resolve()!=p or not stat.S_ISREG(s.st_mode)or s.st_nlink!=1 or s.st_uid not in (0,1000)or s.st_mode&0o022 or s.st_size>524288:raise RuntimeError('DOCUMENT_SOURCE_CUSTODY_STOP')
+    raw=p.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!='b82058600d5acd163df89cb51d6079f46d0ad5ba3931dec71cd4b91dab7d9cec':raise RuntimeError('DOCUMENT_SOURCE_GENERATION_CHANGED_STOP')
+    helper=r'''declare(strict_types=1);
+
+/** Compare installed business-rule code without executing it or revealing literals. */
+final class DocumentSourceFingerprint
+{
+    public static function inspect(string $source):array
+    {
+        if(strlen($source)>524288)throw new RuntimeException('DOCUMENT_SOURCE_SIZE_STOP');
+        $tokens=[];
+        foreach(token_get_all($source,TOKEN_PARSE)as $token){
+            if(is_array($token)){
+                if(in_array($token[0],[T_WHITESPACE,T_COMMENT,T_DOC_COMMENT],true))continue;
+                $name=token_name($token[0]);$value=$token[1];
+                if($token[0]===T_OPEN_TAG)$value='<?php';
+                elseif($token[0]===T_CLOSE_TAG)$value='?>';
+                $tokens[]=[$name,$value];
+            }else $tokens[]=['character',$token];
+        }
+        $hash=static fn(array $v):string=>hash('sha256',json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE));
+        $functions=[];
+        for($i=0;$i<count($tokens);++$i){
+            if($tokens[$i][0]!=='T_FUNCTION')continue;
+            $next=$i+1;
+            if(($tokens[$next][1]??null)==='&')++$next;
+            if(($tokens[$next][0]??null)!=='T_STRING')continue; // Anonymous closures have no public method name.
+            $name=$tokens[$next][1];$body=null;$end=null;$depth=0;
+            for($j=$next+1;$j<count($tokens);++$j){
+                if($tokens[$j]===['character',';']&&$body===null){$end=$j;break;}
+                $open=$tokens[$j]===['character','{']||in_array($tokens[$j][0],['T_CURLY_OPEN','T_DOLLAR_OPEN_CURLY_BRACES'],true);
+                if($open){$body??=$j;++$depth;}
+                elseif($tokens[$j]===['character','}']&&$body!==null&&--$depth===0){$end=$j;break;}
+            }
+            if($end===null||isset($functions[$name]))throw new RuntimeException('DOCUMENT_FUNCTION_BOUNDARY_STOP');
+            $functions[$name]=$hash(array_slice($tokens,$i,$end-$i+1));
+        }
+        ksort($functions);
+        return ['source_sha256'=>hash('sha256',$source),'normalized_tokens_sha256'=>$hash($tokens),
+            'named_function_sha256'=>$functions,'source_executed'=>false,'literal_values_printed'=>false];
+    }
+}
+'''
+    if hashlib.sha256(('<?php\n'+helper).encode()).hexdigest()!='432b6ea0b46005625e8262b0ea4985bf4f36fa90fe87910ab0a464b13616a97a':raise RuntimeError('READ_ONLY_HELPER_PIN_STOP')
+    probe=subprocess.run(['/usr/bin/php','-n','-r','echo ini_get("extension_dir");'],capture_output=True,text=True,timeout=3,check=True)
+    directory=Path(probe.stdout)
+    args=['/usr/bin/php','-n']
+    extension=directory/'tokenizer.so'
+    if extension.exists():
+        x=extension.lstat()
+        if extension.resolve()!=extension or not stat.S_ISREG(x.st_mode)or x.st_uid!=0 or x.st_mode&0o022:raise RuntimeError('INSTALLED_TOKENIZER_CUSTODY_STOP')
+        args+=['-d','extension='+str(extension)]
+    code=helper+'\nif(!function_exists("token_get_all")){throw new RuntimeException("EXISTING_TOKENIZER_REQUIRED");}\necho json_encode(DocumentSourceFingerprint::inspect(stream_get_contents(STDIN)),JSON_THROW_ON_ERROR);'
+    r=subprocess.run(args+['-r',code],input=raw,capture_output=True,timeout=8)
+    if r.returncode!=0:raise RuntimeError('READ_ONLY_PHP_TOKENIZATION_UNCONFIRMED')
+    actual=json.loads(r.stdout)
+    expected={'preserved_root_source': {'normalized_tokens_sha256': '46fbbdfb619fa7fee550c72f7ffce38c7722ee9082223825a2f666f638f76a3b', 'named_function_sha256': {'activeDocumentTypeRows': '2a047539c689279a861693cf2b43b0f785fddc0e887731d12efe0c01b17c3fd6', 'approve': 'c8d147dc65cdbe706ef4383f642361e3b79378c34fe4406343490bd5d6f0574a', 'businessClearanceDetails': '899b30514db8efafaba8e2253474c71871db0475dfb2675586518ee5f12ed36d', 'businessClearancePdf': '74620f4efe8498ad2bc4456903fea4a05a8ee71f0cc5edb6e1346540503fcd21', 'certificationPdf': 'f20afeecea29663a104f296050ba35a5cd48e1a77d1a161551c24e4f459fc5f8', 'clearancePdf': 'db4bfe3c4801c922344e6213c4b236f60baf771bf9af876fc1310b5d60752aef', 'clearancePreview': 'dc35ed99eeabb196667d526229b56af851247fb823b3943b7f8d94aef298988c', 'createDocumentType': 'b3db45042b34663e09a78b894628b6b8c152209146ae2bc82119258fcf75b310', 'createRequest': 'b02af478e59ffb850f93ed50ffa2af7989d26084fbabed9b9a3688354b5407b5', 'createWalkInRequest': '40ffbdcb036908d4d498cfccda18602b5e634c00990b10604094da06ab369598', 'documentTypeContent': 'ea1e374c798de106e609e0e0f4ddd582c0b918cc475e2b15d12d32da9e63c464', 'documentTypeExists': 'aa55b00a46937469b7221961cf9b7e93fdf1acf94206ef010b7076784af6024d', 'getAdminDocumentTypes': '33e5940a2b57b1aac925bd41b8a8b0f842f05b3655028ed4227f5d69d377e704', 'getAdminQueue': 'c8a7f887589994d6434fc0fd989953e237046e89c7f84acbc64b9f8e91f6ace4', 'getAdminStatusHistory': '2334567b549327970fdcbce9a3fd68803a7bbcd1c9bfa083df18663f24fb59cc', 'getAllRequests': '8c56ae78364dc58f998c181ecf6a161da0ec9bf81f3b483403728e0912e4edba', 'getDocumentTypes': '2c2d5cce61fdede4ff1654f53798457faefa600314f9e0da414f2d63e49a9ddc', 'getMyRequests': 'fc10912621960bd3f2ad0998d33be48a5702db7d94bbb1f93e518150850091d0', 'getResidentDocuments': 'ec16e02791a12128af43a125483b85d3ff4ac4adaea156b31db0090570076549', 'getStatusHistory': '37e3efa71481b70f2e19e92458d42c9c1a84bf0399a63c2231ae3ba302fcbf70', 'getUserRequests': '9cbcbb03b92bb539d393686220fd4a9010e61e23108f334af020e517236f17db', 'indigencyPdf': '48590c6616ccd0b2aae1ff36c6fff84fb7916d3e24c5ee393544b2537a773b58', 'input': '299ca13e4247ddad90418d39e81703e66a4f290b4880ff2e4a38aeb6ed632e06', 'isBusinessClearance': '62c0e245944e922a65885ffea0ae4b9531006b09bbf75ee30db4f0f8a13ac675', 'loadAdminQueue': '44ca3ecea669b9424a08dab667b6a003c19e8c81fc2c8460a9f923941f22c070', 'reject': '4a9cd55054f8e9ea123f38a01fb02fc691e2d00ad9c9d177f86fe9418f1241bd', 'requireSessionUserId': 'f944bfefbfff61dec59ca4924d4c491eb62a94fe0e424ff4f69d51e3e0f4ed35', 'resolveDocumentType': '3e80f8974667d67c8e9c32069cc8e676d48b0e7ea7c07daa641cb4bb3e2163b4', 'statusHistoryResponse': '8d2598290f89132d6a1e79b3c796078f21c96b9595b0b1006cc6ef2c635acd82', 'submitRequest': '021eb660cdc25379eff71a5f1c5896756f9caa04dd9b453b1eabf06139e263ae', 'updateDocumentType': 'c5777f58ffbfe1cd5c187a4d80e35769f7c85e65e0e2ee10e8c471d853c38153', 'updateDocumentTypeStatus': '93e5dbf228363d4e482a2dcf040d2d8f397637777fd22ccb2e8627c2bd9c811a', 'updateStatus': '2c73f772428c9f5df4b7dd77c902298f98514e2000386bb0ec13ce82a47732da', 'updateStatusById': 'a79c5d6a15d16fb5e5d625bacaa3e4756c8f60ba9191af86e9762be88fafd412', 'updateStatusInternal': 'd806333c859f7e2e375386e2426131c57cee2794ef26bb3350864b082914c547'}}, 'unified_candidate_source': {'normalized_tokens_sha256': 'bd261732e5deaa2fbea0e5d8d7ded0443216a3a0d84eaab0b55b50d0bc49df1b', 'named_function_sha256': {'activeDocumentTypeRows': '2a047539c689279a861693cf2b43b0f785fddc0e887731d12efe0c01b17c3fd6', 'approve': '89e760ecb4340364a743ca923b998a04b714223c7f07edf9e6508c22edab4240', 'authorizePrint': '5392bc98c94f6871a9af244b411bad127a30a8eb4cdb3323ab40c811afaefa87', 'businessClearanceDetails': '899b30514db8efafaba8e2253474c71871db0475dfb2675586518ee5f12ed36d', 'businessClearancePdf': '7fc766c8e13e965739f3c7cefbb3ff5d52aeb4fd147a95054f7f1be64a7acd53', 'certificationPdf': '7907dcc26d72593ed0f80322afbe1348d88f89f7f4f2e3738b4dba945b747ada', 'clearancePdf': 'a5a539d66b1dea4e5496bcd966b3275b35364171213723e885f73a52f7a8ea19', 'clearancePreview': 'efefef95341ccc9f21468bbfe8ebc2beabdcec8769bf17d34588759f8bab0b10', 'createDocumentType': '65ccf602df3161d17433874def6087e2e0c5236f556443e38f4d17ee3220b3ad', 'createRequest': 'b02af478e59ffb850f93ed50ffa2af7989d26084fbabed9b9a3688354b5407b5', 'createWalkInRequest': '4940b3db5bbbac5f39efcd9b24ce100db045ac2a8340fa3f0f8d6479d5599fbc', 'documentTypeContent': 'ea1e374c798de106e609e0e0f4ddd582c0b918cc475e2b15d12d32da9e63c464', 'documentTypeExists': 'aa55b00a46937469b7221961cf9b7e93fdf1acf94206ef010b7076784af6024d', 'generationRow': 'f67358e8a2a35ff87340340d2876b52bfcd74483fdbf8695ec61bc0929600192', 'getAdminDocumentTypes': '33e5940a2b57b1aac925bd41b8a8b0f842f05b3655028ed4227f5d69d377e704', 'getAdminQueue': 'c8a7f887589994d6434fc0fd989953e237046e89c7f84acbc64b9f8e91f6ace4', 'getAdminStatusHistory': '2334567b549327970fdcbce9a3fd68803a7bbcd1c9bfa083df18663f24fb59cc', 'getAllRequests': '8c56ae78364dc58f998c181ecf6a161da0ec9bf81f3b483403728e0912e4edba', 'getDocumentTypes': 'df4180352346f0eea17082ad6cb4335ea62697935ced28e29a3eaf159cdb6313', 'getMyRequests': 'fc10912621960bd3f2ad0998d33be48a5702db7d94bbb1f93e518150850091d0', 'getResidentDocuments': 'ec16e02791a12128af43a125483b85d3ff4ac4adaea156b31db0090570076549', 'getStatusHistory': '37e3efa71481b70f2e19e92458d42c9c1a84bf0399a63c2231ae3ba302fcbf70', 'getUserRequests': '9cbcbb03b92bb539d393686220fd4a9010e61e23108f334af020e517236f17db', 'indigencyPdf': 'd9fc29503991d510e0d0817afddd966cef20efb86fadd1cdcae9f8df74d35d10', 'input': '50b94e23584d6822b201a07b7bc2735638af3b0f0217b036ab4ca3d32484a45d', 'isBusinessClearance': '62c0e245944e922a65885ffea0ae4b9531006b09bbf75ee30db4f0f8a13ac675', 'loadAdminQueue': '44ca3ecea669b9424a08dab667b6a003c19e8c81fc2c8460a9f923941f22c070', 'reject': '0d4ddabb1e1761e77042bb0d8412a1ec9dbd27256b7d574942c43d8b207fcae6', 'requireSessionUserId': 'f944bfefbfff61dec59ca4924d4c491eb62a94fe0e424ff4f69d51e3e0f4ed35', 'resolveDocumentType': 'e1d515a5e4966817fa5b61ce7dd4d6555d9aa75ede705d87d6d451c09ab4d163', 'statusHistoryResponse': '8d2598290f89132d6a1e79b3c796078f21c96b9595b0b1006cc6ef2c635acd82', 'submitRequest': '4c826684bc0a22f63fe9a0e8ef9ad5a600dbcec78bab926c70c77bbfa5eb45f2', 'updateDocumentType': 'a35b397d8b0375609da48d96e1c6c9030b53b16a75aedfc2e94c0c84e9156b1f', 'updateDocumentTypeStatus': '9664cbe1a27823459948a847542c51cd3e1e17c2b20798d1e7c3aba942072c5d', 'updateStatus': '470f0bdbbe3a35435722a5b3cc8007af34d03cd05efc6ec21d31f53fbd7c5053', 'updateStatusById': 'a77aea4d7887dad7097aab89d2ea806a0e6d92c4346a4e5980934fc7a56dfb94', 'updateStatusInternal': 'a4975bd3495fb5b2554a4d7ad4015be00be039f12744a35a9d4b33c4685f3b00'}}, 'git_head_source': {'normalized_tokens_sha256': '217584ce768ce734d914c6b585260dd4bd1b927e254ac8d0b08cde7bb5b24268', 'named_function_sha256': {'createRequest': 'dea0c5dee4e3493cf6e5923f0784fea296e6c5737c294ac33987f0adbee196c1', 'getAllRequests': 'aea3c870ff477cc70c36e84452f93cbaa05d62c36cea2ea6897d9f9fced9e025', 'getUserRequests': 'f991cb83922cbab691128e305f0f35d3cc139625fdc60dcd65f39024b496fd75', 'input': '299ca13e4247ddad90418d39e81703e66a4f290b4880ff2e4a38aeb6ed632e06', 'updateStatus': '61e3277f87429eff9afa85f25a6460bbbd7866841bfbe847f4a3f0fba06dc9b9'}}}
+    comparisons={}
+    for name,known in expected.items():
+        observed=actual['named_function_sha256'];old=known['named_function_sha256']
+        same=sorted(k for k in observed if k in old and observed[k]==old[k])
+        changed=sorted(k for k in observed if k in old and observed[k]!=old[k])
+        comparisons[name]={'whole_normalized_source_matches':actual['normalized_tokens_sha256']==known['normalized_tokens_sha256'],
+            'same_named_functions':same,'changed_named_functions':changed,'installed_only_functions':sorted(set(observed)-set(old)),
+            'local_only_functions':sorted(set(old)-set(observed))}
+    a=p.lstat()
+    if any(getattr(s,k)!=getattr(a,k)for k in ('st_dev','st_ino','st_mode','st_nlink','st_uid','st_gid','st_size','st_mtime_ns','st_ctime_ns')):raise RuntimeError('DOCUMENT_SOURCE_CHANGED_DURING_READ')
+    if generations()!=before:raise RuntimeError('PRODUCTION_GENERATION_CHANGED_STOP')
+    print(json.dumps({'status':'DOCUMENT_BUSINESS_CODE_FINGERPRINT_READ_ONLY','source_sha256':actual['source_sha256'],
+        'normalized_tokens_sha256':actual['normalized_tokens_sha256'],'comparisons':comparisons,'source_executed':False,
+        'literal_values_printed':False,'resident_rows_read':0,'database_connections':0,'files_changed':0,'services_started':False,
+        'production_generations_unchanged':True},separators=(',',':')))
+except Exception as e:
+    code=str(e)if type(e)is RuntimeError else 'DOCUMENT_FINGERPRINT_READ_ONLY_UNCONFIRMED'
+    print(json.dumps({'status':'READ_ONLY_STOP','code':code,'files_changed':0,'source_executed':False}));raise SystemExit(1)
+ORO_DOCUMENT_FINGERPRINT_READONLY
+then oro_document_exit=0; else oro_document_exit=$?; fi
+printf 'PRODUCTION_DOCUMENT_FINGERPRINT_EXIT_CODE=%s\n' "$oro_document_exit"
+exit "$oro_document_exit"
+)

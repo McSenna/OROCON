@@ -1,0 +1,74 @@
+INDEPENDENT OROBOT NATIVE INFERENCE -- OWNER-OPERATED ONE ATTEMPT
+
+Current owner request authorizes the independent genuine OroBot test. No remote
+command or model was executed during local preparation. Vision PASS is recorded
+as OWNER-REPORTED; this root command reconciles the actual saved private receipts
+before creating an OroBot attempt. It never repeats vision, its self-test or cleanup.
+
+NEXT OWNER STEP
+Verify/copy the complete 01-OROBOT-ONLY.COMMAND.txt from Windows, then paste the
+ENTIRE readable Bash block ONCE in existing root Bash on srv2145834. Keep console
+open. Do not use the original r3 OroBot control.py launcher. No new upload or
+dependency/model/code installation is needed. No new account, service purchase,
+public service, production deployment or source transfer is involved.
+
+ADMISSION AND RESOURCE LIMITS
+Require the existing pinned r3 bundle and read-only r1 dependencies/models, both
+r2 closures, original r3 vision closure, genuine native self-test PASS and newly
+successful native vision PASS, with exact guard/source/record/production generation
+bindings. Existing /opt/oroconnect-local-inference-code must contain exactly the
+two root-owned0444 scripts in root-owned0555 directory with unchanged hashes.
+All six original r3 OroBot records must still be absent; the new OroBot attempt
+directory and shared native unit must not exist. Any unexpected state: STOP.
+Minimum4GiB host available RAM, existing CPU/disk headroom,2GiB operating reserve.
+Previously reviewed OroBot cap:1CPU,2GiB cgroup RAM (MemoryHigh1536MiB),swap0,
+one job/thread,900s native deadline,15s stop allowance,1100s overall wrapper.
+All native sandbox protections remain:DynamicUser,private network/devices/tmp,
+read-only host filesystem, production paths inaccessible, unit group containment.
+
+ONLY NEW PERSISTENT FILES
+/root/oroconnect-native-model-orobot-20261207, root-owned0700:
+  ATTEMPT.json, OUTPUT.txt, RESULT.json, root-owned0600, exclusive creation.
+No existing code, dependency, model, evidence or production file is modified.
+The systemd runtime directory is private, ephemeral and closed with the unit.
+Timeout handling may stop ONLY the fixed unit with exact observed InvocationID.
+No restart, reset, old cleanup replay, automatic retry or evidence deletion.
+
+ACTUAL WORKLOAD
+The same native guardian executes existing native_workload.py orobot, which calls
+the pinned r3 benchmark.orobot(), not the defective original watchdog/supervisor.
+Existing llama.cpp b13017 loads Qwen3-0.6B Q4_K_M privately on127.0.0.1:11434 in
+the private network namespace. One inference job at a time, one English, one
+Filipino and one Bicolano public service question. No resident data, credentials,
+biometrics, chat history, external HTTP, SMTP/SMS or SQL is submitted.
+Existing PHP public-facts JSON/source validation, numeric/unsafe-output protections,
+shared-lock test and guide fallback remain. Accepted provider output required for
+all three languages; safe guide fallback must NOT be counted as genuine AI PASS.
+Actual stopped-endpoint guide fallback is checked after the owned server closes.
+Generated public answers, usage and latency saved for human language review.
+
+SUCCESS REQUIRES
+NATIVE_OROBOT_INFERENCE_PASS_UNIT_CLOSED_EVIDENCE_PRESERVED
+NATIVE_OROBOT_EXIT_CODE=0
+Plus guard/worker/systemd exits0, all three accepted genuine generations, actual
+outage fallback, production unchanged, unit closed and previous six self-test/
+vision evidence files and installed code unchanged. Human fluency/usefulness is
+NOT accepted automatically. On any failure/interruption/missing marker, stop and
+return complete output. Preserve partial state; do not retry or repeat cleanup.
+
+OFFLINE PREPARATION RESULTS
+12new owner-plan/receipt/permission/negative tests +21 unchanged native guard tests
+PASS. Exact-I-S-B laptop rejection tested without service/file creation. Shared
+guard functions copied byte-for-byte from reviewed vision handoff. Bash syntax
+PASS. All17vision-review,21self-test-review and109r3-review leaves unchanged.
+Real Qwen/language/service execution remains NOT TESTED until owner returns output.
+
+VISION AND APPLICATION STATUS
+Owner reports actual native YuNet negative tests, SFace128-element finite tensor
+comparison and Tesseract expected synthetic words PASS;5.2577s,153251840bytes peak,
+swap0/OOM0, production unchanged and unit closed. This is real engine execution
+on synthetic non-identity inputs, NOT positive applicant-to-ID accuracy or validated
+PAD. Staff approval retained; genuine capture/comparison/gesture workflow remains
+mandatory. Mounting/trusted local KYC transport, end-to-end registration OTP/native
+DB, physical Android, integrated EAS APK and deployment are not declared complete.
+Do not infer their PASS from these model checks. Production remains NO-GO.

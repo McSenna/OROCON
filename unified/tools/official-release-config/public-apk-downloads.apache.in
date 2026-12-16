@@ -1,0 +1,23 @@
+# REVIEW TEMPLATE ONLY. Include in the official HTTPS vhost after the verified
+# download directory is staged; never expose an unfinished APK or empty alias.
+# Existing website layout/API/database routing is unchanged by this block.
+Alias /downloads/ /var/www/oroconnect-downloads/current/
+<Directory /var/www/oroconnect-downloads>
+    Options -Indexes -MultiViews +FollowSymLinks
+    AllowOverride None
+    Require all denied
+    <FilesMatch "^(OroConnect\.apk|OroConnect\.apk\.sha256|android-release\.json)$">
+        Require method GET HEAD
+        SetHandler None
+    </FilesMatch>
+    AddType application/vnd.android.package-archive .apk
+    AddType application/json .json
+    AddType text/plain .sha256
+    <IfModule mod_headers.c>
+        Header always set X-Content-Type-Options "nosniff"
+        Header always set Cache-Control "no-cache, must-revalidate"
+        <Files "OroConnect.apk">
+            Header always set Content-Disposition "attachment; filename=OroConnect.apk"
+        </Files>
+    </IfModule>
+</Directory>

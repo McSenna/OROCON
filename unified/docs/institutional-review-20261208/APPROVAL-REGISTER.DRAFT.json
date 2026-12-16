@@ -1,0 +1,17 @@
+{
+  "status": "DRAFT_NOT_APPROVED",
+  "execution_authorized": false,
+  "controller": null,
+  "dpo": null,
+  "lawful_basis_by_purpose": null,
+  "accepted_id_profiles": [],
+  "retention_schedule": null,
+  "authorized_reviewers": [],
+  "key_custodian": null,
+  "approval_reference": null,
+  "approved_at": null,
+  "signed_document_sha256": {},
+  "real_id_processing_authorized": false,
+  "biometric_processing_authorized": false,
+  "automatic_account_activation_authorized": false
+}

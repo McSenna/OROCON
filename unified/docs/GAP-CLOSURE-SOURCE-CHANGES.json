@@ -1,0 +1,312 @@
+[
+  {
+    "path": "backend/controllers/UnifiedServicesController.php",
+    "before_sha256": "da77bab8e5f90479d2310614899c47d1f601dbb8c053878b03a51b9c758ccaf3",
+    "after_sha256": "3f24faad4e11a82a8c71e397c3fb86fc2aa9de34f4b77ebb870b5801baf7bc2a"
+  },
+  {
+    "path": "backend/routes/api.php",
+    "before_sha256": "ed24fc00bb57a2d850ecf9b4017806c65c0045ba5f68e2b7027f6863f63844b0",
+    "after_sha256": "8c33eac026c11a1a606c8e563a3af6576d8f4e0f73546d225bca30ac0f169b4b"
+  },
+  {
+    "path": "backend/services/ComplaintImageDecoder.php",
+    "before_sha256": "2f1e735a306ee865077fbaeba2383323395f05d44bd270d2a2dd7480a3a59092",
+    "after_sha256": "6890de77698228e8b47ed214915cb35505ac13333c8508360f533edbfa9a1680"
+  },
+  {
+    "path": "backend/services/DocumentEligibilityService.php",
+    "before_sha256": "03bd183973aae9a42c29af052dcb5d07a829ae712b1c19c0c7f7d1157177aebb",
+    "after_sha256": "0d3fd21de4151cc465791ed86a143b85b2f40e0496b3241d2eacb3d1583a6eef"
+  },
+  {
+    "path": "backend/services/DocumentFinanceService.php",
+    "before_sha256": "d8953d1f4d2fae435fa10c94bfb8088873a63bd31dea481868fac32896e54e15",
+    "after_sha256": "5c80ff2dde7658e734c1bd85a515359d685820a89b88ff4f607092cdef838c04"
+  },
+  {
+    "path": "backend/services/DocumentLedgerInbox.php",
+    "before_sha256": "9d9743ace26ed279060fc9e44ce92ab25f88a777ee99c4a579551b03a468747f",
+    "after_sha256": "2168b028c50d2369e1a58520367ac9e7a9e1ab9d8bfdbbd64442115860477ae6"
+  },
+  {
+    "path": "backend/services/ImageDecoderCommand.php",
+    "before_sha256": "10af46beac7517182f7a18bf1556e3f64ae132b6d99dc1366cb67f3d62b65e89",
+    "after_sha256": "71eec29ea18b284ccab6eb2ed0e58265972a7bb17a35795abc05597d98d6eab2"
+  },
+  {
+    "path": "backend/services/kyc/ApprovalPolicy.php",
+    "before_sha256": "4e10056ecc8c57045eb86b7af36913d12e5ab6553d634bbaefc6ccbc9cd05157",
+    "after_sha256": "d6d765d5667a687a787f0294225c419b53207c034d9fa835217cc2fb63a8c628"
+  },
+  {
+    "path": "backend/services/kyc/AutomaticApproval.php",
+    "before_sha256": "774076a68b9ee8e86b557d8129fe4d480eee27affa7f5cccdb8a0a624972b0bb",
+    "after_sha256": "81a9edf3205bc1af087b9418c76f322834082a38c0db0820cabe3baf23b008ce"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationAuthorityExchange.php",
+    "before_sha256": "c6b15b7c741506f4304de22b8fc2f39121edfb50575a95c7cf25e0003974cad2",
+    "after_sha256": "3e55d70851d522db7ec1ccc38c434ff2ab49945e38df23ed9929924587ed3c66"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationGenuineRuntime.php",
+    "before_sha256": "c52c5aa4456e6144488387083b1feaa1b5f332f5a460136813bc84482a44cbf3",
+    "after_sha256": "d32b36f45bdc54f4bfe43643ca4d458d9dd9b3c56914e13916f7e803aa94f8cf"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationRuntimeConfiguration.php",
+    "before_sha256": "cd447d6eddb83baa140a28ae8049d4c4d991675bf6a4b8c682e674207812b558",
+    "after_sha256": "9c90f5edc7c18d363ea07110ca4a29e990be7b65f1b01570121f8a09313132bf"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationTrustedIdentityFacts.php",
+    "before_sha256": "478f202725b2a099f6284f9a91a7b7e8d4ec4d83aa0e7d53ffe8f9efa2f715a6",
+    "after_sha256": "fd991e15cb9e190e5c1893d5a03d6b911272d5a95beb4373f07c9680fa4b8669"
+  },
+  {
+    "path": "backend/services/RegistrationGenuineIntakeAuthorization.php",
+    "before_sha256": "498c5e5922ab72b866698d887bc5c5d7134a55e210e2f728fd2ee0d2219dc2b5",
+    "after_sha256": "a6faaa0fa08556d7f65976ed44f189bd8684db2cd8b8efe9d483abb8d7b66ff3"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeEvidenceService.php",
+    "before_sha256": "f643e541b9631aea3f5b42ab524a7a6bebde59f3411ca425c68f5c438c98997e",
+    "after_sha256": "472921bf3821c9b79c1cab5cf5b8993ab2c4c093fb6ad6a52cc8e0f38bc23441"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeJson.php",
+    "before_sha256": "6c632fcc5227e1b5c6e80aa2ecf67dc598e32a6b474d13e72765518635af033d",
+    "after_sha256": "057b574f2e7f41af3455bad2b034a7b777d47bfa4894dad3380607d69b2f7c16"
+  },
+  {
+    "path": "backend/services/ServiceAssistant.php",
+    "before_sha256": "41363b5388edd3f269aafc8da3b253c33447c1e26f3966fdb60b3e44601d7509",
+    "after_sha256": "0ab4920c68d8a5889cdad1f7ee887a365c73ef910ce6cfe399522f754a6b5f40"
+  },
+  {
+    "path": "backend/services/ServiceAssistantRuntime.php",
+    "before_sha256": "f25ce455ff4044862aec903517ff0ba02908cd3b5ebfcb8bfe427b4d0c15c532",
+    "after_sha256": "ef85b237ec53e76b6c8155c0719a605228724ec00edeb4b01671f1c70b6c9e7d"
+  },
+  {
+    "path": "backend/tests/approval/PolicyTest.php",
+    "before_sha256": "02ac955906bbfa6ccc37257f36c9bfc836fd66dfe6d49999fc1497e823ce226d",
+    "after_sha256": "9a21545654ad7cc533696fcf7a6d723673f2f2f3da0b001855d1e6db10a968ed"
+  },
+  {
+    "path": "backend/tests/RegistrationApprovalInterleavingTest.php",
+    "before_sha256": "ef73306f4bdf095ad67b6492d90de535e766508fab4ce665cbe193c1c225a4cb",
+    "after_sha256": "4ada6b04d0dd15cb6226b87ec4173df532439f2002adbb853748e96c10aecb26"
+  },
+  {
+    "path": "backend/tests/RegistrationApprovalSyntheticTest.php",
+    "before_sha256": "6746258ff72b0829cc9c0f1c82ce6f42f52a07c130efe77f7056c20084808cc8",
+    "after_sha256": "075b962ff20073a1307438948eda1a697dcabef96cce03e335aa62b16cebd732"
+  },
+  {
+    "path": "backend/tests/RegistrationCompletionTest.php",
+    "before_sha256": "28a4a214ae8b00b2c329d37064dacd5a4717eceb77cd4047cefbee8a130d3ee1",
+    "after_sha256": "70cb4d2f02008a2fa05a1054cab271cee8ce3671c5e33f8046573fed44bf6ea0"
+  },
+  {
+    "path": "backend/tests/RegistrationDefinitiveTest.php",
+    "before_sha256": "d8f1ed51ef5e4156f2dc7b587a23d47fe4f79774f2e0739ac499da56d728dd46",
+    "after_sha256": "39643e773369c2e0d588a5c43c1f3628668f8ff4683b9d46b68fc2d86ed195c9"
+  },
+  {
+    "path": "backend/tests/RegistrationIntakeEvidenceBoundaryTest.php",
+    "before_sha256": "1f0f340f35a83af8cd7ed941b8a3cb65ba3a80bfbe0f3c20fa10e859ec2b0264",
+    "after_sha256": "933b1269504b9bf2dc24124c36aabd58d74ae753ce0af06bc1b875c05e45ba1d"
+  },
+  {
+    "path": "backend/tests/ServiceAssistantCompletionTest.php",
+    "before_sha256": "e878850ae777801baff24069618baff9b315cae7f56d933cebea581237919ac8",
+    "after_sha256": "eaf82205fe8b895f1390082e37b2cf6ba7a528c65206dd9662f1d096c8a3f5c4"
+  },
+  {
+    "path": "backend/tests/UnifiedServicesCompletionTest.php",
+    "before_sha256": "57cf29c8c036333f94e99b820e690061822a04111f20179d8aa06dc9c2fa542c",
+    "after_sha256": "5848bae0c7f9b73577cacf44ea3144ff2aa583cead4a194bd2826476af25eaf4"
+  },
+  {
+    "path": "frontend/src/pages/DocumentFinance.jsx",
+    "before_sha256": "d8f16d7e92702afabac6435abd7c9ef7b71fa0b6cd93464ff0e31b19b8f86760",
+    "after_sha256": "5c84bda996553394a259ced1178ce07051908a72ebc053e5e089043748dda89f"
+  },
+  {
+    "path": "frontend/src/pages/DocumentFinance.race.test.jsx",
+    "before_sha256": "a15915a4e4f5a39bdab1e56898c6e0c48a9fea523247b4ab482a72d06b39e308",
+    "after_sha256": "a937e3fe9c077566a7e2b18a5136f246bb1788cbb58fc7ca83018c189a7e3a42"
+  },
+  {
+    "path": "mobile/.easignore",
+    "before_sha256": "6e558647a1778209d3d40f567d8310e150ac2700bb9eeded77859d5f4324c7b7",
+    "after_sha256": "a4702224610a5586facbc895ec04e66b7167abedb843f3aa5519be1c433cf0b8"
+  },
+  {
+    "path": "mobile/src/features/module01aIntegration/AuthorizedTrialCapture.tsx",
+    "before_sha256": "07d141b19f7b9a32628c8af94862ee3ef1f884078b14dd32e785114e5c466cb2",
+    "after_sha256": "93a235c84a25db70d3e2ac43081cb67710567b2654de825e465c9235570b6bbd"
+  },
+  {
+    "path": "mobile/src/features/module01aIntegration/client.ts",
+    "before_sha256": "9a81200e982209f156bd1c30673fa02f22f548523fad230e40d5af8a21205f3e",
+    "after_sha256": "c0a44eb22b18b717c17cb1abc2bdc7380f18b501732d2e0c7ca5376f46af8c2c"
+  },
+  {
+    "path": "mobile/src/features/module01aIntegration/IntegrationScreen.tsx",
+    "before_sha256": "eee05a9de53d770e93d1291a981eceb2b037f84a5a8c8d1fbdef90351bd32713",
+    "after_sha256": "c8c0d8dc9917510def4a3a40f8ad661179be0fe84dca80ab0be4f68dacfa9670"
+  },
+  {
+    "path": "mobile/src/features/registrationIntake/CaptureDraftProvider.tsx",
+    "before_sha256": "2be28a4c5a041cff619ca79060efec35b0dd850f644ed666b1d95c6388d0833b",
+    "after_sha256": "9ce6a8d7a17d9635d426b06a9b2292a6e986eeba5da92e52ba68dd823cdf6ae1"
+  },
+  {
+    "path": "mobile/src/features/registrationIntake/captureImagePolicy.ts",
+    "before_sha256": "24ae243a526555b7e1bf3f124a0856f9a97465711711d76f7a4e1a924b5db6ae",
+    "after_sha256": "48e6693f5ac938617e86d3f91efa5123d478c7c631d65e64f64b595e4e789bab"
+  },
+  {
+    "path": "mobile/src/features/security/SensitiveScreen.tsx",
+    "before_sha256": "e8b48c88da0270cdbd2db2db8c14ee206b8119c7526b65f41e6b922e9f6cc2f1",
+    "after_sha256": "404b5894862aa3f8e39284a4ba9579450429783ae1e44092879ccdc3e5b4d17a"
+  },
+  {
+    "path": "mobile/src/screens/UnifiedServiceScreens.tsx",
+    "before_sha256": "63cf4efe7d9282b87fb20e7dc74c16ce4ce37df607cad73b43939f2d98d1ccb8",
+    "after_sha256": "054ffcad7f50c1f927cd01b2959f1f8114a572bfa0f10561fc5a282c9e99bbbf"
+  },
+  {
+    "path": "mobile/tests/assistantConversation.test.cjs",
+    "before_sha256": "c4f3eb70e59f410ff5d17f3e863a81b207be5265e3bfc16c9d5e80ea04f476ee",
+    "after_sha256": "250cc84398b21bff079eee81039b8471136e22009bed7134a4e128475f469de3"
+  },
+  {
+    "path": "mobile/tests/registrationIntakeCapturePolicy.test.cjs",
+    "before_sha256": "b765fd7892e86f9afd376f632db6a5968d748ca01b3dfc4f119420d6d5a772d2",
+    "after_sha256": "c5fcdaec1ed6497575fe5ea05dc5f13f1173c958cfc3af18ac223a43f31ae79c"
+  },
+  {
+    "path": "mobile/tests/registrationIntakeCaptureScreens.test.cjs",
+    "before_sha256": "70135714506dfcf2e1dd6fcb6ab7affbb3f2ff6b22e74da37abab9f90cc05156",
+    "after_sha256": "7bf372f34a18deffb9f23dc1fcb1c149d24cf5d261f7fa6a37ed124706f9d414"
+  },
+  {
+    "path": "mobile/tests/sensitiveLifecycle.test.cjs",
+    "before_sha256": "0fa8c296a403667fcbf93c911c1e32f63ed1a7269fd900f3c5130f5bb4dca30c",
+    "after_sha256": "b69545dcf69685f7a8044856b520b873342159069fc67d5b23495c42b2f59a45"
+  },
+  {
+    "path": "tools/registration-native-lab.py",
+    "before_sha256": "e46fc5ddb7cceef1813e4ef88faaed26c9ae062c81ea7d49b89bea7206737f7c",
+    "after_sha256": "2e3c4bbc49edb78d50f962c356cc531bca14412d855819d34fa6ab3b4b582a56"
+  },
+  {
+    "path": "tools/unified-services-native.php",
+    "before_sha256": "c156fa2e90a8f614504839b4d088d13f687e502097dfa51e90a8d6d2712ecb6f",
+    "after_sha256": "e8a637d33524878a02a3fe5ff0db71f14db763d90f159d06df9ec9b877b931d8"
+  },
+  {
+    "path": "backend/services/DocumentEligibilityInbox.php",
+    "before_sha256": null,
+    "after_sha256": "ea93ef5788097d14732843f1a7ca8373359594f7d598a01501448be7ebbdb9e7"
+  },
+  {
+    "path": "backend/services/DocumentImageQuality.php",
+    "before_sha256": null,
+    "after_sha256": "9550b05237227c7936420aed0a1ad754cd7e05e12ad1177b215f5f52c7ddf9a2"
+  },
+  {
+    "path": "backend/services/DocumentImageQualityAttestation.php",
+    "before_sha256": null,
+    "after_sha256": "bfd72c95954354dd565e5440a3fcbdb0666ca6f5012b393b66d572b10b92d33a"
+  },
+  {
+    "path": "backend/services/DocumentImageQualityProcess.php",
+    "before_sha256": null,
+    "after_sha256": "0edf32d7d819549345a2c0f03209dde8cac8e963a3a7bc6d91b62daae846a08c"
+  },
+  {
+    "path": "backend/services/TrustedFactEnvelope.php",
+    "before_sha256": null,
+    "after_sha256": "3b8f782ab6c1efc47617fbe14f242dbaf91d15939688d5c176096fb00d101b06"
+  },
+  {
+    "path": "backend/tests/DocumentImageQualityTest.php",
+    "before_sha256": null,
+    "after_sha256": "31d50d297d198d26a545ab968dc5085e6a3b1a1bdffde1f014f4d27cf909ff63"
+  },
+  {
+    "path": "backend/tests/DocumentQualityAttestationTest.php",
+    "before_sha256": null,
+    "after_sha256": "12663673e401bc97a8cb85d0a403eb93fb1df9fe9ea986b61638de83d7cedf65"
+  },
+  {
+    "path": "backend/tests/LedgerExpiryGapTest.php",
+    "before_sha256": null,
+    "after_sha256": "fd35d4dfd89f92b1fedfde3c68dbbdfd82851907e3ecedbe9abf5d4f7110bbf3"
+  },
+  {
+    "path": "backend/tests/TrustedExchangeGapTest.php",
+    "before_sha256": null,
+    "after_sha256": "0d30a17c70aede19df712898a5a9a0f51fd37f2b7efbafb016ad612524f547fe"
+  },
+  {
+    "path": "backend/tests/approval/configuration-fixtures-6b6ccab412e0/policy.json",
+    "before_sha256": null,
+    "after_sha256": "0cab468d929c5520e48f7c683a6641ec9a0805db5f00b01f56e44cfbe446e2d1"
+  },
+  {
+    "path": "backend/tests/approval/configuration-fixtures-81a1d8bd515e/policy.json",
+    "before_sha256": null,
+    "after_sha256": "0cab468d929c5520e48f7c683a6641ec9a0805db5f00b01f56e44cfbe446e2d1"
+  },
+  {
+    "path": "backend/tests/approval/configuration-fixtures-a933597317d3/policy.json",
+    "before_sha256": null,
+    "after_sha256": "0cab468d929c5520e48f7c683a6641ec9a0805db5f00b01f56e44cfbe446e2d1"
+  },
+  {
+    "path": "backend/tests/approval/configuration-fixtures-e31103fe7c89/policy.json",
+    "before_sha256": null,
+    "after_sha256": "0cab468d929c5520e48f7c683a6641ec9a0805db5f00b01f56e44cfbe446e2d1"
+  },
+  {
+    "path": "backend/tests/approval/configuration-fixtures-f46e307ec31b/policy.json",
+    "before_sha256": null,
+    "after_sha256": "0cab468d929c5520e48f7c683a6641ec9a0805db5f00b01f56e44cfbe446e2d1"
+  },
+  {
+    "path": "mobile/src/features/registrationIntake/imageQualityFeedback.ts",
+    "before_sha256": null,
+    "after_sha256": "e094b609a504978b404cf1c797e2d83be51a0ace5093f361f4b2a61695495f8a"
+  },
+  {
+    "path": "mobile/tests/imageQualityFeedback.test.cjs",
+    "before_sha256": null,
+    "after_sha256": "e76af106a10de10e981650c11a209dc255d5655cfb165ce064a88e2b530c97c6"
+  },
+  {
+    "path": "tools/gap-checks.py",
+    "before_sha256": null,
+    "after_sha256": "715cc906a45facf188ee8f8ba559e326088b49aa55cbe871677212400cfbdd2c"
+  },
+  {
+    "path": "tools/gap-close.py",
+    "before_sha256": null,
+    "after_sha256": "a7fb2abc419887e90f29aad4a7c4dbd343839388cc9317566bd3143d32f64192"
+  },
+  {
+    "path": "tools/gap-preserve.py",
+    "before_sha256": null,
+    "after_sha256": "2f052df11609fa63b9fa59547f77aaa4f5f3e7bc25a96da138c65e947bbd091c"
+  },
+  {
+    "path": "tools/gap-protected.py",
+    "before_sha256": null,
+    "after_sha256": "e42e72154a16a4752a02be51784adec13e1e6040290910158c751ce0c5983ad2"
+  }
+]

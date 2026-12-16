@@ -1,0 +1,20 @@
+{
+  "owner_selected_hostname": "oroconnect.tech",
+  "proposed_demo_ui": "https://oroconnect.tech/defense-demo/",
+  "proposed_demo_api": "https://oroconnect.tech/defense-demo/api/index.php",
+  "existing_root_and_api": "PRESERVE",
+  "database": "new isolated fictional-data MariaDB; never production",
+  "hosting_changes": "NOT_APPLIED_NOT_AUTHORIZED_BY_HOSTNAME_SELECTION",
+  "native_acceptance": "R9_PASS_RECONCILED_NO_REPEAT",
+  "remaining_source_integration": [
+    "explicit trusted HTTPS demo admission and path/origin/session isolation",
+    "private local-model factories and constrained runtime",
+    "standalone mobile demo mode and local capture outside __DEV__",
+    "registration SMTP acceptance within separately approved email boundary"
+  ],
+  "next_owner_action": "read-only Apache vhost/listener/service metadata; no config or DB changes",
+  "limitations": "A URL path separates routing/data, not browser origin. Do not claim separate-origin isolation.",
+  "status": "SUPERSEDED_OWNER_REJECTED_SEPARATE_DEMONSTRATION_DESTINATION",
+  "current_plan": "PRODUCTION-DEPLOYMENT-PLAN.txt",
+  "supersession_reason": "Owner requires existing official root application and one existing production database. Historical proposed_demo fields are not deployment instructions."
+}

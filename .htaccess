@@ -1,0 +1,3 @@
+# This development workbench contains private test infrastructure and source.
+# Never serve it through the ordinary Apache document root.
+Require all denied

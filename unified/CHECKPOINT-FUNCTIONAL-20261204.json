@@ -1,0 +1,12 @@
+{
+  "status": "SOURCE_CHECKPOINT_NOT_RELEASE_APPROVAL",
+  "manifest_entries": 2501,
+  "manifest_sha256": "30dd48aa986f6b553eead56f5be307d002def6157387e0d517f244ea728d540f",
+  "previous_manifest_sha256": "1205937dea1fd25c086b3f37b862bcd4383b39dff92e9be7d88e60444c523ccc",
+  "source_files_changed_added": 32,
+  "original_requirements": 93,
+  "additional_independent_gap_identified": false,
+  "report": "docs/FUNCTIONAL-IMPLEMENTATION-RESULTS.txt",
+  "approval_package": "docs/FUNCTIONAL-EXTERNAL-APPROVAL-PACKAGE.txt",
+  "production": "NO-GO"
+}

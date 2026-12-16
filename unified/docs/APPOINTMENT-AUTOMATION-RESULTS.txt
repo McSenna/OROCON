@@ -1,0 +1,144 @@
+FEATURE 11 -- AUTOMATED APPOINTMENTS -- 2026-12-04/05
+STATUS: IMPLEMENTED AND OFFLINE VERIFIED; OPERATIONAL ACCEPTANCE NOT COMPLETE.
+One unified candidate, existing Expo project, unchanged dependencies/signing/APK.
+Production NO-GO. No service, MySQL connection, resource polling, provider call,
+native build, source upload or deployment occurred.
+
+BASELINE
+All 2,821 accepted manifest entries verified before editing:
+573d2a193bb51c883a61f3e253690f12859ffd119613d3fd8fe0dc7b4ee1d1d3.
+Before source: docs/checkpoints/appointment-automation-before-20261204.zip.
+Exact changed paths, before/after hashes and diff: APPOINTMENT-AUTOMATION-SOURCE.*.
+Current complete candidate checksum manifest: ../SHA256SUMS.txt.
+
+RESIDENT / SERVER
+The existing official directory and authenticated resident form are retained.
+Resident chooses official, purpose and preferred DATE; never an appointment time.
+Current linked verified active profile is resolved on the server; ambiguity fails
+closed. No repeated personal-information form. Calendar asks the existing scoped
+availability route for a bounded month and disables unknown/full/closed/past dates.
+Manila wall time, chosen official and own overlapping appointments are respected.
+Availability is advisory and always rechecked in the booking transaction.
+The earliest eligible slot on that SAME date is saved as existing status approved.
+Full/blocked dates produce a real error; no silent move to another day. The mobile
+confirmation rejects a response that is pending or on a different date.
+Reference APT-########, purpose/date/time, Barangay Hall, status, official snapshot
+and own history are available. Failed, cancelled and old pending/rejected records
+remain intact. Pending legacy records are not relabelled automatically.
+
+CONFIGURATION
+Existing appointment_settings retains per-date hours. Existing strict audit storage
+holds versioned weekly policy and full date policy overrides, keyed by date.
+No parallel appointment database, external calendar or new policy table.
+Admin configures working days, opening/closing hours, duration, office slot capacity,
+daily capacity, breaks, date holidays/closures and attendance instructions.
+Weekly defaults apply hours/policy only where a date override is absent. Explicit
+date hours and policy override the template. Revisions prevent stale saves.
+Legacy 08:00-17:00/30-minute/Sunday defaults are compatibility display only; they
+do not enable new booking until an administrator saves a schedule. No holiday or
+actual barangay capacity is invented. Operators must configure real authorized
+hours, working days, capacities and holidays before operational acceptance.
+Technical input bounds (not official policy): duration5-480 minutes, capacity1-100
+per slot, daily1-10000, <=8 ordered non-overlapping breaks, instructions<=1000 chars.
+Configure a closed day rather than zero capacity. Invalid types/fields fail closed.
+Changing policies or posting unavailable notices cannot silently invalidate an
+occupying appointment. Explicit cancellation/rescheduling is required first.
+
+CONCURRENCY / OWNERSHIP
+Every schedule mutation acquires database-scoped policy then date advisory locks
+before row locks/transaction; locks remain until acknowledged commit/rollback.
+The shared policy lock also serializes cross-date rescheduling. Native MySQL still
+uses GET_LOCK and FOR UPDATE. Caller-owned schedule transactions are rejected:
+releasing an advisory lock before an outer commit would be unsafe.
+Office capacity never permits the same official or resident to overlap.
+pending/approved/completed/no_show consume capacity; cancelled/rejected release it.
+Same owner/purpose/date duplicate active bookings are rejected. Hashed retry keys
+and payload bindings recover original bookings/reschedules without duplicate rows.
+Parameter-bound audit lookup bounds replay result loading. Client ownership/status/
+time overrides are rejected. Strict audit/in-app outbox writes share the booking
+transaction; failure rolls back all work. SQLite memory fixtures exercise real
+SQL paths; inert native-lock doubles test contention refusal. Genuine concurrent
+MariaDB execution is NOT TESTED and remains a mandatory acceptance gate.
+
+ADMIN / ATTENDANCE
+Existing daily/calendar/search/status/date views and authorized resident details
+remain. Ordinary Approve/Reject controls are hidden. Legacy status transitions
+remain server guarded, preserving old records. Staff can cancel, complete, mark
+no-show and explicitly reschedule. Completion/no-show cannot be recorded before
+the slot ends. Rescheduling checks reviewed old date/start, ownership/role, current
+official eligibility, date policy and capacity atomically, keeping the same record.
+Failure preserves the old booking. Resident rescheduling uses the same endpoint,
+retry key and session/focus/ownership guards. Rescheduling a past appointment is
+not supported; it is historical attendance, not a future booking.
+
+SCHEMA -- PREPARED ONLY
+backend/schema.sql includes additive no_show status. Migration:
+backend/migrations/appointments-no-show.sql. NOT EXECUTED anywhere.
+Existing enum values and all rows are retained. Deploying no_show requires this
+separately approved migration first. Rollback must refuse enum removal while any
+no_show rows exist; no historical status is silently rewritten or deleted.
+
+NOTIFICATIONS
+Confirmation is an atomic owned user_notifications entry plus durable audit outbox.
+Composition includes reference, purpose, date/time, location and saved instructions.
+Existing SMTP confirmation integration and its unified deny gate are retained.
+Existing TextBee is reused only through a new disabled-by-default appointment gate:
+private reviewed UnifiedDevelopment configuration appointment_sms with contract
+appointment-sms.v1, provider textbee, approved true, approval_reference,
+approval_sha256, future integer expires_at, and OROCONNECT_APPOINTMENT_SMS_APPROVED=1.
+Configuration admission, existing provider credentials and explicit authorization
+are still required. No actual SMS/email provider was invoked by these checks.
+SMS dispatch reserves once after commit. Only the latest queued appointment state
+is eligible. Replays do not enqueue again; uncertainty is not retried. Provider
+acceptance is labelled delivery UNCONFIRMED, never handset delivery. Unconfigured
+SMS remains queued/not authorized. No unnecessary paid provider is introduced.
+In-app confirmation does not depend on SMS configuration or provider availability.
+
+ANALYTICS / RECORDS
+Existing Feature04/08 aggregate and resident-history services are reused.
+Booking records automatic approval as a timeline-compatible status audit. Current
+approved/completed/cancelled/no_show cohorts and scheduled upcoming counts derive
+from actual rows. Retries cannot inflate counts. Cancellation frees capacity.
+Current-state snapshots remain distinguishable from recorded historical events.
+Main ServiceAnalytics displays confirmed/no-show as well as completed/cancelled.
+
+ACTUAL LOCAL RESULTS -- verification/appointment-automation-20261204-r1
+PASS: 78 appointment SQL/policy/security/outbox checks (SQLite memory only).
+PASS: 5 new booking -> analytics/history integration checks, 311 with inherited306.
+PASS: 89 database-free existing policy/official/cancel/rejection model checks
+      (14 + 53 + 16 + 6). Commit/rollback/audit/lock failure guards retained.
+PASS: existing PHP document/cash/receipt/analytics/record regressions, php-r1 logs:
+      AdministrativeRecords306; DocumentAutomation247; ServiceAnalytics114;
+      physical-payment79 checks plus99 inherited; catalog/PDF155 total.
+PASS: 11 changed/new PHP syntax checks, final-backend-r2.
+PASS: 56 mounted admin checks plus5 existing date-editor tests; changed admin lint.
+PASS: full mobile suite462, TypeScript, changed mobile source/test lint (mobile-r2).
+Seven initial mobile failures were stale child mocks and old pending/offline-calendar
+fixtures. Corrected synthetic fixtures preserve security assertions; focused35 and
+full462 pass. Intermediate failing logs are retained, not overwritten.
+New outbox SQL dialect, explicit schedule configuration, participant overlap and
+current confirmation guards were verified in focused final runs. No native proof
+is inferred from memory SQL, mocks, source assertions or Node rendering.
+
+NOT TESTED: actual MariaDB lock races/SQL/migration/HTTP/CSRF/session integration;
+human Chrome, physical Android, native task/lifecycle/network behavior, real SMS/
+SMTP delivery, APK export/build and deployment. No acceptance session launched.
+Historical native suites with manual-approval/later-date expectations are not
+evidence for the new contract; consolidated acceptance must use the current
+Feature11 scenarios in APPOINTMENT-AUTOMATION-ACCEPTANCE.csv and the addendum.
+
+PRESERVATION
+Fresh hash custody PASS:2388 sealed files,24 retained CheckpointB files,178 original
+mobile files,135 prior snapshots; pinned70/267/442-file packages; original tracked
+tree, owner decisions and SDK54 lock unchanged. Original APK:
+ea57c366ee733b2a9ca67d52beabf52ecedda14c425a908d7eb9ed79dd5b7bb9.
+Upload inventory219 prepared locally; no upload/project/signing change occurred.
+No DB/service was started; there was no main-XAMPP or production DB connection.
+
+NEXT / INDEPENDENT GAPS
+No further independent Feature11 business-code gap identified by current local
+review. Real operational schedule/authorized staff and optional notification
+configuration remain. Apply/reverse migration only in an approved isolated/release
+window. Consolidated MariaDB/HTTP, human browser and physical Android acceptance
+are mandatory before calling the feature operational. All registration/external
+dependencies, other features and production NO-GO remain unchanged.

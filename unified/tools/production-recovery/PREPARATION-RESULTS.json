@@ -1,0 +1,19 @@
+{
+  "status": "OFFLINE_PREPARATION_PASS_LINUX_NOT_EXECUTED",
+  "offline_regression_tests": 24,
+  "python_flags": "-I -S -B",
+  "bash_command_syntax_pass": 5,
+  "bash_source_hash_prefix_executed": true,
+  "embedded_python_shell_unquoting_and_syntax_pass": true,
+  "worker_sha256": "394ac2485d05a6c6c46d2493dc13950598415bd54efddcfc880247884160975c",
+  "worker_bytes": 32809,
+  "source_generator_reproduced_commands": true,
+  "services_started": false,
+  "database_connections": 0,
+  "vps_requests": 0,
+  "production_records_read": 0,
+  "live_GPG_crypto": "NOT VERIFIED; local Windows fixture agent start failed; approved Linux fictional preflight mandatory before password/dump",
+  "backup_executed": false,
+  "restoration_executed": false,
+  "deployment_executed": false
+}

@@ -1,0 +1,82 @@
+--- consumed-r2/worker.py
++++ proposed-r3/worker.py
+@@ -7,7 +7,7 @@
+ import getpass,hashlib,hmac,json,os,re,signal,socket,stat,subprocess,sys,threading,time,warnings
+ 
+ GIB=1024**3
+-ROOT=Path('/root/oroconnect-backups/official-upgrade-20261208-r2')
++ROOT=Path('/root/oroconnect-backups/official-upgrade-20261208-r3')
+ DATABASE='oro_live_v2'
+ HOST='srv2145834'
+ GENERATIONS={'apache2.service':'e87ce5eebe58490480805501aba4456d','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+@@ -15,6 +15,7 @@
+       '/etc/oroconnect/production.env':'b6608293f280ef8cad235fe49b900aad32e7021ab6dd8194fb2fc7c2b11906bd'}
+ TABLES=tuple('admin_action_audit_logs admin_alert_reads admin_login_otps announcements appointments appointment_announcements appointment_settings barangay_officials business_clearance_details complaints document_requests document_request_status_log document_types face_verification_logs notification_logs ocr_logs password_recovery_audit password_reset_otps rate_limit_events registration_email_otps registration_submissions residents resident_field_history scheduled_notifications users user_notifications verification_review_logs verification_timelines'.split())
+ ARCHIVE_PATHS=('etc/apache2','etc/php/8.3','etc/mysql','etc/oroconnect','etc/letsencrypt','etc/systemd/system','var/www/oroconnect')
++REVIEWED_NULL_MASKS=('/etc/systemd/system/multipathd.service','/etc/systemd/system/ModemManager')
+ TOOLS=('/usr/bin/mariadb','/usr/bin/mariadb-dump','/usr/bin/mariadb-admin','/usr/bin/mariadb-install-db',
+        '/usr/sbin/mariadbd','/usr/bin/tar','/usr/bin/gzip','/usr/bin/gpg','/usr/bin/gpgconf','/usr/bin/gpg-agent','/usr/bin/systemd-run')
+ 
+@@ -80,10 +81,12 @@
+         if not Path(name).is_file() or not os.access(name,os.X_OK):raise Stop('REQUIRED_EXECUTABLE_UNAVAILABLE_'+Path(name).name)
+     if memory()[0]<4*GIB:raise Stop('FOUR_GIB_AVAILABLE_REQUIRED')
+     if os.statvfs(ROOT.parent).f_bavail*os.statvfs(ROOT.parent).f_frsize<12*GIB:raise Stop('TWELVE_GIB_FREE_DISK_REQUIRED')
++    # Metadata-only archive admission before any hidden input or database access.
++    archive_scope()
+     return services()
+ 
+ def resource_sample(mode):
+-    unit='oroconnect-official-recovery-'+mode+'-20261208-r2.service'
++    unit='oroconnect-official-recovery-'+mode+'-20261208-r3.service'
+     rel=next(x.split(':',2)[2]for x in Path('/proc/self/cgroup').read_text().splitlines()if x.startswith('0::'))
+     if rel!='/system.slice/'+unit:raise Stop('EXACT_RECOVERY_UNIT_REQUIRED')
+     cg=Path('/sys/fs/cgroup')/rel.lstrip('/')
+@@ -255,6 +258,20 @@
+     if set(tables)!=set(TABLES)or any(x[2]!='InnoDB'for x in rows if x[0]=='T'):raise Stop('EXPECTED_28_INNODB_TABLES_REQUIRED')
+     return hashlib.sha256(raw).hexdigest()
+ 
++def reviewed_systemd_mask(item,target):
++    # Preserve only these two inspected root-owned masks as symlink metadata.
++    # Never archive /dev/null or broaden the external-file backup scope.
++    if item.as_posix()not in REVIEWED_NULL_MASKS or target!=Path('/dev/null'):return False
++    s=item.lstat()
++    if not stat.S_ISLNK(s.st_mode)or s.st_uid!=0 or s.st_gid!=0 or s.st_nlink!=1 or os.readlink(item)!='/dev/null':
++        raise Stop('REVIEWED_SYSTEMD_MASK_CUSTODY_REQUIRED')
++    for parent in (Path('/'),Path('/etc'),Path('/etc/systemd'),Path('/etc/systemd/system'),Path('/dev')):
++        custody(parent,True)
++    null=Path('/dev/null');s=null.lstat()
++    if null.resolve()!=null or not stat.S_ISCHR(s.st_mode)or s.st_uid!=0 or s.st_gid!=0 or stat.S_IMODE(s.st_mode)!=0o666 or os.major(s.st_rdev)!=1 or os.minor(s.st_rdev)!=3:
++        raise Stop('EXPECTED_NULL_DEVICE_CUSTODY_REQUIRED')
++    return True
++
+ def archive_scope():
+     roots=[Path('/')/p for p in ARCHIVE_PATHS]
+     for root in roots:
+@@ -265,6 +282,7 @@
+                 if item.is_symlink():
+                     target=item.resolve()
+                     if not any(target==p or target.is_relative_to(p)for p in roots):
++                        if reviewed_systemd_mask(item,target):continue
+                         # Standard service-enable links retain their link metadata;
+                         # distro unit files remain existing OS package dependencies.
+                         packaged_unit=any(target.is_relative_to(p)for p in(Path('/usr/lib/systemd/system'),Path('/lib/systemd/system')))
+@@ -384,7 +402,7 @@
+     for name in(mode.upper()+'-LAUNCH.json',mode.upper()+'-ATTEMPT.json',mode.upper()+'-RESULT.json',mode.upper()+'-CLOSURE.json'):
+         if os.path.lexists(ROOT/name):raise Stop('PREVIOUS_ATTEMPT_PRESENT_NO_RETRY')
+     if mode=='restore':receipt()
+-    unit='oroconnect-official-recovery-'+mode+'-20261208-r2.service'
++    unit='oroconnect-official-recovery-'+mode+'-20261208-r3.service'
+     if unit_state(unit).get('LoadState')!='not-found':raise Stop('EXCLUSIVE_RECOVERY_UNIT_REQUIRED')
+     argv=['/usr/bin/systemd-run','--quiet','--pty','--wait','--collect','--expand-environment=no','--unit='+unit]
+     for prop in properties(mode):argv+=['--property='+prop]
+--- consumed-r2/prepare_commands.py
++++ proposed-r3/prepare_commands.py
+@@ -7,7 +7,7 @@
+ assert b'\r'not in raw and raw.endswith(b'\n')and not raw.endswith(b'\n\n')
+ source=raw.decode('utf-8');pin=hashlib.sha256(raw).hexdigest()
+ assert 'OROCONNECT_REVIEWED_RECOVERY_SOURCE_END'not in source
+-root='/root/oroconnect-backups/official-upgrade-20261208-r2'
++root='/root/oroconnect-backups/official-upgrade-20261208-r3'
+ stage="""(
+ set +x
+ set +v

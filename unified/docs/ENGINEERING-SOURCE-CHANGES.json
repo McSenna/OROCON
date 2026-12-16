@@ -1,0 +1,324 @@
+{
+  "baseline_manifest_sha256": "e6decc4e9df1bf240eff428d0fd825712a0b078cc7b03d7123dae3c3da43c253",
+  "changes": [
+    {
+      "path": "backend/controllers/DocumentController.php",
+      "before_sha256": "501523997408973005369b97c5b535299d71094300c8ef7f7b6dbb06ed375be6",
+      "after_sha256": "9282cfbce78ec738cf25798307b0d6899f43d65654735e71848d63f65db6ee91",
+      "change": "modified"
+    },
+    {
+      "path": "backend/controllers/UnifiedServicesController.php",
+      "before_sha256": "32490b781878c3c746bb1f3b4c0fed1fc11cd9f093cd6ff8e05c9b943062fdca",
+      "after_sha256": "da77bab8e5f90479d2310614899c47d1f601dbb8c053878b03a51b9c758ccaf3",
+      "change": "modified"
+    },
+    {
+      "path": "backend/migrations/UnifiedServicePolicySchema.php",
+      "before_sha256": null,
+      "after_sha256": "7e5cbf09323e71121cfabb728ce31caa33aed6df06beea07184cfcfdd36f9862",
+      "change": "added"
+    },
+    {
+      "path": "backend/routes/api.php",
+      "before_sha256": "365cfd4cde7d6d4c2ad72cd3bcb46edf57670cd7a951938edf471081237dbdef",
+      "after_sha256": "ed24fc00bb57a2d850ecf9b4017806c65c0045ba5f68e2b7027f6863f63844b0",
+      "change": "modified"
+    },
+    {
+      "path": "backend/services/DocumentComplianceService.php",
+      "before_sha256": null,
+      "after_sha256": "88e26c332ca6c09abf938fa26c33bb3cb9505272b08cdd19bb9303b25547ca4b",
+      "change": "added"
+    },
+    {
+      "path": "backend/services/DocumentEligibilityService.php",
+      "before_sha256": null,
+      "after_sha256": "03bd183973aae9a42c29af052dcb5d07a829ae712b1c19c0c7f7d1157177aebb",
+      "change": "added"
+    },
+    {
+      "path": "backend/services/DocumentFinanceService.php",
+      "before_sha256": "29a08a8bbbdc1da98457759a394eb31b944ac91900fbc5f35d4066e0ad0efcf6",
+      "after_sha256": "d8953d1f4d2fae435fa10c94bfb8088873a63bd31dea481868fac32896e54e15",
+      "change": "modified"
+    },
+    {
+      "path": "backend/services/DocumentServiceCatalog.php",
+      "before_sha256": null,
+      "after_sha256": "ab033bdaba39d8475b73d29de32119ebf47e236f60dd41bfc09772987ad01654",
+      "change": "added"
+    },
+    {
+      "path": "backend/services/DocumentServicePolicy.php",
+      "before_sha256": null,
+      "after_sha256": "ade149f175187ec3e0c85977412b18e8ba89a74df948d5ea58fe6576c151e976",
+      "change": "added"
+    },
+    {
+      "path": "backend/services/DocumentServiceTransaction.php",
+      "before_sha256": null,
+      "after_sha256": "dfa049b33af03699230de785200d33b8f6a1e8b02133f872e5b48507472888e5",
+      "change": "added"
+    },
+    {
+      "path": "backend/services/DocumentTemplateAdmission.php",
+      "before_sha256": null,
+      "after_sha256": "8f96c3b15b6c6549c5ba981b1e9ff5128b9c1ea7dc41c82fe07ca7a930ddd673",
+      "change": "added"
+    },
+    {
+      "path": "backend/services/DocumentWorkflowService.php",
+      "before_sha256": "4e7a3a7750a50b61c133b39be8e6fe9d7025fae66626c34b4862de27f4f72123",
+      "after_sha256": "34e043352d41814dedf58504f012cd27aece5b46d0ba9c00dbf8d51cb9398975",
+      "change": "modified"
+    },
+    {
+      "path": "backend/services/PaymentRecordPdf.php",
+      "before_sha256": null,
+      "after_sha256": "867c942ddc8c0404b17991ebee9afd672852a20acbfba0155eb84699daefcc93",
+      "change": "added"
+    },
+    {
+      "path": "backend/services/RegistrationIntakeJson.php",
+      "before_sha256": "0f2a2c893eeb80e4a00b8591ae84906f47754e0d8689da3def7db31d72133db3",
+      "after_sha256": "6c632fcc5227e1b5c6e80aa2ecf67dc598e32a6b474d13e72765518635af033d",
+      "change": "modified"
+    },
+    {
+      "path": "backend/services/ServiceAssistant.php",
+      "before_sha256": "5fbc5ea608e965d746cccdef8de923f7dbc0cb86e6238b216c839185d4b24268",
+      "after_sha256": "41363b5388edd3f269aafc8da3b253c33447c1e26f3966fdb60b3e44601d7509",
+      "change": "modified"
+    },
+    {
+      "path": "backend/services/ServiceAssistantRuntime.php",
+      "before_sha256": null,
+      "after_sha256": "f25ce455ff4044862aec903517ff0ba02908cd3b5ebfcb8bfe427b4d0c15c532",
+      "change": "added"
+    },
+    {
+      "path": "backend/services/TemplatePreviewService.php",
+      "before_sha256": "3fbd51459e3d2565fa7eb7aff6cc2c9fe0815d5b1b8f977b6dafaac92c898bb4",
+      "after_sha256": "915851fcd583fb3afb27800b2b9f249097bf6523ee75995d25c1852340e869ee",
+      "change": "modified"
+    },
+    {
+      "path": "backend/services/UnifiedAnalytics.php",
+      "before_sha256": "cb264fb4795bfa63229e5f4cbb9458cf791daed4ace5979a007c811bd7a7a7e6",
+      "after_sha256": "2e97426ffc65f184a0c10facd144cb45015fbd87507254d60a50af1b109b1fa9",
+      "change": "modified"
+    },
+    {
+      "path": "backend/tests/DocumentCatalogPdfTest.php",
+      "before_sha256": null,
+      "after_sha256": "ae5a7aee8d33187806b20c9d7345f994b88256bfb2eb094fad2134b9caad93eb",
+      "change": "added"
+    },
+    {
+      "path": "backend/tests/DocumentComplianceTest.php",
+      "before_sha256": null,
+      "after_sha256": "4ad86b98d81aa3a784faead511239167809b5495e0f6523795ed16a25df05cfe",
+      "change": "added"
+    },
+    {
+      "path": "backend/tests/DocumentEligibilityCompletionTest.php",
+      "before_sha256": null,
+      "after_sha256": "929619c7a734fbc7fff8136562611866152f7cd27078f0ef8518b67c6413c346",
+      "change": "added"
+    },
+    {
+      "path": "backend/tests/DocumentServicePolicyFixture.php",
+      "before_sha256": null,
+      "after_sha256": "ab1c5098a31b270d66caa5cd47eb670d9a65c806b606066d5567d0adf669d131",
+      "change": "added"
+    },
+    {
+      "path": "backend/tests/ServiceAnalyticsCompletionTest.php",
+      "before_sha256": null,
+      "after_sha256": "65c6e3f45cc8f84550d0617fd5e700076d4e0e37c3086676221c961334c77baf",
+      "change": "added"
+    },
+    {
+      "path": "backend/tests/ServiceAssistantCompletionTest.php",
+      "before_sha256": null,
+      "after_sha256": "e878850ae777801baff24069618baff9b315cae7f56d933cebea581237919ac8",
+      "change": "added"
+    },
+    {
+      "path": "backend/tests/unified-workflows.php",
+      "before_sha256": "730fcfe6d8f32244170f38849e0bb647eb8aac97730ff3525317caf2b26ac9da",
+      "after_sha256": "b5f16a536d515e1d1bdde4893918cd54e33b29a98bbff2717cd4db48af86a9db",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/admin/documents/DocumentDetailModal.jsx",
+      "before_sha256": "ec3a059881ee61a6d86a7955360f2ef9b3df83140292dc5d7c653e6972ab1c1a",
+      "after_sha256": "cb8cecd76f9521e151c259cc4d3dc9094bb4cadf5aaeeb191d660d60b6034222",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/admin/documents/WalkInDocumentModal.jsx",
+      "before_sha256": "0e3dedcc726cbe845ceba2c645775606bd90254bf00b98e73fdcfb650ccfe3ec",
+      "after_sha256": "edc1eb05f69d8b5447edf853a01a4536371e21d6da96648f22fd6b8209878c5f",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/admin/documents/WalkInDocumentModal.race.test.jsx",
+      "before_sha256": "528338ded654c43d99cb94cead544c19f3ea39f5f7051296e9971c0e50e1fc6c",
+      "after_sha256": "75c3d7341dacfed02d818aebba38ac41441b1f9f5113b5985d0621caf6454068",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/pages/DocumentFinance.jsx",
+      "before_sha256": "4f7fbc0fcfa52e6b922c34412d1f27059416e034f2e494262af77d6401c877ae",
+      "after_sha256": "d8f16d7e92702afabac6435abd7c9ef7b71fa0b6cd93464ff0e31b19b8f86760",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/pages/DocumentFinance.race.test.jsx",
+      "before_sha256": "09956016d60632448c51ec568265877b1756f39ac7941187e2837680cfbaf6ac",
+      "after_sha256": "a15915a4e4f5a39bdab1e56898c6e0c48a9fea523247b4ab482a72d06b39e308",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/pages/ServiceAnalytics.jsx",
+      "before_sha256": "026fe430a1bbf1f52f407c4aa090e11e74ad0abccdda8f314619c6d1d87eace4",
+      "after_sha256": "9cc02484573515fcfd2229e250cb9a0faaed304fead5718f8a564576009cba31",
+      "change": "modified"
+    },
+    {
+      "path": "frontend/src/pages/ServiceAnalytics.race.test.jsx",
+      "before_sha256": null,
+      "after_sha256": "f0428c4a71ddb4901e96a874da651460e51d0a5a66b69ec41883d10a38eb6b5c",
+      "change": "added"
+    },
+    {
+      "path": "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/SensitiveWindow.kt",
+      "before_sha256": "207174370b6ae247266a044f9ccf3816c376ac6677c7308b5055fa5ef7a32060",
+      "after_sha256": "141a0057f716839d75dbb8775c953248de7cbd5001f9fa210fdce8266902a39c",
+      "change": "modified"
+    },
+    {
+      "path": "mobile/src/features/security/SensitiveScreen.tsx",
+      "before_sha256": "b0bef360aba8ddcdb85098f05f424f6ec40e2757ebf86660b9de6cafaf7903b1",
+      "after_sha256": "e8b48c88da0270cdbd2db2db8c14ee206b8119c7526b65f41e6b922e9f6cc2f1",
+      "change": "modified"
+    },
+    {
+      "path": "mobile/src/navigation/AppNavigator.tsx",
+      "before_sha256": "9c1fe01f45c0f9266987ea8a3cdb392ffa804cb1bbe376f93b54bd700ac5cddf",
+      "after_sha256": "8642615aea467363b6fcd0d3c57192d64f317968850eee1cc8458844ee34917f",
+      "change": "modified"
+    },
+    {
+      "path": "mobile/src/screens/RequestDocumentScreen.tsx",
+      "before_sha256": "d86eaca060fe4701952b44004085956bec8e87ae1e64492e936720e398ec6eab",
+      "after_sha256": "3ef7314da1b4392859167042b5610e3724394d3b8cb936244d4797ee180b41b5",
+      "change": "modified"
+    },
+    {
+      "path": "mobile/src/screens/UnifiedServiceScreens.tsx",
+      "before_sha256": "378ae4cc212014e4f8881e697bcf1ff08be5de1f9cb9fc11abd45f84d59a24c3",
+      "after_sha256": "63cf4efe7d9282b87fb20e7dc74c16ce4ce37df607cad73b43939f2d98d1ccb8",
+      "change": "modified"
+    },
+    {
+      "path": "mobile/src/types/document.ts",
+      "before_sha256": "6c57fc1b188004d14f169258c5a0b65a0044b27cdf3e380d49d89e447c75f635",
+      "after_sha256": "6723697f7953abd83ebad282d1885a005194176a1ae9acd5b4cdc889d6f8469d",
+      "change": "modified"
+    },
+    {
+      "path": "mobile/tests/assistantConversation.test.cjs",
+      "before_sha256": null,
+      "after_sha256": "c4f3eb70e59f410ff5d17f3e863a81b207be5265e3bfc16c9d5e80ea04f476ee",
+      "change": "added"
+    },
+    {
+      "path": "mobile/tests/documentNavigation.test.cjs",
+      "before_sha256": "29e3d617d2be92c16bd042c570742c70bbeab387fa226ae123d170cc9d36519c",
+      "after_sha256": "5fcb08354f0df132c25ca6fbbc8e3b74f22941c8489183fe60211215b4e7dc86",
+      "change": "modified"
+    },
+    {
+      "path": "mobile/tests/formsPhase4.test.cjs",
+      "before_sha256": "59be04a340ecf76e53aa5ef9e122c3f947a00592d09a1828af4397fc64dcb4c7",
+      "after_sha256": "81e0cb904ef414fedcb067dff953016f46c77f250c5514eaa0f8ed7853f782b6",
+      "change": "modified"
+    },
+    {
+      "path": "mobile/tests/sensitiveLifecycle.test.cjs",
+      "before_sha256": null,
+      "after_sha256": "0fa8c296a403667fcbf93c911c1e32f63ed1a7269fd900f3c5130f5bb4dca30c",
+      "change": "added"
+    },
+    {
+      "path": "tools/engineering-assistant-ui.py",
+      "before_sha256": null,
+      "after_sha256": "ad02b29d0467e204f2690ae8d532d5aeb52b183300bebf829416ce64e21d9790",
+      "change": "added"
+    },
+    {
+      "path": "tools/engineering-checks.py",
+      "before_sha256": null,
+      "after_sha256": "9fedf994a39c0cc287b07356f8a115e86d18a0e413b35a9d1e2462c42d31a1f6",
+      "change": "added"
+    },
+    {
+      "path": "tools/engineering-close.py",
+      "before_sha256": null,
+      "after_sha256": "045c01c3b3944475e9f5ea7b480a8e9b9468459a1f48c4ccb2fdaf09f2c1cc54",
+      "change": "added"
+    },
+    {
+      "path": "tools/engineering-final-source-edits.py",
+      "before_sha256": null,
+      "after_sha256": "4173c31d363dc8c5b7dbb0d6178e1143b99f2499dbc40b4c6d5984c76cdcddd8",
+      "change": "added"
+    },
+    {
+      "path": "tools/engineering-integration-edits.py",
+      "before_sha256": null,
+      "after_sha256": "a825a375d37b631cf758e7206b4c9ee81b240917ae7fec13cfd4097245bb4438",
+      "change": "added"
+    },
+    {
+      "path": "tools/engineering-preserve.py",
+      "before_sha256": null,
+      "after_sha256": "c9a1c26a4a1306916e415dc264794c98561e1e04fd7b615b857aac76f6a74b31",
+      "change": "added"
+    },
+    {
+      "path": "tools/engineering-process-observation.py",
+      "before_sha256": null,
+      "after_sha256": "19966eed2fb32ce6c4a33d24f407be3402719c3ed3cec3f4bf6cb5f0c8d737ef",
+      "change": "added"
+    },
+    {
+      "path": "tools/engineering-test-handoff-edits.py",
+      "before_sha256": null,
+      "after_sha256": "37acab35fa2291ca6d0fe28a4055cf57abe8dddd451819bb5115f5feb32e439f",
+      "change": "added"
+    },
+    {
+      "path": "tools/engineering-ui-edits.py",
+      "before_sha256": null,
+      "after_sha256": "424de19b410a9c22be8d7d9d9a91986a6510ee5e0ae01d0b8d712c93c1461cae",
+      "change": "added"
+    },
+    {
+      "path": "tools/registration-native-lab.py",
+      "before_sha256": "b9f5f4312ce97e0a5d062437cd90f4a3d43bcc7263ac23d0c94ae78a7f8b058b",
+      "after_sha256": "e46fc5ddb7cceef1813e4ef88faaed26c9ae062c81ea7d49b89bea7206737f7c",
+      "change": "modified"
+    },
+    {
+      "path": "tools/unified-services-native.php",
+      "before_sha256": "ac630c921402f3098824bf596835e760fb7756101b51de83cb3c6d7898eb99b1",
+      "after_sha256": "c156fa2e90a8f614504839b4d088d13f687e502097dfa51e90a8d6d2712ecb6f",
+      "change": "modified"
+    }
+  ],
+  "source_files_changed": 53
+}

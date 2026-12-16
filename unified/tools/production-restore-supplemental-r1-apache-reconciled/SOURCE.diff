@@ -1,0 +1,11 @@
+--- approved-restore-only/worker.py
++++ apache-generation-reconciled/worker.py
+@@ -14,7 +14,7 @@
+ BACKUP_ARTIFACT_PINS={'database.sql.gz.gpg':('e6ee1e9dd7a6a1f653a4041b1b83f71830e0636b9aac71af75f75a4b6eca2ae4',97985),'application.tar.gz.gpg':('eab1b09b6a2cac0b0052939ba7acacdd2dd5b7d922fb2787d101c3054370e3c8',34213860)}
+ DATABASE='oro_live_v2'
+ HOST='srv2145834'
+-GENERATIONS={'apache2.service':'e87ce5eebe58490480805501aba4456d','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
++GENERATIONS={'apache2.service':'a7a00f0da0a447f0a5d4ed5f02bc6663','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+ PINS={'/etc/oroconnect/load-production.php':'c9636bcbf7b70c29927ab7cfc38a1b6a999d02a2840e5eb120ad807495899efc',
+       '/etc/oroconnect/production.env':'b6608293f280ef8cad235fe49b900aad32e7021ab6dd8194fb2fc7c2b11906bd'}
+ TABLES=tuple('admin_action_audit_logs admin_alert_reads admin_login_otps announcements appointments appointment_announcements appointment_settings barangay_officials business_clearance_details complaints document_requests document_request_status_log document_types face_verification_logs notification_logs ocr_logs password_recovery_audit password_reset_otps rate_limit_events registration_email_otps registration_submissions residents resident_field_history scheduled_notifications users user_notifications verification_review_logs verification_timelines'.split())

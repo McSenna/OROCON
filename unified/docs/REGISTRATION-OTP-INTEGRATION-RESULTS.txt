@@ -1,0 +1,128 @@
+REGISTRATION OTP INTEGRATION PREPARATION -- 2026-12-06
+STATUS: OFFLINE PASS; NATIVE/HTTP NOT RUN; GENUINE REGISTRATION MAIL NOT ADMITTED
+
+SMTP CHECKPOINT COMPLETE -- REUSE, DO NOT RESEND
+Gmail STARTTLS/certificate-validated authentication: PASS.
+Gmail message acceptance: PASS. Inbox delivery: PASS. Receipt reconciliation: PASS.
+Evidence source: owner-executed pinned readback, marker
+SMTP_SAVED_RECEIPTS_MATCH_OWNER_REFERENCE_NO_EMAIL, exit0; owner Inbox observation.
+Reference: d1d5c8d7a9b8430c2285b61fce37b024.
+The agent could not directly open USER-only receipts; the owner-run reconciliation
+is the evidence, not an assertion of independent agent access. Old receipts stay
+unchanged, including their historical inbox NOT_OBSERVED field. No new password,
+standalone resend, original config edit, or credential read was performed.
+
+CORRECTIONS -- TESTS ONLY; ORIGINALS AND APPLICATION CODE UNCHANGED
+Corrected copies in backend/tests/otp-acceptance:
+1 SyntheticOtpSemanticsTest.php: acknowledge EXACT four current imports; explicitly
+  load real pure limiter/demo-policy classes, never database bootstrap. Unknown
+  imports still refuse before eval. Replaced stale issue-time global-throttle
+  expectation with current fail-closed facade behavior. Actual limiter has its
+  own26-check regression. Added exact599/600s boundaries, wrong email/challenge,
+  unverified consumption and transactional rollback assertions.
+2 RegistrationOtpConcurrentConsumptionTest.php and RegistrationOtpResendRaceTest.php:
+  both connections now use UnifiedOtpDatabase, no fixed legacy3307/schema/datadir
+  or FunctionalDatabase connector. Retain committed synthetic rows for evidence;
+  rollback unfinished transactions, never delete historical rate or recovery rows.
+3 UnifiedOtpDatabase.php: explicit CLI test grant + lab/config pins before connection,
+  isolated-development/fake mail/no provider/no synthetic activation, exact fresh
+  schema/user/datadir/generation/port33965; existing UnifiedDevelopment live DB
+  verifier on every connection; local supported MariaDB, InnoDB/cross-schema checks.
+  Actual private ATTEMPT.json must identify this RUNNING lab; completed lab refused.
+4 UnifiedOtpDatabaseTest.php: offline scope/default-deny and obsolete-target tests.
+5 RegistrationOtpNativeExpiryTest.php: prepared natural600s DATABASE-clock expiry
+  with fake mail, correct-but-expired rejection and failed consumption; NOT RUN.
+
+ISOLATED ENVIRONMENT PREPARED, NOT STARTED
+tools/registration-otp-lab.py is an OTP-only adaptation of the existing accepted
+registration-native-lab.py. Original launcher remains byte-for-byte unchanged.
+Reuses existing fresh schema/fixtures, actual Tesseract and normal HTTP workflow,
+source manifest checks, process-generation inspection and mysqladmin shutdown.
+Its source diff is retained in verification/registration-otp-20261206-r1.
+Main XAMPP is never connected to or stopped. Existing DB generations are captured
+and compared read-only; only the exact newly spawned DB may be shut down.
+Additional guards: pinned process-identity helper, explicit supplemental manifest,
+exclusive one-attempt reservation,512MiB floor with1s runtime monitoring,1200s total
+window/testing cutoff60s earlier, tracked child generations, exception-argument
+redaction. Resource failure/unknown reading => stop and graceful owned cleanup.
+No force-kill, automatic retry, external provider, SMTP or account activation path.
+
+Future --check-only: read source/runtime/resource metadata, probe PHP extensions,
+bind/check then close loopback sockets. No DB/HTTP service, private lab directory,
+attempt receipt, password read or email. Does not satisfy genuine admission.
+Future --execute-owner-console: separate approval; consumes exactly one fixed
+NATIVE-ATTEMPT.json under this verification directory and exclusively creates
+OS-temp/oroconnect-unified-registration-<random16hex>/ (USER-only ACL).
+Random schema and database account, private my.ini/datadir/keys/sessions, synthetic
+fixtures/inbox and preserved evidence only. Never reuse a previous lab or receipt.
+Final safe result: docs/verification/REGISTRATION-OTP-NATIVE-<labid>.json.
+Failed/interrupted/uncertain attempt: preserve files/process identity, no retry.
+
+NATIVE CASES PREPARED -- NOT CLAIMED PASS
+Initial three fictional seed users, zero intakes/submissions.
+Two-connection consumption and resend locking/replay tests on same fresh DB.
+Existing HTTP registration workflow with real synthetic Tesseract, current review,
+server-bound email, fake OTP, CSRF/ownership tests and one pending submission.
+tools/registration-otp-state.php independently asserts users3->4, intakes0->1,
+one successful submission, one sealed revision, owned pending user and consumed
+OTP. Restricted pending login remains blocked from full resident/admin privileges.
+Natural600s expiry test runs with fake mail; no edited production clock or TTL.
+No synthetic activation, fee/payment/other-module campaign or genuine biometrics.
+The currently prepared native tests do not cover every review/consent race or
+delivery failure at HTTP level; retain existing model evidence and name any gaps.
+
+ACTUAL OFFLINE RESULTS -- 301 CHECKS, ALL PASS / EXIT0
+Corrected real-service semantics, modeled PDO/DB clock:72.
+Fresh database admission/default-deny guards:34.
+RegistrationOtpAcknowledgementTest.php:34.
+RegistrationCompletionTest.php:102 (fictional artifacts/fake transport only).
+RegistrationRateLimiterTest.php:26 (memory PDO; native concurrency NOT asserted).
+RegistrationIntakeETest.php:9 (default-denial/rendering, not real account insertion).
+OTP-only runner offline tests:24 (mocked entry/resource states; no actual RAM probe,
+  source upload, service creation, database, socket, SMTP or process snapshot).
+PHP syntax:7/7. Python syntax/import:PASS in offline runner tests.
+Native, HTTP, natural real-DB600s expiry, pending-account insertion and live
+registration email:NOT TESTED. Genuine automatic approval remains separate/open.
+Expected negative limiter error_log messages caused the first PowerShell wrapper
+to stop under ErrorActionPreference=Stop; this was not a PHP test assertion failure.
+Those two remaining suites were then run with a private generic diagnostic sink
+and both passed. Completed passing suites were not repeated needlessly.
+Initial63-check semantics result predates the added9 boundary checks; latest72
+is the reported total. Target guard rerun after guard additions is not double-counted.
+
+RUNTIME ADMISSION -- PARTIAL, EXTERNAL INPUTS STILL REQUIRED
+Synthetic-only native admission is implemented and offline tested; it does NOT
+enable genuine mail. SMTP credential/transport evidence is now complete.
+Current genuine registration configuration remains disabled and still requires:
+- Controller-approved, current trial window, recipient participant grant and max
+  OTP delivery quota (proposed ONE), authorized operator/reviewer references.
+- Approved/pinned notices, document profiles, retention, calibration and authority
+  source artifacts, plus trusted development HTTPS/server admission and private keys.
+- Existing genuine runtime flag/config integrity and actual isolated DB/storage.
+These requirements are coupled in current RegistrationRuntimeConfiguration and
+RegistrationGenuineIntakeAuthorization. They are not all intrinsic to SMTP, but
+this task must not invent approval records, enable AWS/provider dispatch, pass
+fictional approvals as genuine, alter gates, or change synthetic mail mode.
+D02/D04/authority/provider decisions remain unapproved in existing tracker.
+No independent code correction can supply institutional approval. Genuine end-to-
+end registration mail stays BLOCKED until the required real artifacts are supplied,
+or a separately reviewed narrower admission design is explicitly authorized.
+No narrower exception was implemented here. Production remains NO-GO.
+
+NEXT OWNER COMMAND -- CHECK ONLY, NOT A LAUNCH OR EMAIL
+Normal USER PowerShell. Use the exact supplemental manifest SHA256 supplied with
+this report for <PIN>; do not substitute the original main manifest hash:
+& { & 'C:\Users\USER\AppData\Local\Python\pythoncore-3.14-64\python.exe' -B 'C:\xampp\htdocs\oroconnect\development\defense2\unified\tools\registration-otp-lab.py' --check-only --manifest-sha256 <PIN>; $r=$LASTEXITCODE; Write-Output ('REGISTRATION_OTP_PREFLIGHT_EXIT_CODE='+$r); if ($r -ne 0) { throw 'STOP: no launch or email; preserve state' } }
+Expected: status STATIC_ONLY_NOT_EXECUTED, services_started=false, smtp_calls=0,
+genuine_mail_admitted=false, synthetic_approval_enabled=false, exit0.
+Insufficient RAM => BLOCKED_NOT_STARTED/INSUFFICIENT_AVAILABLE_RAM/exit78; do not
+lower512MiB or loop/retry. No consumed attempt after check-only. After successful
+preflight review, separately approve only the bounded synthetic native run before
+any registration SMTP authorization. Do not infer consent to send from this command.
+
+PRESERVATION
+Accepted3155-entry manifest stays unchanged. Supplemental hashes cover corrected
+tests, runner, state inspector, this status and offline evidence/diffs. Old SMTP
+manifest and receipt-readback pins unchanged. No services started or stopped;
+no database connection, genuine email, password creation/read, application source
+edit, production access, APK or original mobile-tree change during preparation.

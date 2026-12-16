@@ -1,0 +1,70 @@
+(
+if /usr/bin/timeout 15s /usr/bin/python3 -I -S -B - <<'ORO_R5_CLI_READONLY'
+from pathlib import Path
+import json,os,re,socket,stat,sys
+
+LAB='ab7578f51266e343'
+SOURCE='1873cfab431a074d2b44bb0f129c7fc6482380416e4ac43cc8e56bf9b217de61'
+INVOCATION='bf25f345b7624bb6a92f71199ec7303a'
+LABEL='php-f27cc365cbeb'
+
+def directory(path):
+    value=path.lstat()
+    if path.resolve(strict=True)!=path or not stat.S_ISDIR(value.st_mode)or value.st_uid!=0 or value.st_gid!=0 or stat.S_IMODE(value.st_mode)!=0o700:
+        raise RuntimeError('PRIVATE_DIRECTORY_CUSTODY_STOP')
+    return value
+
+def bounded_private(path,uid,gid,limit):
+    before=path.lstat()
+    if path.resolve(strict=True)!=path or not stat.S_ISREG(before.st_mode)or before.st_uid!=uid or before.st_gid!=gid or before.st_nlink!=1 or stat.S_IMODE(before.st_mode)!=0o600 or before.st_size>limit:
+        raise RuntimeError('PRIVATE_FILE_CUSTODY_STOP')
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+    with os.fdopen(fd,'rb')as stream:
+        opened=os.fstat(stream.fileno());body=stream.read(limit+1);after=os.fstat(stream.fileno());linked=path.lstat()
+        keys=('st_dev','st_ino','st_mode','st_nlink','st_uid','st_gid','st_size','st_mtime_ns','st_ctime_ns')
+        if any(getattr(before,k)!=getattr(opened,k)or getattr(opened,k)!=getattr(after,k)or getattr(after,k)!=getattr(linked,k)for k in keys)or len(body)>limit or len(body)!=before.st_size:
+            raise RuntimeError('PRIVATE_FILE_CHANGED_STOP')
+    return body
+
+def receipt(path):return json.loads(bounded_private(path,0,0,2097152))
+
+try:
+    if sys.platform!='linux'or os.getuid()!=0 or socket.gethostname().split('.')[0]!='srv2145834':raise RuntimeError('AUTHORIZED_ROOT_HOST_REQUIRED')
+    if not(sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):raise RuntimeError('EXACT_FLAGS_REQUIRED')
+    evidence=Path('/root/oroconnect-unified-acceptance-20261207-r5');directory(evidence)
+    result=receipt(evidence/'RESULT.json');custody=receipt(evidence/'CUSTODY.json');campaign=receipt(evidence/'CAMPAIGN-RESULT.json')
+    runtime=Path('/run/private/oroconnect-unified-acceptance-r5-'+LAB)
+    if any(v.get('lab_id')!=LAB or v.get('source_pin')!=SOURCE or v.get('unit_invocation_id')!=INVOCATION for v in (result,campaign))or custody.get('unit_invocation_id')!=INVOCATION or custody.get('runtime')!=str(runtime):
+        raise RuntimeError('R5_RECEIPT_BINDING_STOP')
+    if result.get('unit_closed')is not True or result.get('custody_handoff_verified')is not True or result.get('production_service_generations_unchanged')is not True or campaign.get('owned_processes_absent')is not True or campaign.get('mysqladmin_exit_code')!=0 or campaign.get('cleanup_errors')!=[]:
+        raise RuntimeError('SAVED_CLOSURE_REVIEW_REQUIRED')
+    ports=campaign.get('port_closure',[])
+    if len(ports)!=2 or {v.get('port')for v in ports}!={33939,33965}or any(v.get('closed')is not True for v in ports):raise RuntimeError('SAVED_PORT_CLOSURE_REQUIRED')
+    directory(Path('/run/private'));current=directory(runtime)
+    if current.st_dev!=custody.get('device')or current.st_ino!=custody.get('inode'):raise RuntimeError('RUNTIME_INODE_STOP')
+    alias=Path('/run')/runtime.name;link=alias.lstat()
+    if not stat.S_ISLNK(link.st_mode)or link.st_uid!=0 or link.st_gid!=0 or link.st_nlink!=1 or os.readlink(alias)not in (str(runtime),'private/'+runtime.name)or alias.resolve(strict=True)!=runtime:
+        raise RuntimeError('SYSTEMD_ALIAS_CUSTODY_STOP')
+    if campaign.get('failed_step')!=LABEL:raise RuntimeError('FAILED_STEP_BINDING_STOP')
+    workers=[v for v in campaign.get('process_receipts',[])if v.get('label')==LABEL]
+    if len(workers)!=1 or workers[0].get('exit_code')!=1:raise RuntimeError('FAILED_WORKER_REQUIRED')
+    identity=workers[0]['identity'];argv=identity.get('argv',[])
+    expected='/opt/oroconnect-unified-acceptance-source-'+SOURCE+'/tools/registration-native.php'
+    if identity.get('uid')!=64822 or identity.get('gid')!=64822 or identity.get('exe')!='/usr/bin/php8.3' or identity.get('cgroup')!='0::/system.slice/oroconnect-unified-native-r5.service' or len(argv)<3 or argv[-3]!=expected or argv[-2]!='prepare-attempt' or not re.fullmatch('[a-f0-9]{32}',argv[-1]):
+        raise RuntimeError('FAILED_WORKER_IDENTITY_STOP')
+    raw=bounded_private(runtime/(LABEL+'.log'),identity['uid'],identity['gid'],8192)
+    try:value=json.loads(raw)
+    except (ValueError,UnicodeError):raise RuntimeError('CLI_RESULT_NOT_SAFE_JSON')from None
+    code=value.get('safe_error')if isinstance(value,dict)else None
+    if not isinstance(code,str)or not re.fullmatch(r'(?:NATIVE|KYC|APPROVAL|INTAKE)_[A-Z0-9_]{1,96}',code)or value.get('status')!='STOP_PRESERVE_STATE':raise RuntimeError('CLI_SAFE_RESULT_UNRECOGNIZED')
+    print(json.dumps({'status':'R5_FAILED_CLI_SAVED_RESULT_READ_ONLY','lab_id':LAB,'failed_step':LABEL,'mode':'prepare-attempt','safe_error':code,'worker_exit_code':1,'recorded_unit_closed':True,'recorded_owned_processes_absent':True,'recorded_mysqladmin_exit_code':0,'recorded_production_unchanged':True,'files_changed':0,'database_connections':0,'services_started':False,'configuration_secrets_read':False,'identity_images_read':False},indent=2))
+    print('R5_FAILED_CLI_READ_ONLY_NO_CHANGES_NO_RETRY');exit_code=0
+except Exception as error:
+    safe=str(error)if type(error)is RuntimeError and re.fullmatch('[A-Z0-9_]{1,96}',str(error))else type(error).__name__
+    print(json.dumps({'status':'R5_CLI_DIAGNOSTIC_STOP_PRESERVE_NO_RETRY','safe_reason':safe,'files_changed':0,'services_started':False,'database_connections':0}));exit_code=1
+raise SystemExit(exit_code)
+ORO_R5_CLI_READONLY
+then oro_diag_exit=0; else oro_diag_exit=$?; fi
+printf 'R5_FAILED_CLI_DIAGNOSTIC_EXIT_CODE=%s\n' "$oro_diag_exit"
+exit "$oro_diag_exit"
+)

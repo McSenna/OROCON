@@ -1,0 +1,75 @@
+PRIVATE SERVER CONTRACTS -- PREPARATION ONLY, 2026-12-04
+No configuration example or source hash confers institutional approval. Genuine
+policies/keys/source envelopes/evidence stay private outside web/repository/mobile
+upload roots, under the existing trusted runtime/release/trial custody mechanism.
+
+document_service_policy
+Actual approval_ref/approval_sha256,version,expires_at,synthetic_only matching
+environment; exactly three canonical services. Per type: required_resident_fields
+(existing allowlist),supporting_requirements[{id,label}],proof_codes,processing_required,
+pickup_required,representatives_allowed,automatic_approval_enabled,printable_statuses,
+exact template basename/template_sha256 and real signatory_approval_ref. No fee,
+proof, representative right, eligibility source or signatory is preapproved.
+Retain adopted private artifacts by checksum. Historical policy/fee adoption needs
+an approved cutover; never reconstruct a nonexistent old snapshot.
+GET documents/types exposes current fee.id and safe policy metadata. Request
+creation echoes reviewed expected_fee_version and expected_policy_sha256, rechecked
+under the normal transaction. A missing policy cannot create a new request.
+POST admin/services/requester keeps outcome/reason/policy/operation plus
+stage(processing|pickup),attendee_type(resident|representative),proof_codes,
+requirements{approved_id:seen|missing|uncertain},expected_check_id (current latest in
+this stage or null for first review). Staff must actually check the approved proof.
+Client checkboxes do not establish identity. Changes append context-bound history;
+no unrestricted overwrite, extra ID photograph or biometric assertion exists.
+GET services/document-review returns safe stage/correction/eligibility histories
+to verified owner/admin, not private identity images/source data.
+
+DocumentEligibilitySource is a server port, not an endpoint or genuine authority.
+evaluate receives request_id,request_context_sha256,policy_sha256,operation_sha256.
+An actual accepted institutional adapter must return exact matching context,
+outcome(eligible|ineligible|manual_review),reason_code,evidence_sha256,expires_at.
+It must verify genuine source authorization/signature/record and every approved
+eligibility rule. No real source adapter is supplied without that specification.
+Default no source denies. Current processing proof plus positive trusted facts and
+automatic_approval_enabled can atomically approve a DOCUMENT, never release it,
+settle money or activate a resident. Registration genuine automatic approval remains
+separate and mandatory. Reuse existing signed document_ledger/UnifiedServerAuthority
+for actual settlement after the approved cashier producer is available. Signed
+transport alone never proves that an invented payment happened. Staff capabilities/
+approved policy refs remain server-controlled; no request can grant them.
+Receipts stay nonfiscal; safe reversal history excludes ledger/evidence references.
+Private pdf-scratch must be outside web roots, service-account restricted. Existing
+TCPDF requires cURL even for local text; it uses no remote HTML/images/new PDF lib.
+New policy DDL is3 additive tables/4 statements; original9 finance statements and
+all registration schemas are retained. No real migration/grant/config was applied.
+
+Assistant corpus/provider
+Preferred approved_service_content_artifact is exactly{path,sha256}, referring to a
+private regular non-web-root file admitted by the existing privateBytes reader.
+Canonical compact UTF-8 JSON (UNESCAPED_SLASHES|UNESCAPED_UNICODE),maximum524288
+bytes/100 entries. Each needs real approved status,version,text,service,source_ref,
+SHA of exact text, keywords and future expires_at. Topics: existing three document types,
+registration and barangay_services. This adds no document types; no non-document fee
+is invented. Content/versions/approval must actually come from the institution.
+assistant_provider is disabled by default. Candidate adapter needs enabled,
+approved, provider=aws-bedrock-converse, real approval_reference/SHA, approved region/
+model_id,expires_at,max_calls1..1000,per_actor_per_minute1..60,quota_directory. Those
+are software bounds, NOT an approved budget. Require existing admitted trial/
+release, provider_dispatch_enabled true and explicit server switch
+OROCONNECT_ASSISTANT_PROVIDER_ENABLED=1; isolated development always denies genuine
+dispatch. aws_sdk_autoload reuses reviewed private{path,sha256} if needed. Server
+IAM role/profile only; no SDK/credential installation or provider call occurred.
+Only matched approved facts reach Converse, never raw questions/conversations/
+resident records/ID/biometrics. TLS verified,3s connect/10s request,0 retries,64 output
+tokens,temperature0. Private flock-serialized policy lifetime/per-actor-minute
+budget reserves BEFORE dispatch; lost responses are not refunded. Canonical
+JSON{"source_indexes":[0]} only; bad indexes or arbitrary provider text are rejected.
+This is optional genuine AI source ranking with grounded guide output, not an
+accepted free-form chatbot. Genuine provider use remains NOT TESTED. Non-AI guide/
+unavailable modes are explicit. Device keeps at most10 memory-only turns and clears
+on background/explicit clear; late responses cannot repopulate retired state.
+
+Primary technical references, not institutional/provider approval:
+https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/php_bedrock-runtime_code_examples.html
+https://docs.aws.amazon.com/aws-sdk-php/v3/api/class-Aws.BedrockRuntime.BedrockRuntimeClient.html
+https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/set-commands/set-transaction

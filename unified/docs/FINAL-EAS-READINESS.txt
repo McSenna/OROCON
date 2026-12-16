@@ -1,0 +1,96 @@
+CURRENT ANDROID R2 RESULT -- 2026-12-09 ASIA/MANILA
+Owner executed approved manifest351da015ed515ca40a9728f169bf1df3a2f42f61631674e16ca0063b696f7353.
+Build8f00640c-5ee8-406f-9e9c-46201f44b835 submitted successfully.
+Read-only Expo result: IN_QUEUE,com.oroconnect.mobile,versionCode11.
+No unexpected keystore creation reported. No automatic retry/resubmission.
+Actual APK signature/package/ABI,HTTPS connectivity and physical acceptance pending.
+No final website/backend deployment or production migration has executed.
+Existing signer/project/public-link preference retained. KYC collection remains
+disabled pending genuine institutional approval; original KYC implementation retained.
+RecoveryR5 and migrationR3 PASS reused; no repeat model/recovery benchmarks.
+Final production blockers: approved private runtime configuration; current
+document business-rule/staff-policy reconciliation; controlled write-window
+encrypted backup INCLUDING /var/lib/oroconnect/uploads and historical keys;
+authorized34DDL/switch/rollback; hosted HTTP/TLS acceptance.
+
+Historical entries below are superseded wherever they conflict with this current result.
+
+LATEST AUTHENTICATED READ-ONLY RESULT -- 2026-12-08
+Existing ianjames123/project611892ec-c705-455a-99dd-8983f07c95ae and
+com.oroconnect.mobile confirmed remotely; existing DEFAULT SHA256 signer
+f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b matches.
+Free plan: Android0/15 observed for2026-12-01 through2027-01-01 UTC.
+Owner explicitly retained current PUBLIC internal APK downloads; no setting changed.
+No keystore bytes/passwords downloaded, source uploaded, credentials changed or build
+started. Pin remains UNAPPROVED_REQUIRED_BEFORE_BUILD. Recheck allowance before
+any approved build; this observation alone does not authorize charges.
+
+CONSOLIDATED APK HANDOFF -- PREPARATION, NOT BUILD AUTHORIZATION -- 2026-12-06
+Same mobile tree/project. No upload, archive transfer, cloud request, OTA or build.
+
+PROJECT: ianjames123/oroconnect-mobile
+ID: 611892ec-c705-455a-99dd-8983f07c95ae
+SOURCE ROOT: development/defense2/unified/mobile (never repository root).
+Exact leaves/hashes/bytes: docs/MOBILE-UPLOAD-SCOPE.json and mobile/.easignore.
+Local walk compares every allowed leaf, excludes secret/build/evidence/backend/
+database/test/node_modules/signing artifacts, checks installed+locked dependencies.
+An inventory is not a real EAS archive membership inspection or cloud assembly.
+
+PINNED SOURCE BASELINE
+Expo54.0.37 / React19.1.0 / RN0.81.5 / expo-file-system19.0.24.
+Lock SHA256 3a3a5800492c12fd13926b99e6575c77e1b63ca321ce66299e030b04f4aad15c.
+Reviewed native profile: Kotlin2.2.21/KSP2.2.21-2.0.4; CameraX1.4.2;
+bundled MLKit face16.1.7; Amplify liveness1.13.0; Compose BOM2026.06.00.
+Source declarations align with the existing native compiler profile, not Expo's
+unmodified default compiler. No metadata-check bypass or dependency update made.
+Compilation/resolution/dex/manifest merge/device compatibility: NOT TESTED here.
+
+CURRENT SOURCE INCLUDES
+ID capture/upload/OCR/review/OTP/KYC/approval/fresh-login/corrections; all service
+screens/route clients; CameraX gesture + separate genuine Amplify capture; secure
+MainActivity and KYC windows; existing native PDF print; actual OroBot assets.
+Host source stays under its current kycdev namespace; Gradle selects applicationId
+com.oroconnect.mobile for admitted official release. Do not relocate it by hand
+or clean-prebuild over reviewed source. Verify generated artifact identity.
+
+EXISTING PROFILES (unchanged)
+module01b-development: internal DEBUG DEVELOPMENT CLIENT, installable APK,
+assembleDebug, no production signing credentials. Temporary kycdev identity
+preserves installed official APK. Needs Metro and approved private backend routing;
+default loopback is synthetic, not a phone-accessible genuine backend by itself.
+Genuine-development requires existing separately reviewed endpoint/pin/env gates.
+consolidated-release: internal standalone release APK, assembleRelease (not AAB),
+official com.oroconnect.mobile, versionCode>10, EXISTING remote signing, no OTA.
+It deliberately refuses placeholder approval/hash/config. No release gate removed.
+Verify phone arm64-v8a support before approving the currently single-ABI build.
+
+BEFORE ANY APPROVED UPLOAD/BUILD
+1. Accept private backend/policy/provider configuration and source-specific work.
+2. Resolve internal-download privacy with owner approval: reported setting is ON
+   and project-wide. Verify authenticated testers can access without public links.
+3. Fresh authorized EAS account/project identity/free-allowance check, no paid
+   resource class/overage/subscription/credential generation accepted implicitly.
+4. Review current source manifest, exact mobile allowlist and actual archive
+   membership through an approved preparation step; no secrets or whole repo.
+5. Verify correct profile/endpoint/release-vs-development gates and existing signer.
+6. Separately approve exact source transfer/build. Stop on prompts/errors/unknown
+   quota; no automatic retries. No change to Expo settings has occurred here.
+
+PROPOSED COMMANDS ONLY, IN EXACT mobile DIRECTORY, AFTER THOSE APPROVALS
+Local non-upload scope check:
+& 'C:\Program Files\nodejs\node.exe' '..\tools\check-upload.cjs'
+Temporary development-client build through existing pinned EAS CLI27.9.0:
+eas build --platform android --profile module01b-development --non-interactive --freeze-credentials
+Later approved final official standalone update, never before release admission:
+eas build --platform android --profile consolidated-release --non-interactive --freeze-credentials
+Use a freshly verified installed CLI27.9.0 executable (not an assumed old npm-cache
+path). Existing BUILD-AND-OWNER-GATES.txt environment/root guards apply. Commands
+require a new exact approval, not this document. No eas update/publish/submit.
+
+POST-BUILD ACCEPTANCE (not completed)
+Verify actual APK SHA, applicationId/version/ABI, existing signing certificate
+f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b,
+embedded endpoint, native integration and no secrets. Preserve original signed
+APK. Separately authorize physical install/update and consolidated testing.
+No native assembly, genuine capture, screenshot blocking, print or final signing
+success is claimed from TypeScript/tests/source inventory alone.

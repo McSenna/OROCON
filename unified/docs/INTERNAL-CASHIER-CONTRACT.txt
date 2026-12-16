@@ -1,0 +1,78 @@
+INTERNAL CASHIER EXPORT / LOCAL RETENTION OPERATOR -- CANDIDATE CONTRACTS
+Neither source is enabled by default; no real data or operational approval exists.
+
+LEDGER CHOICE
+Existing HMAC document-ledger-inbox.v1 remains supported unchanged. Alternatively,
+the treasurer can authorize a private export of the EXISTING internal cashier book/
+system. This does not require a payment gateway, external government API or new
+OroConnect ledger table. It does require actual independently reconciled settlements.
+Never derive the export from document_receipts to prove those same receipts.
+
+Trusted server configuration document_ledger EXACT ordered fields:
+contract="document-cashier-export.v1", approved=true, synthetic_only=<actual mode>,
+approval_reference=<treasurer-approved version>, approval_sha256=<approval digest>,
+expires_at=<approved absolute epoch>, max_age_seconds=<1..3600>,
+export_file=<canonical private absolute file OUTSIDE public/htdocs>,
+export_sha256=<actual trusted snapshot digest>.
+No default path, account, fee, approval or key. The genuine runtime refuses a
+synthetic source; the synthetic runtime refuses a genuine source. Windows ACL
+custody requires its existing separately reviewed institutional procedure.
+
+Export EXACT ordered fields, canonical compact UTF8 JSON, no trailing newline:
+contract="document-cashier-records.v1", approval_sha256, synthetic_only,
+exported_at=<epoch>, expires_at=<epoch>, records=<list, max1000>.
+Max512KiB; expiry capped by policy and max age. Obtain a fresh pinned snapshot;
+do not overwrite/reconstruct historical finance evidence or silently renew it.
+Each record EXACT ordered fields:
+reference,kind,request_id,owner_user_id,resident_id,amount_centavos,currency,state,
+receipt_id,reverses_reference,settled_at,source_record_reference.
+Types: reference/source reference stable1..120 ASCII permitted reference characters;
+kind payment|waiver|refund|void; IDs positive integers<=2147483647 (owners may be null
+but not both); amount integer0..2147483647; currency PHP; state settled; times epoch.
+Payment positive / waiver zero; receipt_id and reverses_reference both null.
+Refund/void: full original amount and ownership, original reference present in SAME
+export, correct existing OroConnect receipt32hex, settlement not before original.
+Refund may reverse only payment; void can reverse payment or waiver. At most one
+payment/waiver per request and one reversal per original in this supported contract.
+Partial refunds/reissue/fiscal numbering are NOT supported by this contract.
+References and source records must be unique; any malformed row blocks the export.
+
+Consumption: normal existing authorized admin receipt/reconcile endpoint calls
+UnifiedServerAuthority -> DocumentCashierExport -> DocumentFinanceService. Current
+request owner, immutable approved fee and receipt/reversal bindings are rechecked
+inside existing transactions. Missing source returns no proof; tampering/expiry/
+ambiguity safe503. No source metadata/private paths go to residents. The method
+only reads; it never settles money, emits signed facts or creates an official receipt.
+No automatic CSV mapping/import from an UNKNOWN cashier schema is claimed. Treasurer
+must supply field mapping/export authority and reconciliation cadence. Final pickup
+must not outrun the approved import of cashier reversals. PDF remains NONFISCAL.
+
+LOCAL RETENTION -- NOT AUTHORIZED FOR EXECUTION NOW
+New explicit tools/registration-retention-worker.php composes existing local erasure.
+No public endpoint, service, sweep, timer, automatic retry or production mode added.
+Genuine-development private configuration/pins/artifacts must already pass the
+existing UnifiedDevelopment/RegistrationRuntimeConfiguration guards. Additionally:
+retention artifact execution_authorized=true, version, expires_at, approved categories
+source_images and/or review_metadata, actual approved duration_seconds and trigger
+created|submitted|processed. None of those policy values is supplied here.
+Private config retention_operator_user_id must be in trial reviewer_user_ids and
+be an actual verified admin. Capability exact key is registration.retention.<action>
+where action erase|retention_hold|retention_release|consent_withdrawn. No blanket
+admin permission. Release requires the exact existing hold ID, not a guessed one.
+OROCONNECT_RETENTION_EXECUTE_APPROVED=1 is a separate operator execution gate;
+it is NOT evidence of D04 or institutional permission.
+
+Future separately reviewed command shape (NOT a runnable approved command):
+<PHP with existing reviewed extensions> tools/registration-retention-worker.php
+--execute-reviewed-development-retention <action> <category> <owned intake32hex>
+<owned evidence32hex> <operation32hex> <hold32hex for release, otherwise ->
+No credentials, document bytes, names, URLs or filesystem paths in arguments.
+Policy/operator/category checked BEFORE database connection; exact private database
+identity checked again after connect. Rechecks at local asset operations preserve
+existing mutex/reservation/hold/active-case/history protections. On failure, output
+RETENTION_STOP_PRESERVE_STATE_NO_RETRY; preserve partial operations. No auto retry.
+This worker can minimize local source or local review/OCR/KYC metadata only.
+It does NOT delete provider/backup copies, legacy records, consents/audits or
+activation receipts. Those require actual approved per-category source adapters.
+This operator entry has syntax/admission tests only. Native/destructive/restore/
+concurrent-hold acceptance is DEFERRED, not PASS. No retention command was executed.

@@ -1,0 +1,94 @@
+OFFICIAL CORE RELEASE -- CONSOLIDATED ADMINISTRATOR REVIEW -- 2026-12-09
+Target: https://oroconnect.tech and existing oro_live_v2, never a second site/DB.
+The original629-file source is already staged, inactive and owner-reported hash
+verified. Preserve it. This packet prepares a second inactive copy with ONE
+appointment-authorization compatibility correction; all other628 leaves match.
+
+Approval scope
+One exclusive maintenance window, one REQUIRED FINAL encrypted backup including
+/var/lib/oroconnect (private uploads and existing in-tree keys/journals), exact
+passed 34-statement migration, private Gmail/runtime configuration, one new
+isolated existing-Qwen service, existing official vhost/root/API switch, guarded
+pre-open code/config rollback, and deliberate reopening for focused live tests.
+No production database restore, deletion, reseeding, auth-version rewrite, account
+activation, invented staff permission/fee/requirement or institutional approval.
+No model install, new model benchmark, paid service, DNS/hosting-plan change,
+replacement Android identity, build submission or APK publication in this packet.
+
+Expected service impact
+The first execution temporarily returns503 at the official website/API, including
+loopback, drains old Apache workers and rejects any detected independent writer,
+cron, timer, enabled DB event or remaining application DB session. The authorized
+administrator must coordinate an EXCLUSIVE window and make no independent DB/file
+writes. Main MariaDB stays running. Apache configuration is tested before reload.
+No existing service is stopped for memory. Unknown state means STOP, not bypass.
+
+Use the retained R5 passphrase for the NEW final snapshot, enter it twice privately
+when prompted (20-256 UTF-8 bytes). Never send it in chat or on a command line.
+The verified R5 snapshot/restoration stays untouched. This is the necessary final
+write-window backup, not a repeated R5 experiment. The exact successful Linux GPG
+round-trip/wrong-password/corruption preflight runs before private input/data dump.
+Final ciphertext integrity is checked without plaintext disk output. No new
+database restoration experiment runs. Limits:1 CPU,2GiB,zero worker swap,4GiB
+available before heavy work,2GiB reserve,existing pressure/deadline guards.
+
+Operator phases -- one command at a time, stop on any nonzero result
+1. --maintenance-and-backup: close writes, drain, final encrypted snapshot.
+   Success leaves maintenance ON. Failure preserves partial state and evidence.
+2. --migrate: only after final saved backup+closure PASS. Reuses the actual passed
+   R3 delimiter/authentication and ephemeral keyed old-row comparison code.
+   Root local-socket migrator only; the application DB account keeps CRUD grants.
+   DDL implicitly commits; no retry or automatic SQL rollback is possible.
+3. --switch: only after actual migration+unit closure PASS. Reuses preserved DB
+   password/Gmail credentials privately, installs root-protected config and starts
+   the reviewed loopback-only Qwen service using existing pinned artifacts.
+   Checks actual admission as www-data, not root. The official root and API switch
+   together to the immutable source; existing TLS/redirect/security lines survive.
+   Anonymous HTTPS/capabilities/CSRF/authentication-denial/KYC-denial smoke checks
+   run through the real Apache handler. External access remains503; local tests only.
+4. --open-after-review: deliberate administrator action after reading actual switch
+   results/limitations. Rechecks config hashes and Qwen generation, enables that new
+   service for startup and reopens core website/API for focused live acceptance.
+   Existing users must sign in again; passwords/roles/auth versions are unchanged.
+
+Honest release limitations
+Real registration/ID/OCR/biometric intake/identity approval stay disabled until
+legitimate institutional approvals. Implemented KYC source remains present.
+Document types/history remain; submission, decisions/generation and financial
+actions remain restricted without actual approved policy/staff. No unknown fee
+is interpreted as free. Requirements/staff web editor is not yet implemented;
+controlled private policy configuration and existing fee UI need no APK rebuild.
+Existing admin1 is unverified and is NEVER marked verified. Deployment requires
+the exact reviewed legacy appointment authorization source checksum; unknown
+current behavior stops before maintenance. Existing appointment administration
+is preserved through the pinned private core-release mapping, authenticated admin
+role, password/OTP and live credential epoch checks. Unmapped, pending, suspended
+and resident accounts remain denied. This grants no financial, KYC or account-
+approval authority. Report compatibility remains intact. Actual appointment hours
+and capacity need authorized staff configuration; none are invented. Verify the
+actual staff workflows before claiming hosted acceptance.
+Core synthetic R9 tests are reused, not relabeled as genuine hosted acceptance.
+Authenticated core workflows and actual Gmail/OroBot application HTTP use remain
+focused post-switch owner tests; unit readiness is not an accepted AI generation.
+Filipino/Bicolano fluency is incomplete; comparison/gestures lack validated
+anti-spoofing and field accuracy. SMS gateway remains unavailable/postponed.
+Version11 Android build is independent/pending: publish no failed/incomplete APK.
+
+Runtime authorization is technical owner approval for this limited scope, NOT
+institutional KYC/document approval. The private receipt binds this exact reviewed
+source/evidence/DB/signer. It expires90 days after installation and must be renewed
+through a reviewed server configuration update; this cannot grant KYC/finance.
+
+Rollback
+Before external writes reopen: --rollback-before-open restores original code
+routing WITH maintenance retained, stops only the newly created identical Qwen
+unit if admitted, and preserves all additive tables/current rows. Confirm old-code
+compatibility before reopening. An interrupted config switch accepts only exact
+original/maintenance/planned hashes; an unknown edit is never overwritten.
+After OPEN-ATTEMPT exists: automated rollback is refused. Close writes and preserve
+new records/files/events, then approve a reconciliation plan. Never restore an
+older dump over new transactions, drop populated tables or narrow live enums.
+An older Android APK may not install over version11; preserve its signer for fixes.
+
+No phase retries automatically. Receipts and partial ciphertexts are retained.
+This packet is NOT a claim that the website has already deployed or tests passed.

@@ -1,0 +1,170 @@
+[
+  {
+    "path": "backend/controllers/UnifiedServicesController.php",
+    "before_sha256": "3f24faad4e11a82a8c71e397c3fb86fc2aa9de34f4b77ebb870b5801baf7bc2a",
+    "after_sha256": "c8681edd67d0c8b42815d9fd15bfb732bc1f68cab07ad8551a68ee292cb59967",
+    "kind": "modified"
+  },
+  {
+    "path": "backend/routes/api.php",
+    "before_sha256": "8c33eac026c11a1a606c8e563a3af6576d8f4e0f73546d225bca30ac0f169b4b",
+    "after_sha256": "1cee8cbe3dafa908ec7640e30e1c3ad8ee2efe25fe0d19885b8d08cc7ff78fb1",
+    "kind": "modified"
+  },
+  {
+    "path": "backend/services/DocumentFinanceService.php",
+    "before_sha256": "9cf0d13766ea0d8ff12773f8cb64fdd4fc42452182fc8e347a1c5d10fcf587b4",
+    "after_sha256": "75f5d0c1b768de54b9dc633e0d09ccec849d55ee6c9c887b9a58b95f330d792e",
+    "kind": "modified"
+  },
+  {
+    "path": "backend/services/DocumentServiceCatalog.php",
+    "before_sha256": "ab033bdaba39d8475b73d29de32119ebf47e236f60dd41bfc09772987ad01654",
+    "after_sha256": "a8f73ff32706fbcf646fc6d322895aaf61288dc46b1e5ce4fcced5cef03b2c97",
+    "kind": "modified"
+  },
+  {
+    "path": "backend/services/PaymentRecordPdf.php",
+    "before_sha256": "867c942ddc8c0404b17991ebee9afd672852a20acbfba0155eb84699daefcc93",
+    "after_sha256": "3d49f5926098ed93179fb38772f1096d8ffc478b45d47f6da9568a67082214e3",
+    "kind": "modified"
+  },
+  {
+    "path": "backend/services/RegistrationIntakeJson.php",
+    "before_sha256": "057b574f2e7f41af3455bad2b034a7b777d47bfa4894dad3380607d69b2f7c16",
+    "after_sha256": "1d27195a4603d9c069f6207e436e8e5964056bd115159c2134b91a6bace37499",
+    "kind": "modified"
+  },
+  {
+    "path": "backend/services/UnifiedServerAuthority.php",
+    "before_sha256": "a4af7fd4c9c6587b361f0f3e80d3e69195e605e797cc9ae0188f5b0ddf6e4cbb",
+    "after_sha256": "a48f9af5cf3fccf026935af44e74d408f9927cf9438fea45b1475750ad035111",
+    "kind": "modified"
+  },
+  {
+    "path": "backend/tests/UnifiedServicesCompletionTest.php",
+    "before_sha256": "5848bae0c7f9b73577cacf44ea3144ff2aa583cead4a194bd2826476af25eaf4",
+    "after_sha256": "b93e13d1a3fbafa1d8162e98ff79274f7d21af3e58d3194d662e915bf86c51aa",
+    "kind": "modified"
+  },
+  {
+    "path": "docs/CONSOLIDATED-ACCEPTANCE.txt",
+    "before_sha256": "03ee2118e6f56a7721f9616fd5124e1e508ec769ed7f6a12ec85e39ec4bec764",
+    "after_sha256": "b4d7d9f4d50af576bbf2052f04e6fcbc4566cbc974e8774b305f9e36d7c87463",
+    "kind": "modified"
+  },
+  {
+    "path": "docs/ENGINEERING-REQUIREMENT-CLOSURE.csv",
+    "before_sha256": "08183c59074391bcd8140309d4b7f0be410e70be1b154872425eec0796181db9",
+    "after_sha256": "961c51b04d2cfbbd111b575d7e2e9e376471b9166ebf879e93a1a5dc861ea4bc",
+    "kind": "modified"
+  },
+  {
+    "path": "docs/FUNCTIONAL-EXTERNAL-APPROVAL-PACKAGE.txt",
+    "before_sha256": "a86d92c47e4cf48e61c9fe775c4aecd6082ee3d269305f48e1ffd783e0059114",
+    "after_sha256": "18d60ed0c51b64fb4eca0ac5fbcc35e1087045d0a8cc9fb89841bf9bd03d7677",
+    "kind": "modified"
+  },
+  {
+    "path": "docs/MASTER-COMPLETION.csv",
+    "before_sha256": "e51e693e5efd83d96902730a40ec7fb33a967186c84ef24fb3181fb2054fd943",
+    "after_sha256": "9490f9329c87df658430c5e44867b257db20e19f838f693e02ed60075e031e57",
+    "kind": "modified"
+  },
+  {
+    "path": "docs/MASTER-COMPLETION.txt",
+    "before_sha256": "225aa2e331a0a4c35450b4504d3342505efcfb0c2b4321378916d73481b4771b",
+    "after_sha256": "8ffa84c0a185efbe4ecfd2d22ff3954793dbba0c1f02f55c101d5fcc8c4a5645",
+    "kind": "modified"
+  },
+  {
+    "path": "docs/MOBILE-UPLOAD-SCOPE.json",
+    "before_sha256": "1e3c1151c677eb7d7bc74c9eb3802be0499a46bdb8678a54b8bb0f7ba6f007a2",
+    "after_sha256": "c623ffa53cc86a2214599be9eff9cfc92e68bd070a813c554c050d9eb8e6d5af",
+    "kind": "modified"
+  },
+  {
+    "path": "docs/ORIGINAL-PLAN-DECISIONS.csv",
+    "before_sha256": "5ab02b16bd9d9b364643dd8c87e33cde3b7b7d2954d0685a10a045ca26fdb220",
+    "after_sha256": "c66aeffe27b410d8e545af5463fffcf658658bdda1b7eb6c9dd69a8d880a882c",
+    "kind": "modified"
+  },
+  {
+    "path": "docs/SERVICE-FISCAL-CONFIGURATION.csv",
+    "before_sha256": "e3067d78ba789724172babb383ac6a8ac230ebf58ffc3dd8def14a1706ab68be",
+    "after_sha256": "d46771d7943eba13daae2080bb5e45327506d51413bb479e2405afeee17ef323",
+    "kind": "modified"
+  },
+  {
+    "path": "frontend/src/admin/documents/DocumentQueue.jsx",
+    "before_sha256": "18d45b68260e73e7b0ee57e88bb10d5a6270e14ff872664928c0868b54d359d0",
+    "after_sha256": "59b3f6c9501bd88afb11f1c53ecc17687dd821990dfa59f0ed0c17235660e448",
+    "kind": "modified"
+  },
+  {
+    "path": "frontend/src/admin/documents/DocumentQueue.race.test.jsx",
+    "before_sha256": "578a5fa0f85ea9f429f9017c7d787f8b680e3006ff535f38fa713dfc9f964024",
+    "after_sha256": "a55f5e0f248bbc54bb72641ecb9e9be8dbafd6603541ae79fdaf73afbd868dfd",
+    "kind": "modified"
+  },
+  {
+    "path": "frontend/src/pages/DocumentFinance.jsx",
+    "before_sha256": "5c84bda996553394a259ced1178ce07051908a72ebc053e5e089043748dda89f",
+    "after_sha256": "d39fc5c99acb4ed38f95d3652fbe6dcc58054b911ea566c5a040082fba45e1c9",
+    "kind": "modified"
+  },
+  {
+    "path": "frontend/src/pages/DocumentFinance.race.test.jsx",
+    "before_sha256": "a937e3fe9c077566a7e2b18a5136f246bb1788cbb58fc7ca83018c189a7e3a42",
+    "after_sha256": "fed32decc3f47322951b3a25c23c3aaf52c5a46c8dd091ca74d001d2e1147754",
+    "kind": "modified"
+  },
+  {
+    "path": "mobile/src/screens/RequestDocumentScreen.tsx",
+    "before_sha256": "3ef7314da1b4392859167042b5610e3724394d3b8cb936244d4797ee180b41b5",
+    "after_sha256": "4bcfdf3a22e34d977de390ca5f7d8b0bad4b664df3b3f3c47a854441760ba9ef",
+    "kind": "modified"
+  },
+  {
+    "path": "mobile/tests/documentNavigation.test.cjs",
+    "before_sha256": "5fcb08354f0df132c25ca6fbbc8e3b74f22941c8489183fe60211215b4e7dc86",
+    "after_sha256": "8bcef4dcbff9f946d5f19b920e4683391f704d6619aa350a368d0c4fa181ca9e",
+    "kind": "modified"
+  },
+  {
+    "path": "backend/tests/DocumentPhysicalPaymentTest.php",
+    "before_sha256": null,
+    "after_sha256": "b8c90ecee71744ccb708fa6f73781835f5d0450eec102bbf7cf0d370c2bfaaa5",
+    "kind": "added"
+  },
+  {
+    "path": "frontend/src/admin/documents/DocumentPriceManagement.jsx",
+    "before_sha256": null,
+    "after_sha256": "5a5f13dfca94183164fa58d07131bfc0fc6c66d1b2b7c7809f38afad43dd38a7",
+    "kind": "added"
+  },
+  {
+    "path": "frontend/src/admin/documents/documentMoney.js",
+    "before_sha256": null,
+    "after_sha256": "c9f765ff3ff28c4084f9eb7ad79b6a8505b15314e864bf6f9228cc9007c594c4",
+    "kind": "added"
+  },
+  {
+    "path": "frontend/src/pages/DocumentPhysicalPayment.race.test.jsx",
+    "before_sha256": null,
+    "after_sha256": "3ec557452696beac67ebd1f7b0fa77970e67754a73b3f6105209a1741cd4cab0",
+    "kind": "added"
+  },
+  {
+    "path": "tools/physical-payment-checks.py",
+    "before_sha256": null,
+    "after_sha256": "b101e88554758b122885589241fdbd066aba6316cfa321ceba1fd1d5bbbc81e5",
+    "kind": "added"
+  },
+  {
+    "path": "tools/physical-payment-custody.py",
+    "before_sha256": null,
+    "after_sha256": "a0f236a16073e30c6e595fe23651c200c38565a7e6d69d1846f1893bf70ed77f",
+    "kind": "added"
+  }
+]

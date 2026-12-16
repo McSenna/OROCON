@@ -1,0 +1,197 @@
+CURRENT REGISTRATION FOLLOW-UP - 2026-12-11
+ONE approved Free-plan code17 build finished and its signed APK is verified.
+Original package/signer/API are preserved. Test download/checksum and precise
+acceptance scope: REGISTRATION-CURRENT-IMPLEMENTATION-20261211.txt.
+Six actual Ubuntu PHP suites and targeted local Apache multipart/encryption/
+schema/Tesseract component checks passed. These do not establish full production
+Apache application acceptance or physical code17 registration acceptance.
+Current verified inactive handoff: releases/registration-activation-v17-20261211-r2.
+The reviewed670-file backend/admin payload and existing inactive drafts remain
+unchanged. No production migration, registration opening, SMS or publication.
+Use ONE completed/signed REGISTRATION-OFFICIAL-DECISION-ONE-PAGE-20261211.txt
+with approved attachments covering all six groups, including ordinary-photo
+purpose/notices/access/retention. Actual runtime/physical checks, current backup/
+restore and explicit consolidated cutover authorization remain required.
+Signed v16 and all previous acceptance/stop evidence stay preserved. The older
+build status below is historical and does not authorize an additional build.
+
+HISTORICAL V16 FOLLOW-UP:
+LATEST: REGISTRATION-CURRENT-IMPLEMENTATION-20261211.txt supersedes older status
+notes below. Backend R5 and inactive activation R4 include the affected-tested
+recovery preflight/basic retention fixes. Actual local HTTP/Tesseract/captured-OTP/
+manual-rejection and MariaDB/file/journal checks pass; native Android is pending.
+Use REGISTRATION-OFFICIAL-DECISION-ONE-PAGE-20261211.txt for the six official groups.
+Signed v16 includes the restored four-step form. Backend admission remains held.
+Latest status: V16-REGISTRATION-ACTIVATION-STATUS-20261211.txt.
+Actionable decision record: REGISTRATION-V16-ACTIVATION-DECISION-20261211.txt.
+Recommended decisions for all six groups (UNAPPROVED):
+REGISTRATION-POLICY-RECOMMENDATIONS-20261211.txt.
+Current activation/backup/rollback sign-off:
+REGISTRATION-ACTIVATION-VERIFICATION-CHECKLIST-20261211.txt.
+Isolated native setup: NATIVE-REGISTRATION-ACCEPTANCE-SETUP-20261211.txt.
+Its24 offline guards and TypeScript pass; native execution remains pending.
+The owner cannot free emulator memory and USB testing is unavailable. Do not
+rebuild v16 or mark that unexecuted native registration flow as passed.
+TextBee is postponed by the latest owner instruction; it does not block basic
+Gmail/manual registration. Existing accepted SMS evidence and configuration stay.
+Earlier dated details below are historical; they do not authorize another build.
+
+CURRENT UNIFIED RELEASE UPDATE - 2026-12-11
+Separate defense routing/build expansion has been withdrawn. Existing official API,
+database,accounts,package and signer remain the final target. No defense resources
+were deployed. Useful runtime/SMS/UI/PDF/history improvements are preserved.
+The one authorized official v15 build finished and its signed APK is verified.
+Owner reports physical installation/application operation PASS. Full registration
+is not yet accepted;production still does not admit registration. The build
+authorization is consumed;no additional cloud build is authorized.
+Activation of real registration and issuance remains subject to institutional
+approval,not fictional test policies.
+Current plan: UNIFIED-RELEASE-RETURN-20261211.txt.
+One decision list: OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt.
+The dated details below are preserved acceptance history.
+
+CURRENT ENGINEERING UPDATE 2026-12-11
+Independent basic registration is conditionally wired in shared server admission,
+router/security, approved parser/quality, reviewer/evidence/mail and auth paths.
+It remains default-disabled; actual approved native HTTP/SMTP/evidence/database
+composition is NOT TESTED.22 affected backend suites,10 mounted admin tests and
+actual compiled localhost review at1440/390 pass. Tesseract/TypeScript/captured
+OTP and a fictional pending submission pass; no automatic account activation.
+Prior genuine Gmail/manual activation/fresh login acceptance is preserved.
+
+TextBee controlled provider and physical delivery PASS; source post-commit hooks
+are connected. Production SMS remains disabled. Keys/device were preserved.
+The frozen historical v15 source and signed artifact remain unchanged. Working
+mobile source now restores the original four-step presentation and fixes an
+OCR-cleanup/review unmount defect;these changes are not in the installed v15 APK.
+Gmail OTP remains in Review, bound to confirmed OCR evidence/details, as selected
+by the user. A backend setting cannot replace v15's compiled registration layout.
+No production activation/deployment occurred.
+Current report: FINAL-INTEGRATION-RELEASE-READINESS-20261211.txt.
+
+OROCONNECT — BASIC OCR-ASSISTED REGISTRATION / MANUAL STAFF VERIFICATION
+Current decision: 2026-12-10. This is a readiness checklist, not institutional approval.
+
+ONE REQUIRED INSTITUTIONAL RECORD
+An authorized barangay/controller decision must identify the approver, policy
+reference/version/digest, effective dates and responsible operator for each item:
+
+1. Public registration: eligible residents, jurisdiction, age/representative rules,
+   permitted fields, assistance/correction/appeal route and activation criteria.
+2. Accepted identity documents: exact editions, required sides and fields,
+   authorized National ID capture, genuine Tesseract processing and staff checks
+   for document authenticity. OCR output is a suggestion the applicant confirms.
+3. Email ownership: approved Gmail sender, mailbox custody, OTP validity, resend
+   and attempt limits. Preserve expiration, single use, challenge binding and
+   account/session security. Captured local OTP proves flow, not Gmail delivery.
+4. Resident Masterlist: authoritative custodian/current records, matching rules,
+   birth-date and residency checks, duplicates, ambiguous/no-match cases and an
+   approved procedure for correcting/linking existing records. No auto-promotion
+   of a self-declared online row into an authoritative barangay record.
+5. Privacy/consent: actual lawful basis, plain-language notices, permitted use,
+   contacts, optional processing and applicant rights. Fictional fixture consent
+   is not a production notice or approval.
+6. Evidence retention: approved durations/triggers for drafts, images, OCR,
+   revisions, decisions, rejected cases, logs and backups; holds, withdrawal,
+   deletion, restoration and independent deletion-history custody.
+7. Evidence access: named least-privilege reviewers and administrators, explicit
+   image access, audit review, export restrictions and incident handling.
+8. Encryption/key custody: protected private storage, key owner, ACLs, backup,
+   recovery and rotation. No key/identity data in client bundles or public files.
+9. Manual decisions: assigned authorized staff, reasoned approval/rejection,
+   scoped correction/resubmission, current revision/evidence/email checks,
+   residency/Masterlist attestations and account activation/fresh-login rules.
+10. Enhanced verification: selfie/YuNet/SFace remain optional and disabled unless
+    separately authorized. No automatic identity approval, invented similarity
+    scores or validated anti-spoofing claim. Removing facial comparison does not
+    remove requirements 1–9 for identity documents, OCR and private evidence.
+
+PRESERVED LOCAL IMPLEMENTATION AND EARLIER TESTING
+The new separate local pathway uses explicit server capabilities and assigned
+reviewers. Actual TypeScript client -> genuine Tesseract fictional fixture ->
+resident correction -> captured local OTP -> sealed encrypted intake -> pending
+manual review -> authorized staff decision -> Masterlist link -> fresh login was
+tested. Rejection, unauthorized access, stale revisions, unrelated record IDs,
+changed-request replay and protected evidence viewing were also tested.
+No biometric provider or real identity evidence was used. The early captured-OTP
+test sent no real mail;the subsequent one genuine Gmail test passed,as recorded
+in V15-INTEGRATION-ACCEPTANCE-REPORT.txt. No new real email was sent this followup.
+No schema migration was needed for the implemented local manual decision path.
+
+REMAINING TECHNICAL ADMISSION
+The production CoreReleasePolicy currently combines public registration and
+identity/biometric restrictions. The new local adapter is explicitly fictional
+and cannot be used to activate production. The conditionally integrated production adapter must still bind requirements 1–9, reviewer authority, real notices/profiles,
+private encryption/retention and Gmail dispatch before real processing begins.
+No-match/ambiguous/already-linked Masterlist cases remain blocked for approved
+reconciliation rather than creating or replacing authoritative records silently.
+
+FROZEN V14 FINDING
+V14 contains intake/forms/capture/OCR/OTP source, but officialRegistrationEnabled
+is compiled false for core-services-kyc-disabled and AppNavigator substitutes the
+restricted interface. Expo updates are disabled. Backend/admin configuration
+alone cannot expose basic registration in that APK. A mobile JavaScript change
+and a separately approved consolidated APK are necessary; no native Android
+change has been established. Preserve the physically accepted v14 native stack.
+
+CONTROLLED GENUINE GMAIL TEST - HISTORICAL PREPARATION, SUBSEQUENT LOCAL PASS
+Earlier test preparation (subsequent genuine local PASS is above):
+Use one authorized test mailbox supplied privately, existing approved SMTP/key
+custody, a separately admitted genuine development environment and fictional
+registration data. Send one challenge, verify actual mailbox delivery and bound
+OTP consumption, then check wrong/expired/reused/resend behavior under the same
+approved limits. Record booleans and receipt metadata only; no OTP/password in
+reports. Never switch the isolated fake-mail environment into a production sender.
+
+CORRECTION CLASSIFICATION
+Backend configuration: private approved capabilities/notices/reviewer/profile/mail.
+Backend source: reviewed independent basic production admission and status path.
+Admin frontend: capability-bound decisions/evidence/reasons/history added locally.
+Database migration: none required for current tested local manual flow.
+Mobile JavaScript: required to admit basic navigation through server capabilities.
+Native Android: no confirmed additional change required; working v14 preserved.
+
+CURRENT ACTIVATION PREPARATION - 2026-12-11
+Reviewed inactive packet: releases/registration-activation-v16-20261211-r2.
+Manifest SHA256: 1cb83cbebf096435d068dd8b22f735cf8bf94a5452671c77f52273bcdfafb36a
+The packet15 members and665 source bindings match the existing sealed production
+payload inventory. Five policy drafts remain unapproved;39 actual PHP checks
+confirmed their refusal. All completed app checks are reused rather than rerun.
+Private configuration is prepared as a preserve-existing-values changeset, not a
+replacement secrets file. Actual approval references/paths/receipts remain blank.
+Do not load the drafts or enable a server flag to bypass missing acceptance.
+The owner supplies the actual controller decision or approved document locations
+using DECISIONS-TO-COMPLETE.json and the human approval handoff. No institutional
+approval has been obtained. Native/private runtime and full Android registration
+acceptance remain pending;the existing policy requires actual physical acceptance
+before public admission. Agree a controlled authorized acceptance execution path;
+never mark that gate passed simply to perform its first test.
+Signed v16/backend payload remain unchanged. OTP stays in Review, facial remains
+optional,manual staff activation remains required,and TextBee remains postponed.
+No real email/SMS,build,deployment,public registration or credential copying occurred.
+
+CURRENT EXACT-GATE AUDIT AND STAFF COMPATIBILITY CORRECTION - 2026-12-11
+Read REGISTRATION-GATE-MAP-20261211.txt for exact fields,5 trusted basic variables,
+capability contract,error checks,security/admin/process distinction and actions.
+Current backend review: releases/official-coordinated-deployment-20261211-r4
+Backend manifest459bff8209f81c9465250cb685d125a675f3b6d4a68c290b61fb5b4d3de6a1d4
+Payload5a63c53863a5a97d30220b2d995253c9e8e1f68023cc762d63969d3d639eaf12
+Current inactive activation: releases/registration-activation-v16-20261211-r3
+Activation manifestfd535808a1e6fda517c94ab279404e9f189a104eb2146b79115540bff141c552
+Only2 runtime files differ from prior held backend;664 payload members and signed
+v16 remain unchanged. Existing narrow administrator compatibility would have
+been discarded when switching to basic scope;the affected correction now retains
+it behind actual private-release verification. It does not grant identity-review
+or financial authority or modify an account.5 affected suites PASS;the revised
+payload integrity/closure/bootstrap and inactive source binding pass. Existing
+18-form/API/database/admin and fresh8-check local evidence remain valid at their
+documented scopes;actual native/private registration acceptance remains pending.
+Do not use earlier copied component references inside historical packets to
+authorize a newer release. Use the current manifest references in this update.
+Formal approval records are project release-governance requirements,distinct
+from security checks and not asserted to be inherent Android/Expo/Gmail rules.
+Keep genuine processing permission,OTP/ownership/private evidence/manual review.
+Existing Gmail/admin email grant must be preserved when merging release metadata.
+The physical-preacceptance prerequisite needs actual approved native test evidence;
+signing a policy document cannot substitute for it. No gate was bypassed.
+No APK rebuild,production change,real email or SMS occurred.TextBee is postponed.

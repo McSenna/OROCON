@@ -1,0 +1,14 @@
+{
+  "status": "CHECKSUM_PINNED_ENGINEERING_NOT_RELEASE_APPROVAL",
+  "entries": 1956,
+  "manifest_sha256": "3b58ba17647e4339b4076ac0ad40a66bcb44ff2c9f1461ead319a625c18944d3",
+  "source_files_changed": 53,
+  "report": "docs/ENGINEERING-FIRST-RESULTS.txt",
+  "module_table": "docs/MASTER-COMPLETION.csv",
+  "requirement_table": "docs/ENGINEERING-REQUIREMENT-CLOSURE.csv",
+  "sidecar_note": "This pin sidecar and manifest itself are excluded from their own manifest. No secret/build/cache/junction scope is admitted.",
+  "production": "NO-GO",
+  "services_started": 0,
+  "provider_calls": 0,
+  "uploads": 0
+}

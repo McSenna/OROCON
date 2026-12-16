@@ -1,0 +1,87 @@
+CURRENT FEATURE13 INTEGRATION -- 2026-12-06
+FINAL-INTEGRATION-RESULTS.txt / FINAL-ORIGINAL-13-CLOSURE.csv are the current scoped
+integration results. FINAL-CONFIGURATION-CHECKLIST.txt consolidates remaining inputs;
+FINAL-INTEGRATION-MIGRATIONS.txt and FINAL-MIGRATION-ORDER.json supersede historical
+ledger/fresh-versus-old-schema notes. Original nine D02/D04 decisions unchanged.
+Physical cash uses existing internal cashier; no external ledger/gateway required.
+OroBot grounded generation is now source implemented; historical extractive-only
+descriptions are superseded. Native/HTTP/build/device/genuine acceptance remains
+NOT TESTED. No RAM polling, service, production or upload operation authorized.
+See FINAL-EAS-READINESS.txt; one existing project, no implicit setting/build approval.
+Production NO-GO; genuine automatic registration remains mandatory and unaccepted.
+
+HISTORICAL CONTEXT FOLLOWS (use current files above for current instructions):
+
+CURRENT 2026-12-03 ADDENDUM: old D06 proposal is historical, not an executable
+plan. Fresh A2/KYC schema has current proof-bound retention guards and
+uq_rka_intake_revision(intake_id,revision). Existing old schema uses the separately
+reviewed20261203_registration_completion.sql ONLY after index/trigger fingerprint
+inspection; NEVER apply it on fresh schema or glob proposal/upgrade files. Native
+DDL/trigger/concurrency acceptance is NOT TESTED until the current guarded native
+campaign runs. No production migration is authorized.
+
+UNIFIED MIGRATION / RELEASE PLAN -- NO EXECUTION AUTHORIZATION
+
+2026-12-03 registration caveat: do NOT glob/apply every SQL file. The new
+20261203_registration_kyc_revision_index.PROPOSAL.sql is NOT migration-admitted;
+it is bound to unresolved D06 lock-order/current-revision orchestration review.
+No native DB was started. See REGISTRATION-COMPLETION.txt sections6 and8.
+
+1. Review UnifiedDocumentSchema.php on a verified fresh disposable MariaDB using
+   the actual supported engine/version/schema. SQLite and SQL syntax checks do
+   not establish MariaDB deployment/concurrency acceptance. Native test harness
+   uses fresh port33963/private datadir; memory guard stopped before DB start.
+   Do not lower its memory guard or connect it to main XAMPP to make tests pass.
+
+2. No automatic migration on API startup. MySQL DDL can commit implicitly.
+   Run the reviewed plan once only after checking existing schema/migration
+   ledger, engine, charset/collation, indexes, FK types and CHECK enforcement.
+   A partial schema mismatch is STOP; never use CREATE IF NOT EXISTS to conceal
+   differing definitions. Preserve partial results for review, no automatic retry.
+
+3. New tables are additive; no existing user/status/request column is altered.
+   Financial rows/reviewer events are append-only in application code. Runtime
+   account should have SELECT/INSERT, no UPDATE/DELETE on these immutable tables;
+   DDL/migration and approved retention responsibilities require separate authority.
+   Privilege enforcement itself requires actual DB acceptance before release.
+
+4. Fee policy must be approved before new request intake. Snapshot and request
+   history/audit commit together. No missing-fee-as-zero fallback. Historical
+   request price/cash/payment status is unknown until approved cutover evidence;
+   no backfill from today's prices, no deletion/rewrite of historical receipts.
+   New issuance of an unbound historical request is held for policy review.
+
+5. Trusted ledger adapter must verify exact request, owner/resident, integer
+   centavos, PHP currency, settled state, unique reference and evidence digest.
+   Full refund/void requires independently settled reversal bound to original
+   receipt. These technical payment records are not automatically official tax
+   receipts. Receipt format, legal authority, tax/numbering/waiver/cash collection
+   policy and actual payment process need institutional acceptance.
+
+6. Preserve A2/registration/KYC schemas and accepted approval workflow. New intake
+   activation is blocked in legacy shared verification paths. Do not apply the
+   retired synthetic integration/activation-fences.sql to an automatic-approval
+   deployment: those old test triggers deliberately forbid every intake activation.
+   Accepted automatic approval needs its separate trusted authority/DB grants and
+   positive/negative/concurrent native tests under the approved activation policy.
+
+7. D04 must approve original-image key custody, ACLs, access audit, versioned keys,
+   backup/retention/deletion and scratch handling. New AES-GCM codec authenticates
+   immutable draft/revision/side/storage reference. It does NOT automatically
+   migrate old plaintext files or prove privacy compliance/key-management readiness.
+   Tesseract's existing bounded private scratch is transient plaintext; account
+   for that explicitly. Never remove/re-encrypt retained evidence without approval.
+
+8. Before any production-changing approval: actual schema backup + restore test,
+   protected app/APK/signature snapshots, migration diff/hash, maintenance/writer
+   strategy, backward-compatible backend/admin/APK order, exact health/acceptance
+   criteria and scope-reviewed compensation must be independently accepted.
+   No old P4A/P4B/P4C opening commands/timers are reused by this development work.
+
+9. Rollback after new financial records exist must preserve/export those records
+   and maintain read compatibility. Do not DROP tables or restore an old database
+   over new transactions. Prefer disabling new write routes/returning to a
+   separately reviewed compatible application version; actual production commands
+   require fresh review/approval. No guessed firewall or service repair is provided.
+
+No service, migration, database connection or production action is run by this file.

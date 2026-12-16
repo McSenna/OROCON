@@ -1,0 +1,1075 @@
+--- accepted2138/backend/services/DocumentFinanceService.php
++++ unified/backend/services/DocumentFinanceService.php
+@@ -248,6 +248,12 @@
+         if (!$receipt || $receipt['owner_user_id']!=$r['user_id'] || $receipt['resident_id']!=$r['resident_id']
+             || (int)$receipt['amount_centavos']!==(int)$fee['amount_centavos']
+             || $this->receiptView($receipt)['status']!=='issued') throw new DocumentWorkflowException('An unreversed trusted payment or waiver record is required.',409);
++        // A newer cashier snapshot may already reverse settlement before the
++        // local reconciliation event arrives. Do not release against stale local
++        // status alone. Historical record/PDF reads remain available unchanged.
++        $amount=(int)$receipt['amount_centavos'];
++        $current=$this->verifiedPayment($receipt['payment_ref'],$r,$amount,$amount===0?'waiver':'payment');
++        self::currentLedgerFact($current);
+     }
+     public static function printable(array $view): string
+     {
+--- accepted2138/backend/services/DocumentImageQuality.php
++++ unified/backend/services/DocumentImageQuality.php
+@@ -7,7 +7,7 @@
+  */
+ final class DocumentImageQuality
+ {
+-    public const VERSION='document-quality.v1';
++    public const VERSION='document-quality.v2';
+     public static function developmentPolicy():array
+     {
+         return ['version'=>'provisional-dev-v1','calibrated'=>false,'calibration_sha256'=>null,
+@@ -17,8 +17,8 @@
+     }
+     public static function validatePolicy(array $p,bool $genuine=false):array
+     {
+-        if(array_diff(array_keys($p),array_keys(self::developmentPolicy()))!==[]
+-            ||count($p)!==count(self::developmentPolicy())||!is_string($p['version']??null)
++        if(array_diff(array_keys($p),[...array_keys(self::developmentPolicy()),'frame_rules'])!==[]
++            ||count(array_diff(array_keys(self::developmentPolicy()),array_keys($p)))!==0||!is_string($p['version']??null)
+             ||!preg_match('/^[A-Za-z0-9._-]{1,64}$/D',$p['version'])||!is_bool($p['calibrated']??null))
+             throw new RuntimeException('INTAKE_QUALITY_POLICY_REQUIRED');
+         foreach(['min_short_edge'=>[1,8000],'min_long_edge'=>[1,8000],'max_pixels'=>[1,20000000],'sample_edge'=>[128,512]]as $k=>$range)
+@@ -33,6 +33,11 @@
+             ||!preg_match('/^[a-f0-9]{64}$/D',$p['calibration_sha256'])||!$p['calibrated']))
+             throw new RuntimeException('INTAKE_QUALITY_CALIBRATION_REQUIRED');
+         if(!$p['calibrated']&&$p['calibration_sha256']!==null)throw new RuntimeException('INTAKE_QUALITY_POLICY_REQUIRED');
++        if(array_key_exists('frame_rules',$p)){
++            require_once __DIR__.'/DocumentFrameQuality.php';
++            if(!is_array($p['frame_rules']))throw new RuntimeException('INTAKE_FRAME_POLICY_REQUIRED');
++            DocumentFrameQuality::rules($p['frame_rules']);
++        }
+         return $p;
+     }
+     /** Call in the isolated fixed decoder process for untrusted uploads. */
+@@ -92,6 +97,14 @@
+             if($metrics['border_mean_contrast']<$p['edge_contrast_min'])$hints[]='framing_unconfirmed';
+             $metrics['aspect_orientation']=$width>=$height?'landscape':'portrait';
+             $metrics['exif_orientation']=$orientation;
++            require_once __DIR__.'/DocumentFrameQuality.php';
++            $frame=DocumentFrameQuality::measure($gray);$metrics['frame_measurements']=$frame;
++            if($frame['boundary_status']==='unresolved')$hints[]='boundary_unresolved';
++            if(array_key_exists('frame_rules',$p)){
++                // Evaluate aspect AFTER EXIF upright normalization semantics.
++                $upright=$orientation>=5?($height>=$width?'landscape':'portrait'):$metrics['aspect_orientation'];
++                $reasons=array_merge($reasons,DocumentFrameQuality::violations($frame,$p['frame_rules'],$upright));
++            }
+             // Aspect is measured; actual card/text rotation and missing corners are unknown.
+             return self::finish($out,$reasons,$hints,$metrics);
+         }finally{if($sample)imagedestroy($sample);imagedestroy($image);}
+--- accepted2138/backend/services/IdentityUploadService.php
++++ unified/backend/services/IdentityUploadService.php
+@@ -115,6 +115,11 @@
+      * This method does not authorize ownership; callers must hold their owned row.
+      */
+     public static function verifiedEvidence(array $row,array $binding,?IdentityEvidenceCipher $cipher=null): string {
++        // A restored encrypted file must not revive a retained deletion tombstone.
++        // Full database-backup restore still needs the custodian's current external
++        // tombstone journal; restoring an old DB can otherwise lose the tombstone.
++        if(array_key_exists('retention_state',$row)&&!in_array($row['retention_state'],['retained','held'],true))
++            throw new RuntimeException('IDENTITY_EVIDENCE_NOT_RETAINED');
+         if($cipher===null && defined('OROCONNECT_UNIFIED_ACTIVE') && OROCONNECT_UNIFIED_ACTIVE===true)
+             throw new RuntimeException('IDENTITY_ENCRYPTION_REQUIRED');
+         if(!is_string($row['storage_reference']??null)||!is_string($row['content_sha256']??null)
+--- accepted2138/backend/services/RegistrationRetention.php
++++ unified/backend/services/RegistrationRetention.php
+@@ -126,7 +126,9 @@
+             return $this->repo->transaction(function()use($reservation,$request):array{
+                 $i=$reservation['intake'];$e=$reservation['evidence'];
+                 if($this->held($this->events((int)$i['id'],$e['public_id'])))throw new RuntimeException('RETENTION_HOLD_CHANGED');
+-                $this->record($i,$e,'retention_deleted',$request,['source_file_absent'=>true,'backup_provider_erasure'=>'NOT_ASSERTED']);
++                $body=['asset_absence_verified'=>true,'backup_provider_erasure'=>'NOT_ASSERTED'];
++                if($this->category==='source_images')$body['source_file_absent']=true;
++                $this->record($i,$e,'retention_deleted',$request,$body);
+                 if($this->category==='source_images')$this->q("UPDATE registration_intake_evidence SET retention_state='purged',purged_at=UTC_TIMESTAMP(6) WHERE id=? AND retention_state<>'purged'",[$e['id']]);
+                 return ['state'=>'deleted','category'=>$this->category,'asset_absence_verified'=>true,'metadata_tombstone'=>$this->category==='source_images','backup_provider_erasure'=>'NOT_ASSERTED'];
+             });
+--- accepted2138/backend/services/RegistrationRetentionWorker.php
++++ unified/backend/services/RegistrationRetentionWorker.php
+@@ -1,6 +1,7 @@
+ <?php
+ declare(strict_types=1);
+ require_once __DIR__.'/RegistrationIntakeMetadataAsset.php';
++require_once __DIR__.'/RegistrationBackupAsset.php';
+ require_once __DIR__.'/RegistrationGenuineIntakeAuthorization.php';
+ require_once __DIR__.'/kyc/RegistrationGenuineRuntime.php';
+ 
+@@ -26,7 +27,7 @@
+             ||isset($c['_official_release'])||($p['execution_authorized']??null)!==true
+             ||!is_int($p['expires_at']??null)||$p['expires_at']<=$now
+             ||!is_int($actor)||$actor<1||!in_array($actor,$a['trial']['reviewer_user_ids']??[],true)
+-            ||!in_array($category,['source_images','review_metadata'],true)
++            ||!in_array($category,['source_images','review_metadata','backup'],true)
+             ||!in_array($action,['erase','retention_hold','retention_release','consent_withdrawn'],true)
+             ||!in_array('registration.retention.'.$action,$c['staff_capabilities'][(string)$actor]??[],true))
+             throw new RuntimeException('RETENTION_OPERATOR_ADMISSION_REQUIRED');
+@@ -34,9 +35,15 @@
+         if(!in_array($rule['trigger']??null,['created','submitted','processed'],true))
+             throw new RuntimeException('RETENTION_APPROVED_TRIGGER_REQUIRED');
+         RegistrationRetention::due($p,$category,1,1);
++        if($category==='backup'){
++            $b=$c['registration_backup_inventory']??[];
++            if(!is_array($b)||array_keys($b)!==['execution_authorized','inventory_file','inventory_sha256']
++                ||$b['execution_authorized']!==true||!is_string($b['inventory_file'])||!is_string($b['inventory_sha256'])
++                ||!preg_match('/^[a-f0-9]{64}$/D',$b['inventory_sha256']))throw new RuntimeException('BACKUP_APPROVED_INVENTORY_REQUIRED');
++        }
+         return ['actor_id'=>$actor,'category'=>$category,'action'=>$action,'policy_version'=>$p['version'],
+             'policy_sha256'=>hash('sha256',TrustedFactEnvelope::json($p)),
+-            'provider_backup_erasure'=>'NOT_IMPLEMENTED_NOT_ASSERTED'];
++            'provider_backup_erasure'=>'PROVIDER_AND_OTHER_BACKUPS_NOT_ASSERTED'];
+     }
+ 
+     public static function run(PDO $db,array $c,array $a,string $category,string $action,
+@@ -62,6 +69,7 @@
+         };
+         $codec=(new RegistrationGenuineIntakeAuthorization($c,$a,'retention-operator'))->codec();
+         if($category==='source_images')$asset=new RegistrationPrivateEvidenceAsset(UnifiedDevelopment::identityCipher());
++        elseif($category==='backup')$asset=new RegistrationBackupAsset($c['registration_backup_inventory']??[]);
+         else{
+             $key=RegistrationRuntimeConfiguration::privateBytes($c['kyc_metadata_key_file']??'',32);
+             $asset=new RegistrationIntakeMetadataAsset($db,$codec,new RegistrationKycEvidenceEnvelope($key,$c['kyc_metadata_key_id']??''),$actor);
+--- accepted2138/backend/services/kyc/RegistrationAuthorityExchange.php
++++ unified/backend/services/kyc/RegistrationAuthorityExchange.php
+@@ -43,6 +43,11 @@
+     public function resolve(array $context,int $now):array
+     {
+         $request=$this->request($context,$now);
++        if(array_key_exists('local_registry',$this->sources)){
++            require_once __DIR__.'/RegistrationRegistryProducer.php';
++            if(!is_array($this->sources['local_registry']))throw new RegistrationKycException('KYC_REGISTRY_APPROVED_SNAPSHOT_REQUIRED',503);
++            (new RegistrationRegistryProducer($this->sources['local_registry'],false))->publish($this->directory,$request,$this->sources,$this->policyPin,$now);
++        }
+         $result=(new RegistrationTrustedIdentityFacts($this->directory,$this->sources,$this->policyPin))->resolve($context,$now);
+         if(($result['request_sha256']??null)!==$request['request_sha256']||($result['request_nonce']??null)!==$request['nonce'])throw new RegistrationKycException('KYC_AUTHORITY_REQUEST_BINDING_REQUIRED',503);
+         if($result['authority_verified_at']<$request['issued_at']||$result['authority_expires_at']>$request['expires_at'])throw new RegistrationKycException('KYC_AUTHORITY_REQUEST_BINDING_REQUIRED',503);
+--- accepted2138/backend/services/kyc/RegistrationKycProvider.php
++++ unified/backend/services/kyc/RegistrationKycProvider.php
+@@ -1,6 +1,7 @@
+ <?php
+ declare(strict_types=1);
+ require_once __DIR__.'/RegistrationKycService.php';
++require_once __DIR__.'/RegistrationProviderStorage.php';
+ 
+ /** Server-only SDK boundary. There is no client-supplied result/score endpoint. */
+ interface RegistrationKycProvider
+@@ -33,7 +34,7 @@
+     {return $this->call('createFaceLivenessSession',['ClientRequestToken'=>$idempotencyToken,
+         'Settings'=>['AuditImagesLimit'=>0]]);}
+     public function results(string $sessionId):array
+-    {return $this->call('getFaceLivenessSessionResults',['SessionId'=>$sessionId]);}
++    {return RegistrationProviderStorage::result($this->call('getFaceLivenessSessionResults',['SessionId'=>$sessionId]));}
+     public function faces(#[SensitiveParameter] string $image):array
+     {return $this->call('detectFaces',['Image'=>['Bytes'=>$image],'Attributes'=>['DEFAULT']]);}
+     public function compare(#[SensitiveParameter] string $portrait,#[SensitiveParameter] string $reference):array
+--- accepted2138/backend/services/kyc/RegistrationRuntimeConfiguration.php
++++ unified/backend/services/kyc/RegistrationRuntimeConfiguration.php
+@@ -137,6 +137,14 @@
+                 ||!is_string($issuer['approval_sha256']??null)||!preg_match('/^[a-f0-9]{64}$/D',$issuer['approval_sha256']))
+                 throw new RegistrationKycException('KYC_AUTHORITY_SOURCE_NOT_APPROVED',503);
+         }
++        if(array_key_exists('local_registry',$source)){
++            require_once __DIR__.'/RegistrationRegistryProducer.php';
++            if(!is_array($source['local_registry']))throw new RegistrationKycException('KYC_REGISTRY_CONFIGURATION_REQUIRED',503);
++            new RegistrationRegistryProducer($source['local_registry'],false);
++            if(!isset($source['issuers'][$source['local_registry']['issuer']]))throw new RegistrationKycException('KYC_REGISTRY_ISSUER_NOT_APPROVED',503);
++        }
++        require_once __DIR__.'/RegistrationProviderStorage.php';
++        RegistrationProviderStorage::policy($a['retention']['provider_storage']??[]);
+         $cal=$a['calibration'];
+         if(($cal['approved']??null)!==true||($cal['aws_region']??null)!==$t['aws_region'])throw new RegistrationKycException('KYC_CALIBRATION_REQUIRED',503);
+         foreach(['liveness_threshold','face_threshold']as $k)if((!is_int($cal[$k]??null)&&!is_float($cal[$k]??null))||!is_finite((float)$cal[$k])||$cal[$k]<=0||$cal[$k]>100)throw new RegistrationKycException('KYC_CALIBRATION_REQUIRED',503);
+--- accepted2138/backend/services/kyc/RegistrationTrustedIdentityFacts.php
++++ unified/backend/services/kyc/RegistrationTrustedIdentityFacts.php
+@@ -16,7 +16,13 @@
+         RegistrationIntakePersistenceData::hex($context['intake_id']??null,32);
+         if(!is_int($this->sources['expires_at']??null)||$this->sources['expires_at']<=$now)throw new RegistrationKycException('KYC_AUTHORITY_SOURCE_NOT_APPROVED',503);
+         $path=TrustedFactEnvelope::directory($this->directory);
+-        $raw=RegistrationRuntimeConfiguration::privateBytes($path.DIRECTORY_SEPARATOR.$context['intake_id'].'.json',32768);
++        // Request-scoped results preserve immutable prior revisions during D06
++        // correction/resubmission. Existing external-source contract is retained.
++        if(isset($this->sources['local_registry'])){
++            require_once __DIR__.'/RegistrationRegistryProducer.php';
++            $name=RegistrationRegistryProducer::requestDigest($context,$this->policySha256).'.result.json';
++        }else $name=$context['intake_id'].'.json';
++        $raw=RegistrationRuntimeConfiguration::privateBytes($path.DIRECTORY_SEPARATOR.$name,32768);
+         $envelope=TrustedFactEnvelope::object($raw);$payload=$envelope['payload']??null;
+         if(array_keys($envelope)!==['issuer','payload','hmac_sha256'])throw new RegistrationKycException('KYC_AUTHORITY_EVIDENCE_INVALID',503);
+         if(!is_string($payload)||strlen($payload)>16384||!is_string($envelope['issuer']??null)||!is_string($envelope['hmac_sha256']??null))throw new RegistrationKycException('KYC_AUTHORITY_EVIDENCE_INVALID',503);
+--- accepted2138/backend/tests/DocumentCashierWorkflowTest.php
++++ unified/backend/tests/DocumentCashierWorkflowTest.php
+@@ -44,6 +44,8 @@
+     $entries[]=$entry('FICTIONAL-REFUND-190',190,$fee,'refund',$first['id'],'FICTIONAL-CASH-190');
+     $entries[]=$entry('FICTIONAL-VOID-191',191,$fee,'void',$second['id'],'FICTIONAL-CASH-191');
+     $cash=$make();
++    rejects(fn()=>$cash->assertRelease($requestRow),'new source reversal blocks release BEFORE local reconciliation',503);
++    check($cash->ownedReceipt(2,$first['id'])['status']==='issued','historical view remains distinct from current settlement');
+     $refunded=$cash->changeReceipt(1,$first['id'],'refund','FICTIONAL-REFUND-190','cancelled_request','cashier-refund-190-once');
+     check($refunded['status']==='refunded','full refund connected to original record');
+     check($cash->changeReceipt(1,$first['id'],'refund','FICTIONAL-REFUND-190','cancelled_request','cashier-refund-190-once')['status']==='refunded','reversal replay does not duplicate');
+--- accepted2138/backend/tests/KycAwsSdkTest.php
++++ unified/backend/tests/KycAwsSdkTest.php
+@@ -1,6 +1,8 @@
+ <?php
+ declare(strict_types=1);
+-require_once __DIR__.'/../../provider-sdk-recovery/vendor/autoload.php';
++// Read the already isolated, pinned provider SDK; backend/vendor is the legacy
++// application vendor tree and does not contain AWS. No install/live transport.
++require_once __DIR__.'/../../../provider-sdk-recovery/vendor/autoload.php';
+ require_once __DIR__.'/../services/kyc/RegistrationKycNativeSessionBroker.php';
+ $checks=0;$fail=[];$operations=[];$responses=[];
+ $assert=function(bool $v,string $n)use(&$checks,&$fail){$checks++;if(!$v)$fail[]=$n;};
+--- accepted2138/backend/tests/RegistrationCompletionTest.php
++++ unified/backend/tests/RegistrationCompletionTest.php
+@@ -27,6 +27,9 @@
+     'issuers'=>['fictional-authority'=>['approved'=>true,'verification_key_file'=>'C:/unavailable-fictional.key','approval_sha256'=>str_repeat('e',64)]]];
+ $a['calibration']+=['approved'=>true,'aws_region'=>'ap-northeast-1','liveness_threshold'=>95,'face_threshold'=>95]; // TEST VALUES, NOT CALIBRATION.
+ foreach(['source_images','portrait','biometric_result','consent','audit','backup']as $k)$a['retention']['categories'][$k]=['trigger'=>'FICTIONAL TEST END','duration_seconds'=>60]; // NOT A RETENTION RECOMMENDATION.
++$a['retention']['provider_storage']=['contract'=>'aws-inline-liveness.v1','approved'=>true,'mode'=>'inline-only','audit_images_limit'=>0,
++    'output_bucket'=>null,'face_collection'=>null,'terms_sha256'=>hash('sha256','FICTIONAL TERMS NOT AUTHORIZATION'),
++    'approval_reference'=>'SYNTHETIC CONFIGURATION TEST ONLY','expires_at'=>$now+600];
+ RegistrationRuntimeConfiguration::validate($a,$now);$check(true,'pure validation only');
+ foreach(['trial','notices','profiles','retention','calibration','sources']as $k){$v=$a;unset($v[$k]['approved_by']);$denied(fn()=>RegistrationRuntimeConfiguration::validate($v,$now),'named approval needed');}
+ foreach(['production_activation_enabled'=>true,'scope'=>'production','genuine_calls_authorized'=>false,'expires_at'=>$now,'issued_at'=>$now+1,
+--- accepted2138/backend/tests/RegistrationRetentionWorkerTest.php
++++ unified/backend/tests/RegistrationRetentionWorkerTest.php
+@@ -12,7 +12,7 @@
+         'review_metadata'=>['trigger'=>'submitted','duration_seconds'=>2]]]]; // NOT retention recommendations.
+ foreach(['erase','retention_hold','retention_release','consent_withdrawn']as $action)foreach(['source_images','review_metadata']as $category){
+     $v=RegistrationRetentionWorker::plan($c,$a,$category,$action,$now);
+-    $check($v['actor_id']===1&&$v['category']===$category&&$v['action']===$action&&$v['provider_backup_erasure']==='NOT_IMPLEMENTED_NOT_ASSERTED');
++    $check($v['actor_id']===1&&$v['category']===$category&&$v['action']===$action&&$v['provider_backup_erasure']==='PROVIDER_AND_OTHER_BACKUPS_NOT_ASSERTED');
+ }
+ foreach([['environment'=>'official-release'],['production_enabled'=>true],['retention_operator_user_id'=>2],['staff_capabilities'=>[]],['_official_release'=>[]]]as $change)
+     $deny(fn()=>RegistrationRetentionWorker::plan(array_replace($c,$change),$a,'source_images','erase',$now));
+--- accepted2138/mobile/.easignore
++++ unified/mobile/.easignore
+@@ -1,345 +1,347 @@
+-**
+-!android
+-!android/
+-!assets
+-!assets/
+-!modules
+-!modules/
+-!plugins
+-!plugins/
+-!src
+-!src/
+-!android/app
+-!android/app/
+-!android/gradle
+-!android/gradle/
+-!assets/images
+-!assets/images/
+-!modules/oroconnect-kyc
+-!modules/oroconnect-kyc/
+-!src/components
+-!src/components/
+-!src/config
+-!src/config/
+-!src/context
+-!src/context/
+-!src/features
+-!src/features/
+-!src/hooks
+-!src/hooks/
+-!src/lib
+-!src/lib/
+-!src/navigation
+-!src/navigation/
+-!src/screens
+-!src/screens/
+-!src/services
+-!src/services/
+-!src/theme
+-!src/theme/
+-!src/types
+-!src/types/
+-!src/utils
+-!src/utils/
+-!android/app/src
+-!android/app/src/
+-!android/gradle/wrapper
+-!android/gradle/wrapper/
+-!modules/oroconnect-kyc/android
+-!modules/oroconnect-kyc/android/
+-!src/components/forms
+-!src/components/forms/
+-!src/components/profile
+-!src/components/profile/
+-!src/components/requests
+-!src/components/requests/
+-!src/components/services
+-!src/components/services/
+-!src/components/ui
+-!src/components/ui/
+-!src/features/kycFoundation
+-!src/features/kycFoundation/
+-!src/features/module01aIntegration
+-!src/features/module01aIntegration/
+-!src/features/payments
+-!src/features/payments/
+-!src/features/registrationIntake
+-!src/features/registrationIntake/
+-!src/features/security
+-!src/features/security/
+-!android/app/src/debug
+-!android/app/src/debug/
+-!android/app/src/debugOptimized
+-!android/app/src/debugOptimized/
+-!android/app/src/main
+-!android/app/src/main/
+-!modules/oroconnect-kyc/android/src
+-!modules/oroconnect-kyc/android/src/
+-!src/features/registrationIntake/review
+-!src/features/registrationIntake/review/
+-!android/app/src/main/java
+-!android/app/src/main/java/
+-!android/app/src/main/res
+-!android/app/src/main/res/
+-!modules/oroconnect-kyc/android/src/main
+-!modules/oroconnect-kyc/android/src/main/
+-!android/app/src/main/java/com
+-!android/app/src/main/java/com/
+-!android/app/src/main/res/drawable
+-!android/app/src/main/res/drawable/
+-!android/app/src/main/res/drawable-hdpi
+-!android/app/src/main/res/drawable-hdpi/
+-!android/app/src/main/res/drawable-mdpi
+-!android/app/src/main/res/drawable-mdpi/
+-!android/app/src/main/res/drawable-xhdpi
+-!android/app/src/main/res/drawable-xhdpi/
+-!android/app/src/main/res/drawable-xxhdpi
+-!android/app/src/main/res/drawable-xxhdpi/
+-!android/app/src/main/res/drawable-xxxhdpi
+-!android/app/src/main/res/drawable-xxxhdpi/
+-!android/app/src/main/res/mipmap-anydpi-v26
+-!android/app/src/main/res/mipmap-anydpi-v26/
+-!android/app/src/main/res/mipmap-hdpi
+-!android/app/src/main/res/mipmap-hdpi/
+-!android/app/src/main/res/mipmap-mdpi
+-!android/app/src/main/res/mipmap-mdpi/
+-!android/app/src/main/res/mipmap-xhdpi
+-!android/app/src/main/res/mipmap-xhdpi/
+-!android/app/src/main/res/mipmap-xxhdpi
+-!android/app/src/main/res/mipmap-xxhdpi/
+-!android/app/src/main/res/mipmap-xxxhdpi
+-!android/app/src/main/res/mipmap-xxxhdpi/
+-!android/app/src/main/res/values
+-!android/app/src/main/res/values/
+-!android/app/src/main/res/values-night
+-!android/app/src/main/res/values-night/
+-!modules/oroconnect-kyc/android/src/main/java
+-!modules/oroconnect-kyc/android/src/main/java/
+-!android/app/src/main/java/com/oroconnect
+-!android/app/src/main/java/com/oroconnect/
+-!modules/oroconnect-kyc/android/src/main/java/expo
+-!modules/oroconnect-kyc/android/src/main/java/expo/
+-!android/app/src/main/java/com/oroconnect/mobile
+-!android/app/src/main/java/com/oroconnect/mobile/
+-!modules/oroconnect-kyc/android/src/main/java/expo/modules
+-!modules/oroconnect-kyc/android/src/main/java/expo/modules/
+-!android/app/src/main/java/com/oroconnect/mobile/kycdev
+-!android/app/src/main/java/com/oroconnect/mobile/kycdev/
+-!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc
+-!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/
+-!.npmrc
+-!App.tsx
+-!android/.gitignore
+-!android/app/build.gradle
+-!android/app/proguard-rules.pro
+-!android/app/src/debug/AndroidManifest.xml
+-!android/app/src/debugOptimized/AndroidManifest.xml
+-!android/app/src/main/AndroidManifest.xml
+-!android/app/src/main/java/com/oroconnect/mobile/kycdev/MainActivity.kt
+-!android/app/src/main/java/com/oroconnect/mobile/kycdev/MainApplication.kt
+-!android/app/src/main/res/drawable-hdpi/splashscreen_logo.png
+-!android/app/src/main/res/drawable-mdpi/splashscreen_logo.png
+-!android/app/src/main/res/drawable-xhdpi/splashscreen_logo.png
+-!android/app/src/main/res/drawable-xxhdpi/splashscreen_logo.png
+-!android/app/src/main/res/drawable-xxxhdpi/splashscreen_logo.png
+-!android/app/src/main/res/drawable/ic_launcher_background.xml
+-!android/app/src/main/res/drawable/rn_edit_text_material.xml
+-!android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+-!android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+-!android/app/src/main/res/mipmap-hdpi/ic_launcher.webp
+-!android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.webp
+-!android/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp
+-!android/app/src/main/res/mipmap-mdpi/ic_launcher.webp
+-!android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.webp
+-!android/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp
+-!android/app/src/main/res/mipmap-xhdpi/ic_launcher.webp
+-!android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.webp
+-!android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp
+-!android/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp
+-!android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.webp
+-!android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp
+-!android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp
+-!android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp
+-!android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp
+-!android/app/src/main/res/values-night/colors.xml
+-!android/app/src/main/res/values/colors.xml
+-!android/app/src/main/res/values/strings.xml
+-!android/app/src/main/res/values/styles.xml
+-!android/build.gradle
+-!android/gradle.properties
+-!android/gradle/wrapper/gradle-wrapper.jar
+-!android/gradle/wrapper/gradle-wrapper.properties
+-!android/gradlew
+-!android/gradlew.bat
+-!android/settings.gradle
+-!app.config.js
+-!app.json
+-!assets/android-adaptive-foreground.png
+-!assets/images/android-icon-background.png
+-!assets/images/android-icon-foreground.png
+-!assets/images/android-icon-monochrome.png
+-!assets/images/favicon.png
+-!assets/images/icon.png
+-!assets/images/partial-react-logo.png
+-!assets/images/react-logo.png
+-!assets/images/react-logo@2x.png
+-!assets/images/react-logo@3x.png
+-!assets/images/splash-icon.png
+-!assets/logo.png
+-!assets/oro-site-logo-transparent.png
+-!assets/welcome-hero-mayon.png
+-!babel.config.js
+-!eas.json
+-!index.js
+-!metro.config.js
+-!modules/oroconnect-kyc/android/build.gradle
+-!modules/oroconnect-kyc/android/src/main/AndroidManifest.xml
+-!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/KycCaptureActivity.kt
+-!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt
+-!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/PaymentPdfPrint.kt
+-!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/SensitiveWindow.kt
+-!modules/oroconnect-kyc/expo-module.config.json
+-!modules/oroconnect-kyc/native-build-profile.json
+-!modules/oroconnect-kyc/package.json
+-!package-lock.json
+-!package.json
+-!plugins/withStagingNetworkSecurity.js
+-!src/UnifiedApplication.tsx
+-!src/components/ActionCard.tsx
+-!src/components/AppHeader.tsx
+-!src/components/AuthenticatedComplaintImage.tsx
+-!src/components/Card.tsx
+-!src/components/EmptyState.tsx
+-!src/components/FormField.tsx
+-!src/components/PrimaryButton.tsx
+-!src/components/RequestCard.tsx
+-!src/components/ScreenHeader.tsx
+-!src/components/StatusBadge.tsx
+-!src/components/StepIndicator.tsx
+-!src/components/VerificationStatusCard.tsx
+-!src/components/forms/FormNotice.tsx
+-!src/components/forms/ReviewRow.tsx
+-!src/components/profile/ProfilePhotoImage.tsx
+-!src/components/profile/ProfilePhotoSheet.tsx
+-!src/components/profile/ProfileSection.tsx
+-!src/components/requests/DocumentStatusHistory.tsx
+-!src/components/requests/RequestDetailModal.tsx
+-!src/components/requests/RequestListCard.tsx
+-!src/components/requests/RequestsFilterChips.tsx
+-!src/components/requests/RequestsSummaryCard.tsx
+-!src/components/requests/requestsModel.ts
+-!src/components/services/DatePickerModal.tsx
+-!src/components/services/ServiceActionCard.tsx
+-!src/components/services/ServiceScreenShell.tsx
+-!src/components/ui/EmptyState.tsx
+-!src/components/ui/ErrorState.tsx
+-!src/components/ui/OfflineBanner.tsx
+-!src/components/ui/SkeletonCard.tsx
+-!src/config/api.ts
+-!src/config/apiResolution.ts
+-!src/config/registrationRelease.ts
+-!src/config/unifiedApi.ts
+-!src/context/AuthContext.tsx
+-!src/context/RegistrationContext.tsx
+-!src/context/VerificationContext.tsx
+-!src/features/kycFoundation/KycScreen.tsx
+-!src/features/kycFoundation/SyntheticKycCaptureScreen.tsx
+-!src/features/kycFoundation/captureSession.ts
+-!src/features/kycFoundation/client.ts
+-!src/features/kycFoundation/model.ts
+-!src/features/kycFoundation/nativeProvider.ts
+-!src/features/module01aIntegration/AuthorizedTrialCapture.tsx
+-!src/features/module01aIntegration/CapturedRegistrationScreen.tsx
+-!src/features/module01aIntegration/IntegrationScreen.tsx
+-!src/features/module01aIntegration/client.ts
+-!src/features/payments/paymentPdf.ts
+-!src/features/registrationIntake/CaptureDraftProvider.tsx
+-!src/features/registrationIntake/IdCaptureReviewScreen.tsx
+-!src/features/registrationIntake/IdCaptureScreen.tsx
+-!src/features/registrationIntake/IdSelectionScreen.tsx
+-!src/features/registrationIntake/captureFiles.ts
+-!src/features/registrationIntake/captureImagePolicy.ts
+-!src/features/registrationIntake/captureProfiles.ts
+-!src/features/registrationIntake/captureState.ts
+-!src/features/registrationIntake/imageQualityFeedback.ts
+-!src/features/registrationIntake/review/RegistrationDetailsReviewScreen.tsx
+-!src/features/registrationIntake/review/reviewModel.ts
+-!src/features/registrationIntake/review/syntheticReviewFixture.ts
+-!src/features/security/SensitiveScreen.tsx
+-!src/features/security/screenProtection.ts
+-!src/hooks/useCachedApi.ts
+-!src/hooks/useRefreshVerification.ts
+-!src/hooks/useResidentBadges.ts
+-!src/hooks/useResidentNotifications.ts
+-!src/hooks/useVerificationAccess.ts
+-!src/lib/authenticatedImage.ts
+-!src/navigation/AppNavigator.tsx
+-!src/navigation/ResidentTabNavigator.tsx
+-!src/navigation/layout.ts
+-!src/navigation/types.ts
+-!src/screens/AppointmentScreen.tsx
+-!src/screens/CameraScreen.tsx
+-!src/screens/ChangePasswordScreen.tsx
+-!src/screens/ComplaintScreen.tsx
+-!src/screens/DashboardScreen.tsx
+-!src/screens/FaceVerificationScreen.tsx
+-!src/screens/HomeScreen.tsx
+-!src/screens/LivenessCheckScreen.tsx
+-!src/screens/LoginScreen.tsx
+-!src/screens/MyAppointmentsScreen.tsx
+-!src/screens/MyComplaintsScreen.tsx
+-!src/screens/MyRequestsScreen.tsx
+-!src/screens/NotificationsScreen.tsx
+-!src/screens/OcrUploadScreen.tsx
+-!src/screens/PasswordRecoveryScreen.tsx
+-!src/screens/ProfileScreen.tsx
+-!src/screens/RegisterScreen.tsx
+-!src/screens/RegistrationStatusScreen.tsx
+-!src/screens/RequestDocumentScreen.tsx
+-!src/screens/RequestsScreen.tsx
+-!src/screens/ServicesScreen.tsx
+-!src/screens/UnifiedServiceScreens.tsx
+-!src/screens/VerificationCenterScreen.tsx
+-!src/screens/WelcomeScreen.tsx
+-!src/services/api.ts
+-!src/services/csrf.ts
+-!src/services/faceVerify.ts
+-!src/services/identityImages.ts
+-!src/services/identityUpload.ts
+-!src/services/protectedCache.ts
+-!src/theme/authStyles.ts
+-!src/theme/colors.ts
+-!src/theme/forms.ts
+-!src/theme/spacing.ts
+-!src/theme/styles.ts
+-!src/theme/surfaces.ts
+-!src/theme/typography.ts
+-!src/types/appointment.ts
+-!src/types/complaint.ts
+-!src/types/document.ts
+-!src/types/user.ts
+-!src/utils/apiFailure.ts
+-!src/utils/appointmentCancellation.ts
+-!src/utils/appointmentWorkflow.ts
+-!src/utils/axiosAlert.ts
+-!src/utils/cachedResource.ts
+-!src/utils/complaintWorkflow.ts
+-!src/utils/dashboardFeed.ts
+-!src/utils/dashboardStats.ts
+-!src/utils/documentPurposeWorkflow.ts
+-!src/utils/documentWorkflow.ts
+-!src/utils/identityImage.ts
+-!src/utils/normalizeUser.ts
+-!src/utils/profileAppInfo.ts
+-!src/utils/profileWorkflow.ts
+-!src/utils/protectedCache.ts
+-!src/utils/registrationNames.ts
+-!src/utils/registrationOtpAttempt.ts
+-!src/utils/registrationStatus.ts
+-!src/utils/registrationValidation.ts
+-!src/utils/residentBadges.ts
+-!src/utils/residentNotifications.ts
+-!src/utils/sessionBoundary.ts
+-!src/utils/verificationPresentation.ts
+-!tsconfig.json
+-!.easignore
++**
++!android
++!android/
++!assets
++!assets/
++!modules
++!modules/
++!plugins
++!plugins/
++!src
++!src/
++!android/app
++!android/app/
++!android/gradle
++!android/gradle/
++!assets/images
++!assets/images/
++!modules/oroconnect-kyc
++!modules/oroconnect-kyc/
++!src/components
++!src/components/
++!src/config
++!src/config/
++!src/context
++!src/context/
++!src/features
++!src/features/
++!src/hooks
++!src/hooks/
++!src/lib
++!src/lib/
++!src/navigation
++!src/navigation/
++!src/screens
++!src/screens/
++!src/services
++!src/services/
++!src/theme
++!src/theme/
++!src/types
++!src/types/
++!src/utils
++!src/utils/
++!android/app/src
++!android/app/src/
++!android/gradle/wrapper
++!android/gradle/wrapper/
++!modules/oroconnect-kyc/android
++!modules/oroconnect-kyc/android/
++!src/components/forms
++!src/components/forms/
++!src/components/profile
++!src/components/profile/
++!src/components/requests
++!src/components/requests/
++!src/components/services
++!src/components/services/
++!src/components/ui
++!src/components/ui/
++!src/features/kycFoundation
++!src/features/kycFoundation/
++!src/features/module01aIntegration
++!src/features/module01aIntegration/
++!src/features/payments
++!src/features/payments/
++!src/features/registrationIntake
++!src/features/registrationIntake/
++!src/features/security
++!src/features/security/
++!android/app/src/debug
++!android/app/src/debug/
++!android/app/src/debugOptimized
++!android/app/src/debugOptimized/
++!android/app/src/main
++!android/app/src/main/
++!modules/oroconnect-kyc/android/src
++!modules/oroconnect-kyc/android/src/
++!src/features/registrationIntake/review
++!src/features/registrationIntake/review/
++!android/app/src/main/java
++!android/app/src/main/java/
++!android/app/src/main/res
++!android/app/src/main/res/
++!modules/oroconnect-kyc/android/src/main
++!modules/oroconnect-kyc/android/src/main/
++!android/app/src/main/java/com
++!android/app/src/main/java/com/
++!android/app/src/main/res/drawable
++!android/app/src/main/res/drawable/
++!android/app/src/main/res/drawable-hdpi
++!android/app/src/main/res/drawable-hdpi/
++!android/app/src/main/res/drawable-mdpi
++!android/app/src/main/res/drawable-mdpi/
++!android/app/src/main/res/drawable-xhdpi
++!android/app/src/main/res/drawable-xhdpi/
++!android/app/src/main/res/drawable-xxhdpi
++!android/app/src/main/res/drawable-xxhdpi/
++!android/app/src/main/res/drawable-xxxhdpi
++!android/app/src/main/res/drawable-xxxhdpi/
++!android/app/src/main/res/mipmap-anydpi-v26
++!android/app/src/main/res/mipmap-anydpi-v26/
++!android/app/src/main/res/mipmap-hdpi
++!android/app/src/main/res/mipmap-hdpi/
++!android/app/src/main/res/mipmap-mdpi
++!android/app/src/main/res/mipmap-mdpi/
++!android/app/src/main/res/mipmap-xhdpi
++!android/app/src/main/res/mipmap-xhdpi/
++!android/app/src/main/res/mipmap-xxhdpi
++!android/app/src/main/res/mipmap-xxhdpi/
++!android/app/src/main/res/mipmap-xxxhdpi
++!android/app/src/main/res/mipmap-xxxhdpi/
++!android/app/src/main/res/values
++!android/app/src/main/res/values/
++!android/app/src/main/res/values-night
++!android/app/src/main/res/values-night/
++!modules/oroconnect-kyc/android/src/main/java
++!modules/oroconnect-kyc/android/src/main/java/
++!android/app/src/main/java/com/oroconnect
++!android/app/src/main/java/com/oroconnect/
++!modules/oroconnect-kyc/android/src/main/java/expo
++!modules/oroconnect-kyc/android/src/main/java/expo/
++!android/app/src/main/java/com/oroconnect/mobile
++!android/app/src/main/java/com/oroconnect/mobile/
++!modules/oroconnect-kyc/android/src/main/java/expo/modules
++!modules/oroconnect-kyc/android/src/main/java/expo/modules/
++!android/app/src/main/java/com/oroconnect/mobile/kycdev
++!android/app/src/main/java/com/oroconnect/mobile/kycdev/
++!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc
++!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/
++!.npmrc
++!App.tsx
++!android/.gitignore
++!android/app/build.gradle
++!android/app/proguard-rules.pro
++!android/app/src/debug/AndroidManifest.xml
++!android/app/src/debugOptimized/AndroidManifest.xml
++!android/app/src/main/AndroidManifest.xml
++!android/app/src/main/java/com/oroconnect/mobile/kycdev/MainActivity.kt
++!android/app/src/main/java/com/oroconnect/mobile/kycdev/MainApplication.kt
++!android/app/src/main/res/drawable-hdpi/splashscreen_logo.png
++!android/app/src/main/res/drawable-mdpi/splashscreen_logo.png
++!android/app/src/main/res/drawable-xhdpi/splashscreen_logo.png
++!android/app/src/main/res/drawable-xxhdpi/splashscreen_logo.png
++!android/app/src/main/res/drawable-xxxhdpi/splashscreen_logo.png
++!android/app/src/main/res/drawable/ic_launcher_background.xml
++!android/app/src/main/res/drawable/rn_edit_text_material.xml
++!android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
++!android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
++!android/app/src/main/res/mipmap-hdpi/ic_launcher.webp
++!android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.webp
++!android/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp
++!android/app/src/main/res/mipmap-mdpi/ic_launcher.webp
++!android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.webp
++!android/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp
++!android/app/src/main/res/mipmap-xhdpi/ic_launcher.webp
++!android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.webp
++!android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp
++!android/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp
++!android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.webp
++!android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp
++!android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp
++!android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp
++!android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp
++!android/app/src/main/res/values-night/colors.xml
++!android/app/src/main/res/values/colors.xml
++!android/app/src/main/res/values/strings.xml
++!android/app/src/main/res/values/styles.xml
++!android/build.gradle
++!android/gradle.properties
++!android/gradle/wrapper/gradle-wrapper.jar
++!android/gradle/wrapper/gradle-wrapper.properties
++!android/gradlew
++!android/gradlew.bat
++!android/settings.gradle
++!app.config.js
++!app.json
++!assets/android-adaptive-foreground.png
++!assets/images/android-icon-background.png
++!assets/images/android-icon-foreground.png
++!assets/images/android-icon-monochrome.png
++!assets/images/favicon.png
++!assets/images/icon.png
++!assets/images/partial-react-logo.png
++!assets/images/react-logo.png
++!assets/images/react-logo@2x.png
++!assets/images/react-logo@3x.png
++!assets/images/splash-icon.png
++!assets/logo.png
++!assets/oro-site-logo-transparent.png
++!assets/welcome-hero-mayon.png
++!babel.config.js
++!eas.json
++!index.js
++!metro.config.js
++!modules/oroconnect-kyc/android/build.gradle
++!modules/oroconnect-kyc/android/src/main/AndroidManifest.xml
++!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/GestureCamera.kt
++!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/GestureSequence.java
++!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/KycCaptureActivity.kt
++!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt
++!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/PaymentPdfPrint.kt
++!modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/SensitiveWindow.kt
++!modules/oroconnect-kyc/expo-module.config.json
++!modules/oroconnect-kyc/native-build-profile.json
++!modules/oroconnect-kyc/package.json
++!package-lock.json
++!package.json
++!plugins/withStagingNetworkSecurity.js
++!src/UnifiedApplication.tsx
++!src/components/ActionCard.tsx
++!src/components/AppHeader.tsx
++!src/components/AuthenticatedComplaintImage.tsx
++!src/components/Card.tsx
++!src/components/EmptyState.tsx
++!src/components/FormField.tsx
++!src/components/PrimaryButton.tsx
++!src/components/RequestCard.tsx
++!src/components/ScreenHeader.tsx
++!src/components/StatusBadge.tsx
++!src/components/StepIndicator.tsx
++!src/components/VerificationStatusCard.tsx
++!src/components/forms/FormNotice.tsx
++!src/components/forms/ReviewRow.tsx
++!src/components/profile/ProfilePhotoImage.tsx
++!src/components/profile/ProfilePhotoSheet.tsx
++!src/components/profile/ProfileSection.tsx
++!src/components/requests/DocumentStatusHistory.tsx
++!src/components/requests/RequestDetailModal.tsx
++!src/components/requests/RequestListCard.tsx
++!src/components/requests/RequestsFilterChips.tsx
++!src/components/requests/RequestsSummaryCard.tsx
++!src/components/requests/requestsModel.ts
++!src/components/services/DatePickerModal.tsx
++!src/components/services/ServiceActionCard.tsx
++!src/components/services/ServiceScreenShell.tsx
++!src/components/ui/EmptyState.tsx
++!src/components/ui/ErrorState.tsx
++!src/components/ui/OfflineBanner.tsx
++!src/components/ui/SkeletonCard.tsx
++!src/config/api.ts
++!src/config/apiResolution.ts
++!src/config/registrationRelease.ts
++!src/config/unifiedApi.ts
++!src/context/AuthContext.tsx
++!src/context/RegistrationContext.tsx
++!src/context/VerificationContext.tsx
++!src/features/kycFoundation/KycScreen.tsx
++!src/features/kycFoundation/SyntheticKycCaptureScreen.tsx
++!src/features/kycFoundation/captureSession.ts
++!src/features/kycFoundation/client.ts
++!src/features/kycFoundation/model.ts
++!src/features/kycFoundation/nativeProvider.ts
++!src/features/module01aIntegration/AuthorizedTrialCapture.tsx
++!src/features/module01aIntegration/CapturedRegistrationScreen.tsx
++!src/features/module01aIntegration/IntegrationScreen.tsx
++!src/features/module01aIntegration/client.ts
++!src/features/payments/paymentPdf.ts
++!src/features/registrationIntake/CaptureDraftProvider.tsx
++!src/features/registrationIntake/IdCaptureReviewScreen.tsx
++!src/features/registrationIntake/IdCaptureScreen.tsx
++!src/features/registrationIntake/IdSelectionScreen.tsx
++!src/features/registrationIntake/captureFiles.ts
++!src/features/registrationIntake/captureImagePolicy.ts
++!src/features/registrationIntake/captureProfiles.ts
++!src/features/registrationIntake/captureState.ts
++!src/features/registrationIntake/imageQualityFeedback.ts
++!src/features/registrationIntake/review/RegistrationDetailsReviewScreen.tsx
++!src/features/registrationIntake/review/reviewModel.ts
++!src/features/registrationIntake/review/syntheticReviewFixture.ts
++!src/features/security/SensitiveScreen.tsx
++!src/features/security/screenProtection.ts
++!src/hooks/useCachedApi.ts
++!src/hooks/useRefreshVerification.ts
++!src/hooks/useResidentBadges.ts
++!src/hooks/useResidentNotifications.ts
++!src/hooks/useVerificationAccess.ts
++!src/lib/authenticatedImage.ts
++!src/navigation/AppNavigator.tsx
++!src/navigation/ResidentTabNavigator.tsx
++!src/navigation/layout.ts
++!src/navigation/types.ts
++!src/screens/AppointmentScreen.tsx
++!src/screens/CameraScreen.tsx
++!src/screens/ChangePasswordScreen.tsx
++!src/screens/ComplaintScreen.tsx
++!src/screens/DashboardScreen.tsx
++!src/screens/FaceVerificationScreen.tsx
++!src/screens/HomeScreen.tsx
++!src/screens/LivenessCheckScreen.tsx
++!src/screens/LoginScreen.tsx
++!src/screens/MyAppointmentsScreen.tsx
++!src/screens/MyComplaintsScreen.tsx
++!src/screens/MyRequestsScreen.tsx
++!src/screens/NotificationsScreen.tsx
++!src/screens/OcrUploadScreen.tsx
++!src/screens/PasswordRecoveryScreen.tsx
++!src/screens/ProfileScreen.tsx
++!src/screens/RegisterScreen.tsx
++!src/screens/RegistrationStatusScreen.tsx
++!src/screens/RequestDocumentScreen.tsx
++!src/screens/RequestsScreen.tsx
++!src/screens/ServicesScreen.tsx
++!src/screens/UnifiedServiceScreens.tsx
++!src/screens/VerificationCenterScreen.tsx
++!src/screens/WelcomeScreen.tsx
++!src/services/api.ts
++!src/services/csrf.ts
++!src/services/faceVerify.ts
++!src/services/identityImages.ts
++!src/services/identityUpload.ts
++!src/services/protectedCache.ts
++!src/theme/authStyles.ts
++!src/theme/colors.ts
++!src/theme/forms.ts
++!src/theme/spacing.ts
++!src/theme/styles.ts
++!src/theme/surfaces.ts
++!src/theme/typography.ts
++!src/types/appointment.ts
++!src/types/complaint.ts
++!src/types/document.ts
++!src/types/user.ts
++!src/utils/apiFailure.ts
++!src/utils/appointmentCancellation.ts
++!src/utils/appointmentWorkflow.ts
++!src/utils/axiosAlert.ts
++!src/utils/cachedResource.ts
++!src/utils/complaintWorkflow.ts
++!src/utils/dashboardFeed.ts
++!src/utils/dashboardStats.ts
++!src/utils/documentPurposeWorkflow.ts
++!src/utils/documentWorkflow.ts
++!src/utils/identityImage.ts
++!src/utils/normalizeUser.ts
++!src/utils/profileAppInfo.ts
++!src/utils/profileWorkflow.ts
++!src/utils/protectedCache.ts
++!src/utils/registrationNames.ts
++!src/utils/registrationOtpAttempt.ts
++!src/utils/registrationStatus.ts
++!src/utils/registrationValidation.ts
++!src/utils/residentBadges.ts
++!src/utils/residentNotifications.ts
++!src/utils/sessionBoundary.ts
++!src/utils/verificationPresentation.ts
++!tsconfig.json
++!.easignore
+--- accepted2138/mobile/modules/oroconnect-kyc/android/build.gradle
++++ unified/mobile/modules/oroconnect-kyc/android/build.gradle
+@@ -17,6 +17,12 @@
+   buildFeatures { compose true }
+ }
+ dependencies {
++  // CameraX matches Amplify release_liveness_v1.13.0's version catalogue.
++  // Bundled ML Kit avoids a first-use model download for gesture interaction.
++  implementation 'com.google.mlkit:face-detection:16.1.7'
++  implementation 'androidx.camera:camera-camera2:1.4.2'
++  implementation 'androidx.camera:camera-lifecycle:1.4.2'
++  implementation 'androidx.camera:camera-view:1.4.2'
+   // Candidate pinned to official release_liveness_v1.13.0, NOT stale quick-start1.5.
+   // Requires the reviewed SDK54 native compiler profile; do not skip metadata checks.
+   implementation 'com.amplifyframework.ui:liveness:1.13.0'
+--- accepted2138/mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/KycCaptureActivity.kt
++++ unified/mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/KycCaptureActivity.kt
+@@ -11,12 +11,13 @@
+ import com.amplifyframework.core.Consumer
+ import com.amplifyframework.ui.liveness.ui.FaceLivenessDetector
+ 
+-/** Private native capture Activity. Amplify owns real camera/challenge/PAD protocol;
+- * no custom gesture buttons, still-image substitutes, local scores or approval.
++/** Private native capture Activity. ML Kit camera interaction precedes Amplify's
++ * separate genuine challenge/PAD protocol. Local gestures never confer approval.
+  * Destroy/background is terminal. Process recreation never restores credentials.
+  */
+ class KycCaptureActivity : ComponentActivity() {
+     private var request: KycCaptureRequest? = null
++    private var gestures: GestureCamera? = null
+     override fun onCreate(savedInstanceState: Bundle?) {
+         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+         super.onCreate(savedInstanceState)
+@@ -26,10 +27,27 @@
+             KycCaptureMemory.retire("interrupted"); finish(); return
+         }
+         request = local; local.activity = this
++        try {
++            gestures = GestureCamera(this, local, { startAws(local) }, { code -> retireOwned(local, code) })
++            gestures?.start()
++        } catch (_: Exception) {
++            gestures?.close(); gestures = null; retireOwned(local, "gesture_camera_unavailable")
++        }
++    }
++    private fun retireOwned(local: KycCaptureRequest, code: String) {
++        // A late detector/provider callback must not retire another attempt.
++        if (KycCaptureMemory.request === local) KycCaptureMemory.retire(code)
++    }
++    private fun startAws(local: KycCaptureRequest) {
++        if (local.finished || KycCaptureMemory.request !== local || !local.localGesturesCompleted ||
++            local.deadline <= System.currentTimeMillis() / 1000) {
++            retireOwned(local, "interrupted"); return
++        }
++        gestures = null
+         val provider = object : AWSCredentialsProvider<AWSCredentials> {
+             override fun fetchAWSCredentials(onSuccess: Consumer<AWSCredentials>, onError: Consumer<AuthException>) {
+                 val credentials = local.credentials
+-                if (credentials == null || local.finished || local.deadline <= System.currentTimeMillis() / 1000)
++                if (credentials == null || local.finished || KycCaptureMemory.request !== local || local.deadline <= System.currentTimeMillis() / 1000)
+                     onError.accept(AuthException("Capture session unavailable", "Reconcile the pending verification"))
+                 else onSuccess.accept(credentials)
+             }
+@@ -38,19 +56,22 @@
+             MaterialTheme {
+                 FaceLivenessDetector(sessionId = local.session, region = local.region,
+                     credentialsProvider = provider, disableStartView = false,
+-                    onComplete = { KycCaptureMemory.retire("capture_complete") },
+-                    onError = { KycCaptureMemory.retire("provider_error") })
++                    onComplete = { if (local.localGesturesCompleted) retireOwned(local, "capture_complete")
++                        else retireOwned(local, "gesture_incomplete") },
++                    onError = { retireOwned(local, "provider_error") })
+             }
+         }
+     }
+     override fun onStop() {
+-        if (request?.finished == false) KycCaptureMemory.retire("interrupted")
++        gestures?.close(); gestures = null
++        request?.let { if (!it.finished) retireOwned(it, "interrupted") }
+         super.onStop()
+     }
+     override fun onDestroy() {
+-        if (request?.finished == false) KycCaptureMemory.retire("interrupted")
++        gestures?.close(); gestures = null
++        request?.let { if (!it.finished) retireOwned(it, "interrupted") }
+         request = null; super.onDestroy()
+     }
+     @Deprecated("Cancellation is terminal, no automatic restart")
+-    override fun onBackPressed() { KycCaptureMemory.retire("cancelled"); finish() }
++    override fun onBackPressed() { request?.let { retireOwned(it, "cancelled") }; finish() }
+ }
+--- accepted2138/mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt
++++ unified/mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt
+@@ -44,6 +44,7 @@
+ internal class KycCaptureRequest(val session: String, val region: String,
+     val deadline: Long, var credentials: AWSCredentials?, val promise: Promise) {
+     var finished = false
++    var localGesturesCompleted = false // UX interaction only; never server identity/PAD evidence.
+     var activity: KycCaptureActivity? = null
+     fun complete(status: String) {
+         if (finished) return
+--- accepted2138/mobile/src/features/registrationIntake/imageQualityFeedback.ts
++++ unified/mobile/src/features/registrationIntake/imageQualityFeedback.ts
+@@ -9,6 +9,11 @@
+     INTAKE_QUALITY_INVALID_DIMENSIONS: 'Use a supported image resolution and retake the entire document.',
+     INTAKE_QUALITY_UNAVAILABLE: 'Server image assessment is unavailable. Stop and reconcile before another upload.',
+     INTAKE_QUALITY_RETAKE_REQUIRED: 'A current server assessment is required. Preserve the old evidence and use an explicit fresh retake revision.',
++    INTAKE_QUALITY_BOUNDARY_UNRESOLVED: 'The document boundary could not be established. Show all four edges against a plain contrasting background.',
++    INTAKE_QUALITY_FRAMING_MARGIN: 'Leave space around the entire document and retake without cutting off an edge.',
++    INTAKE_QUALITY_CLIPPED_HIGHLIGHT: 'Strong clipped highlights may hide information. Change the lighting angle and retake.',
++    INTAKE_QUALITY_READABILITY_UNCERTAIN: 'Text detail is insufficient for the selected profile. Focus and retake at the required resolution.',
++    INTAKE_QUALITY_PROFILE_ORIENTATION: 'Rotate the document to the orientation required by the selected profile and retake.',
+   };
+   return messages[code] ?? code;
+ }
+@@ -17,5 +22,5 @@
+   const hints = (report as { review_hints?: unknown }).review_hints;
+   if (!Array.isArray(hints)) return [];
+   return [hints.includes('possible_reflection') ? 'Check for reflections; retake if they obscure any text.' : '',
+-    hints.includes('framing_unconfirmed') ? 'Framing is unconfirmed. Check all document edges; recapture if anything is missing.' : ''].filter(Boolean);
++    hints.includes('framing_unconfirmed') || hints.includes('boundary_unresolved') ? 'Framing is unconfirmed. Check all document edges; recapture if anything is missing.' : ''].filter(Boolean);
+ }
+--- accepted2138/tools/registration-retention-worker.php
++++ unified/tools/registration-retention-worker.php
+@@ -7,7 +7,7 @@
+         ||$argv[1]!=='--execute-reviewed-development-retention')throw new RuntimeException();
+     [$script,$flag,$action,$category,$intake,$evidence,$operation,$hold]=$argv;
+     if(!in_array($action,['erase','retention_hold','retention_release','consent_withdrawn'],true)
+-        ||!in_array($category,['source_images','review_metadata'],true))throw new RuntimeException();
++        ||!in_array($category,['source_images','review_metadata','backup'],true))throw new RuntimeException();
+     foreach([$intake,$evidence,$operation]as $id)if(!preg_match('/^[a-f0-9]{32}$/D',$id))throw new RuntimeException();
+     if(($action==='retention_release'&&!preg_match('/^[a-f0-9]{32}$/D',$hold))||($action!=='retention_release'&&$hold!=='-'))throw new RuntimeException();
+     require_once __DIR__.'/../backend/config/UnifiedDevelopment.php';

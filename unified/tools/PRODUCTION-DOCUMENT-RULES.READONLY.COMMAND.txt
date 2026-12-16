@@ -1,0 +1,83 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 25s /usr/bin/python3 -I -S -B - <<'ORO_EXISTING_DOCUMENT_RULES'
+from pathlib import Path
+import hashlib,json,os,re,stat,subprocess
+phase='HOST_AND_CONFIG_CUSTODY'
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+    expected={'apache2.service':'a7a00f0da0a447f0a5d4ed5f02bc6663','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+    def generations():
+        result={}
+        for name,pin in expected.items():
+            p=subprocess.run(['/usr/bin/systemctl','show',name,'--property=ActiveState,InvocationID','--no-pager'],capture_output=True,text=True,timeout=3,check=True)
+            d=dict(x.split('=',1)for x in p.stdout.splitlines()if '='in x)
+            if d.get('ActiveState')!='active'or d.get('InvocationID')!=pin:raise RuntimeError('PRODUCTION_GENERATION_CHANGED_STOP')
+            result[name]=pin
+        return result
+    before=generations()
+    def source(path,pin=None):
+        p=Path(path);s=p.lstat()
+        if p.resolve()!=p or not stat.S_ISREG(s.st_mode)or s.st_nlink!=1 or s.st_mode&0o022 or not 0<s.st_size<=262144:raise RuntimeError('CONFIGURATION_CUSTODY_REQUIRED')
+        if str(p).startswith('/etc/')and s.st_uid!=0:raise RuntimeError('ROOT_CONFIGURATION_REQUIRED')
+        raw=p.read_bytes();after=p.lstat()
+        if any(getattr(s,k)!=getattr(after,k)for k in ('st_dev','st_ino','st_mode','st_uid','st_gid','st_nlink','st_size','st_mtime_ns','st_ctime_ns')):raise RuntimeError('SOURCE_CHANGED_STOP')
+        sha=hashlib.sha256(raw).hexdigest()
+        if pin and sha!=pin:raise RuntimeError('REVIEWED_SOURCE_CHANGED_STOP')
+        return raw,sha
+    source('/etc/oroconnect/load-production.php','c9636bcbf7b70c29927ab7cfc38a1b6a999d02a2840e5eb120ad807495899efc')
+    source('/etc/oroconnect/production.env','b6608293f280ef8cad235fe49b900aad32e7021ab6dd8194fb2fc7c2b11906bd')
+    phase='EXISTING_DOCUMENT_CONFIGURATION_STRUCTURE_NO_SECRET_VALUES'
+    wanted={'document_service_policy','staff_capabilities','approved_service_policies','document_cashier','document_ledger','fees','requirements','cashier','document_policy','document_requirements'}
+    configs=[]
+    candidates=[p for p in Path('/etc/oroconnect').iterdir()if p.suffix.lower()in ('.json','.ini','.env')]
+    folder=Path('/var/www/oroconnect/backend-next/config')
+    candidates.extend(p for p in folder.iterdir()if re.search('document|cashier|fee|service|policy',p.name,re.I))
+    if len(candidates)>32:raise RuntimeError('CONFIGURATION_INVENTORY_BOUND')
+    for p in candidates:
+        raw,sha=source(p);text=raw.decode('utf-8','strict')
+        found=sorted(k for k in wanted if re.search(r'(?<![A-Za-z0-9_])'+re.escape(k)+r'(?![A-Za-z0-9_])',text,re.I))
+        configs.append({'path':str(p),'sha256':sha,'document_field_identifiers_only':found,'values_printed':False,'effective_policy_verified':False})
+    controllers=[]
+    for name in ('DocumentController.php','DocumentTypeController.php','UnifiedServicesController.php'):
+        p=Path('/var/www/oroconnect/backend-next/controllers')/name
+        if not p.exists():continue
+        raw,sha=source(p);text=raw.decode('utf-8','strict')
+        caps=sorted(set(re.findall(r"['\"]((?:document|fee|cash|finance)_[a-z_]{1,60})['\"]",text)))
+        controllers.append({'path':str(p),'sha256':sha,'method_names':sorted(set(re.findall(r'\bfunction\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(',text))),
+            'uses_existing_admin_guard':'oroconnect_require_admin'in text,'capability_identifiers_only':caps,'php_executed':False})
+    phase='READ_ONLY_PUBLIC_DOCUMENT_SETTINGS_AND_ADMIN_ROLE_IDS'
+    sql="""START TRANSACTION READ ONLY;
+SELECT 'INSTANCE',DATABASE(),@@hostname,@@port;
+SELECT 'DOCUMENT_TABLE_METADATA',TABLE_NAME FROM information_schema.TABLES
+ WHERE TABLE_SCHEMA='oro_live_v2' AND (TABLE_NAME LIKE '%document%' OR TABLE_NAME LIKE '%fee%' OR TABLE_NAME LIKE '%cashier%' OR TABLE_NAME LIKE '%policy%' OR TABLE_NAME LIKE '%permission%') ORDER BY TABLE_NAME;
+SELECT 'DOCUMENT_COLUMN_METADATA',COLUMN_NAME,COLUMN_TYPE FROM information_schema.COLUMNS
+ WHERE TABLE_SCHEMA='oro_live_v2' AND TABLE_NAME='document_types' ORDER BY ORDINAL_POSITION;
+SET @oro_public_columns=(SELECT GROUP_CONCAT(CONCAT(QUOTE(COLUMN_NAME),',LEFT(CAST(`',COLUMN_NAME,'` AS CHAR),2000)') ORDER BY ORDINAL_POSITION SEPARATOR ',') FROM information_schema.COLUMNS
+ WHERE TABLE_SCHEMA='oro_live_v2' AND TABLE_NAME='document_types' AND COLUMN_NAME IN ('id','name','description','is_active','fee','amount','price','requirements','processing_fee','currency'));
+SET @oro_public_query=CONCAT('SELECT ''PUBLIC_DOCUMENT_SETTINGS'',JSON_OBJECT(',@oro_public_columns,') FROM `oro_live_v2`.`document_types` ORDER BY `id` LIMIT 50');
+PREPARE oro_document_settings FROM @oro_public_query; EXECUTE oro_document_settings; DEALLOCATE PREPARE oro_document_settings;
+SELECT 'EXISTING_ADMIN_ROLE_ID',id,role,verification_status FROM users WHERE role='admin' ORDER BY id LIMIT 50;
+ROLLBACK;"""
+    result=subprocess.run(['/usr/bin/mariadb','--no-defaults','--protocol=socket','--host=localhost','--user=root','--skip-password','--database=oro_live_v2','--batch','--skip-column-names','--connect-timeout=3','--execute='+sql],capture_output=True,timeout=10)
+    if result.returncode:
+        codes=re.findall(rb'ERROR\s+(\d{3,5})',result.stderr)
+        raise RuntimeError('DOCUMENT_SETTINGS_SQL_EXIT_'+str(result.returncode)+('_'+codes[0].decode()if codes else ''))
+    if len(result.stdout)>65536:raise RuntimeError('PUBLIC_DOCUMENT_SETTINGS_OUTPUT_BOUND')
+    rows=result.stdout.decode('utf-8','strict').splitlines()
+    if not rows or rows[0]!='INSTANCE\toro_live_v2\tsrv2145834\t3306':raise RuntimeError('EXISTING_DATABASE_IDENTITY_REQUIRED')
+    phase='FINAL_SERVICE_GENERATION_RECHECK'
+    if generations()!=before:raise RuntimeError('PRODUCTION_GENERATION_CHANGED_STOP')
+    print(json.dumps({'status':'EXISTING_DOCUMENT_RULES_READ_ONLY','configuration_structure':configs,'controller_structure':controllers,
+        'allowlisted_database_metadata_and_public_settings':rows,'resident_names_emails_or_biometrics_read':False,'account_metadata':'ADMIN_IDS_ROLES_STATUS_ONLY_NO_PERMISSIONS_CHANGED',
+        'institutional_approvals_inferred':False,'database_connections':1,'database_writes':0,'files_changed':0,'services_started':False,'production_generations_unchanged':True},separators=(',',':')))
+except Exception as error:
+    code=str(error)if re.fullmatch('[A-Z][A-Z0-9_]{1,100}',str(error))else type(error).__name__
+    print(json.dumps({'status':'READ_ONLY_STOP_NO_CHANGES','phase':phase,'code':code,'automatic_retry':False},separators=(',',':')))
+    raise SystemExit(1)
+ORO_EXISTING_DOCUMENT_RULES
+then oro_rules_exit=0; else oro_rules_exit=$?; fi
+printf 'PRODUCTION_DOCUMENT_RULES_EXIT_CODE=%s\n' "$oro_rules_exit"
+exit "$oro_rules_exit"
+)

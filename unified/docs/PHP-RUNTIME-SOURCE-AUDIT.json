@@ -1,0 +1,869 @@
+{
+  "php_files": 845,
+  "verified_font_data_files": 76,
+  "native_functions": 387,
+  "native_classes": 30,
+  "extensions": {
+    "Core": {
+      "functions": [
+        "class_alias",
+        "class_exists",
+        "define",
+        "defined",
+        "error_reporting",
+        "extension_loaded",
+        "func_get_args",
+        "function_exists",
+        "gc_collect_cycles",
+        "gc_disable",
+        "get_class",
+        "get_included_files",
+        "get_object_vars",
+        "get_resource_id",
+        "method_exists",
+        "property_exists",
+        "restore_error_handler",
+        "set_error_handler",
+        "set_exception_handler",
+        "strcasecmp",
+        "strcmp",
+        "strlen",
+        "trigger_error"
+      ],
+      "classes": [
+        "Closure",
+        "ErrorException",
+        "Exception",
+        "Fiber",
+        "WeakMap",
+        "stdClass"
+      ]
+    },
+    "PDO": {
+      "functions": [],
+      "classes": [
+        "PDO",
+        "PDOException"
+      ]
+    },
+    "Reflection": {
+      "functions": [],
+      "classes": [
+        "ReflectionClass",
+        "ReflectionFunction",
+        "ReflectionMethod",
+        "ReflectionProperty"
+      ]
+    },
+    "SPL": {
+      "functions": [
+        "spl_autoload_register",
+        "spl_autoload_unregister",
+        "spl_object_hash",
+        "spl_object_id"
+      ],
+      "classes": [
+        "BadMethodCallException",
+        "DirectoryIterator",
+        "DomainException",
+        "FilesystemIterator",
+        "InvalidArgumentException",
+        "LogicException",
+        "OutOfBoundsException",
+        "OutOfRangeException",
+        "RecursiveCallbackFilterIterator",
+        "RecursiveDirectoryIterator",
+        "RecursiveIteratorIterator",
+        "RuntimeException"
+      ]
+    },
+    "SimpleXML": {
+      "functions": [
+        "simplexml_load_string"
+      ],
+      "classes": []
+    },
+    "bcmath": {
+      "functions": [
+        "bcadd",
+        "bcdiv",
+        "bcmod",
+        "bcmul"
+      ],
+      "classes": []
+    },
+    "ctype": {
+      "functions": [
+        "ctype_alnum",
+        "ctype_digit"
+      ],
+      "classes": []
+    },
+    "curl": {
+      "functions": [
+        "curl_close",
+        "curl_exec",
+        "curl_getinfo",
+        "curl_init",
+        "curl_setopt",
+        "curl_setopt_array"
+      ],
+      "classes": []
+    },
+    "date": {
+      "functions": [
+        "checkdate",
+        "date",
+        "date_default_timezone_get",
+        "date_default_timezone_set",
+        "date_parse",
+        "getdate",
+        "gmdate",
+        "strtotime",
+        "time"
+      ],
+      "classes": [
+        "DateTime",
+        "DateTimeImmutable",
+        "DateTimeZone"
+      ]
+    },
+    "dom": {
+      "functions": [],
+      "classes": [
+        "DOMDocument"
+      ]
+    },
+    "fileinfo": {
+      "functions": [],
+      "classes": [
+        "finfo"
+      ]
+    },
+    "filter": {
+      "functions": [
+        "filter_var"
+      ],
+      "classes": []
+    },
+    "hash": {
+      "functions": [
+        "hash",
+        "hash_equals",
+        "hash_file",
+        "hash_final",
+        "hash_hmac",
+        "hash_init",
+        "hash_update"
+      ],
+      "classes": []
+    },
+    "iconv": {
+      "functions": [
+        "iconv"
+      ],
+      "classes": []
+    },
+    "json": {
+      "functions": [
+        "json_decode",
+        "json_encode",
+        "json_last_error_msg"
+      ],
+      "classes": []
+    },
+    "libxml": {
+      "functions": [
+        "libxml_clear_errors",
+        "libxml_use_internal_errors"
+      ],
+      "classes": []
+    },
+    "mbstring": {
+      "functions": [
+        "mb_check_encoding",
+        "mb_convert_case",
+        "mb_convert_encoding",
+        "mb_decode_mimeheader",
+        "mb_internal_encoding",
+        "mb_stripos",
+        "mb_strlen",
+        "mb_strtolower",
+        "mb_substr"
+      ],
+      "classes": []
+    },
+    "openssl": {
+      "functions": [
+        "openssl_cipher_iv_length",
+        "openssl_decrypt",
+        "openssl_encrypt",
+        "openssl_error_string",
+        "openssl_get_cipher_methods",
+        "openssl_pkcs7_encrypt",
+        "openssl_pkcs7_sign",
+        "openssl_pkey_free",
+        "openssl_pkey_get_private",
+        "openssl_random_pseudo_bytes",
+        "openssl_sign"
+      ],
+      "classes": []
+    },
+    "pcre": {
+      "functions": [
+        "preg_match",
+        "preg_match_all",
+        "preg_quote",
+        "preg_replace",
+        "preg_replace_callback",
+        "preg_split"
+      ],
+      "classes": []
+    },
+    "random": {
+      "functions": [
+        "mt_rand",
+        "rand",
+        "random_bytes",
+        "random_int"
+      ],
+      "classes": []
+    },
+    "session": {
+      "functions": [
+        "session_abort",
+        "session_destroy",
+        "session_get_cookie_params",
+        "session_id",
+        "session_name",
+        "session_regenerate_id",
+        "session_save_path",
+        "session_set_cookie_params",
+        "session_set_save_handler",
+        "session_start",
+        "session_status",
+        "session_write_close"
+      ],
+      "classes": []
+    },
+    "standard": {
+      "functions": [
+        "abs",
+        "acos",
+        "addcslashes",
+        "addslashes",
+        "array_change_key_case",
+        "array_chunk",
+        "array_column",
+        "array_combine",
+        "array_count_values",
+        "array_diff",
+        "array_diff_key",
+        "array_fill",
+        "array_fill_keys",
+        "array_filter",
+        "array_flip",
+        "array_intersect",
+        "array_intersect_key",
+        "array_is_list",
+        "array_key_exists",
+        "array_key_first",
+        "array_key_last",
+        "array_keys",
+        "array_map",
+        "array_merge",
+        "array_multisort",
+        "array_pad",
+        "array_pop",
+        "array_push",
+        "array_reduce",
+        "array_replace",
+        "array_reverse",
+        "array_search",
+        "array_shift",
+        "array_slice",
+        "array_splice",
+        "array_sum",
+        "array_unique",
+        "array_unshift",
+        "array_values",
+        "array_walk",
+        "atan2",
+        "base64_decode",
+        "base64_encode",
+        "basename",
+        "bin2hex",
+        "bindec",
+        "call_user_func",
+        "call_user_func_array",
+        "ceil",
+        "chmod",
+        "chr",
+        "chunk_split",
+        "clearstatcache",
+        "closedir",
+        "compact",
+        "copy",
+        "cos",
+        "count",
+        "crc32",
+        "current",
+        "dechex",
+        "deg2rad",
+        "dir",
+        "dirname",
+        "end",
+        "error_get_last",
+        "error_log",
+        "escapeshellarg",
+        "escapeshellcmd",
+        "exec",
+        "explode",
+        "extract",
+        "fclose",
+        "feof",
+        "fflush",
+        "fgets",
+        "file",
+        "file_exists",
+        "file_get_contents",
+        "file_put_contents",
+        "fileperms",
+        "filesize",
+        "floatval",
+        "flock",
+        "floor",
+        "flush",
+        "fopen",
+        "fread",
+        "fseek",
+        "fsockopen",
+        "fstat",
+        "fsync",
+        "ftruncate",
+        "fwrite",
+        "get_debug_type",
+        "get_headers",
+        "getenv",
+        "gethostname",
+        "getimagesize",
+        "getimagesizefromstring",
+        "getmypid",
+        "getopt",
+        "gettype",
+        "glob",
+        "header",
+        "headers_sent",
+        "hex2bin",
+        "hexdec",
+        "hrtime",
+        "html_entity_decode",
+        "htmlentities",
+        "htmlspecialchars",
+        "htmlspecialchars_decode",
+        "http_build_query",
+        "http_response_code",
+        "hypot",
+        "ignore_user_abort",
+        "implode",
+        "in_array",
+        "ini_get",
+        "ini_set",
+        "intdiv",
+        "intval",
+        "is_array",
+        "is_bool",
+        "is_callable",
+        "is_dir",
+        "is_executable",
+        "is_file",
+        "is_finite",
+        "is_float",
+        "is_int",
+        "is_link",
+        "is_nan",
+        "is_null",
+        "is_numeric",
+        "is_object",
+        "is_readable",
+        "is_resource",
+        "is_scalar",
+        "is_string",
+        "is_uploaded_file",
+        "is_writable",
+        "key",
+        "ksort",
+        "levenshtein",
+        "log",
+        "lstat",
+        "ltrim",
+        "mail",
+        "max",
+        "md5",
+        "memory_get_peak_usage",
+        "memory_get_usage",
+        "microtime",
+        "min",
+        "mkdir",
+        "nl2br",
+        "number_format",
+        "ob_end_clean",
+        "ob_end_flush",
+        "ob_get_clean",
+        "ob_get_contents",
+        "ob_get_level",
+        "ob_start",
+        "octdec",
+        "opendir",
+        "ord",
+        "pack",
+        "parse_str",
+        "parse_url",
+        "password_hash",
+        "password_verify",
+        "pathinfo",
+        "pclose",
+        "php_ini_loaded_file",
+        "php_sapi_name",
+        "php_uname",
+        "phpversion",
+        "popen",
+        "pow",
+        "print_r",
+        "proc_close",
+        "proc_get_status",
+        "proc_open",
+        "proc_terminate",
+        "putenv",
+        "quoted_printable_encode",
+        "rad2deg",
+        "range",
+        "rawurldecode",
+        "rawurlencode",
+        "readdir",
+        "readfile",
+        "realpath",
+        "register_shutdown_function",
+        "rename",
+        "reset",
+        "rewind",
+        "rmdir",
+        "round",
+        "rtrim",
+        "scandir",
+        "serialize",
+        "set_time_limit",
+        "setcookie",
+        "setlocale",
+        "sha1",
+        "sin",
+        "sizeof",
+        "sort",
+        "sprintf",
+        "sqrt",
+        "sscanf",
+        "stat",
+        "str_contains",
+        "str_ends_with",
+        "str_pad",
+        "str_repeat",
+        "str_replace",
+        "str_split",
+        "str_starts_with",
+        "strcspn",
+        "stream_context_create",
+        "stream_filter_append",
+        "stream_get_contents",
+        "stream_get_meta_data",
+        "stream_is_local",
+        "stream_resolve_include_path",
+        "stream_select",
+        "stream_set_blocking",
+        "stream_set_timeout",
+        "stream_socket_client",
+        "stream_socket_enable_crypto",
+        "strip_tags",
+        "stripos",
+        "stripslashes",
+        "strpbrk",
+        "strpos",
+        "strrev",
+        "strrpos",
+        "strspn",
+        "strtolower",
+        "strtoupper",
+        "strtr",
+        "strval",
+        "substr",
+        "substr_compare",
+        "substr_count",
+        "substr_replace",
+        "symlink",
+        "sys_get_temp_dir",
+        "tan",
+        "tempnam",
+        "tmpfile",
+        "trim",
+        "ucfirst",
+        "ucwords",
+        "uniqid",
+        "unlink",
+        "unpack",
+        "unserialize",
+        "urldecode",
+        "urlencode",
+        "usleep",
+        "usort",
+        "var_dump",
+        "var_export",
+        "version_compare"
+      ],
+      "classes": []
+    },
+    "tokenizer": {
+      "functions": [
+        "token_get_all"
+      ],
+      "classes": []
+    },
+    "xml": {
+      "functions": [
+        "xml_error_string",
+        "xml_get_current_line_number",
+        "xml_get_error_code",
+        "xml_parse",
+        "xml_parser_create",
+        "xml_parser_free",
+        "xml_parser_set_option",
+        "xml_set_character_data_handler",
+        "xml_set_element_handler"
+      ],
+      "classes": []
+    },
+    "xmlwriter": {
+      "functions": [],
+      "classes": [
+        "XMLWriter"
+      ]
+    },
+    "zlib": {
+      "functions": [
+        "gzcompress",
+        "gzinflate",
+        "gzuncompress"
+      ],
+      "classes": []
+    }
+  },
+  "feature_dependencies": {
+    "Core": {
+      "functions": [
+        "class_exists",
+        "define",
+        "defined",
+        "error_reporting",
+        "extension_loaded",
+        "function_exists",
+        "get_class",
+        "get_object_vars",
+        "property_exists",
+        "restore_error_handler",
+        "set_error_handler",
+        "set_exception_handler",
+        "strcasecmp",
+        "strcmp",
+        "strlen"
+      ],
+      "classes": [
+        "Closure",
+        "ErrorException",
+        "WeakMap",
+        "stdClass"
+      ]
+    },
+    "PDO": {
+      "classes": [
+        "PDO",
+        "PDOException"
+      ]
+    },
+    "SPL": {
+      "classes": [
+        "DomainException",
+        "InvalidArgumentException",
+        "LogicException",
+        "RuntimeException"
+      ]
+    },
+    "ctype": {
+      "functions": [
+        "ctype_digit"
+      ]
+    },
+    "curl": {
+      "functions": [
+        "curl_close",
+        "curl_exec",
+        "curl_getinfo",
+        "curl_init",
+        "curl_setopt_array"
+      ]
+    },
+    "date": {
+      "classes": [
+        "DateTime",
+        "DateTimeImmutable",
+        "DateTimeZone"
+      ],
+      "functions": [
+        "checkdate",
+        "date",
+        "date_parse",
+        "getdate",
+        "gmdate",
+        "strtotime",
+        "time"
+      ]
+    },
+    "fileinfo": {
+      "classes": [
+        "finfo"
+      ]
+    },
+    "filter": {
+      "functions": [
+        "filter_var"
+      ]
+    },
+    "hash": {
+      "functions": [
+        "hash",
+        "hash_equals",
+        "hash_file",
+        "hash_hmac"
+      ]
+    },
+    "json": {
+      "functions": [
+        "json_decode",
+        "json_encode",
+        "json_last_error_msg"
+      ]
+    },
+    "mbstring": {
+      "functions": [
+        "mb_check_encoding",
+        "mb_convert_encoding",
+        "mb_stripos",
+        "mb_strlen",
+        "mb_strtolower",
+        "mb_substr"
+      ]
+    },
+    "openssl": {
+      "functions": [
+        "openssl_decrypt",
+        "openssl_encrypt"
+      ]
+    },
+    "pcre": {
+      "functions": [
+        "preg_match",
+        "preg_match_all",
+        "preg_quote",
+        "preg_replace",
+        "preg_replace_callback",
+        "preg_split"
+      ]
+    },
+    "random": {
+      "functions": [
+        "random_bytes",
+        "random_int"
+      ]
+    },
+    "session": {
+      "functions": [
+        "session_destroy",
+        "session_name",
+        "session_regenerate_id",
+        "session_set_cookie_params",
+        "session_start",
+        "session_status",
+        "session_write_close"
+      ]
+    },
+    "standard": {
+      "functions": [
+        "abs",
+        "acos",
+        "array_chunk",
+        "array_column",
+        "array_diff",
+        "array_diff_key",
+        "array_fill",
+        "array_fill_keys",
+        "array_filter",
+        "array_flip",
+        "array_intersect",
+        "array_intersect_key",
+        "array_is_list",
+        "array_key_exists",
+        "array_keys",
+        "array_map",
+        "array_merge",
+        "array_pop",
+        "array_push",
+        "array_reduce",
+        "array_replace",
+        "array_reverse",
+        "array_search",
+        "array_shift",
+        "array_slice",
+        "array_splice",
+        "array_sum",
+        "array_unique",
+        "array_unshift",
+        "array_values",
+        "atan2",
+        "base64_decode",
+        "base64_encode",
+        "basename",
+        "bin2hex",
+        "ceil",
+        "chmod",
+        "chr",
+        "clearstatcache",
+        "compact",
+        "count",
+        "crc32",
+        "dirname",
+        "end",
+        "error_get_last",
+        "error_log",
+        "explode",
+        "fclose",
+        "fflush",
+        "file_exists",
+        "file_get_contents",
+        "fileperms",
+        "filesize",
+        "flock",
+        "floor",
+        "flush",
+        "fopen",
+        "fread",
+        "fstat",
+        "fsync",
+        "ftruncate",
+        "fwrite",
+        "getenv",
+        "getimagesizefromstring",
+        "getmypid",
+        "header",
+        "hex2bin",
+        "hrtime",
+        "htmlspecialchars",
+        "http_response_code",
+        "hypot",
+        "ignore_user_abort",
+        "implode",
+        "in_array",
+        "ini_get",
+        "ini_set",
+        "intdiv",
+        "is_array",
+        "is_bool",
+        "is_dir",
+        "is_executable",
+        "is_file",
+        "is_finite",
+        "is_float",
+        "is_int",
+        "is_link",
+        "is_numeric",
+        "is_object",
+        "is_readable",
+        "is_resource",
+        "is_scalar",
+        "is_string",
+        "is_uploaded_file",
+        "is_writable",
+        "ksort",
+        "levenshtein",
+        "lstat",
+        "max",
+        "microtime",
+        "min",
+        "mkdir",
+        "nl2br",
+        "number_format",
+        "ob_end_clean",
+        "ob_end_flush",
+        "ob_get_clean",
+        "ob_get_contents",
+        "ob_get_level",
+        "ob_start",
+        "ord",
+        "pack",
+        "parse_url",
+        "password_hash",
+        "password_verify",
+        "pathinfo",
+        "proc_close",
+        "proc_get_status",
+        "proc_open",
+        "proc_terminate",
+        "putenv",
+        "rad2deg",
+        "rawurlencode",
+        "readfile",
+        "realpath",
+        "register_shutdown_function",
+        "rename",
+        "reset",
+        "rewind",
+        "round",
+        "rtrim",
+        "setcookie",
+        "sort",
+        "sprintf",
+        "str_contains",
+        "str_ends_with",
+        "str_pad",
+        "str_repeat",
+        "str_replace",
+        "str_split",
+        "str_starts_with",
+        "stream_get_contents",
+        "stream_get_meta_data",
+        "stream_set_blocking",
+        "strip_tags",
+        "stripos",
+        "strpos",
+        "strtolower",
+        "strtoupper",
+        "strtr",
+        "substr",
+        "substr_compare",
+        "tmpfile",
+        "trim",
+        "ucfirst",
+        "ucwords",
+        "unlink",
+        "unpack",
+        "usleep",
+        "usort"
+      ]
+    },
+    "xmlwriter": {
+      "classes": [
+        "XMLWriter"
+      ]
+    }
+  },
+  "scope": "Static native calls resolvable in local PHP; conditional/vendor/test calls included, dynamic dispatch and unavailable local extensions need separate review. Font metric/CID data excluded from tokenization.",
+  "application_executed": false,
+  "database_connections": 0,
+  "network_requests": 0
+}

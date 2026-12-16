@@ -1,0 +1,19 @@
+"roboscript": {
+  "executionMode": { "strict": true, "dismiss_popups": false, "notify": false },
+  "postscript": { "terminate": true }
+}
+[
+  {
+    "id": 11001,
+    "description": "Ignore every widget throughout this diagnostic; no UI exploration is authorized",
+    "actions": [ { "eventType": "ALL_ELEMENTS_IGNORED" } ]
+  },
+  {
+    "id": 11002,
+    "description": "Observe startup once without interacting, then stop",
+    "actions": [
+      { "eventType": "WAIT", "delayTime": 20000 },
+      { "eventType": "TERMINATE_CRAWL" }
+    ]
+  }
+]

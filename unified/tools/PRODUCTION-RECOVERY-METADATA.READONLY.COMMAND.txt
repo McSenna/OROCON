@@ -1,0 +1,15 @@
+(
+set -eu
+test "$(/usr/bin/id -u):$(/usr/bin/hostname -s)" = '0:srv2145834'
+test "$(/usr/bin/systemctl show apache2.service --property=InvocationID --value)" = 'e87ce5eebe58490480805501aba4456d'
+test "$(/usr/bin/systemctl show mariadb.service --property=InvocationID --value)" = '7c8c6540be9f48a3a8b59f347c1eceb6'
+/usr/bin/timeout 5s /usr/bin/df -Pk /root /var/www/oroconnect /var/lib/mysql
+for oro_tool in /usr/bin/mariadb-dump /usr/bin/tar /usr/bin/gzip /usr/bin/gpg /usr/bin/openssl /usr/bin/systemd-run; do
+    if [ -x "$oro_tool" ]; then printf 'AVAILABLE_TOOL %s\n' "$oro_tool"; else printf 'MISSING_TOOL %s\n' "$oro_tool"; fi
+done
+for oro_directory in /root/oroconnect-backups /var/backups/oroconnect /etc/oroconnect /var/www/oroconnect/public /var/www/oroconnect/backend-next; do
+    if [ -e "$oro_directory" ]; then /usr/bin/timeout 3s /usr/bin/stat --printf='DIRECTORY_METADATA %n type=%F uid=%u gid=%g mode=%a\n' "$oro_directory"; else printf 'PATH_ABSENT %s\n' "$oro_directory"; fi
+done
+printf '%s\n' 'PRODUCTION_RECOVERY_METADATA_READ_ONLY_NO_DATABASE_NO_BACKUP_NO_CHANGES'
+printf '%s\n' 'PRODUCTION_RECOVERY_METADATA_EXIT_CODE=0'
+)

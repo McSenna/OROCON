@@ -1,0 +1,24 @@
+{
+  "status": "REVIEW_READY_NOT_AUTHORIZED_NOT_EXECUTED",
+  "source_sha256": "ad5647e71ada5e98e148d43f2b8e2ba832b477730119e1812ff3579dbce7113d",
+  "focused_offline_guard_tests_passed": 18,
+  "bash_syntax_checks_passed": 4,
+  "embedded_python_checks_passed": 2,
+  "exact_python_flags": ["-I", "-S", "-B"],
+  "source_hash_prefix_execution_only": true,
+  "command_generation_reproducible": true,
+  "original_backup_reused_read_only": true,
+  "backup_modes_rejected": true,
+  "original_restore_not_retried": true,
+  "vps_requests": 0,
+  "database_connections": 0,
+  "credentials_read": false,
+  "new_backup_executed": false,
+  "restoration_executed": false,
+  "deployment_executed": false,
+  "limitations": [
+    "Windows offline guards use fictional file fixtures and mocked POSIX custody",
+    "Linux encryption and private restoration require authorized administrator execution",
+    "No production migration, release or APK build is authorized by this package"
+  ]
+}

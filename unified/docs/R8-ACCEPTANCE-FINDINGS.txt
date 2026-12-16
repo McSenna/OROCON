@@ -1,0 +1,91 @@
+R8 ACTUAL FINDINGS / CORE-SERVICE CORRECTION -- 2026-12-08
+Acceptance PARTIAL. Consumed R8 campaign FAIL; no retry or cleanup repeat.
+
+OWNER EVIDENCE
+Attachment SHA256676f3620053e4c87324c38b38c93f01220e4351e2a188c90ea74f07ff9296c0e.
+Full parsed receipt and reconciliation preserved exclusively as OWNER-SUPPLIED-
+READBACK.json and OWNER-SUPPLIED-READBACK-RECONCILIATION.json under the R8 review.
+Transcript commands/garbled echoes were not executed.
+Lab0031c441b5bc57fe;invocation8a0fd819768a4aa4ac6379e6ba0e771c.
+Source3b7d5282396d19d41a898781a13911c9735dee605fb45017ff21bcf7e7d75d5e.
+
+CONFIRMED NATIVE RESULTS
+78 HTTP/workflow assertions PASS again. Preserve as repeated evidence, not156
+distinct checks with R7. Registration synthetic upload/real OCR/fake OTP/pending
+submission, synthetic activation/fresh login and D06 race checks remain valid.
+schema-constraints exit0 (R7 harness correction confirmed), retention exit0,
+rollback exit0. Services command php-a35e1aacb0e4 exit1.
+Its safe_json shows NATIVE_OPERATION_UNCONFIRMED/RUNTIME_ADMISSION/OTHER_THROWABLE.
+Those generic fields do not locate the service operation or its exception text.
+Earlier OTP422 is expected superseded-revision rejection, not a failed assertion.
+Native core-service HTTP tests after that command were NOT REACHED. No final
+full account-count snapshot or genuine facial/SMTP acceptance is inferred.
+
+CONFIRMED APPLICATION DEFECT FROM LOCAL REPRODUCTION
+DocumentFinanceService::request() selected id,user_id,resident_id,document_type,
+status but omitted purpose. Physical cash collection calls runtime compliance
+with that incomplete row. DocumentComplianceService::context includes purpose in
+its missing-field list/context digest; assertAutomaticDecision therefore rejects
+the already-approved request with DocumentWorkflowException409. This correctly
+protects context integrity, but its input projection was incomplete.
+The actual native service fixture was run locally against SQLite memory using
+actual finance/document/appointment/complaint/analytics services. Only metadata
+admission, base schema/dialect and a nonexistent native registration table were
+adapted explicitly for that fixture. Original incomplete projection reproduces
+the failure after six service checks at DocumentComplianceService.php143;
+message SHA256f62537247414c99f0845b08d03f999ae08fc1605c37f8849910ef06ec3ff4693.
+The defect is confirmed independently and consistent with R8 OTHER_THROWABLE.
+Because the remote receipt lost its exact class/phase, do not claim it proves
+this was R8's sole failure. Native confirmation remains required.
+
+MINIMAL CORRECTIONS
+One application method now reads the complete authoritative document request
+under the existing lock. Receipt/summary responses remain explicitly selected;
+no additional request fields are returned to the client. No guard removed.
+Harness analytics requested details without passing the optional filter argument;
+it now calls dashboard(...,[]) so its subsequent details assertion is valid.
+Closed service-stage names, three domain exception classes and bounded HTTP
+status codes are retained by native CLI/driver diagnostics. No exception message,
+SQL, credentials, OTP, identity image or resident payload is copied to results.
+R9 has fresh unit/runtime/evidence identity. Same guardian/campaign/security rules.
+
+ACTUAL LOCAL TESTS
+NativeServicesFixtureTest:32 actual service assertions plus14 focused context
+checks PASS in SQLite memory. Missing-purpose baseline reproduced as expected.
+All three document types, zero fee/no receipt, physical cash/replay/release,
+refund/void, appointment booking/replay/cancel, complaint lifecycle and analytics
+run through the actual existing service fixture. Negative checks retain pickup,
+staff role, explicit actual-cash confirmation, exact saved amount, stale purpose,
+transaction rollback/no stray receipt or audit, single receipt and safe summary.
+Finance transaction guards:6PASS/no database connection.
+Physical payments:79checks plus99inherited PASS, including actual private PDF.
+Document automation:82additional/247including inherited PASS.
+Unified workflow integration:13additional/324including inherited PASS.
+These suites overlap and must not be summed as independent checks.
+Packaging/security:8Python tests PASS; includes the same32+14 memory checks.
+Final tests0FAIL. Native R8 remains FAIL; corrected native services NOT TESTED.
+New fixture construction initially needed explicit extension_dir, multiline ENUM,
+integer/unique-key and registration-table SQLite adaptations. Baseline projection
+double was scoped to finance request only. These preliminary local adapter
+failures were corrected; not native application diagnoses. Physical-payment
+regression initially lacked curl in the private PHP invocation; reran with the
+existing extension loaded and curl transports disabled, PASS. Original failed
+output preserved; no PHP installation/configuration/service change occurred.
+
+CLOSURE AND PRESERVATION
+Saved mysqladmin0,owned processes absent,ports closed/TIME_WAIT only,unit closed,
+custody verified,cleanup_errors empty,production service generations unchanged.
+Additional cleanup not indicated. No live production/process/DB query performed.
+Peak286429184bytes;no model execution. Original candidates,receipts,mobile locks,
+signing/APK and private SMTP/TextBee/AWS configurations preserved. No model/Gmail
+benchmark repeated. No VPS request, native DB startup or genuine email here.
+
+NEXT
+Review the R9 exact correction manifest for one exclusive upload/stage/preflight,
+one fresh synthetic campaign and guarded closure/readback. Do not reuse R8.
+The core-service local defect is repaired; consolidated native HTTP still open.
+Demo HTTPS/private database/model factories, actual registration SMTP lifecycle,
+standalone local-KYC APK mode and physical acceptance remain separate gates.
+Preserve staff approval; gesture checks are not validated PAD. D02/D04/authorized
+face trial remain unresolved, multilingual fluency incomplete,TextBee postponed.
+No deployed/full-feature or genuine automatic-approval acceptance is claimed.

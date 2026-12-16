@@ -1,0 +1,137 @@
+OROCONNECT - RETURN TO THE EXISTING UNIFIED RELEASE - 2026-12-11
+
+ARCHITECTURE DECISION
+The existing official website/domain, https://oroconnect.tech/api/index.php,
+production oro_live_v2 database, existing administrator/resident accounts,
+com.oroconnect.mobile and original signer remain the only final release target.
+Gmail OTP and TextBee remain existing backend integrations. No new architecture
+will be introduced without discussion. Existing fictional localhost acceptance
+configurations remain test infrastructure, never a replacement production system.
+
+WHAT WAS WITHDRAWN
+The short-lived expansion added an inactive DefenseEnvironment server policy,
+an alternate /defense/api route/cookie path, a capabilities response and a mobile
+defense endpoint/registration mode. Its private configuration and native HTTPS
+gate were never activated. No defense Expo profile/build was submitted, no site
+or backend was deployed, and no new database was created.
+
+Twelve edited files were restored exactly from preserved pre-expansion source;
+three new defense-only files were removed from active source. Their exact former
+bytes and hashes remain as inactive .withdrawn.txt evidence under:
+verification/defense-expansion-withdrawn-20261211-r1/.
+No blind Git reset/revert, database reset, account change or production operation.
+The official endpoint, original session behavior and production policy gates are
+restored. No defense route/selector remains in active mobile/backend source.
+
+USEFUL IMPROVEMENTS RETAINED
+- Independent Basic OCR/manual registration production composition and secure
+  evidence/reviewer/correction/activation services, subject to approved server
+  capabilities. Facial comparison remains optional and separately controlled.
+- Actual PHP cURL TextBee transport, fixed endpoint/header/payload validation,
+  post-commit document/manual-activation hooks and existing appointment/complaint/
+  pickup callbacks. Durable idempotency/quota/outbox protections remain.
+- Administrator manual-review UI without mandatory advanced facial tasks; basic
+  scope leaves legacy enhanced analytics interfaces policy-locked.
+- Three document/PDF workflows and configurable requirements/fees/print policies;
+  resident service statistics/exact transaction links; accepted appointments,
+  complaints/photos, OroBot, dashboard, reports and activity-log implementation.
+- Physical v14 and SMS acceptance, genuine local Gmail/OCR/manual activation,
+  document PDF and resident-history evidence, and existing production integrity
+  and rollback evidence. These are not erased or falsely claimed repeated.
+
+CURRENT VERIFICATION
+The restored backend matched the22-suite source pins before the subsequent
+storage-path correction described below. Reuse applies only to unchanged source;
+the corrected basic runtime has its own four-suite affected regression receipt.
+The five affected native TextBee transport/outbox/ledger/
+clock suites remain PASS. Actual native authenticated PHP cURL usage GET passed
+with TLS and the existing key;zero SMS sent. Full private production service
+dispatch is still not accepted merely because that GET passed.
+
+All12 restored source hashes match their preserved baselines. Three new endpoint
+regressions PASS using actual TypeScript/JavaScript source with networking blocked:
+official admin API selection, signed mobile official API/basic policy selection,
+and unchanged core registration denial. Defense endpoint/mode is rejected.
+The first endpoint harness failed before test startup due to Windows NODE_OPTIONS
+path escaping;its log remains. Corrected forward-slash harness passes3/3.
+
+Administrator official assets compiled successfully with the existing HTTPS API,
+basic/manual review presentation and enhanced locks. Receipt:
+verification/final-official-basic-20261211-r2/COMPILE.json.
+No deployment or public registration activation. Compiled-asset final browser
+acceptance remains;existing actual local compiled1440/390 acceptance is preserved.
+The initial official compilation completed but its string-only localhost guard
+incorrectly treated a retained development constant as an actual request. The
+failure remains;endpoint selection is now checked by actual source regressions.
+
+BUILD AND RELEASE STATUS
+Frozen historical v15 and final reviewed code15 mobile source remain unchanged:
+240 source files, original project/package/signer and v14 native stack. The
+reviewed code15 remains the appropriate next version before fresh remote version
+checks. No defense-specific APK will be produced. One official signed free-plan
+build is authorized, not yet consumed;no repeated approval request is needed
+within that scope. Fresh allowance/signer/version/active-build checks, guarded
+submission and all applicable prebuild requirements still precede submission.
+No signed v15 APK or download link exists yet. Physical acceptance and one final
+production release authorization precede APK publication and production cutover.
+
+User confirmed institutional policies are unavailable. They are activation gates
+for real registration/issuance, not permission to remove implementation or invent
+fees/notices/authority. Continue isolated fictional acceptance and unrelated core
+features. One consolidated decision list is OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt.
+
+COORDINATED DELIVERY
+1. Complete official compiled UI/native runtime and affected integration checks.
+2. Package the existing website/backend updates and additive PDF migration plan.
+3. Bind only existing/approved protected Gmail/TextBee/runtime configuration.
+4. Run the one authorized signed official build after fresh guards;verify package,
+   code, original signer/checksum and preserve data on update from v14.
+5. Obtain physical acceptance, prepare current backup/restore and Apache guarded
+   cutover/rollback, then request ONE consolidated production release approval.
+6. Update existing website/backend/API/database additively;activate only approved
+   capabilities. Replace the existing official APK download only after acceptance.
+
+Production R11, records/files/accounts, accepted Qwen pressure/resource guards,
+database integrity and official download remain unchanged. No new SMS/email,
+cloud build, migration, service restart or production capability was activated
+by withdrawing the defense work.
+
+LATEST AFFECTED CORRECTIONS AND OWNER HANDOFF
+BasicRegistrationProductionRuntime now binds to the existing protected configured
+uploads root rather than requiring relocation under private-images. Existing
+complaint attachments are preserved. Storage binding, production runtime,
+routing and private-policy suites PASS;no provider calls or database connections.
+Receipt: verification/basic-existing-storage-20261211-r1/RESULT.json.
+
+Document PDF migration preflight passes28 fixture checks. It accepts only the
+reviewed parent table/key contract and stops for existing/partial PDF tables.
+The three-table additive SQL is review-only;no native schema inspection or DDL
+has run. Receipt: verification/final-migration-preflight-20261211-r1/RESULT.json.
+Rollback retains additive tables and records;no automatic DROP or live restore.
+
+Official code15 packet r2 is sealed under review manifest
+5b63fe8e38f372128f7932af3613c90f27acd409c91d69d26751e56dd39c2ae0.
+Its15 inert operator guards PASS, with no cloud build invoked by those tests.
+The owner handoff stopped at its first context check because the PowerShell
+token was elevated. It did not reach the owner SID check, browser, credentials
+or attempt creation. All four owner/runner/build/submission markers were absent
+on inspection. One-build authorization remains unused;the unchanged reviewed
+handoff must run under the expected normal, non-administrator owner session.
+No elevation guard has been relaxed and no new build approval is requested.
+
+The compiled official browser r3 check still precedes the conditional build.
+Native approved production registration and complete private SMS dispatch remain
+unaccepted;fixture/JVM/TLS GET evidence is not a substitute. The held web/backend
+r2 packet predates these latest backend changes and must be refreshed in a new
+reviewed packet before deployment. Frozen Android source remains unchanged.
+
+SUBSEQUENT OWNER RESULT / TOOLING-ONLY CORRECTION
+The normal-owner check and official compiled browser r3 have now PASSED. The R2
+operator then stopped before remote metadata/EAS because its path whitelist
+omitted @ in two existing React scale assets. Its prior15 tests used a shortened
+manifest and missed those filenames. All R2 attempts/logs remain preserved;no
+cloud attempt was made. Corrected R3 allows @ while retaining all other guards.
+It passes24 complete-manifest inert scenarios plus an exact final257-member
+sealed-manifest/source gate check. All240 mobile files and public tar are unchanged.
+See FINAL-OFFICIAL-V15-BUILD-CONTINUATION-20261211.txt for current hashes,existing
+unused authorization,evidence limits and the owner-session continuation.

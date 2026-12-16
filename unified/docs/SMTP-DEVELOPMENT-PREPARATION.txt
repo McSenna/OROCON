@@ -1,0 +1,203 @@
+UNIFIED DEVELOPMENT SMTP PREPARATION -- 2026-12-06
+STATUS: PREPARED, DISABLED; NO SEND OR RUNTIME ADMISSION AUTHORIZED
+
+OWNER SCOPE
+Reuse the existing authorized Gmail account. Owner confirmed mailbox access and
+selected that same mailbox as the sole future test recipient. Preparation is
+authorized; genuine email dispatch is NOT authorized. No SMS operation, provider
+call, account activation, lab launch or database operation is included.
+
+PREPARED CONFIGURATION
+SMTP-DEVELOPMENT.disabled.json is a NONSECRET FRAGMENT for the existing root
+configuration's smtp key. It is not a complete UnifiedDevelopment configuration.
+It is intentionally not loadable as an enabled transport: enabled=false,
+password_file=null, authorization_sha256=null. No environment variable is set.
+Existing account, smtp.gmail.com, integer port587 and STARTTLS are preserved.
+The existing RegistrationSmtpTransport retains peer/name certificate validation,
+rejects self-signed certificates, uses timeout/timelimit10s, and disables debug.
+No password or SMS key was copied into this preparation or the unified candidate.
+Do not merge/enable this fragment or invent a 64-character authorization pin.
+
+PRIVATE MATERIALIZATION -- FUTURE REVIEWED OPERATOR STEP, NOT EXECUTED
+The password file and complete runtime configuration must be outside htdocs,
+outside Git/EAS upload scope, canonical non-symlink regular single-link files.
+Suggested staging location (not created):
+C:/Users/USER/AppData/Local/oroconnect-unified-registration-mail/
+  smtp-app-password.txt -- ONLY the development app password, no newline.
+  Runtime configuration -- use the EXISTING full schema, not this fragment alone.
+Inspect Windows ACLs and restrict to the authorized operator/runtime identity;
+Windows path placement/chmod alone does not establish private permissions.
+Use RegistrationRuntimeConfiguration::privateBytes for the existing bounded
+4096-byte credential read; never put passwords in argv, logs, chat or mobile env.
+Once genuinely authorized, bind the reviewed private config and its exact SHA256
+through the existing server-only OROCONNECT_UNIFIED_CONFIG and SHA256 variables.
+Never set dispatch gates merely to make an incomplete configuration pass.
+
+CREDENTIAL EXPOSURE / PRESERVATION
+The owner pasted the local notification credentials into chat. They are not
+reprinted here. Original notifications.local.php and all its values are unchanged.
+Before using credentials for a genuine test, prepare a replacement Gmail app
+password on the SAME account and keep it private. Identify
+existing consumers before coordinating revocation of the exposed shared password:
+revocation can interrupt those consumers even though local files are unchanged.
+The exposed TextBee key also requires coordinated rotation, separately from SMTP;
+no TextBee configuration is copied, enabled or changed by this preparation.
+Official Gmail account instructions:
+https://support.google.com/accounts/answer/185833
+https://myaccount.google.com/apppasswords
+App passwords require 2-Step Verification and may be restricted by account policy.
+No new email account, purchase or broad Google Account password reset is required
+by this preparation. Do not send any replacement secret through chat.
+
+EXISTING REGISTRATION INTEGRATION -- NO PARALLEL OTP SYSTEM
+RegistrationIntakeSubmissionService::requestOtp -> confirmed owned draft/revision
+and reviewed email -> RegistrationEmailOtpService::requestOtp -> authorization
+deliverSyntheticOtp (historical interface name) -> genuine adapter's deliver ->
+RegistrationSmtpTransport::deliver. Genuine transport requires participant scope,
+current approval and a durable quota reservation BEFORE SMTP dispatch.
+Verification follows the SAME owned intake/revision and challenge/attempt binding;
+final submission consumes the verified proof inside its existing transaction.
+No new endpoint, database table, account activation or authentication change.
+
+CURRENT GATE DEPENDENCY
+UnifiedDevelopment allows fake mail in isolated-development; genuine-development
+requires SMTP AND the existing genuine runtime/artifact admission. Genuine adapter
+delivery reloads that admission. Six policy artifacts (trial, notices, profiles,
+retention, calibration, sources), private keys, isolated DB, trusted HTTPS origin
+and exact server configuration are still required by the current implementation.
+SMTP preparation does NOT satisfy D02/D04, AWS or authority-source decisions.
+Do not bypass those gates, use synthetic approvals as real approvals, change the
+synthetic lab's mail mode or invoke the transport directly as a workaround.
+A separately reviewed SMTP-only transport test would be a DIFFERENT operation;
+it is not prepared/executable here and would not accept registration end-to-end.
+
+OTP BEHAVIOR VERIFIED IN CURRENT SOURCE
+- Six digits from random_int; no plaintext OTP persisted in the challenge row.
+- Code expires after600s using the DATABASE clock. At exactly expiry it is stale.
+- Five incorrect attempts retire the challenge; malformed codes do not consume
+  an attempt. Foreign challenge/attempt bindings cannot verify it.
+- Resend cooldown60s; successful reissue retires older unconsumed challenges.
+- First verified_at is preserved on repeated service verification. Submission
+  still requires expires_at>NOW AND verified_at within1800s; verification never
+  extends the original600s expiry. This is NOT another30min after code expiry.
+- Single-use consumption is locked/transactional and bound to email and attempt.
+- Callback false/exception retires the attempted challenge and returns safe503;
+  intake orchestration records the failed operation and commits retirement.
+- SMTP send success means server acceptance, NOT proof of inbox delivery.
+- SMTP accepted followed by DB failure/unknown response can yield an unusable
+  emailed code. Do not claim verification, refund quota or automatically resend.
+- Genuine trial expires_at and max_otp_deliveries are server-owned; recipient is
+  checked by hash. No real expiry/approval reference has been invented here.
+
+PROPOSED FUTURE TEST -- NOT AN AUTHORIZATION
+One owner-controlled recipient (the sender mailbox), maximum ONE actual delivery,
+no automatic resend. Proposed authorization window15min from an agreed start,
+independent of each code's existing10min lifetime; exact issued_at/expires_at and
+approval digest must be reviewed at admission, not backdated from this document.
+Use fictional registration details in a verified disposable DB only. No genuine
+documents/biometrics, production records or automatic account activation in this
+email test. Obtain all existing runtime approvals first, or separately review a
+strictly scoped mail-only test rather than weakening registration admission.
+For the registration-integrated test, retain only safe lab/draft/revision/request
+IDs, timestamps, verdicts and counts; no OTP, attempt secret or SMTP debug log.
+Observe one send acknowledgement AND actual inbox arrival separately. Enter OTP
+only in the local reviewed interface. Check one wrong code followed by correct
+code within10min; retain pending state. At the intake layer an already-verified
+attempt must not create a second proof. Final proof-consumption belongs to the
+later authorized submission test. Never submit solely to test email delivery.
+Live expiry, resend and failure tests require their own approved cases/delivery
+budget; do not claim them passed from one successful email.
+
+EXACT NEXT OWNER ACTIONS BEFORE ANY SEND
+1. Prepare a private replacement Gmail app password using the existing
+   account's App Passwords page. Do not revoke a shared credential blindly; plan
+   coordinated rotation of exposed credentials. Report readiness, never secrets.
+2. Review the proposed one-recipient/one-delivery scope above; no approval is
+   implied by selecting the recipient. No send command is authorized now.
+3. Complete/admit the existing genuine runtime prerequisites and private ACL/
+   configuration binding, or request review of a narrower email-only operation.
+4. Review the exact populated private configuration PIN, isolated runtime and
+   precise send operation before separately authorizing any genuine email.
+No service-start/send command is provided as though the current gates passed.
+
+OWNER CLARIFICATION / COORDINATED REPLACEMENT -- 2026-12-06
+No new Gmail account or per-candidate app password is inherently required. An
+unexposed, authorized, valid existing credential could be reused. Here the actual
+app password was pasted into this conversation; no provider-side replacement or
+revocation is verified. Exposure, not the existence of the unified candidate,
+is the reason to replace it. No unauthorized use is established by this finding.
+Read-only current configuration validation: PASS, exit0, Gmail host/port587,
+sender=username, app-password-length secret present, no shell password override.
+Authentication/delivery are NOT TESTED. Original private file remains unchanged;
+unified backend/config/notifications.local.php remains absent. No secret is copied.
+Local config is Git-ignored and backend/config/.htaccess denies HTTP access;
+these protections do not undo an actual disclosure or prove deployed HTTP ACLs.
+
+CONFIRMED LOCAL CONSUMER MAP (SOURCE, NOT LIVE SERVICE INVENTORY)
+NotificationConfig::mail -> backend/config/mail.php -> MailService::config.
+Callers cover administrator/registration OTP, recovery OTP, welcome/verification
+mail, document status, appointment confirmation and notification/retry handling.
+Environment variables override file settings. No password override is present
+in the inspected shell; other PHP/service processes and deployed environments
+were NOT inspected. Do not assume production uses this local file or password.
+Unified genuine intake uses its separate c.smtp / private password_file contract;
+it does not silently inherit the original local credential file.
+
+REPLACEMENT ORDER -- PLAN ONLY, NO PROVIDER/CONFIG CHANGE EXECUTED
+1. Owner inventories actual consumers/environments and identifies which Google
+   App Password entry each uses. Record environment/config owner references only,
+   never passwords. Unknown production consumers block revocation, not account
+   reuse. Do not inspect or change production without applicable authorization.
+2. In the SAME Gmail account's App Passwords page, create ONE replacement for
+   the identified OroConnect consumer scope while leaving the old entry active
+   during the brief coordinated transition. This is not a requirement to create
+   a new password per candidate. Do not change the Google Account main password:
+   Google revokes app passwords after that change, disrupting dependent clients.
+3. Store replacement privately OUTSIDE webroot/source with reviewed Windows ACLs.
+   Do not update original notifications.local.php yet, copy exposed credentials
+   into unified, pass passwords on command lines or place them in EAS/mobile.
+4. Admit reviewed development configuration and exact one-recipient/one-message
+   test separately. Current SMTP config remains disabled and dispatch is NOT
+   approved. Gmail accepting a message and inbox receipt are distinct observations.
+5. If that test passes, separately authorize each existing consumer's configuration
+   switch to the replacement. Preserve host, sender, TLS and application behavior.
+   Check each consumer using approved health/delivery evidence. File contents
+   alone do not prove a cached/long-running process has adopted the replacement;
+   any required reload/restart is a separately reviewed action, not blanket consent.
+6. Only after ALL identified consumers have switched and passed their required
+   checks, revoke the EXACT exposed Google App Password entry. Do not remove
+   unrelated entries. Google notes revocation stops use of that app password.
+7. Record safe outcomes and timestamps; leave evidence untouched. If any switch
+   or test fails/has unknown outcome, STOP, do not revoke still-used credentials,
+   automatically retry delivery, disable TLS or reset the Google Account password.
+This order avoids deliberate interruption; zero downtime cannot be guaranteed
+until the actual deployment inventory and adoption checks are completed.
+The exposed TextBee key needs its own coordinated rotation; it is outside this
+SMTP transition and is not a prerequisite to creating a Gmail replacement.
+
+OFFLINE VERIFICATION THIS PREPARATION
+Accepted SHA256SUMS.txt pin acd6b5f3f5a40bbfb38530a62159473b4e2c48d32dd9486e06b3ee11f6d3a37f:
+all3155 entries PASS before preparation. Accepted files/manifest are unchanged.
+PHP -n; mbstring/openssl/gd/fileinfo; no PDO drivers. mail, fsockopen,
+pfsockopen, stream_socket_client, curl_exec, curl_multi_exec and process-launch
+functions disabled. No genuine configuration or credentials loaded into tests.
+RegistrationCompletionTest.php: PASS102, exit0 (fake transport, TLS/quota checks).
+RegistrationOtpAcknowledgementTest.php: PASS34, zero failed, exit0.
+approval/registration-adapters.php: PASS46, exit0 (recipient/expiry/default deny).
+TOTAL PASS182 assertions in three passing suites.
+SyntheticOtpSemanticsTest.php: FAIL/exit255 BEFORE semantic cases, line34:
+"Unexpected registration executable dependency."
+Cause: its source-isolation guard removes only database.php and rate_limit.php,
+but current service also requires RegistrationRateLimiter.php and
+DemoAccountPolicy.php. Its throttle fixture also models the older limiter.
+This is a stale OFFLINE HARNESS contract; no SMTP delivery defect established.
+No accepted test/application source was changed or the guard bypassed. Expiry/
+consumption semantics are source-reviewed here, not a fresh passing execution.
+Native database/live email acceptance NOT TESTED; no database startup/check run.
+Original notification file hash unchanged across these checks.
+
+CHANGES / PRESERVATION
+Only SMTP-DEVELOPMENT.disabled.json, this note and their supplemental checksum
+file are added. The3155-entry accepted manifest is NOT rewritten. No application
+code, credential, database, APK, original mobile source, service, DNS, VPS,
+firewall, account status or historical evidence is changed. Production NO-GO.

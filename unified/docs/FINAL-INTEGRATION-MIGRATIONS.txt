@@ -1,0 +1,95 @@
+FINAL UNIFIED MIGRATION PLAN -- 2026-12-06 -- PREPARATION ONLY
+No migration, database connection, writer release or production action authorized.
+Current order supersedes historical ledger and incomplete D06 notes in
+MIGRATION-AND-RELEASE-GATES.txt. File hashes/order: FINAL-MIGRATION-ORDER.json.
+
+0. Establish the ACTUAL target fingerprint, supported MariaDB version, InnoDB,
+   strict mode, UTC sessions, enforced foreign keys/CHECKs, unsigned FK widths,
+   collations and least-privilege runtime/migrator accounts. Retain SHOW CREATE
+   TABLE/TRIGGER/index definitions and row counts under separate authorization.
+   Existing deployed schema is UNOBSERVED here; an exact old-target delta cannot
+   be declared ready from source. Do not glob historical migrations or demo seeds.
+   backend/schema.sql is a baseline REFERENCE (contains CREATE DATABASE and USE),
+   not a script to run against an existing database or the main XAMPP database.
+   Verify existing users/residents/verification logs+review+timelines/snapshots/
+   OTP/admin audit/user_notifications/password recovery, document types/requests/
+   business details/history, appointments/settings/officials/notices and complaints.
+   users.auth_version must be BIGINT UNSIGNED NOT NULL DEFAULT 0. If absent,
+   separately review the single ALTER in backend/synthetic/auth/auth_version.sql;
+   do not run its synthetic installer, or add the column on an existing match.
+
+1. NEW A2 tables only when all four are absent:
+   backend/migrations/20261129_registration_intake_a2.sql
+   Apply complete -- @statement blocks IN FILE ORDER: four tables, then nine
+   ownership/immutability/retention triggers. Base user/log/review FKs must exist.
+   Current fresh definitions already include scoped corrections and retention.
+
+2. NEW KYC schema only when all three are absent:
+   backend/migrations/20261130_registration_kyc_development.sql
+   Apply complete marked blocks: attempts, audit, deletions, then three triggers.
+   Depends on A2 revision/evidence keys. Fresh attempts already use the UNIQUE
+   (intake_id,revision) index. Do NOT also apply the old-schema upgrade in step3.
+
+3. CONDITIONAL OLD-SCHEMA BRANCH, not an additional fresh-install step:
+   backend/migrations/20261203_registration_completion.sql
+   Only on an inspected EXACT supported older A2/KYC fingerprint with
+   uq_rka_intake, old trigger definitions and no conflicting revision rows.
+   Review duplicate counts before adding uq_rka_intake_revision and removing the
+   old key. It replaces three known triggers; it must not run on current/fresh
+   definitions. The separate *_PROPOSAL.sql is historical/unadmitted, never run.
+   Partial/mixed/unknown schemas STOP for review; no automatic repair/retry.
+
+4. NEW financial schema only when its six tables are absent:
+   UnifiedDocumentSchema::statements('mysql'), exactly nine ordered statements.
+   backend/migrations/20261202_unified_documents.sql is the verified identical
+   SQL mirror; choose ONE representation, not both. Adds fee versions, request
+   fee snapshots, requester checks, receipts, reversal events, finance audit and
+   three indexes. Existing user/resident/request FK types must match.
+   No external ledger/payment gateway is needed: actual authorized physical cash
+   uses these existing immutable receipts/audit records. No real fees are seeded.
+
+5. NEW policy schema only when its three tables are absent:
+   UnifiedServicePolicySchema::statements('mysql'), four ordered statements:
+   request policy snapshots, requester contexts, eligibility decisions and index.
+   Depends on document requests and step4 requester checks. No historical policy,
+   identity, cash or fee snapshot backfill from today's configuration.
+
+6. Conditional appointment enum expansion:
+   backend/migrations/appointments-no-show.sql
+   Preserve pending/approved/completed/cancelled/rejected and add no_show.
+   If fingerprint already matches, record match and do not ALTER again.
+
+7. Conditional complaint lifecycle expansion:
+   ComplaintLifecycleSchema::statements('mysql'), one ALTER adds nullable subject,
+   resolution, closure_reason and received/under_review/in_progress/resolved/closed
+   plus preserved pending/rejected values. No UPDATE/backfill; old rows unchanged.
+   Current fresh core schema already contains this definition. Partial match STOP.
+
+AFTER EACH STEP
+Verify exact definitions, FK/index/trigger names, enforcement and preserved old
+row counts/digests. MariaDB DDL can commit implicitly: no transaction rollback
+promise. Record statements/actual exits; stop on first error, preserve partial state.
+No implicit application-startup migrations. The two newest notification changes
+reuse user_notifications/admin_action_audit_logs and require NO additional DDL.
+
+BEFORE ANY APPROVED EXECUTION
+Rehearse on a disposable database only, then backup schema/data plus private
+evidence/key/journal inventories using approved encrypted custody. Prove a restore
+in a separate disposable target. Preserve original APK/signing and source hashes;
+approve maintenance/writer strategy and compatible backend/admin/mobile order.
+The exact main/production target, backup paths and execution commands remain
+unapproved; this plan is not authorization to access either database.
+
+ROLLBACK
+Prefer separately reviewed disablement of new writes/compatible code rollback.
+Do not DROP new populated tables, overwrite newly collected money/cases/accounts,
+relabel no_show/complaint history, remove immutable receipts or restore old data
+over new transactions. Enum narrowing requires zero affected new-state rows and
+separate approval; otherwise retain expanded schema/read compatibility. Evidence
+erasure/restore must honor the independent D04 journal/holds/tombstones.
+
+LOCAL VERIFICATION
+UnifiedMigrationPlanTest checks canonical finance SQL mirror, statement counts,
+no DML in additive generators, preserved enums and fresh-versus-upgrade distinction.
+SQLite fixture constraints are not native MariaDB DDL/locking/privilege proof.
+Native rehearsal, migration failure recovery, restore and concurrency: NOT TESTED.

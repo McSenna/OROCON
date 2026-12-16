@@ -1,0 +1,21 @@
+{
+  "r3_manifest_sha256": "614f8c371e87337fd41da4f4b843d58b6c988960d9504d06443e3dc8a5d8b8b2",
+  "source_root": "/root/oroconnect-backups/official-upgrade-20261208-r3",
+  "source_worker_sha256": "344d15ba078b8f1fb534549dc09cd5ac2d84dfb98e36077cc48ae9a2cab3f8b7",
+  "schema_sha256": "45f7c1c2e8693bff5607a797f477b4feca5e4f538bd91d3b690acb6c7a888a58",
+  "artifacts": {
+    "database.sql.gz.gpg": {
+      "sha256": "e6ee1e9dd7a6a1f653a4041b1b83f71830e0636b9aac71af75f75a4b6eca2ae4",
+      "bytes": 97985
+    },
+    "application.tar.gz.gpg": {
+      "sha256": "eab1b09b6a2cac0b0052939ba7acacdd2dd5b7d922fb2787d101c3054370e3c8",
+      "bytes": 34213860
+    }
+  },
+  "original_restore_stopped_before_decryption": true,
+  "original_restore_failure": "BACKUP_PASSPHRASE_LENGTH_REQUIRED",
+  "backup_repetition_allowed": false,
+  "original_receipts_rewritten": false,
+  "new_execution_authorized": false
+}

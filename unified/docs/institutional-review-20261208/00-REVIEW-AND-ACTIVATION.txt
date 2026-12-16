@@ -1,0 +1,37 @@
+DRAFT FOR INSTITUTIONAL REVIEW — NOT APPROVED — DOES NOT ENABLE PROCESSING
+Version: review-draft-20261208-r1
+
+Current authorization: release existing core barangay services at the official
+OroConnect origin using oro_live_v2. New registration, real ID upload/OCR, facial
+capture/comparison, KYC evidence access and verification approval remain disabled.
+Existing approved accounts retain normal authentication and role checks. No
+automatic approval or fabricated policy record is permitted.
+
+Required sign-offs before a later KYC activation:
+1. Barangay institutional controller: identify legal entity, authorized signatory,
+   office address, purpose and service authority; approval reference and date.
+2. Data protection officer/privacy reviewer: document lawful basis separately for
+   each purpose and data category, privacy impact assessment, notices, rights,
+   processors, cross-border hosting and retention. No legal basis is assumed here.
+3. Records custodian: approve the retention schedule, legal holds, backup expiry,
+   deletion verification and key custody/recovery roles.
+4. Verification supervisor: approve National ID formats/sides/portrait coordinates,
+   reviewer roster and identity/residency/duplicate-check procedure.
+5. Technical/security reviewer: approve the actual model/calibration evidence,
+   challenge/replay controls, failure handling, private storage and access audits.
+6. Authorized release administrator: pin signed documents, source, runtime and
+   release manifest after functional acceptance. Changing a build flag is not
+   institutional authorization. Keep the original full KYC admission gates intact.
+
+Record named reviewers, decisions and references in a private approval register.
+Do not put specimen IDs, residents, signatures, credentials or keys in this folder.
+All unresolved fields in the attached documents must be resolved or explicitly
+declined with a reason. Do not import these drafts as approved runtime artifacts.
+
+OWNER CLARIFICATION 2026-12-08: manual staff approval and rejection satisfy the
+final KYC approval requirement. Automatic KYC approval is not required. Keep all
+local capture/OCR/comparison/encrypted-evidence/reviewer functionality in the same
+application. Preserve the old automatic/AWS source as history; do not claim its
+automatic-approval acceptance for the local manual path. Legitimate institutional
+approval and actual local manual-workflow acceptance remain required before
+enabling real biometric processing. No policy is approved by this clarification.

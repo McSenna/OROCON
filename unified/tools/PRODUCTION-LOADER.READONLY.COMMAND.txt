@@ -1,0 +1,51 @@
+(
+if /usr/bin/timeout 10s /usr/bin/python3 -I -S -B - <<'OROCONNECT_LOADER_METADATA'
+import hashlib,json,os,re,stat
+from pathlib import Path
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+    path=Path('/etc/oroconnect/load-production.php');s=path.lstat()
+    if path.resolve()!=path or not stat.S_ISREG(s.st_mode) or s.st_uid!=0 or s.st_nlink!=1 or s.st_mode&0o022 or not 0<s.st_size<=131072:
+        raise RuntimeError('PRIVATE_LOADER_CUSTODY_STOP')
+    raw=path.read_bytes();text=raw.decode('utf-8','strict')
+    if hashlib.sha256(raw).hexdigest()!='c9636bcbf7b70c29927ab7cfc38a1b6a999d02a2840e5eb120ad807495899efc':
+        raise RuntimeError('PRIVATE_LOADER_GENERATION_CHANGED_STOP')
+    wanted={'OROCONNECT_ENV','OROCONNECT_DB_HOST','OROCONNECT_DB_PORT','OROCONNECT_DB_NAME','OROCONNECT_DB_USER','OROCONNECT_TEST_DB_HOST','OROCONNECT_TEST_DB_PORT','OROCONNECT_TEST_DB_NAME','OROCONNECT_TEST_DB_USER'}
+    observations=[]
+    # Text inspection only. Never eval/include/import/execute the PHP loader.
+    # Accept a complete unescaped literal. Computed or interpolated values stay
+    # unresolved. Comments may contain examples: these are NOT effective values.
+    quoted=r'''(['"])([^'"\\\r\n]*)\1'''
+    for m in re.finditer(r'\bputenv\s*\(\s*'+quoted+r'\s*\)',text):
+        key,sep,value=m.group(2).partition('=')
+        if sep and key in wanted:
+            observations.append({'kind':'literal_putenv_not_executed','key':key,'value':value if re.fullmatch(r'[A-Za-z0-9_.:\-]{1,128}',value) else 'UNRESOLVED','line':text.count('\n',0,m.start())+1})
+    for m in re.finditer(quoted+r'\s*=>\s*'+quoted,text):
+        key,value=m.group(2),m.group(4)
+        if key in wanted:
+            observations.append({'kind':'literal_mapping_not_executed','key':key,'value':value if re.fullmatch(r'[A-Za-z0-9_.:\-]{1,128}',value) else 'UNRESOLVED','line':text.count('\n',0,m.start())+1})
+    references=[]
+    for m in re.finditer(r'\b(?:require_once|require|include_once|include|file_get_contents)\s*\(?\s*'+quoted,text):
+        value=m.group(2)
+        if value.startswith('/etc/oroconnect/') and re.fullmatch(r'/[A-Za-z0-9_./-]{1,240}',value):references.append(value)
+    # Support the common file(__DIR__.'/production.env') loader without running
+    # PHP or emitting its contents. Only plausible configuration paths survive.
+    for m in re.finditer(r'__DIR__\s*\.\s*'+quoted,text):
+        value=m.group(2)
+        if re.fullmatch(r'/[A-Za-z0-9_.-]{1,100}\.(?:env|json|ini|php)',value):references.append(str(path.parent)+value)
+    for m in re.finditer(quoted,text):
+        value=m.group(2)
+        if re.fullmatch(r'/etc/oroconnect/[A-Za-z0-9_./-]{1,200}\.(?:env|json|ini|php)',value):references.append(value)
+    functions=sorted(set(re.findall(r'\b([A-Za-z_][A-Za-z0-9_]{1,60})\s*\(',text)))
+    after=path.lstat()
+    for key in ('st_dev','st_ino','st_uid','st_gid','st_mode','st_nlink','st_size','st_mtime_ns','st_ctime_ns'):
+        if getattr(s,key)!=getattr(after,key):raise RuntimeError('PRIVATE_LOADER_CHANGED_STOP')
+    print(json.dumps({'status':'PRODUCTION_LOADER_TEXT_METADATA_ONLY','path':str(path),'sha256':hashlib.sha256(raw).hexdigest(),'nonsecret_literal_observations':observations,'private_dependency_paths':sorted(set(references)),'function_identifiers_not_values':functions,'php_executed':False,'database_connections':0,'files_changed':0,'effective_request_database':'UNVERIFIED_UNTIL_BINDING_RECONCILED'},separators=(',',':')))
+except Exception as e:
+    code=str(e) if type(e) is RuntimeError and re.fullmatch(r'[A-Z_]{1,80}',str(e)) else 'LOADER_METADATA_UNAVAILABLE_NO_CHANGES'
+    print(json.dumps({'status':'READ_ONLY_STOP','code':code,'files_changed':0,'database_connections':0}));raise SystemExit(1)
+OROCONNECT_LOADER_METADATA
+then oro_loader_exit=0; else oro_loader_exit=$?; fi
+printf 'PRODUCTION_LOADER_READONLY_EXIT_CODE=%s\n' "$oro_loader_exit"
+exit "$oro_loader_exit"
+)

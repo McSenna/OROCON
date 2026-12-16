@@ -1,0 +1,66 @@
+OFFICIAL PRODUCTION RELEASE -- CURRENT ADMINISTRATOR HANDOFF -- 2026-12-09
+Target: https://oroconnect.tech; API /api/index.php; existing oro_live_v2.
+No permanent alternate environment, new production database or Expo project.
+Status: source prepared; final migration and live release switch NOT EXECUTED.
+
+Completed evidence -- reuse, do not repeat
+R9 synthetic native/HTTP acceptance PASS. Gmail, genuine local vision and Qwen
+engine tests PASS. R5 encrypted backup/private restoration PASS with28 table checks.
+R3 exact34-DDL rehearsal PASS:28 old tables/rows preserved,16 new empty tables,
+44 integrity checks. Authentication versions/accounts were not rewritten.
+Existing HTTPS/database/account/storage/mail/model bindings reconciled read-only.
+Local website compile and27 public navigation/component tests PASS. Hosted runtime
+composition tested offline; actual hosted application acceptance remains pending.
+
+Owner-approved feature boundaries
+Retain KYC implementation; real registration/ID/OCR/biometric intake remains disabled
+pending legitimate institutional approvals. Manual staff review is intended;
+genuine comparison is advisory, gestures are not validated anti-spoofing.
+Preserve three document types/history. Missing approved fees/requirements/staff
+means restricted submissions and document/financial actions, not invented defaults.
+This no longer blocks other independently admitted modules. Existing pricing UI
+and private policy/authority configuration allow later activation without an APK
+rebuild. Requirements/staff web editing is not implemented in this release.
+TextBee postponed; never represent SMS as delivered.
+
+Remaining execution, in order
+1. Exclusively upload verified36,024,320-byte source archive and stage629 pinned
+   leaves under /opt/oroconnect-official-release-20261209-r1. This is INACTIVE:
+   no DB connection, routing/configuration change, service start or live switch.
+2. Complete and review exact private runtime, loopback Qwen unit, vhost diff,
+   maintenance/write-drain, final backup, migration, switch and rollback commands.
+   Source review archive alone is not a cutover approval. Reuse existing Gmail
+   credentials privately and existing least-privileged DB account. No account grants
+   or policy approvals may be fabricated. KYC/financial configuration stays absent.
+3. Obtain one consolidated administrator release authorization for the concrete
+   write window and exact changes. Pause all app writers, drain requests, verify
+   closed write paths and take final encrypted database+configuration+file backup.
+   Include /var/lib/oroconnect/uploads and all referenced original key/tombstone
+   custody. R5 did not include that uploads path and was taken with writes active;
+   do not misstate it as an atomic final backup or repeat its recovery experiments.
+4. Apply only the rehearsed34 statements using root/migrator under the write gate,
+   never schema.sql, seeds, auth resets or replacement DB. Reconcile pre/post schema,
+   old-row seals and constraints. DDL implicitly commits: failure preserves state,
+   leaves writes closed and requires reconciliation, never automatic retry/restore.
+5. Install pinned private runtime and isolated existing Qwen service; validate
+   Apache config and exact HTTPS router/docroot diff. Switch official root/API,
+   retaining prior code/configs. Then perform focused authenticated checks for
+   login/admin OTP, appointments, complaints, notifications/reports/activity,
+   genuine OroBot provider use, and missing-document/KYC denials. No repeated
+   model benchmark or invented successful result. Reopen writes only after acceptance.
+6. Corrected version11 build1a8ea5e0-35be-43d2-ad7a-bec72a06a575 submitted once
+   under owner-approved manifest70186c1e0516e73aa0720140ce5e02641505daee6f636b4e2c90c36b39213c93.
+   R2 failed missing Android Build Tools36.0.0; consumed source/logs preserved.
+   Wait for completed artifact, verify original signer/package/version11/ABI,
+   checksum and active official endpoint. Publish stable /downloads/OroConnect.apk
+   plus metadata/checksum only after verification; preserve existing download until
+   then. Test anonymous Android download, update/install and official backend use.
+
+Rollback
+Retain original app/configs, source hashes, encrypted backups and all receipts.
+Before reopening writes, compatible old-code routing can be restored under the
+write gate after checking additive-schema compatibility. After writes reopen,
+preserve new records/attachments/events; never restore an older DB over them or
+drop populated new tables. Data restore requires explicit reconciliation approval.
+Keep valid TLS, authentication, CSRF, role/ownership, encryption and privacy controls.
+No paid services, new keys replacing originals or fabricated approvals/results.

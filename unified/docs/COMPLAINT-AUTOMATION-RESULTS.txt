@@ -1,0 +1,143 @@
+AUTOMATED COMPLAINT MANAGEMENT -- IMPLEMENTATION RESULTS
+2026-12-05 | Existing unified candidate / original13-feature scope
+LOCAL ENGINEERING + OFFLINE VERIFICATION: PASS
+FINAL OPERATIONAL ACCEPTANCE: PARTIAL. Production NO-GO.
+
+BASELINE / EXACT SOURCE
+Verified all3000 entries of accepted SHA256SUMS.txt:
+676e6b536a8c78d015186e65eb60c9178cbec2a618df58b71bca275f184cca7d
+Before manifest/text-source archive:
+docs/checkpoints/complaint-automation-before-20261205.zip
+SHA256:e97592cae16219efec52542b5fe6b5c7c93692260a0b59b73f2e429327edb476
+Exact created/modified paths, before/after hashes and source diff are recorded in
+COMPLAINT-AUTOMATION-SOURCE.json/.diff. Final candidate: current SHA256SUMS.txt.
+
+WHAT WORKS LOCALLY
+- Existing ComplaintScreen/category/photo/retry infrastructure reused. Same five
+  resident category options and server's existing legacy aliases. Category and
+  description required; optional180-character subject added. No new mandatory
+  incident date/location or invented institutional classification. Authenticated
+  verified user + linked resident supplies profile ownership; no redundant personal
+  information entry. Existing strict JSON decoder extended only with complaint
+  operations; multipart remains supported and privileged fields are denied.
+- Valid resident submission immediately persists received + stable server-derived
+  C-00000001-style reference + database timestamp + receipt audit + in-app notice
+  in one transaction. Receipt is not allegation verification or resolution.
+  Existing mandatory Android retry key is now required server-side. User-row lock
+  precedes actor/key/payload lookup; same payload replays one record, changed
+  payload conflicts. Unknown commit can be reconciled with the SAME key.
+- New lifecycle received -> under_review -> in_progress -> resolved -> closed.
+  No routine admin approval/rejection. Staff must record handling reason, current
+  expected revision and actual resolution before resolving. Exceptional closure
+  requires explicit reason and explanation; no silent delete or invented outcome.
+  Existing authorized-admin role retained; no unsupported case-worker role added.
+- Admin queue/search/status/date/category filters reused. Explicit handling editor,
+  official response, resolution and actual staff/timestamp history. No implicit
+  mutation on viewing; a handling update is saved explicitly. Stale edits reload
+  without automatic retry. Duplicate alert presentation corrected. UTC database
+  timestamps filter/display in Manila. Legacy pending/rejected records preserved,
+  labelled legacy; no historical events backfilled. Terminal resolution cannot be
+  silently rewritten. Separate official responses remain auditable.
+- My Complaints shows own reference/category/subject/description/current status,
+  official responses, recorded resolution/closure and latest50 actual history
+  events; truncation is explicit and older audit evidence retained. Foreign/malformed
+  records rejected before rendering. Existing authenticated SensitiveScreen and
+  private evidence route protections preserved. Physical capture blocking untested.
+- Same user_notifications/audit infrastructure: receipt, response, handling,
+  resolution/closure notices are atomic; replay produces no duplicates. Optional
+  existing TextBee SMS default denied behind trusted approved expiring policy.
+  Reservation precedes transport; accepted is not delivered; uncertain outcomes
+  cannot be blindly resent. SMS contains no category/allegation/response/evidence.
+  No SMS, email or paid-provider call occurred; unrelated notification flows remain.
+- Same Dashboard/ServiceAnalytics actual status groups and submission-cohort trends.
+  Separate received/review/progress/resolved/closed and legacy pending displays.
+  Existing authorized resident activity includes actual receipt/response events
+  alongside status events, without complaint bodies or attachment details in exports.
+- OroBot current public knowledge now explains automatic receipt, reference/tracking,
+  staff investigation/resolution, updates, exceptional closure and non-emergency
+  limits. No allegation verification, invented resolution or private case retrieval.
+  Genuine AI versus deterministic fallback distinction retained; AI remains unaccepted.
+
+SCHEMA / NOTIFICATION SECURITY
+Prepared explicit ComplaintLifecycleSchema MySQL ALTER and updated fresh schema:
+nullable subject/resolution/closure_reason; expanded status enum/default; preserves
+old pending/rejected. No new tables, migration execution or data repair/backfill.
+Original complaint transaction/uncertain-commit evidence retention logic retained.
+Existing upload-only admission,5MiB JPEG/PNG actual finfo, secure names/full paths,
+bounded GD decoder, metadata normalization, protected exclusive storage and private
+owner/admin image read preserved. Extracted reusable pure content validation so
+tests inspect actual bytes without pretending a local file is an HTTP upload.
+SQL prepared statements, role/profile checks, stale revision and actor/complaint
+locks remain. No server-owned ownership/status from resident input is authoritative.
+No allegation, image, OTP, credential or real personal data in new logs or fixtures.
+
+ACTUAL SAVED RESULTS: verification/complaint-automation-20261205-r1
+PASS backend-r1:
+  ComplaintAutomationTest:145 focused checks, SQLite memory only. Covers owned
+  receipt/ref/profile/retry,49 transition combinations, role/privileged input,
+  stale/terminal cases, resolution/exception closure, begin/audit/notice/commit
+  failures, unknown commit reconciliation, SMS fake dispatch reservation/privacy,
+  strict JSON and OroBot guidance. Actual finfo and GD subprocess executed on
+  synthetic8x8 PNG/JPEG; truncated/malformed content rejected. No genuine upload.
+  ComplaintReportingIntegrationTest:7 new actual SQLite aggregate/activity checks
+  (313 including inherited306). Same backend tables/services, no fabricated counts.
+  Six applicable regression suites: AppointmentAutomation78;
+  AppointmentReporting311 including inherited; OroBot94; PhysicalPayment79+99
+  inherited; AdministrativeRecords306 including inherited; ServiceAssistant136
+  including inherited. These suites OVERLAP and must not be summed as unique checks.
+  PHP syntax:11 changed/new files PASS.
+PASS registration-r2:155 strict-JSON +406 field-policy checks, database drivers
+  absent,0 failures. Registration behavior and password policy preserved.
+PASS focused-r2:28 selected mobile mounted/contract checks.
+PASS mobile-r1:477 full tests,0 failures/0 skipped; TypeScript + changed-file lint.
+PASS admin-r3:32 mounted jsdom checks across6 files, including7 new complaint
+  handling/date/history/security cases;3 editor contract tests; changed-file lint.
+  Mounted jsdom is NOT human Chrome acceptance.
+PASS UPLOAD-SCOPE.json:226 exact allowed mobile leaves; all hashes/sizes verified;
+  Expo54.0.37/React19.1.0/RN0.81.5 and lock unchanged. No upload/build.
+PASS CUSTODY.json:2388 sealed files,24 retained Checkpoint B files,178 original
+  mobile files,135 historical snapshots;70/267/442-entry sealed packages verified.
+  Original tracked tree and owner-decision bytes unchanged. Original signed APK:
+  ea57c366ee733b2a9ca67d52beabf52ecedda14c425a908d7eb9ed79dd5b7bb9
+  SDK54 lock:3a3a5800492c12fd13926b99e6575c77e1b63ca321ce66299e030b04f4aad15c
+
+INTERMEDIATE FAILURES -- RETAINED, RESOLVED
+focused-r1:23/28 passed;4 new tracking tests lacked a Platform.select mock, one
+old UI assertion still expected Complaint Submitted. Corrected mocks/expectation;
+no product guard weakened. focused-r2 and full mobile pass.
+admin-r1's configured discovery did not include the original new test filename;
+it ran only25 existing tests. Renamed new test to the existing .race.test.jsx
+pattern and explicitly verified6 files/32 tests. admin-r2 then had31 pass/1 fail
+because the same validation error appeared twice (page/modal). Removed duplicate
+page alert while modal is open; admin-r3 all32 pass. Old output retained.
+registration-r1 exited2 because driver-free tests correctly refused the SQLite
+runner. Corrected runner to php-n without database drivers; r2 all561 pass.
+
+REMAINING CONFIGURATION / ACCEPTANCE
+No new external service needed. Authorized barangay operators must confirm staff
+assignments/case-handling/exception practices and approved emergency contact content.
+Existing categories retained; no jurisdiction/truth/spam algorithm invented.
+In-app workflow independent of optional SMS. Genuine TextBee use requires existing
+credentials/allowance plus approved complaint-specific scope/expiry/switch; no
+confidential content, and real delivery reconciliation still required.
+The additive MySQL migration is PREPARED ONLY. Native MySQL syntax/application,
+actual row-lock/concurrent same-key/update races, HTTP session/auth/CSRF/multipart,
+real protected evidence read, human Chrome and physical Android accessibility/
+navigation/photo/recording protection/lifecycle and actual SMS NOT TESTED.
+Current status cohorts are not historic-as-of reports. Latest50 events are shown;
+older evidence is retained, not exposed through a new bulk export. There was no
+pre-existing correction/withdrawal route; none is invented or falsely claimed.
+Use COMPLAINT-AUTOMATION-POLICY.txt and acceptance CSV within the EXISTING single
+consolidated campaign. Historical pending/reject native fixtures are not current
+acceptance. Preserve registration genuine auto-approval/D02/D04/provider gates.
+
+PRESERVATION / NEXT ACTION
+Master tracker/original93-row table and Feature13 consolidated requirements updated.
+Original row identities, protected files, existing Expo project/app identity,
+registration/documents/appointments/cash/receipts/records/analytics/OroBot retained.
+No native MariaDB/HTTP service, RAM polling, Gradle/EAS/export, source upload, OTA,
+production/main-XAMPP connection, genuine personal data or provider dispatch occurred.
+No service started, so no disposable service required shutdown. No main-database
+content/health claim is inferred from hash-only custody.
+Next: proceed to separately scoped final unified integration/acceptance preparation,
+including this prepared schema and current scenarios. No deployment authorized.

@@ -1,0 +1,142 @@
+"""One explicit repair of the diagnosed pressure stop, then the admitted UI delta."""
+from pathlib import Path
+import copy,hashlib,json,os,re,stat,subprocess,sys,time
+ROOT=Path('/root/oroconnect-backups/official-pressure-ui-20261209-r1')
+UI=Path('/root/oroconnect-backups/official-operational-ui-20261209-r1')
+OLD=Path('/etc/oroconnect/release-20261209-r1');NEW=Path('/etc/oroconnect/release-20261209-r2')
+RUNNER=Path('/opt/oroconnect-release-runtime-20261208-r1/release_orobot.py')
+UNIT=Path('/etc/systemd/system/oroconnect-orobot.service')
+OLD_RUNNER='744952c1774aa324902006373d9c18b4a26a45191fe9fc246164f4df92ad6dcb'
+UNIT_PIN='1a7bb8214c13cfd6218c2e323f6c8a78027a79890d07bf1ac36a97c79ac0ea32'
+OLD_ID='7a007f1962ee4abaa8d37e59e990de64'
+def require(v,c):
+    if not v:raise RuntimeError(c)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def put(name,value):
+    raw=value if isinstance(value,bytes)else(json.dumps(value,separators=(',',':'))+'\n').encode()
+    fd=os.open(ROOT/name,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    with os.fdopen(fd,'wb')as f:f.write(raw);f.flush();os.fsync(f.fileno())
+def rebind(raw,factory):
+    c=json.loads(raw);f=json.loads(factory)
+    require(f.get('guard_sha256')==OLD_RUNNER,'ORIGINAL_FACTORY_BINDING_REQUIRED')
+    ref=c['local_application']['orobot_factory']
+    require(ref=={'path':str(OLD/'orobot-factory.json'),'sha256':sha(factory)},'ORIGINAL_FACTORY_REFERENCE_REQUIRED')
+    nf=copy.deepcopy(f);nf['guard_sha256']=RUNNER_PIN
+    encoded=lambda x:json.dumps(x,separators=(',',':'),ensure_ascii=False).encode()
+    factory_new=encoded(nf);nc=copy.deepcopy(c)
+    nc['local_application']['orobot_factory']={'path':str(NEW/'orobot-factory.json'),'sha256':sha(factory_new)}
+    return encoded(nc),factory_new
+def main():
+    ns=None;saved={};changed={};started_id=None;runtime_changed=False;phase='ADMISSION'
+    try:
+        require(os.geteuid()==0 and os.uname().nodename.split('.')[0]=='srv2145834'and sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode,'EXPECTED_ISOLATED_ROOT_HOST')
+        require(len(sys.argv)==3 and sys.argv[1]=='--review-sha256'and re.fullmatch('[a-f0-9]{64}',sys.argv[2]),'EXACT_REVIEW_REQUIRED')
+        s=ROOT.lstat();require(ROOT.resolve()==ROOT and stat.S_ISDIR(s.st_mode)and s.st_uid==0 and stat.S_IMODE(s.st_mode)==0o700,'PRIVATE_ROOT_CUSTODY_REQUIRED')
+        raw=(UI/'operator.py').read_bytes();require(sha(raw)==UI_OPERATOR_PIN,'ORIGINAL_UI_OPERATOR_PIN_REQUIRED')
+        ns={'__name__':'sealed_ui_helpers_not_entrypoint'};exec(compile(raw,'PINNED_UI_HELPERS','exec'),ns)
+        trusted=ns['trusted'];command=ns['command'];trusted(UI/'operator.py',UI_OPERATOR_PIN,0o400)
+        review=trusted(ROOT/'REVIEW-SHA256SUMS.txt',sys.argv[2],0o400)
+        for line in review.decode().splitlines():pin,name=line.split('  ',1);require(name in {'operator.py','payload/release_orobot.py','RUN-SHEET.txt'},'EXACT_PRESSURE_PACKET_REQUIRED');trusted(ROOT/name,pin,0o400)
+        for line in trusted(UI/'REVIEW-SHA256SUMS.txt',UI_REVIEW_PIN,0o400).decode().splitlines():pin,name=line.split('  ',1);trusted(UI/name,pin,0o400)
+        require(not any(os.path.lexists(p)for p in [ROOT/'ATTEMPT.json',UI/'ATTEMPT.json',ns['NEXT'],NEW]),'CONSUMED_CONTINUATION_PRESERVE_NO_RETRY')
+        unit_before=trusted(UNIT,UNIT_PIN);old_runner=trusted(RUNNER,OLD_RUNNER,0o444);new_runner=trusted(ROOT/'payload/release_orobot.py',RUNNER_PIN,0o400)
+        q=lambda:dict(x.split('=',1)for x in command(['/usr/bin/systemctl','show','oroconnect-orobot.service','--property=ActiveState,InvocationID,MainPID,ExecMainStatus,MemoryMax,MemorySwapMax,CPUQuotaPerSecUSec,TasksMax,Restart','--no-pager']).decode().splitlines()if '='in x)
+        before_q=q();require(before_q.get('ActiveState')=='failed'and before_q.get('InvocationID')==OLD_ID and before_q.get('MainPID')=='0'and before_q.get('ExecMainStatus')=='1','DIAGNOSED_FAILED_UNIT_REQUIRED')
+        require(all(before_q.get(k)==v for k,v in {'MemoryMax':'2147483648','MemorySwapMax':'0','CPUQuotaPerSecUSec':'1s','TasksMax':'64','Restart':'no'}.items()),'UNCHANGED_RESOURCE_LIMITS_REQUIRED')
+        journal=command(['/usr/bin/journalctl','-u','oroconnect-orobot.service','-n','200','-o','json','--no-pager'])
+        reasons=[]
+        for line in journal.splitlines():
+            try:d=json.loads(json.loads(line).get('MESSAGE',''))
+            except (ValueError,TypeError):continue
+            if isinstance(d,dict)and d.get('status')=='HOSTED_OROBOT_STOP_NO_RETRY':reasons.append(d.get('safe_reason'))
+        require(reasons and reasons[-1]=='SUSTAINED_HOST_PRESSURE','EXACT_OBSERVED_PRESSURE_STOP_REQUIRED')
+        core={k:v for k,v in ns['SERVICES'].items()if k!='oroconnect-orobot.service'};ns['SERVICES']=core;ns['services']()
+        private_before=ns['private_pins']();raw_runtime=trusted(OLD/'runtime.json',private_before['runtime.json'],0o400,33,33);raw_factory=trusted(OLD/'orobot-factory.json',private_before['orobot-factory.json'],0o400,33,33)
+        new_runtime,new_factory=rebind(raw_runtime,raw_factory)
+        inventory=json.loads(trusted(Path('/root/oroconnect-backups/official-admin-integration-20261209-r2')/'SUPPLEMENTAL-SOURCE-INVENTORY.json',ns['BASE_MANIFEST'],0o600));ns['verify_tree'](ns['BASE'],inventory)
+        patches=json.loads(trusted(UI/'PATCH-INVENTORY.json',mode=0o400));require(len(patches)==3 and {x['path']for x in patches}==UI_FILES,'EXACT_PREVIOUSLY_REVIEWED_UI_DELTA_REQUIRED')
+        expected=ns['prior_vhost_pins']()
+        for name,pin in expected.items():
+            path=Path('/etc/apache2/sites-available')/name;require(Path('/etc/apache2/sites-enabled',name).resolve()==path,'ENABLED_VHOST_REQUIRED');saved[name]=trusted(path)
+            if sha(saved[name])!=pin:
+                pub=Path('/root/oroconnect-backups/official-android-publication-20261209-r1');p=json.loads(trusted(pub/'RESULT.json',mode=0o600))
+                require(p.get('status')=='VERIFIED_APK_DOWNLOAD_PUBLISHED_EXTERNAL_AND_DEVICE_ACCEPTANCE_PENDING'and p.get('base_release')=='r7'and p.get('sha256')==APK_SHA and p.get('new_vhost_hashes',{}).get(name)==sha(saved[name]),'VERIFIED_APK_PUBLICATION_RECEIPT_REQUIRED')
+                before=trusted(pub/(name+'.before'),pin,0o600);block=trusted(pub/'DOWNLOAD-BLOCK.txt',DOWNLOAD_BLOCK_PIN,0o400)
+                require(before.count(b'</VirtualHost>')==1 and before.replace(b'</VirtualHost>',block+b'\n</VirtualHost>')==saved[name],'EXACT_PUBLISHED_DOWNLOAD_BLOCK_REQUIRED')
+        require(not os.path.lexists('/var/lib/oroconnect-release-window-20261209-r1/active'),'OPEN_RELEASE_REQUIRED')
+        def cpu():return [int(v)for v in Path('/proc/stat').read_text().splitlines()[0].split()[1:9]]
+        def memory():return {k:int(v.strip().split()[0])*1024 for k,v in (x.split(':',1)for x in Path('/proc/meminfo').read_text().splitlines())}
+        previous=cpu()
+        for _ in range(6):
+            m=memory();require(m['MemAvailable']>=4*1024**3 and m['SwapTotal']==m['SwapFree'],'QUIET_HOST_MEMORY_ADMISSION_REQUIRED');time.sleep(2);now=cpu();delta=[b-a for a,b in zip(previous,now)];total=sum(delta)
+            require(all(v>=0 for v in delta)and total>0 and sum(delta[i]for i in (0,1,2,5,6))/total<.8 and delta[4]/total<.1 and delta[7]/total<.1,'QUIET_HOST_CPU_ADMISSION_REQUIRED');previous=now
+        put('ATTEMPT.json',{'operation':'EXPLICIT_PRESSURE_DEFERRAL_AND_UI_CONTINUATION','prior_failure':'SUSTAINED_HOST_PRESSURE','inference_requests':0,'automatic_retry':False})
+        put('release_orobot.py.before',old_runner)
+        for name,raw in saved.items():put(name+'.before',raw)
+        ns['record']('ATTEMPT.json',{'operation':'GUARDED_CONTINUATION_AFTER_ADMISSION_STOP','pressure_repair_review':sys.argv[2],'automatic_retry':False})
+        phase='IMMUTABLE_UI_AND_VERSIONED_CONFIGURATION'
+        nxt=ns['NEXT'];nxt.mkdir(mode=0o550);os.chown(nxt,0,33);os.chmod(nxt,0o550)
+        final={v['path']:dict(v)for v in inventory};final.update({v['path']:v for v in patches});names={v['path']for v in patches}
+        for name,v in final.items():
+            source=UI/'payload'/name if name in names else ns['BASE']/name;body=trusted(source,v['sha256'],0o400 if name in names else 0o444)
+            target=nxt/name;parents=[];p=target.parent
+            while p!=nxt:parents.append(p);p=p.parent
+            for p in reversed(parents):
+                if not p.exists():p.mkdir(mode=0o550);os.chown(p,0,33);os.chmod(p,0o550)
+            fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o444)
+            with os.fdopen(fd,'wb')as f:os.fchmod(f.fileno(),0o444);os.fchown(f.fileno(),0,33);f.write(body)
+        ns['verify_tree'](nxt,list(final.values()));ns['record']('SUPPLEMENTAL-SOURCE-INVENTORY.json',list(final.values()))
+        NEW.mkdir(mode=0o750);os.chown(NEW,0,33);os.chmod(NEW,0o750)
+        for name,body in [('runtime.json',new_runtime),('orobot-factory.json',new_factory)]:
+            fd=os.open(NEW/name,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o400)
+            with os.fdopen(fd,'wb')as f:os.fchmod(f.fileno(),0o400);os.fchown(f.fileno(),33,33);f.write(body);f.flush();os.fsync(f.fileno())
+        temp=RUNNER.with_name('release_orobot.py.pressure-r1.tmp');fd=os.open(temp,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o444)
+        with os.fdopen(fd,'wb')as f:os.fchmod(f.fileno(),0o444);f.write(new_runner);f.flush();os.fsync(f.fileno())
+        trusted(RUNNER,OLD_RUNNER,0o444);os.replace(temp,RUNNER);runtime_changed=True
+        phase='ONE_EXPLICIT_QWEN_START'
+        try:command(['/usr/bin/systemctl','start','oroconnect-orobot.service'],30)
+        finally:
+            current=q()
+            if current.get('InvocationID')!=OLD_ID and re.fullmatch('[a-f0-9]{32}',current.get('InvocationID','')):started_id=current['InvocationID']
+        require(current.get('ActiveState')=='active'and started_id is not None,'CORRECTED_UNIT_START_REQUIRED')
+        deadline=time.monotonic()+75
+        while True:
+            require(time.monotonic()<deadline and q().get('ActiveState')=='active','NATIVE_ADMISSION_UNAVAILABLE')
+            h=subprocess.run(['/usr/bin/curl','--noproxy','*','--silent','--show-error','--connect-timeout','1','--max-time','2','http://127.0.0.1:11434/health'],capture_output=True,timeout=3)
+            try:ready=h.returncode==0 and json.loads(h.stdout).get('status')=='ok'
+            except (ValueError,AttributeError):ready=False
+            if ready and Path('/run/oroconnect-orobot-runtime/ADMISSION.json').exists():break
+            time.sleep(.5)
+        probe="require $argv[1]; (new HostedOroBotAdmission($argv[2],$argv[3],$argv[4]))(); echo 'HOSTED_ADMISSION_PASS';"
+        result=command(['/usr/sbin/runuser','-u','www-data','--','/usr/bin/php8.3','-d','auto_prepend_file=','-d','auto_append_file=','-d','display_errors=0','-d','log_errors=0','-r',probe,str(nxt/'backend/services/local/HostedOroBotAdmission.php'),RUNNER_PIN,'cb259c364687b24edf81f4d7ed15700ba402c80f17fba9be859a0e4fd2e795fe','1af2c02c89d4cc5357cc4a55f8c60458bbdc8efdc18efbb31e24652ff675d3d5'],10)
+        require(result==b'HOSTED_ADMISSION_PASS','ACTUAL_PHP_RESOURCE_OBSERVER_REQUIRED')
+        ns['SERVICES']={**core,'oroconnect-orobot.service':started_id};ns['services']()
+        phase='ATOMIC_ROUTING_AND_CONFIGURATION_BINDING'
+        for name,raw in saved.items():
+            updated=ns['patched_vhost'](raw)
+            old_path=b'SetEnv OROCONNECT_UNIFIED_CONFIG '+str(OLD/'runtime.json').encode();old_pin=b'SetEnv OROCONNECT_UNIFIED_CONFIG_SHA256 '+sha(raw_runtime).encode()
+            require(updated.count(old_path)==updated.count(old_pin)==1,'EXACT_PRIVATE_RUNTIME_BINDING_REQUIRED')
+            updated=updated.replace(old_path,b'SetEnv OROCONNECT_UNIFIED_CONFIG '+str(NEW/'runtime.json').encode()).replace(old_pin,b'SetEnv OROCONNECT_UNIFIED_CONFIG_SHA256 '+sha(new_runtime).encode())
+            ns['atomic_vhost'](name,updated,sha(raw));changed[name]=sha(updated)
+        command(['/usr/sbin/apache2ctl','configtest']);command(['/usr/bin/systemctl','reload','apache2.service'],30)
+        phase='POSTCHECK';ns['smoke']();ns['services']();require(ns['private_pins']()==private_before,'ORIGINAL_PRIVATE_CONFIGURATION_CHANGED');trusted(UNIT,UNIT_PIN);trusted(RUNNER,RUNNER_PIN,0o444)
+        answer={'status':'PRESSURE_SAFE_QWEN_AND_OPERATIONAL_UI_DEPLOYED_ACCEPTANCE_PENDING','new_vhost_hashes':changed,'source_root':str(nxt),'orobot_invocation_id':started_id,'runtime_configuration_path':str(NEW/'runtime.json'),'runtime_sha256':sha(new_runtime),'runner_sha256':RUNNER_PIN,'cpu_memory_swap_isolation_unchanged':True,'private_original_configuration_preserved':True,'database_connections':0,'database_writes':0,'model_generation_requests':0,'prior_genuine_qwen_acceptance_reused':True,'native_php_admission':'PASS','automatic_retry':False}
+        put('RESULT.json',answer);ns['record']('RESULT.json',answer);print(json.dumps(answer,separators=(',',':')));return 0
+    except Exception as e:
+        rollback='NO_ROUTING_CHANGE'
+        if ns:
+            try:
+                for name,pin in changed.items():ns['atomic_vhost'](name,saved[name],pin)
+                if changed:ns['command'](['/usr/sbin/apache2ctl','configtest']);ns['command'](['/usr/bin/systemctl','reload','apache2.service'],30);rollback='PRIOR_ROUTING_RESTORED'
+                if started_id:
+                    state=ns['command'](['/usr/bin/systemctl','show','oroconnect-orobot.service','--property=InvocationID','--value']).decode().strip()
+                    require(state==started_id,'OWNED_CORRECTED_UNIT_REQUIRED');ns['command'](['/usr/bin/systemctl','stop','oroconnect-orobot.service'],30)
+                if runtime_changed:
+                    state=dict(x.split('=',1)for x in ns['command'](['/usr/bin/systemctl','show','oroconnect-orobot.service','--property=MainPID,ActiveState','--no-pager']).decode().splitlines()if '='in x)
+                    require(state.get('MainPID')=='0'and state.get('ActiveState')in ('inactive','failed'),'RUNNER_RESTORE_REQUIRES_CLOSED_UNIT')
+                    ns['trusted'](RUNNER,RUNNER_PIN,0o444);raw=(ROOT/'release_orobot.py.before').read_bytes();require(sha(raw)==OLD_RUNNER,'PRESERVED_RUNNER_PIN_REQUIRED');p=RUNNER.with_name('release_orobot.py.rollback-r1.tmp');fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o444)
+                    with os.fdopen(fd,'wb')as f:os.fchmod(f.fileno(),0o444);f.write(raw);f.flush();os.fsync(f.fileno())
+                    os.replace(p,RUNNER)
+            except Exception:rollback='GUARDED_ROLLBACK_UNCONFIRMED_ADMINISTRATOR_REQUIRED'
+        print(json.dumps({'status':'PRESSURE_UI_STOP_PRESERVE_NO_RETRY','phase':phase,'code':str(e)if type(e)is RuntimeError else type(e).__name__,'routing_rollback':rollback,'database_restore_executed':False,'automatic_retry':False},separators=(',',':')));return 1
+if __name__=='__main__':raise SystemExit(main())

@@ -1,0 +1,110 @@
+"""Publish only the original-signed verified APK; no app, DB, model or account changes."""
+from pathlib import Path
+import hashlib,json,os,re,stat,subprocess,sys
+ROOT=Path('/root/oroconnect-backups/official-android-publication-20261209-r1')
+PUBLIC=Path('/var/www/oroconnect-downloads')
+VERSION=PUBLIC/'v11-20261209-r6'
+ORIGINAL={'oroconnect.conf':'5c900a1fb9bd9182320de7f8d387d380af3c8762f0235d4a24bd4c5d93363b49','oroconnect-ssl.conf':'955a990e2e2c73c63ebe128fec6e7f8ee2d14dfed0889995e9257003d83ce994'}
+SERVICES={'apache2.service':'a7a00f0da0a447f0a5d4ed5f02bc6663','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+def require(v,c):
+    if not v:raise RuntimeError(c)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def trusted(p,pin=None,mode=None,limit=4194304):
+    s=p.lstat();require(p.resolve()==p and stat.S_ISREG(s.st_mode)and s.st_uid==0 and s.st_nlink==1 and not s.st_mode&0o022 and s.st_size<=limit,'ROOT_FILE_CUSTODY_STOP')
+    if mode is not None:require(stat.S_IMODE(s.st_mode)==mode,'FILE_MODE_STOP')
+    raw=p.read_bytes()
+    if pin:require(sha(raw)==pin,'FILE_PIN_STOP')
+    return raw
+def directory(p,mode):
+    s=p.lstat();require(p.resolve()==p and stat.S_ISDIR(s.st_mode)and s.st_uid==0 and stat.S_IMODE(s.st_mode)==mode,'ROOT_DIRECTORY_CUSTODY_STOP')
+def command(args,timeout=12):
+    r=subprocess.run(args,stdin=subprocess.DEVNULL,capture_output=True,timeout=timeout)
+    require(r.returncode==0 and len(r.stdout)<=4194304,'COMMAND_FAILED_'+Path(args[0]).name.upper());return r.stdout
+def services():
+    for name,pin in SERVICES.items():
+        d=dict(x.split('=',1)for x in command(['/usr/bin/systemctl','show',name,'--property=ActiveState,InvocationID','--no-pager']).decode().splitlines()if '='in x)
+        require(d.get('ActiveState')=='active'and d.get('InvocationID')==pin,'CORE_SERVICE_GENERATION_CHANGED')
+def record(name,v):
+    raw=v if isinstance(v,bytes)else(json.dumps(v,separators=(',',':'))+'\n').encode()
+    fd=os.open(ROOT/name,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    with os.fdopen(fd,'wb')as f:f.write(raw);f.flush();os.fsync(f.fileno())
+def expected_vhosts(release):
+    values={};after=('/opt/oroconnect-official-release-20261209-'+release).encode()
+    for name,pin in ORIGINAL.items():
+        raw=trusted(Path('/root/oroconnect-backups/official-read-fixes-20261209-r1')/(name+'.before'),pin,0o600)
+        raw=raw.replace(b'/opt/oroconnect-official-release-20261209-r2',after)
+        marker=b'<Directory "'+after+b'/public">\n';require(raw.count(marker)==1,'CURRENT_PUBLIC_DIRECTORY_REQUIRED')
+        raw=raw.replace(marker,marker+b'<Files "index.html">\nHeader always set Cache-Control "no-cache, must-revalidate"\n</Files>\n')
+        values[name]=sha(raw)
+    return values
+def atomic(name,raw,expected):
+    p=Path('/etc/apache2/sites-available')/name;trusted(p,expected)
+    temporary=p.with_name(name+'.oro-verified-apk-v11.tmp')
+    fd=os.open(temporary,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o644)
+    with os.fdopen(fd,'wb')as f:os.fchmod(f.fileno(),stat.S_IMODE(p.lstat().st_mode));f.write(raw);f.flush();os.fsync(f.fileno())
+    trusted(p,expected);os.replace(temporary,p)
+def https(route,expected,head=False,range_header=False):
+    args=['/usr/bin/curl','--noproxy','*','--silent','--show-error','--connect-timeout','3','--max-time','12','--resolve','oroconnect.tech:443:127.0.0.1','--write-out','\n%{http_code}']
+    if head:args+=['--head']
+    if range_header:args+=['--range','0-3']
+    body,status=command(args+['https://oroconnect.tech'+route],15).rsplit(b'\n',1)
+    require(status==str(expected).encode(),'HTTPS_STATUS_'+str(expected)+'_REQUIRED');return body
+def main():
+    changed={};saved={};phase='ADMISSION'
+    try:
+        require(os.geteuid()==0 and os.uname().nodename.split('.')[0]=='srv2145834'and sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode,'EXPECTED_ISOLATED_ROOT_HOST')
+        require(len(sys.argv)==3 and sys.argv[1]=='--review-sha256'and re.fullmatch('[a-f0-9]{64}',sys.argv[2]),'EXACT_REVIEW_REQUIRED')
+        directory(ROOT,0o700);review=trusted(ROOT/'REVIEW-SHA256SUMS.txt',sys.argv[2],0o400)
+        for line in review.decode().splitlines():
+            pin,name=line.split('  ',1);require(name in PUBLIC_NAMES|{'operator.py','RUN-SHEET.txt','DOWNLOAD-BLOCK.txt'},'EXACT_PUBLICATION_MEMBER_REQUIRED')
+            trusted(ROOT/name,pin,0o400,APK_BYTES+1048576 if name.endswith('.apk')else 4194304)
+        require(not os.path.lexists(ROOT/'ATTEMPT.json')and not os.path.lexists(VERSION)and not os.path.lexists(PUBLIC/'current'),'CONSUMED_PUBLICATION_OR_EXISTING_DOWNLOAD_PRESERVE_NO_RETRY')
+        services();saved={name:trusted(Path('/etc/apache2/sites-available')/name)for name in ORIGINAL}
+        release=None
+        for candidate in ('r7','r8'):
+            pins=expected_vhosts(candidate)
+            if all(sha(saved[n])==pins[n]for n in saved):release=candidate;break
+        require(release is not None,'EXACT_R7_OR_R8_ROUTING_REQUIRED')
+        require(not os.path.lexists('/var/lib/oroconnect-release-window-20261209-r1/active'),'OFFICIAL_WEBSITE_MUST_BE_OPEN')
+        block=trusted(ROOT/'DOWNLOAD-BLOCK.txt',BLOCK_SHA,0o400)
+        for name,raw in saved.items():
+            require(Path('/etc/apache2/sites-enabled',name).resolve()==Path('/etc/apache2/sites-available')/name,'ENABLED_VHOST_REQUIRED')
+            require(raw.count(b'</VirtualHost>')==1 and b'Alias /downloads'not in raw and b'OROCONNECT_VERIFIED_ANDROID_DOWNLOAD'not in raw,'NO_EXISTING_DOWNLOAD_ALIAS_REQUIRED')
+            require(b'RewriteCond %{REQUEST_URI} !^/downloads(?:/|$)'in raw,'DOWNLOADS_EXCLUDED_FROM_SPA_REWRITE')
+        meta=json.loads(trusted(ROOT/'public/android-release.json',PUBLIC_PINS['public/android-release.json'],0o400))
+        require(meta['sha256']==APK_SHA and meta['bytes']==APK_BYTES and meta['package']=='com.oroconnect.mobile'and meta['version_code']==11 and meta['signer_sha256']==SIGNER and meta['api_base_url']=='https://oroconnect.tech/api/index.php','VERIFIED_APK_METADATA_REQUIRED')
+        record('ATTEMPT.json',{'operation':'VERIFIED_APK_ANONYMOUS_DOWNLOAD_ONLY','build_id':BUILD,'base_release':release,'review_sha256':sys.argv[2],'automatic_retry':False})
+        for name,raw in saved.items():record(name+'.before',raw)
+        phase='IMMUTABLE_PUBLIC_FILES'
+        directory(Path('/var/www'),0o755)
+        if not PUBLIC.exists():PUBLIC.mkdir(mode=0o755);os.chown(PUBLIC,0,0);os.chmod(PUBLIC,0o755)
+        directory(PUBLIC,0o755);VERSION.mkdir(mode=0o755);os.chmod(VERSION,0o755)
+        for name in sorted(PUBLIC_NAMES):
+            raw=trusted(ROOT/name,PUBLIC_PINS[name],0o400,APK_BYTES+1048576)
+            target=VERSION/Path(name).name
+            fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o444)
+            with os.fdopen(fd,'wb')as f:os.fchmod(f.fileno(),0o444);f.write(raw);f.flush();os.fsync(f.fileno())
+            trusted(target,PUBLIC_PINS[name],0o444,APK_BYTES+1048576)
+        os.symlink(VERSION.name,PUBLIC/'current');require((PUBLIC/'current').resolve()==VERSION,'ROOT_OWNED_CURRENT_TARGET_REQUIRED')
+        phase='DOWNLOAD_ROUTING'
+        for name,raw in saved.items():
+            updated=raw.replace(b'</VirtualHost>',block+b'\n</VirtualHost>');atomic(name,updated,sha(raw));changed[name]=sha(updated)
+        command(['/usr/sbin/apache2ctl','configtest']);command(['/usr/bin/systemctl','reload','apache2.service'],30)
+        phase='ANONYMOUS_TLS_POSTCHECK'
+        require(json.loads(https('/downloads/android-release.json',200))==meta,'PUBLIC_METADATA_READBACK_REQUIRED')
+        require(https('/downloads/OroConnect.apk.sha256',200).decode().strip()==APK_SHA+'  OroConnect.apk','PUBLIC_CHECKSUM_READBACK_REQUIRED')
+        head=https('/downloads/OroConnect.apk',200,True).lower()
+        require(('content-length: '+str(APK_BYTES)).encode()in head and b'application/vnd.android.package-archive'in head,'APK_LENGTH_AND_MIME_REQUIRED')
+        require(https('/downloads/OroConnect.apk',206,range_header=True)==b'PK\x03\x04','ANONYMOUS_APK_RANGE_READBACK_REQUIRED')
+        https('/',200);https('/api/index.php/me',401);services()
+        result={'status':'VERIFIED_APK_DOWNLOAD_PUBLISHED_EXTERNAL_AND_DEVICE_ACCEPTANCE_PENDING','build_id':BUILD,'package':'com.oroconnect.mobile','version_code':11,'sha256':APK_SHA,'bytes':APK_BYTES,'signer_sha256':SIGNER,'stable_url':'https://oroconnect.tech/downloads/OroConnect.apk','base_release':release,'new_vhost_hashes':changed,'download_block_sha256':BLOCK_SHA,'anonymous_local_tls_download':'PASS','external_download_verified':False,'physical_device_tested':False,'database_connections':0,'database_writes':0,'app_source_changed':False,'model_or_resource_configuration_changed':False,'automatic_retry':False}
+        record('RESULT.json',result);print(json.dumps(result,separators=(',',':')));return 0
+    except Exception as e:
+        rollback='NOT_NEEDED_NO_ROUTING_CHANGE'
+        if changed:
+            try:
+                for name,pin in changed.items():atomic(name,saved[name],pin)
+                command(['/usr/sbin/apache2ctl','configtest']);command(['/usr/bin/systemctl','reload','apache2.service'],30);rollback='PRIOR_ROUTING_RESTORED_NO_DATABASE_RESTORE'
+            except Exception:rollback='ROUTING_ROLLBACK_UNCONFIRMED_ADMINISTRATOR_REQUIRED'
+        print(json.dumps({'status':'APK_PUBLICATION_STOP_PRESERVE_NO_RETRY','phase':phase,'code':str(e)if type(e)is RuntimeError else type(e).__name__,'routing_rollback':rollback,'production_database_restore':False,'automatic_retry':False},separators=(',',':')));return 1
+if __name__=='__main__':raise SystemExit(main())

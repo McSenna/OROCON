@@ -1,0 +1,58 @@
+{
+  "template_only": true,
+  "approval_status": "UNAPPROVED_NOT_EXECUTABLE",
+  "sources_fragment": {
+    "transport": "private-inbox-v1",
+    "automated_processor_authorized": false,
+    "local_registry": {
+      "contract": "registration-registry-snapshot.v1",
+      "execution_authorized": false,
+      "synthetic_only": false,
+      "issuer": null,
+      "snapshot_file": null,
+      "snapshot_sha256": null,
+      "jurisdiction": null,
+      "account_scope_sha256": null,
+      "eligibility_rule_sha256": null,
+      "max_age_seconds": null,
+      "expires_at": null
+    }
+  },
+  "server_fragment": {
+    "registration_registry_import": {
+      "execution_authorized": false,
+      "incoming_file": null,
+      "target_directory": null,
+      "receipt_key_file": null
+    }
+  },
+  "document_fields": [
+    "intake_id",
+    "user_id",
+    "revision",
+    "evidence_sha256",
+    "id_type",
+    "profile_id",
+    "identity_key",
+    "authenticity_state",
+    "eligibility_state",
+    "eligibility_rule_sha256",
+    "valid_until",
+    "source_reference"
+  ],
+  "person_fields": [
+    "identity_key",
+    "resident_id",
+    "jurisdiction",
+    "residency_state",
+    "valid_from",
+    "valid_until",
+    "fraud_state"
+  ],
+  "account_fields": [
+    "identity_key",
+    "user_id",
+    "state"
+  ],
+  "warning": "No records/issuer proof fabricated. Owner-approved complete/current scope required; names/purok alone cannot grant identity verification."
+}

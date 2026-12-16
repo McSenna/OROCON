@@ -1,0 +1,112 @@
+OROCONNECT V16 - ISOLATED NATIVE REGISTRATION ACCEPTANCE
+2026-12-11. SETUP PREPARED; NATIVE EXECUTION NOT YET ACCEPTED.
+
+WHAT EXISTS
+The unchanged signed v16 keeps its official HTTPS API and non-synthetic capability
+checks. It cannot be redirected to the fictional localhost service by a backend
+flag. Do not change TLS trust on the resident's phone, forge capability fields,
+invent calibrated-quality receipts, or mark native acceptance passed to open R11.
+
+A disposable Expo Go test workspace is prepared at:
+.build-private/native-registration-acceptance-v16-r1/project
+It copies the frozen v16 source, preserving239 of244 source members byte-for-byte,
+including all registration form/client/capture/privacy/native implementation.
+Five test-only overrides choose a loopback transport/entry/configuration and remove
+build profiles. It is not another APK, permanent website, backend or database.
+It uses the EXISTING isolated PHP/MariaDB33939/33975 and admin33940. No schema or
+account reset, dependency installation, production request or EAS action occurs.
+The preserved official source/archive/package/signer/API are untouched.
+
+TEST ENTRY
+tools/native-registration-acceptance/NativeRegistrationAcceptance.tsx
+Account -> existing native Camera/Gallery and owned JPEG preparation -> actual
+OCR/optional manual Step3 -> Review-bound OTP -> pending registration.
+Use the existing localhost admin for evidence access, Masterlist reconciliation
+and manual approval/rejection. The entry also opens the existing local app for
+fresh resident login, session restoration and logout, without replacing its auth.
+The normal SensitiveScreen remains: native OroConnectKyc protection where present,
+or its EXISTING development-only ExpoScreenCapture adapter in compatible Expo Go.
+If no compatible native privacy module is present, the screen stays hidden.
+
+TRANSPORT WITHOUT HOTSPOT OR EMULATOR
+A phone with compatible SDK54 Expo Go may use USB adb reverse to reach laptop
+loopback. This requires its owner to authorize USB debugging for THIS computer.
+Do not assume consent, disable protections, root a real phone or enumerate other
+devices. Use only the explicitly selected USB serial. No install/uninstall,
+production credentials, real IDs, SMS or genuine mail is part of this setup.
+Exact steps after the owner confirms availability of the chosen device:
+1. Validate existing isolated services/configuration in the normal owner session.
+   Do not start a second DB or reset the accepted local fixture. If stopped,
+   inspect the existing service receipt and use its reviewed continuation.
+2. Run tools/native-registration-acceptance/start-loopback-metro.py --check,
+   then --start ONCE if its source/resource/owner guards pass. The offline Metro
+   listener is localhost8081, one worker, bounded memory, no EAS credentials.
+   Do not blindly retry an existing attempt or delete its stop/evidence markers.
+3. Using the existing SDK adb.exe and an explicitly authorized serial only:
+   adb -P 5039 -s <AUTHORIZED_USB_SERIAL> reverse tcp:8081 tcp:8081
+   adb -P 5039 -s <AUTHORIZED_USB_SERIAL> reverse tcp:33939 tcp:33939
+   Open exp://127.0.0.1:8081 in compatible Android Expo Go.
+   This changes only two forwarding entries for that device. Do not run an
+   unscoped reverse --remove-all or stop unrelated adb/services.
+4. After testing, remove ONLY those two reverse entries with the same -P/-s and
+   reverse --remove tcp:8081 / reverse --remove tcp:33939. Create the harness
+   STOP file to close only its Metro job; preserve the existing local DB/services.
+5. Revoke that computer's USB-debugging permission on the phone when desired.
+
+RESOURCE STATUS
+The owner cannot free more memory now. No emulator is running or scheduled.
+Inventory found580882432 available bytes, below the prior640MiB guest threshold.
+The existing API30 image is retained. An emulator run must satisfy its guard on a
+capable host; do not force it, change paging/security or kill unrelated processes.
+Phone-hosted Expo Go avoids the guest memory cost. Its Metro launcher separately
+requires512MiB available/1GiB commit, caps its own process tree640MiB, reserves
+128MiB host memory and stops after pressure, exit, explicit stop or4hours.
+No launcher/device operation has been executed in this preparation.
+
+FICTIONAL IMAGE ADMISSION - DO NOT SKIP
+The isolated backend authorizes EXACT SHA256 fixture images. Native re-encoding
+or photographing a TEST DATA sample can change its bytes. A known desktop fixture
+does not imply that its native JPEG is already allowlisted.
+Before the submission acceptance run, the owner must review the exact prepared
+fictional JPEG, preserve its digest and add it through a reviewed LOCAL fixture
+admission procedure. Do not remove authorizeContent or permit arbitrary IDs.
+An isolated rootable emulator can export ONLY the harness-owned cache candidate
+for this review; never root a personal phone or read unrelated Expo Go cache.
+Native-output fixture export/admission still needs execution/verification and is
+not reported as solved by this source setup. An INTAKE_SYNTHETIC_ONLY rejection
+is an expected boundary failure, not proof that capture or backend OCR is broken.
+Keep this preflight separate from the one pending submission/decision acceptance.
+
+MAIL AND DECISIONS
+Initial native fixture testing captures OTP privately at localhost, preserving
+expiry/attempt/single-use and evidence binding. Retrieve it with the existing
+local-test-access.py --inbox <fictional-address@fixture.invalid>, privately.
+No code belongs in chat. The earlier genuine Gmail delivery/activation acceptance
+remains separate evidence; it is not new native Gmail proof. A distinct native
+Gmail test needs a fresh bounded one-email policy/receipt for the previously
+authorized mailbox; never reuse/delete the consumed earlier attempt marker.
+Only assigned local reviewers may decide. Do not auto-activate, modify production
+reviewer permissions or bypass Masterlist/duplicate checks. Facial calls stay off.
+
+ACCEPTANCE TO RECORD - ALL NEW NATIVE RESULTS CURRENTLY NOT TESTED
+- Screen protection and original four-step rendering on the selected Android.
+- Account validation; no ID/OTP request in Account.
+- Camera/Gallery cancel, denied permission, preview/retake; owned JPEG preparation.
+- Exact admitted fictional bytes -> native multipart -> real PHP/Tesseract OCR.
+- Review/correction/provenance -> bound OTP -> pending persistence exactly once.
+- Local admin encrypted evidence view; Masterlist match; correction/rejection and
+  a separate eligible fixture's manual approval; activation notification/audit.
+- New resident login -> /me -> background/resume -> cold Expo process/session ->
+  logout; do not mistake a Metro refresh for a cold process restart.
+- Incorrect/expired/reused OTP, duplicate account and unauthorized staff denial.
+- Distinct genuine Gmail inbox run only under its scoped delivery authorization.
+Record substituted-widget checks, Expo Go native API checks, exact signed-v16
+checks and production Apache checks separately. None substitutes for another.
+
+WHAT STILL REQUIRES PARTICIPATION
+One selected compatible Android test device/USB permission OR adequate emulator
+resources, followed by native-output fixture admission and actual execution.
+The responsible official must decide the six policy groups in
+REGISTRATION-POLICY-RECOMMENDATIONS-20261211.txt; engineers cannot approve them.
+Privileged native Apache staging/acceptance and current backup/restore/cutover
+remain subject to their scoped production release authorization. TextBee postponed.

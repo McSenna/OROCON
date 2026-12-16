@@ -1,0 +1,11 @@
+Primary reference material for the institution/DPO to review (accessed 2026-12-08).
+These sources are not approval of OroConnect or a legal opinion on its purposes.
+
+NPC, Implementing Rules and Regulations of the Data Privacy Act of 2012:
+https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/
+NPC, Data Subject Rights:
+https://privacy.gov.ph/data-subject-rights/
+NPC, Advisory Opinion 2019-034 (privacy notice versus consent):
+https://privacy.gov.ph/wp-content/uploads/2022/01/AdOps_2019-034.pdf
+PSA, Public Advisory on acceptance of Digital National ID, June 2024:
+https://philsys.gov.ph/wp-content/uploads/2024/06/Public-Advisory-on-the-acceptance-of-digital-National-ID.pdf

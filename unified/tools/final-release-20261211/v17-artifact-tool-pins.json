@@ -1,0 +1,11 @@
+{
+  "status": "VERIFICATION_TOOLS_PREPARED_NO_NETWORK",
+  "approved_manifest_sha256": "c6bf36a69672b03db76552747deaec17897316a9a0c80c91f213dca0a2a6227e",
+  "tools": {
+    "read-official-v17-status.py": "a592668c6c46082b5f5525c94f10abdd7a5fea695be0e956d1697870b51a168d",
+    "download-official-v17-apk.py": "2c1034ae66da2e43a39041b5d80f4e12d5c4e0a7f55bb1695dc17052a28c663b",
+    "verify-official-v17-apk.py": "61d31af157b9ec17448fb30350300fc6629009e7ad12af7f3dc435f134df8707",
+    "verify-official-v17-native-presence.py": "2ac1a0e3d0f3082facb0a396935a1fd76994d1b74a67ce26d084f8b0b6991d2b",
+    "verify-official-v17-cookie-linkage.py": "3e51111e77218f38bc1b85157ad93de19f085b17c406c1faeffc8ce1acfccc30"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "profile": "kyc-provider-1.13-kotlin22",
+  "kotlin": "2.2.21",
+  "ksp": "2.2.21-2.0.4",
+  "liveness": "1.13.0",
+  "expo": "54.0.37",
+  "react": "19.1.0",
+  "react_native": "0.81.5",
+  "npm_lock_sha256": "3a3a5800492c12fd13926b99e6575c77e1b63ca321ce66299e030b04f4aad15c",
+  "runtime_library_downgrades": false,
+  "metadata_checks_bypassed": false
+}

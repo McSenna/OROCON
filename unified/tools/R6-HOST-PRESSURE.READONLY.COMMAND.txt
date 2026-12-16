@@ -1,0 +1,64 @@
+(
+if /usr/bin/timeout 30s /usr/bin/python3 -I -S -B - <<'ORO_R6_PRESSURE_READONLY'
+from pathlib import Path
+import json,os,socket,subprocess,sys,time
+
+def cpu():
+    row=Path('/proc/stat').read_text().splitlines()[0].split()
+    if row[0]!='cpu'or len(row)<9:raise RuntimeError('CPU_METADATA_STOP')
+    result=[int(v)for v in row[1:9]]
+    if any(v<0 for v in result):raise RuntimeError('CPU_METADATA_STOP')
+    return result
+
+def interval(before,after):
+    delta=[b-a for a,b in zip(before,after,strict=True)];total=sum(delta)
+    if any(v<0 for v in delta):raise RuntimeError('CPU_COUNTER_STOP')
+    busy=sum(delta[i]for i in (0,1,2,5,6))/total if total else 0
+    wait=delta[4]/total if total else 0;steal=delta[7]/total if total else 0
+    return {'busy_percent':round(100*busy,2),'iowait_percent':round(100*wait,2),'steal_percent':round(100*steal,2),
+        'busy_trigger':busy>=.8,'iowait_trigger':wait>=.1,'steal_trigger':steal>=.1,
+        'hot':bool(total and(busy>=.8 or wait>=.1 or steal>=.1))}
+
+def memory():
+    values={line.split(':',1)[0]:int(line.split()[1])*1024 for line in Path('/proc/meminfo').read_text().splitlines()if line.startswith(('MemAvailable:','SwapTotal:','SwapFree:'))}
+    return values['MemAvailable'],values['SwapTotal']-values['SwapFree']
+
+def service_state(names):
+    run=subprocess.run(['/usr/bin/systemctl','show','--no-pager','--property=Id,LoadState,ActiveState,SubState,MainPID,InvocationID',*names],capture_output=True,text=True,timeout=4)
+    if run.returncode not in (0,1)or len(run.stdout)>16384:raise RuntimeError('SERVICE_METADATA_STOP')
+    return [dict(line.split('=',1)for line in block.splitlines()if '='in line)for block in run.stdout.strip().split('\n\n')]
+
+try:
+    if sys.platform!='linux'or os.getuid()!=0 or socket.gethostname().split('.')[0]!='srv2145834':raise RuntimeError('AUTHORIZED_ROOT_HOST_REQUIRED')
+    if not(sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):raise RuntimeError('EXACT_FLAGS_REQUIRED')
+    unit=service_state(['oroconnect-unified-native-r6.service'])
+    if len(unit)!=1:raise RuntimeError('R6_UNIT_METADATA_STOP')
+    current=unit[0]
+    if not(current.get('LoadState')=='not-found'or(current.get('ActiveState')in ('inactive','failed')and current.get('MainPID')=='0')):raise RuntimeError('R6_UNIT_NOT_CLOSED_STOP')
+    group=Path('/sys/fs/cgroup/system.slice/oroconnect-unified-native-r6.service/cgroup.procs')
+    if group.exists()and group.read_text().strip():raise RuntimeError('R6_CGROUP_NOT_EMPTY_STOP')
+    services=['apache2.service','nginx.service','mariadb.service','php8.3-fpm.service'];before_services=service_state(services)
+    if len(before_services)!=4:raise RuntimeError('SERVICE_METADATA_STOP')
+    before_cpu=cpu();available,initial_swap=memory();minimum=available;max_swap=initial_swap
+    samples=[];streak=maximum_streak=0
+    for number in range(1,11):
+        time.sleep(2);after_cpu=cpu();value=interval(before_cpu,after_cpu);before_cpu=after_cpu
+        available,swap=memory();minimum=min(minimum,available);max_swap=max(max_swap,swap)
+        streak=streak+1 if value['hot']else 0;maximum_streak=max(maximum_streak,streak)
+        samples.append({'sample':number,**value,'consecutive_hot_samples':streak})
+    unchanged=service_state(services)==before_services
+    ready=minimum>=4294967296 and max_swap<=initial_swap and maximum_streak<3 and unchanged
+    print(json.dumps({'status':'HOST_PRESSURE_OBSERVED_NO_CAMPAIGN_AUTHORIZATION','samples':samples,'current_resource_window_quiet':ready,
+        'maximum_consecutive_hot_samples':maximum_streak,'minimum_available_bytes':minimum,'initial_host_swap_bytes':initial_swap,'maximum_host_swap_bytes':max_swap,
+        'production_service_generations_unchanged':unchanged,'r6_unit_closed':True,'historical_trigger_subtype':'UNVERIFIED_NOT_RETAINED',
+        'thresholds_unchanged':True,'files_changed':0,'database_connections':0,'services_started':False,'models_executed':0,'campaign_attempt_consumed':False},indent=2))
+    print('R6_HOST_PRESSURE_READ_ONLY_NO_CHANGES_NO_CAMPAIGN');code=0
+except Exception as error:
+    reason=str(error)if type(error)is RuntimeError and str(error).replace('_','').isalnum()else type(error).__name__
+    print(json.dumps({'status':'HOST_PRESSURE_DIAGNOSTIC_STOP_NO_CHANGES','safe_reason':reason,'files_changed':0,'services_started':False,'database_connections':0}));code=1
+raise SystemExit(code)
+ORO_R6_PRESSURE_READONLY
+then oro_pressure_exit=0; else oro_pressure_exit=$?; fi
+printf 'R6_HOST_PRESSURE_DIAGNOSTIC_EXIT_CODE=%s\n' "$oro_pressure_exit"
+exit "$oro_pressure_exit"
+)

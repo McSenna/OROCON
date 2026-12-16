@@ -1,0 +1,196 @@
+OROCONNECT - EXISTING OFFICIAL SYSTEM - COORDINATED CUTOVER RUNBOOK
+2026-12-11. REVIEW ONLY. No production execution or publication authorization.
+
+FIXED DESTINATION AND PRESERVED BASELINE
+Host srv2145834; https://oroconnect.tech; API /api/index.php; oro_live_v2.
+Use the existing Apache2 + MariaDB installation. The verified host does not run
+Nginx/PHP-FPM. Do not install another server or change DNS, account or database.
+Current production R11 remains authoritative until the authorized cutover.
+Preserve both current vhosts, TLS/security rules, API path, administrator accounts,
+existing uploads/private keys, Gmail sender, TextBee binding and Qwen safeguards.
+The accepted source rollback must never delete records created after cutover.
+
+REVIEWED COMPONENTS
+- Runtime-only candidate: releases/official-coordinated-deployment-20261211-r5.
+  DEPLOYMENT-PLAN.json identifies exact public payload and review SQL digests.
+  Backend source/dependencies live outside the public DocumentRoot. Only public/
+  is the website root; only unified-router.php is selected by the existing API
+  rewrite. No tests, developer tools, demo pages or private config are web roots.
+  Current manifestf954374d93325c076292ba2de4cbf0f7b2a61022206d85e50e80c4592dc6e0cd.
+  Current payloadb9d722b82fb548947d12e214e08e2f9eac3c8012c8b80f2a2ac06e6f28219065.
+  Inactive registration binding: registration-activation-v16-20261211-r4,
+  manifest9251ea37881d2b008da64a661a2395c2ab5571c8f2effcbeb53c6f358e7f31d1.
+  Older composition seals are historical; do not treat an R3 backend seal as
+  approval for this corrected R5 backend. R5 preserves the exact existing narrow
+  staff compatibility mapping without granting identity or financial authority.
+- Accepted official admin compile and original three document templates included.
+  Original template bytes do not constitute approved official wording/issuance.
+  The668-file payload retains scheduled-email SQL source-hash metadata; its
+  presence is not approval to execute that SQL or enable a timer. An activated
+  scheduled-email service needs its own compatible schema/native-unit receipt.
+- Historical signed v15 and frozen source remain untouched. New restored mobile
+  candidate is code16, original package/project/signer/API. Its sole authorized
+  build and APK verification are recorded in the current readiness report.
+  Physical update and affected registration acceptance remain separate checks.
+- Additive PDF SQL: exactly document_pdf_artifacts/heads/events. Existing parent
+  metadata passed the owner's read-only native compatibility check. No DDL ran.
+- Registration/issuance/SMS activation stays independently gated. No fictional
+  policy or captured local OTP may be installed as production approval/config.
+
+PHASE 0 - REVIEW AND EXCLUSIVE RELEASE AUTHORIZATION
+Before a maintenance window, verify the sealed manifests and candidate receipts.
+Resolve actual configuration references through the single institutional list:
+docs/OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt. Record which capabilities have real
+approval and which stay disabled. Do not grant financial/reviewer permissions to
+make a test pass. Basic identity review must remain manual; facial is optional.
+Confirm the final signed APK's physical acceptance, including affected original
+registration screens/capture/Review under authorized conditions. If policies are
+still unavailable, the APK can be accepted for core services and restricted-state
+behavior; do not call the complete real registration workflow accepted.
+Request ONE authorization naming exact frontend/backend/dependency manifests,
+three-table migration, approved private configuration, any worker schedules and
+final APK digest/download replacement. Build/development permission is different.
+
+PHASE 1 - STAGE INACTIVE SOURCE, WITHOUT CHANGING LIVE ROUTES
+Only after the corresponding privileged staging authorization, extract the
+verified exact payload to a new root-owned immutable release directory outside
+DocumentRoot. Refuse an existing destination; refuse archive absolute/.. paths,
+symlinks, hard links, devices, duplicate/unlisted files and mismatched hashes.
+Preserve existing R11 and the previous backups. Backend/public files root-owned,
+not group/world writable; grant Apache read/traverse only. Do not grant a backend
+directory as an Alias or expose composer/vendor/tests/private artifacts over HTTP.
+Recheck PHP8.3 extension/dependency compatibility, source pins and template hashes.
+The payload's CLI bootstrap proves packaging closure, not Apache acceptance.
+
+PHASE 2 - CURRENT PRIVATE BACKUP AND RESTORE RECEIPTS
+Coordinate an exclusive maintenance/write-free window with staff. Retain old
+Apache routes; reject external writes and drain existing writers. Inspect cron,
+timers, application DB sessions, provider workers and DB events; do not assume
+an HTTP maintenance page stops an independent writer. Stop on unknown writers.
+Capture current database, grants/schema, application/private configuration,
+uploads/encrypted evidence/key custody, PDF artifacts, delivery reservations,
+mail/OTP quotas, both vhosts, active source and relevant worker/unit state as one
+consistent generation. Include ownership/modes and protected source manifests.
+Use the existing reviewed encrypted backup mechanism and privately entered
+passphrase. Do not put passwords in command arguments, chat, public payload or
+plaintext dump files. Verify ciphertext checksum and successful decrypt/read.
+Use the established isolated restoration process; never restore onto oro_live_v2.
+Verify restored schema, bounded counts, attachment/PDF hashes and key recovery
+privately. Preserve previous successful restore evidence; a current generation
+must also be verifiable. Store receipts outside DocumentRoot with no row values.
+If consistency, encryption, free disk, restore or writer closure is unconfirmed,
+stop before migration/cutover. Do not restart MariaDB/Qwen or delete old backups.
+
+PHASE 3 - ADDITIVE MIGRATION, ONE RECORDED ATTEMPT
+Recheck native schema immediately before approved DDL, because state may have
+changed since the accepted read-only inventory. This is a freshness guard, not a
+repeat integrity audit. Require exact existing DB, parent InnoDB ID types and no
+partial/existing incompatible new tables. Use the reviewed migration class/SQL
+hash. Application DB account keeps its existing CRUD grants; do not grant DDL.
+Record a migration attempt before the first statement. DDL implicitly commits;
+there is no automatic transaction rollback. If any statement fails, preserve
+which statements completed; do not blindly retry or use IF NOT EXISTS as proof.
+Do not DROP, recreate, reset, reseed, rewrite account auth versions or repeat
+historical migrations. Preserve all preexisting accounts and transaction rows.
+Source rollback retains the additive tables and new artifact/event rows.
+
+PHASE 4 - PRIVATE RUNTIME COMPOSITION AND NATIVE ACCEPTANCE
+Use existing approved credential sources. Do not regenerate keys, register a new
+TextBee device, replace Gmail credentials or change the signing identity.
+Private runtime policy/reference/source pins must match this exact staged source.
+Respect observed protected config custody: Apache uid/gid33 mode0400, root-owned
+0750 parents; root-owned approved artifacts remain supported where appropriate.
+Do not change ownership merely to satisfy an incorrect root-only assumption.
+Run custody/admission as the actual Apache identity, not only root PHP CLI.
+
+Basic registration, when institutionally approved: existing HTTPS/origin/vhost
+binding; genuine Tesseract; accepted ID/profile/notices; existing encrypted private
+uploads, key/scratch/retention quotas; genuine Gmail OTP bound to reviewed OCR;
+Masterlist/duplicate/no-match handling; permitted reviewer/evidence access; manual
+approval/rejection/correction; activation/fresh login. No synthetic fallback,
+automatic identity approval or facial prerequisite. The fixed admin OTP route must
+use the protected Gmail mail service, not the localhost inbox. Capture no real ID
+until this processing and evidence custody are explicitly approved.
+
+SMS: accepted physical delivery is preserved. Verify actual native PHP/cURL and
+private service factory against this source, existing key/device, committed
+outbox IDs, recipient ownership/consent, 09/+63 normalization, Free quota ledger,
+durable reservations and provider status handling. No additional live SMS without
+a distinct authorized recipient/message/count. A provider acceptance is not a
+physical receipt. An uncertain/reserved attempt cannot be retried automatically.
+Do not enable a timer/worker simply because the generic SMS test passed. SMS and
+email/in-app admission remain separate; preserve Gmail authentication regardless.
+CURRENT OWNER INSTRUCTION: TextBee work, live tests, dispatch and schedules are
+POSTPONED. The preceding requirements describe a future separately authorized
+scope; do not execute or enable them in the registration activation operation.
+
+Native acceptance preparation uses the existing localhost fixture services, not
+another production system. See NATIVE-REGISTRATION-ACCEPTANCE-SETUP-20261211.txt.
+The disposable Expo Go entry has no cloud build profile or production transport.
+Its native execution is not accepted: emulator memory, USB and Android LAN tests
+are unavailable. Keep exact-v16 and actual Apache acceptance separately pending.
+Never translate an Expo Go fixture check into an exact signed-v16 PASS.
+Recommended institutional decisions are in
+REGISTRATION-POLICY-RECOMMENDATIONS-20261211.txt. They are proposals, not approvals.
+The basic policy's retention categories do not themselves start an erasure job.
+The existing RegistrationRetentionWorker admits genuine DEVELOPMENT only; that
+boundary remains. R5 adds a separate private basic operator, tested against one
+new isolated rejection with actual MariaDB/file/journal persistence. Map the
+actually approved rules/custodians to its supported categories/triggers; initialize
+the external recovery checkpoint before capture. Runtime preflight now refuses a
+missing checkpoint before collection. Do not infer native production acceptance
+or enable the erasure flag/timer from those isolated results.
+No guessed deletion interval, purge or backup erasure is authorized by this runbook.
+
+Documents: check approved requirements/eligibility/fee or explicit FREE version,
+policy references, original template/signatory/control-number/pickup authority,
+PDF population/preview/review/approval/printing and stored artifact consistency.
+Use fictional fixtures only in the existing isolated test environment. Production
+issuance remains unavailable until the actual policies and financial authority
+exist. Do not expose a demonstration PDF as an issued official document.
+
+PHASE 5 - GUARDED APACHE CUTOVER AND CLOSED SMOKE CHECKS
+Refuse if current vhost hashes differ from DEPLOYMENT-PLAN.json. Create reviewed
+copies that change only official source/root/router/private environment binding;
+preserve TLS, redirects, security, upload protections and current download routing
+until publication is authorized. Test Apache syntax before reload; never install
+a different web stack. Recheck Qwen guard generation; do not restart/benchmark it.
+Switch the website/backend coherently while public maintenance remains closed.
+Execute native same-origin HTTPS/CSRF/login/role/ownership/error/disabled-capability
+checks and bounded authorized staff tests. Inspect existing appointment evidence;
+do not create another APT-00000011 or fictional production service transaction.
+Check existing photos, PDFs, resident service totals/history and notifications
+privately. Log booleans/digests only. HTTP200 alone is not visual acceptance.
+
+PHASE 6 - OPEN, OBSERVE, THEN PUBLISH THE ACCEPTED APK
+Reopen only after closed smoke acceptance and reviewed release authorization.
+Verify admin page rendering, filters, counts, evidence/PDF access, resident API
+responses, existing Monday-Saturday scheduling/capacity/concurrency and session
+behavior. Preserve accepted appointment logic; never invent schedule/fee values.
+Activate only accepted/approved notification scopes and bounded schedules. Keep
+unknown SMS outcomes reserved. Observe memory/CPU/error queues without disruptive
+benchmarks. Do not relabel fallback OroBot replies as genuine model inference.
+
+After final physical acceptance AND publication authorization, place the exact
+signed APK at the existing stable download location. Verify external HTTPS bytes,
+size/SHA256/package/version/original signer against the accepted artifact; test
+upgrade compatibility without uninstall/data clearing. Update version metadata
+and temporary warnings accurately. Do not republish an earlier failed artifact.
+
+ROLLBACK AND STOP CONDITIONS
+On critical failure, preserve output and retain maintenance as needed. Restore
+the saved R11 source and both reviewed Apache route/config generations, syntax
+test and reload. Disable only newly activated reviewed workers; do not disturb
+unrelated services. Retain all records/new PDF tables/artifacts, attachment bytes,
+keys, SMS reservations and quota ledgers. Never auto-DROP or overwrite live data
+from a backup. A database restore is a separate incident procedure requiring its
+own explicit authorization and reconciliation of post-backup writes/messages.
+Do not retry failed migrations, unknown SMS sends or cloud builds automatically.
+
+CURRENT LIMITS
+The original CLI/schema inventory and physical core/photo/SMS evidence are PASS.
+This runbook does not claim a fresh backup, isolated current restore, native Apache
+registration/private SMS dispatch, completed policy approvals,
+physical restored registration acceptance, migration, deployment or publication.
+The current readiness report records the actual build and signed APK status.
+Each actual result must be captured separately before final release readiness.

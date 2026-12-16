@@ -1,0 +1,13 @@
+(
+if (
+  set -eu
+  test "$(/usr/bin/id -u):$(/usr/bin/hostname -s)" = '0:srv2145834' || exit 1
+  test -x /usr/sbin/apache2ctl || exit 1
+  /usr/bin/timeout 15s /usr/sbin/apache2ctl -S || exit "$?"
+  /usr/bin/timeout 5s /usr/bin/ss -ltn '( sport = :80 or sport = :443 )' || exit "$?"
+  /usr/bin/timeout 5s /usr/bin/systemctl show apache2.service mariadb.service --property=Id,ActiveState,MainPID,InvocationID --no-pager || exit "$?"
+  printf '%s\n' 'DEMO_HOST_ROUTING_READ_ONLY_NO_CONFIG_CHANGE_NO_SERVICE_START'
+); then oro_demo_exit=0; else oro_demo_exit=$?; fi
+printf 'DEMO_HOST_ROUTING_EXIT_CODE=%s\n' "$oro_demo_exit"
+exit "$oro_demo_exit"
+)

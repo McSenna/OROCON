@@ -1,0 +1,45 @@
+OROCONNECT V16 - TARGETED PHYSICAL ACCEPTANCE
+Run only after the downloaded APK's package/code16/original signer/checksum pass.
+Install as an UPDATE over existing OroConnect. Preserve application data.
+
+CURRENT PRODUCTION R11 - CORE UPGRADE CHECK
+1. Application opens. Existing resident login/session remains available.
+2. Background/resume and cold reopen retain the appropriate authenticated state.
+3. Home/Services/Requests/Profile remain visible and usable. OroBot does not
+   overlap controls; existing appointment calendar/history remains available.
+4. Open Registration and return/back to Login. With current production policies,
+   registration must report unavailable without opening identity capture/upload.
+   That is the expected admission state, not full registration acceptance.
+5. If desired, check complaint Camera/Gallery preview/removal without submitting
+   another production complaint. Existing physical upload/admin evidence remains.
+Report screen names and errors only; do not send credentials/OTP/private records.
+No new booking, fictional complaint or unapproved identity evidence is necessary.
+
+RESTORED BASIC REGISTRATION - ONLY WITH APPROVED BACKEND ADMISSION
+This section stays PENDING until the actual permitted testing/runtime is ready.
+Use designated fictional identity records in the existing isolated test setup,
+or a separately authorized legitimate registration. Do not put fictional records
+into production or use real IDs merely to bypass the current admission notice.
+
+1. Original Create Account branding and Account/ID/Face/Review progress appear.
+2. Account fields validate; no OTP/email is issued merely by entering Account.
+3. Approved document profile, sides, consent and Camera/Gallery capture work.
+   Denied permission/cancel/retake do not lose prior authorized Account values.
+4. Actual Tesseract extraction reaches ID review. Successful temporary-image
+   cleanup keeps Review open. OCR originals/corrections remain distinguishable.
+5. Basic manual-review mode allows continuing without selfie/facial processing.
+   The optional enhanced feature does not approve identity automatically.
+6. Review edits invalidate old evidence-bound confirmation/OTP as required.
+   Explicit confirmation/consents precede requesting one authorized Gmail OTP.
+7. Genuine Inbox delivery, expiry/resend/incorrect/single-use behavior works.
+   Enter the code privately; do not send OTPs or mailbox secrets in chat.
+8. Submit once; actual pending receipt persists and editable controls retire.
+9. Assigned staff can access permitted evidence, match Masterlist and approve,
+   reject or request correction. Pending/rejected accounts cannot use services.
+10. Approved activation permits fresh resident login; session persists correctly.
+11. In-app/email/SMS events are checked only under their separately authorized
+    scopes/recipients. No unnecessary extra live SMS or automatic unknown retry.
+
+Record actual Android model/version and which native checks were exercised when
+available. Substituted widget/local HTTP/CLI tests do not replace these results.
+Final production activation/deployment/APK publication remain separately gated.

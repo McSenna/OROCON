@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Module 01A synthetic integration</title>
+<style>body{font:16px system-ui;max-width:960px;margin:24px auto;padding:16px}label{display:block;margin:12px 0}input:not([type=checkbox]),select{padding:8px;display:block;width:90%}button{padding:10px;margin:8px}pre{white-space:pre-wrap;background:#eee;padding:12px}small{display:block}</style>
+<h1>Module 01A synthetic laptop demonstration</h1><p>Local isolated database only. Fictional images only. Real Tesseract, no identity verification, no activation. Postal ID processing remains blocked. This browser demonstration does not prove Android camera, gallery or device behavior.</p>
+<p id="message" role="status">Read the procedure before starting. No production endpoint is used.</p>
+<button id="policy">Load synthetic notices</button><pre id="notices"></pre>
+<label><input type="checkbox" id="upload">Permit synthetic fixture upload and OCR (separate acknowledgment)</label>
+<label>Candidate fixture<select id="kind"><option value="national_id">Synthetic National ID front</option><option value="drivers_license">Synthetic Driver's License front</option><option value="postal_id" disabled>Postal ID — unresolved layout</option></select></label>
+<button id="extract">Create draft → upload fictional fixture → real OCR</button><div id="fields"></div>
+<label>Test password (8 Unicode code points minimum; 72 UTF-8 bytes maximum)<input type="password" id="password" autocomplete="off"></label>
+<label>Confirm test password<input type="password" id="confirmation" autocomplete="off"></label>
+<label><input type="checkbox" id="confirmed">I reviewed these current details</label>
+<label><input type="checkbox" id="final">Accept separate synthetic submission notice</label>
+<button id="review">Record confirmed review</button><button id="issue">Issue fake local OTP</button>
+<label>Test-controlled OTP from private laptop inbox<input type="password" id="otp" autocomplete="off" inputmode="numeric"></label>
+<button id="verify">Verify test OTP</button><button id="submit">Submit one PENDING synthetic account</button>
+<h2>Authenticated administrator read-only queue</h2><p>Use only the seeded fictional admin account from the private lab. Login/OTP uses existing authentication code. No approval controls.</p>
+<label>Test admin email<input id="admin-email" value="admin@fixture.invalid"></label><label>Test admin password<input id="admin-password" type="password" autocomplete="off"></label>
+<button id="admin-login">Admin password login</button><label>Fake admin OTP<input id="admin-otp" type="password" autocomplete="off"></label>
+<button id="admin-verify">Admin OTP verification</button><button id="queue">Read pending queue</button><button id="logout">Logout</button>
+<pre id="result">NOT RUN</pre><script src="/demo.js" defer></script></html>

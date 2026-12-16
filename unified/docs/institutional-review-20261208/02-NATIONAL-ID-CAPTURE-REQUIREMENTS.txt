@@ -1,0 +1,27 @@
+DRAFT FOR INSTITUTIONAL REVIEW — NOT APPROVED — DOES NOT ENABLE PROCESSING
+Version: review-draft-20261208-r1
+
+The institution must approve an explicit capture profile before enabling any ID.
+Do not assume one National ID layout covers physical PhilID, ePhilID and Digital
+National ID. PSA recognizes Digital National ID subject to authentication; this
+prototype is not a PSA authentication service or an issuer-authority integration.
+
+Profile approval worksheet (one completed record per accepted layout/version):
+- Accepted format, issuing authority and approved reference/source.
+- Required sides and necessity of each; fields permitted for extraction/storage;
+  fields to mask or avoid, especially unnecessary identification numbers/QR data.
+- Front/back orientation, portrait side, normalized portrait rectangle (x,y,w,h),
+  coordinate convention and pixel-size requirements validated on authorized
+  specimens. No invented portrait coordinates or real specimen in the repository.
+- Crop/rotation/quality checks, face count and minimum readable text; thresholds
+  must reflect measured fixtures rather than copying the model's benchmark score.
+- Distinguish image quality, text transcription, portrait comparison, document
+  authenticity, residency and duplicate checks; none implies the others passed.
+- Correction/resubmission procedure, accessibility alternative and reviewer role.
+- Profile version, authorized approver/reference/date and fixture license/consent.
+
+Only synthetic or specifically authorized fixtures may be used before approval.
+Bind original and normalized evidence digests separately. The server must resolve
+the current owned draft/revision, consent and profile before processing evidence.
+Do not reuse another applicant's image or accept a client-supplied match score.
+The raw National ID must not be public, in an APK bundle or in generic debug logs.

@@ -1,0 +1,153 @@
+OROCONNECT BASIC REGISTRATION - RECOMMENDATIONS FOR OFFICIAL REVIEW
+2026-12-11, Asia/Manila. PROPOSAL ONLY. NOT APPROVED OR DEPLOYED.
+
+Purpose: make the six outstanding decisions concrete. These recommendations do
+not establish a legal basis, invent barangay policy, authorize real ID collection,
+or replace the controller's decision. Change or decline any recommendation.
+The existing application, API, database, accounts and Gmail sender are retained.
+TextBee remains postponed. Automated facial processing and automatic identity
+approval stay off. An ordinary camera photo is proposed for manual staff review.
+
+1. ELIGIBILITY / MASTERLIST
+Responsible: authorized barangay/controller and current Masterlist custodian.
+Recommend initially admitting adult residents listed in the current official
+Masterlist for Barangay 34 Oro Site. The official must define the jurisdiction,
+age rule and any representative/minor pathway; do not infer these from ID alone.
+Recommend one account per resident and one unique email per account. Match the
+reviewed legal name and date of birth against the authoritative Masterlist, then
+have staff check residence and the linked record. Do not auto-link an ambiguous
+or missing match, merge residents, or expose other residents' matching details.
+Route spelling/name/address changes and missing records to the Masterlist
+custodian for a reasoned correction. Preserve existing account links. Require
+staff to record the verified match before activation, with audit history.
+Official supplies: eligibility rule; Masterlist reference/version/custodian;
+matching fields and permitted normalization; no/ambiguous-match and appeal rules.
+
+2. ACCEPTED DOCUMENTS / ID CAPTURE / OCR
+Responsible: controller and authorized identity reviewers.
+Recommend starting with ONE explicitly approved physical National ID edition,
+and only the side(s)/fields necessary for the approved verification purpose.
+This is a proposed starting point, not a claim that any edition is approved or
+supported by validated production OCR. Approve additional editions/IDs only after
+their layouts, labels, required sides and image-quality checks are validated.
+Permit Camera or Gallery under the same notice and evidence controls; Gallery
+does not prove a live capture. Use genuine server Tesseract. Let residents review
+and correct extracted fields, retaining correction reasons and evidence links.
+OCR must not declare an ID authentic, prove residency or approve an account.
+If the controller accepts other evidence, specify it rather than inventing it.
+Permit a simple camera face photo only for assigned staff to compare visually
+with the ID. Require a separate affirmative photo notice, preview and retake;
+no facial recognition, embeddings, automated comparison, liveness or scoring.
+The official must explicitly approve collecting this ordinary photo, its purpose,
+access and retention. It is not an approval of automated biometric processing.
+Official supplies: edition/sample-layout reference (no real ID in this handoff),
+required sides/fields, ID/OCR and ordinary-photo permission, and manual criteria.
+Engineering supplies: genuine extraction/quality validation evidence per profile.
+
+3. PRIVACY NOTICES / APPLICANT INFORMATION
+Responsible: controller/privacy lead; project engineers cannot choose the basis.
+Proposed upload notice, to be reviewed and completed before publication:
+"OroConnect will receive the ID image you select and use OCR to suggest the
+information needed for your registration. Review and correct the results.
+Authorized barangay staff will check your identity and residency against the
+Masterlist. OCR and email verification do not automatically approve an account.
+No automated facial comparison is used for this registration."
+Proposed ordinary-photo notice, also requiring official review:
+"Your camera photo will be encrypted and submitted with your ID and application
+for designated barangay staff to compare visually. No automated face recognition,
+facial template, liveness test or matching score will be generated. You can preview
+and retake the photo before submitting it. [Insert approved retention, rights,
+controller/contact and access information before publication.]"
+Proposed submission notice:
+"Submitting sends your reviewed information and permitted supporting evidence
+to the designated barangay reviewers. Your account remains pending until staff
+make a decision. You may be asked to correct information. Approval enables the
+account; rejection must include the permitted reason and correction/appeal route."
+All notices still need the REAL controller/contact/help route, processing basis,
+exact categories/purposes/recipients, approved retention, applicant rights and
+complaint/correction route. Use affirmative, versioned acknowledgments; do not
+precheck consent or suggest that acceptance waives rights. No invented contacts.
+Official supplies: final notice text, lawful basis decision, publication version,
+authorized contact, rights/help procedure and the actual approval reference.
+
+4. EVIDENCE RETENTION / ACCESS / ENCRYPTION / KEY CUSTODY
+Responsible: controller/privacy lead, evidence custodian and key/backup custodian.
+Recommend private encrypted storage outside the public web root, separate key
+custody, least-privilege assigned reviewers, logged evidence access and bounded
+downloads. No public evidence URLs; no evidence/password/OTP in logs or reports.
+Proposed retention discussion values (NOT active settings or legal requirements):
+- Unsubmitted drafts: expire after 24 hours of inactivity.
+- Pending cases: staff review/escalation after 30 days; never silently approve.
+- Raw ID images, ordinary face photos and detailed OCR: proposed deletion 30 days
+  after a final decision, unless
+  the approved appeal/legal-hold process requires a documented extension.
+- Review revisions: same evidence-retention clock, preserving the minimal
+  decision/correction record rather than retaining every ID copy indefinitely.
+- Minimal decisions, notice acknowledgments and access/audit metadata: 365 days
+  after the final decision, then review/deletion under the approved schedule.
+- Encrypted rolling backups: proposed 30-day expiry; restoration must reapply
+  deletion/hold records so deleted evidence is not silently reinstated.
+All these values require controller/records review and an implemented, tested
+deletion/hold/recovery procedure. They must not cause an unscheduled production
+purge. Preserve current records and backups until the actual change is approved.
+Ordinary face photos require their own explicit manual_face_photos category;
+do not infer its approval from an older ID-only retention schedule.
+Official supplies: category-specific trigger/duration/authority, appeal/hold
+rules, named storage/key/backup custodians, recovery and access procedures.
+Engineering supplies: deletion capability/gap assessment and isolated proof
+before any retention worker is enabled. No retention worker is enabled here.
+
+5. REVIEWERS / MANUAL DECISIONS / ACTIVATION
+Responsible: controller and assigned existing staff reviewers.
+Recommend a named primary and backup reviewer using individual existing verified
+staff accounts. No shared review account or automatic grant to every admin.
+Keep existing ordinary admin compatibility and permissions unchanged. Reviewer
+assignment is a separate least-privilege authorization.
+Approval requires the verified Masterlist link, permitted evidence review,
+reviewed details, verified current email and duplicate/account-link checks in
+one transaction. Staff must explicitly choose approval; system activation is
+the consequence of that recorded manual decision, not automatic identity approval.
+Correction and rejection require a useful permitted reason, applicant guidance
+and audit record. A correction creates a controlled revision and requires fresh
+bound confirmation/OTP when details/evidence change. Do not bypass staff review.
+Official supplies: named existing reviewer IDs privately, role/authority,
+decision criteria/reasons, correction/appeal/resubmission and activation procedure.
+Never put reviewer passwords, resident details or account secrets in this file.
+
+6. GMAIL OTP / SENDER CUSTODY / OPERATING LIMITS
+Responsible: existing Gmail operator and controller.
+Recommend reusing the authorized sender and protected secret mount. No key or
+mailbox replacement. OTP remains in Review after reviewed OCR evidence/details
+are confirmed. Changing that snapshot invalidates the previous authorization.
+Keep the implemented 10-minute OTP lifetime, 5 verification attempts and
+60-second resend interval; OTP is single-use, owner/session/evidence-bound.
+Existing additional rate controls and failed/uncertain-send handling remain.
+Proposed initial durable DELIVERY caps: 10/hour total, 50/UTC day total,
+3/recipient/hour and 100 for the initial release authorization. These are
+conservative proposed project caps, NOT Gmail provider quotas or approved limits.
+The operator must confirm their suitability and monitor before increasing them.
+Mail failure must show pending/error and allow controlled recovery; never claim
+verification on SMTP acceptance alone. Do not silently switch to SMS OTP.
+Official supplies: sender custody reference, approved limits/operating owner,
+escalation procedure and bounded genuine-inbox acceptance authorization.
+Engineering supplies: source/runtime/SMTP binding and actual delivery receipts.
+
+SINGLE DECISION RECORD
+For each group: approve / amend / decline; responsible approver and authority;
+approved reference/version; effective/expiry dates; protected document location.
+An authorized official may approve one consolidated record covering the eleven
+institutional references, provided its scope explicitly covers every item.
+Do not fabricate eleven separate approvals or fill approved=true from this draft.
+Existing fillable record:
+releases/registration-activation-v16-20261211-r3/DECISIONS-TO-COMPLETE.json
+Existing inactive runtime/private-binding package:
+releases/registration-activation-v16-20261211-r3
+Existing corrected backend/admin package:
+releases/official-coordinated-deployment-20261211-r4
+
+ENGINEERING / DEPLOYMENT DECISIONS ARE SEPARATE
+Native component acceptance, exact signed-v16 compatibility, real Apache runtime
+admission, current encrypted backups/restore, cutover and production authorization
+must still be evidenced. No policy signature substitutes for an unperformed test.
+No new APK, public registration, production change, real email or SMS is triggered
+by this proposal. Document issuance approvals remain a separate checklist.

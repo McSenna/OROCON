@@ -1,0 +1,8 @@
+{
+  "status": "CHECKSUM_PINNED_PARTIAL_IMPLEMENTATION_NOT_RELEASE_APPROVAL",
+  "manifest_entries": 2138,
+  "manifest_sha256": "99ab2278f82a53dca7e1d70dcffa7f52f37575a9287b480930618afaafe45a57",
+  "previous_manifest_sha256": "ae3ac09ea238a24b18718fe659fd87fc6d86ba9229d14f8d27cfaf54d6273f4f",
+  "report": "docs/ORIGINAL-PLAN-RESULTS.txt",
+  "production": "NO-GO"
+}

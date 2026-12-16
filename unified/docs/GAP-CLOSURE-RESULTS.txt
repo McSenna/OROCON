@@ -1,0 +1,151 @@
+OROCONNECT -- FINAL LOCAL ENGINEERING GAP CLOSURE, 2026-12-04
+Unified candidate only. This is source/lightweight verification, NOT acceptance
+of genuine registration, native Android or deployment. Production remains NO-GO.
+
+CHECKPOINT / PRESERVATION
+Verified all1956 accepted entries, manifest3b58ba17647e4339b4076ac0ad40a66bcb44ff2c9f1461ead319a625c18944d3.
+Preserved exclusively as docs/checkpoints/unified-1956-20261204.zip, archive SHA256
+c8f336859d92b99b3d0eef9831b5faa2b1aa9b94bd7656bc30edcc5aeff516b7.
+The new manifest pin/count are in CHECKPOINT-GAP-CLOSURE-20261204.json.
+Exact changed/new source/test/tool paths and before/after hashes:
+docs/GAP-CLOSURE-SOURCE-CHANGES.json; reviewable source diff: GAP-CLOSURE.diff.
+All previous manifests/archives/failed receipts remain preserved.
+
+IMPLEMENTATION
+01B: actual server upload now runs a fixed bounded GD child before storage. Checks
+decode/terminal integrity/MIME, approved limits, measured luminance/dark/clipped
+fractions and downsampled Laplacian variance. Existing EXIF parser/upright OCR
+normalizer reused; mobile/server hard max aligned at2400px. Configurable profile
+thresholds are provisional in development; genuine preflight requires calibrated
+image_quality artifact/report digest. Uploads cannot supply their own scores.
+Immutable upload operation binds owned image/current policy/assessment. Genuine
+OCR/review/submission, owned portrait reads and final approval require exactly one matching server
+receipt; old unassessed data is refused, not repaired. Client has fixed retake/
+lighting/focus guidance and clearly labeled reflection/framing review hints.
+Glare classification, real missing-corner and text-orientation recognition are
+NOT established. Actual document-specific corner/text detector is NOT implemented.
+No genuine accuracy, authenticity, residency or camera acceptance is claimed.
+
+Capture lifecycle: a bounded60s owned native picker/permission handoff may return
+its own image after foreground resumes; ordinary backgrounding and late/expired
+results still retire state/files. The parent no longer unmounts that capture on
+picker background events. Sensitive content stays hidden. Real device NOT TESTED.
+Synchronous native-module acquisition failure now remains hidden rather than
+crashing. Existing native FLAG_SECURE implementation/signing remain unchanged.
+
+Authority: signed registration facts now require canonical bounded JSON, exact
+source approval/policy/context/nonce/request bindings and fresh source/request
+limits. Final approval rechecks authority expiry/bindings and retains source/
+request digests/times in its existing immutable operation. Existing automatic
+approval/activation/fresh-login design preserved; no administrator approval
+substituted for mandatory genuine automatic registration approval.
+Private reads reject path/generation/link/permission changes but allow read atime.
+
+02/04: source-independent signed eligibility inbox now composes in the actual
+trusted runtime, strict existing-admin/CSRF/capability endpoint and admin UI.
+Server nonce binds owner context/request/policy/operation; absent result leaves
+pending. UI preserves the same operation for explicit pending observations and
+does not poll. Signed result passes existing decision/status/audit transaction;
+only eligible+approved auto policy approves a DOCUMENT, never release/account.
+Actual authoritative producer remains absent. Existing proof/pickup/history/
+print/release/fee/template policy checks retained.
+
+03: signed ledger policy expiry and transaction-end fact freshness enforced for
+payment and refund/void, including rollback of audit/event writes. Existing exact
+ownership/fee/reversal/receipt/PDF implementation retained. OC payment records
+remain explicitly NONFISCAL; official financial producer/numbering not invented.
+05: existing real aggregates/read snapshot/date/cohort behavior retained; no
+speculative rewrite/index or invented official population/fees.
+07: approved-source current fee/supporting-policy guidance/citations, bounded
+topic follow-up and approved HTTPS source links implemented. Existing disabled
+Bedrock adapter now also supports extractive FAQ answering: model selects exact
+complete approved paragraphs; core rejects edited/invented output. Provider gets
+only approved public facts and a finite server-derived intent, never raw questions,
+history or resident records. Modes distinguish AI-assisted extractive selection,
+AI source ranking and NON-AI fallback. Genuine AI remains mandatory but NOT TESTED.
+This is not a free-form policy generator; provider/model/content/budget unapproved.
+08: reviewed actual router/intake/KYC/login/status/activation/document/requester/
+finance/analytics/assistant/mobile navigation; appointments/complaints source
+retained. Deferred native campaign includes an extra fictional signed eligibility
+request/result/automatic document decision plus owned HTTP history; its new code
+is prepared/parsed, NOT executed. No new lab/reopening generation was launched.
+
+ACTUAL CURRENT VERIFICATION (do not add overlapping totals)
+31 real-GD synthetic quality checks PASS, including actual fixed child, malformed/
+small/blur/dark/bright/JPEG/EXIF cases and the existing white-paper OCR drawing.
+15 separate quality-attestation SQLite checks PASS: exact receipt, old/no proof,
+cross-intake/unfinished/duplicate proof, wrong image/policy and client Boolean.
+194 signed eligibility/transaction checks PASS (includes165 existing eligibility
+checks and29 additional exchange cases); do NOT sum194 with165.
+72 ledger-expiry checks PASS (includes66 existing workflow checks,6 additional).
+136 assistant checks PASS including fake Converse transport/extractive grounding/
+safe links/follow-ups/budgets; provider calls0. Includes99 existing checks.
+102 genuine-configuration contract checks;47 definitive authority/binding checks;
+129 automatic-approval policy checks PASS. Genuine metadata branches are fictional
+unit fixtures, not provider evidence or activation of real accounts.
+406 field-policy;155 strict-JSON;173 B2 boundary checks PASS. Client quality/status/
+ownership overrides rejected. Applicable existing document/catalogue/PDF/analytics/
+signed-ledger suites PASS; exact overlapping totals/logs in current summary.
+657 historical legacy controller/transaction model and12 competing-connection
+model checks PASS after explicit fixture updates; these are NOT native SQL races.
+54 focused mobile tests PASS;12 mounted admin tests PASS. Not human browser/device.
+TypeScript PASS; changed mobile/admin lint PASS. PHP source syntax PASS; current
+file count and exact command exit codes are in GAP-CLOSURE-SUMMARY.json.
+235 dependency/exact216-leaf upload-scope checks PASS; no archive/source upload,
+Expo query, package install, build or APK operation. SDK54 lock unchanged.
+Current evidence: docs/verification/GAP-CLOSURE-SUMMARY.json and linked raw logs.
+Prior ENGINEERING-FIRST-SUMMARY.json is historical, not counted as current.
+
+FAILURES / LIMITS PRESERVED
+-First provisional exposure limits rejected our EXISTING white-paper synthetic
+ OCR drawing. Corrected provisional development limit only, added regression;
+ genuine calibration is still absent. No genuine detector accuracy fabricated.
+-First child comparison used PHP strict numeric types across JSON round-trip;
+ corrected the test to compare serialized deterministic measurements.
+-Old mobile tests asserted the prior 'no detector' wording; updated to the real
+ measured-check/hint limitations, not a fake physical PASS.
+-Initial runner selected a legacy functional DB test; its execution gate refused
+ BEFORE DB access. It remains NOT RUN, no gate bypass. Initial A1 runner wrongly
+ loaded a SQLite driver; those deliberate no-driver refusals were corrected by
+ using the proper no-driver command. Application behavior was not weakened.
+-Two old PDO models lacked current shared-mutex metadata/positional parameters
+ and the explicit legacy-only intake-membership query. Updated fixture modeling,
+ retained production activation guards,657+12 final modeled checks PASS.
+-Sandbox blocked a protected read. That receipt is preserved; authorized read-only
+ custody verification subsequently PASS. No automatic approval review rejected it.
+
+PROTECTED BASELINES / OPERATIONS
+Custody PASS:70/267/442 pinned package entries,2388 sealed files,24 retained
+CheckpointB files,178 original mobile files and135 prior snapshots; tracked Git
+status unchanged. Original APK SHA256:
+ea57c366ee733b2a9ca67d52beabf52ecedda14c425a908d7eb9ed79dd5b7bb9.
+No main-XAMPP/production DB connection, service signal, firewall/DNS/VPS change,
+writer release, genuine ID/biometric/provider/SMTP processing or APK/signing change.
+No native DB/HTTP service started: there is no disposable service to shut down.
+Main database contents/current process generation were not inspected. Existing
+historical timestamp-precision caveat is preserved; no identity guard was relaxed.
+No blocked RAM poll, native campaign, Gradle, Expo upload or physical session run.
+
+FINAL ANSWERS
+1 No identified Category A implementation remains under the current explicit
+ contracts after this pass. This is NOT a claim all final features are accepted.
+ All93 requirement identities/texts are retained and individually classified B/C/D/E.
+2 Source-specific coding still needed: real authenticity/residency/duplicate/fraud
+ and document eligibility producers; actual provider/backup erasure; official
+ financial producer/fiscal numbering/reissue/partial refunds/historical cutover;
+ document-profile/parser/portrait/corner extensions and required left/right/blink
+ native/provider mapping where current approved technology cannot supply them.
+ These are marked missing/conditional implementation, NOT disguised as tests.
+3 Configuration/authorization: nine D02/D04 decisions; real source permissions/
+ policies; fees/proof/staff/template/signatory; trusted HTTPS/keys/ACL; AWS/SMTP/
+ calibration/participants/budgets; assistant corpus/provider/answer mode; Expo
+ private access/free quota/release/signing authorization. None approved here.
+4 Acceptance-only work: actual native DB/HTTP/concurrency/cleanup; current bundle/
+ browser and physical Android capture/privacy/print; genuine provider/source/
+ mail positive-negative automatic approval/fresh login; final coordinated release.
+ Where a requirement also needs B/C/D it is NOT labeled acceptance-only.
+5 Ready to move from independent development to resolving the exact external
+ inputs in OWNER-EXTERNAL-ACTIONS.txt. Genuine automatic approval remains mandatory
+ for final01B/consolidated acceptance; all modules remain unaccepted for production.
+ Use the one updated CONSOLIDATED-ACCEPTANCE.txt only after separate authorization
+ and prerequisites. No deployment/reopening or provider call is authorized now.

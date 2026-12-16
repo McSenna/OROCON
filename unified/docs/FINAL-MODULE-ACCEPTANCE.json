@@ -1,0 +1,1635 @@
+{
+  "status": "ORIGINAL_UNIFIED_RELEASE_RESTORED_FINAL_OFFICIAL_ASSETS_COMPILED_HELD",
+  "updated_at": "2026-12-10T11:14:32.455025+00:00",
+  "production": "R11_PRESERVED",
+  "new_eas_builds": 3,
+  "new_production_deployments": 0,
+  "classification": "Owner confirms deployed version is correct;newer admin design deficiencies are UI/UX work,not inferred deployment failures.",
+  "status_scope": "PASS applies only to the explicitly cited layer/scenario. Database PASS preserves accepted71FK/77unique audit and named local scenarios,not every business rule. PARTIAL never means release accepted.",
+  "evidence_levels": [
+    "v14-owner-physical-core-and-camera-gallery-pass",
+    "v13-apt11-production-database-and-owner-live-admin-pass",
+    "actual-isolated-basic-registration-Tesseract-capturedOTP-manual-decision-HTTP",
+    "compiled-local-admin-1440-390-browser",
+    "owner-v14-photo-upload-admin-view-pass",
+    "genuine-Gmail-registration-OTP-manual-activation-fresh-login-local-pass",
+    "production-basic-authority-and-native-v15-registration-pending"
+  ],
+  "owner_clarification": "Version10 opens and successfully submits complaints;the older document contract409 is a separate specific defect.",
+  "rows": [
+    {
+      "module": "Admin dashboard",
+      "ui": "PARTIAL",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PARTIAL",
+      "production_runtime": "PARTIAL",
+      "evidence": [
+        {
+          "path": "docs/verification/local-baseline-20261209/frontend-operational-redesign-r1/RESULT.json",
+          "sha256": "48f02719617dc1f758199cbaa1f70a90bf037e05a4f80830b87935030c31fdc0"
+        },
+        {
+          "path": "docs/verification/local-baseline-20261209/frontend-operational-redesign-followup/RESULT.json",
+          "sha256": "5050a92b8423eaa6e0f4c0d604bfd5d85ed5c7de52a50db84504720d1327f931"
+        },
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r18/REVIEWED-RESULT.json",
+          "sha256": "09a5a46dfb069c706d8a244ad790a4d57597d353a863b8ec8ba9bdc0fa38f867"
+        },
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r20/RESULT.json",
+          "sha256": "ffa1c056753eb2cf4d8395a1de2343dc7b5a65503a3d034dcc178745666526c5"
+        },
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r15-BOUNDED-RESULT.json",
+          "sha256": "bdd0905198f1df451937e751da358ef66ae21b573571b780a1f2cc357c4066eb"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/LOCAL-ADMIN-REDESIGN-R2-READINESS.json",
+          "sha256": "d5886856cb71392224634f2583e8c5a41bb32063594df519d80e77de9b400470"
+        }
+      ],
+      "remaining": "Actual r2 compiled assets served on localhost. Shared KPI/filter redesign and printing visually verified with fictional adapters;remaining dialogs/actions and production redesign acceptance pending. Prior live real aggregates accepted.",
+      "additional_local_dialog_acceptance": {
+        "status": "SIX_FICTIONAL_DIALOG_DESKTOP_MOBILE_VIEWS_AND_KEYBOARD_PASS",
+        "modules": [
+          "Resident creation form open/cancel only",
+          "Announcement read-only dialog",
+          "Complaint detail dialog open/close only"
+        ],
+        "viewports": [
+          1440,
+          390
+        ],
+        "external_requests_blocked": true,
+        "database_writes": 0,
+        "production_changed": false,
+        "scope": "Actual compiled components;fixture adapters,not live operational acceptance",
+        "manual_screenshot_inspection": "Resident390,complaint1440,announcement390 inspected",
+        "earlier_stop": "r22 selector matched the backdrop button;no application defect or write inferred;corrected selector r23 passes"
+      }
+    },
+    {
+      "module": "Resident registration",
+      "ui": "PARTIAL",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PASS",
+      "production_runtime": "POLICY RESTRICTED",
+      "evidence": [
+        {
+          "path": "docs/verification/local-development-20261210/REGISTRATION-CLIENT-HTTP-r4.json",
+          "sha256": "92301e72f6a6824b650dd99be8a96b2af79f1c02e9a52454d5c97524ba5e1f27"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-SYNC-r1.json",
+          "sha256": "7dc59448ba6bd7a79da5263887fcc909178f9305928952f57594a6228db46333"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/PERSONAL-TEST-ACCESS-ACCEPTANCE-r2.json",
+          "sha256": "e904b6d51d7e6b5a7bea43cd5eb3a4cb9f15eefd29004090206a44dcd3b4cdcb"
+        }
+      ],
+      "remaining": "Genuine one-email Gmail/Tesseract/fictional Masterlist/manual approval/account activation/fresh resident login accepted locally. Production basic runtime/admission and institutional policies remain;v15 physical native registration not tested.",
+      "current_runtime_followup": {
+        "status": "SOURCE_CONDITIONALLY_WIRED_DEFAULT_DISABLED_NATIVE_ACCEPTANCE_HELD",
+        "source_dispatcher_wired": true,
+        "native_production_composition_tested": false,
+        "public_registration_enabled": false,
+        "affected_backend_suites": 22,
+        "mounted_admin_tests": 10,
+        "local_compiled_browser": "PASS_1440_AND_390_ACTUAL_PHP_MARIADB",
+        "local_actual_ocr_otp": "PASS_TESSERACT_TYPESCRIPT_CAPTURED_OTP",
+        "local_new_fictional_pending_accounts": 1,
+        "local_service_records_created": 0,
+        "real_email_sent_this_followup": 0,
+        "prior_genuine_gmail_activation_acceptance": "PRESERVED_LOCAL_FICTIONAL_IDENTITY",
+        "native_basic_capture_otp_activation_and_physical_v15": "NOT_TESTED",
+        "production_changed": false,
+        "evidence": [
+          "docs/verification/final-runtime-20261211-r4/RESULT.json",
+          "docs/verification/final-admin-basic-20261211-r1/RESULT.json",
+          "docs/verification/local-development-20261210/BASIC-OTP-REGRESSION-20261211-r2.json",
+          "docs/verification/local-development-20261210/FINAL-BASIC-UI-PENDING-r3.json",
+          "docs/verification/local-development-20261210/registration-otp-real-browser-r10/RESULT.json"
+        ],
+        "remaining": "Institutional items1-9, approved private native configuration, actual Linux HTTPS/runtime/SMTP/evidence/database acceptance, final official frontend profile, signed basic APK and physical acceptance."
+      }
+    },
+    {
+      "module": "Gmail OTP",
+      "ui": "PARTIAL",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PARTIAL",
+      "production_runtime": "PARTIAL",
+      "evidence": [
+        {
+          "path": "docs/verification/local-development-20261210/PERSONAL-TEST-ACCESS-ACCEPTANCE-r2.json",
+          "sha256": "e904b6d51d7e6b5a7bea43cd5eb3a4cb9f15eefd29004090206a44dcd3b4cdcb"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/REGISTRATION-CLIENT-HTTP-r4.json",
+          "sha256": "92301e72f6a6824b650dd99be8a96b2af79f1c02e9a52454d5c97524ba5e1f27"
+        }
+      ],
+      "remaining": "Prior owner real web-admin Gmail OTP passed. Local codes are private captured email,not real Gmail/mobile delivery. Expiry/resend/device scenarios remain separate."
+    },
+    {
+      "module": "KYC and OCR",
+      "ui": "PARTIAL",
+      "backend": "PARTIAL",
+      "database": "PASS",
+      "integration": "PARTIAL",
+      "production_runtime": "POLICY RESTRICTED",
+      "evidence": [
+        {
+          "path": "docs/verification/local-development-20261210/REGISTRATION-CLIENT-HTTP-r4.json",
+          "sha256": "92301e72f6a6824b650dd99be8a96b2af79f1c02e9a52454d5c97524ba5e1f27"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-SYNC-r1.json",
+          "sha256": "7dc59448ba6bd7a79da5263887fcc909178f9305928952f57594a6228db46333"
+        },
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r18/REVIEWED-RESULT.json",
+          "sha256": "09a5a46dfb069c706d8a244ad790a4d57597d353a863b8ec8ba9bdc0fa38f867"
+        }
+      ],
+      "remaining": "Real Tesseract executed only on fictional image. Protected evidence/manual review retained. Native capture,staff approval and institutional real-data/key-custody activation pending.",
+      "current_runtime_followup": {
+        "status": "SOURCE_CONDITIONALLY_WIRED_DEFAULT_DISABLED_NATIVE_ACCEPTANCE_HELD",
+        "source_dispatcher_wired": true,
+        "native_production_composition_tested": false,
+        "public_registration_enabled": false,
+        "affected_backend_suites": 22,
+        "mounted_admin_tests": 10,
+        "local_compiled_browser": "PASS_1440_AND_390_ACTUAL_PHP_MARIADB",
+        "local_actual_ocr_otp": "PASS_TESSERACT_TYPESCRIPT_CAPTURED_OTP",
+        "local_new_fictional_pending_accounts": 1,
+        "local_service_records_created": 0,
+        "real_email_sent_this_followup": 0,
+        "prior_genuine_gmail_activation_acceptance": "PRESERVED_LOCAL_FICTIONAL_IDENTITY",
+        "native_basic_capture_otp_activation_and_physical_v15": "NOT_TESTED",
+        "production_changed": false,
+        "evidence": [
+          "docs/verification/final-runtime-20261211-r4/RESULT.json",
+          "docs/verification/final-admin-basic-20261211-r1/RESULT.json",
+          "docs/verification/local-development-20261210/BASIC-OTP-REGRESSION-20261211-r2.json",
+          "docs/verification/local-development-20261210/FINAL-BASIC-UI-PENDING-r3.json",
+          "docs/verification/local-development-20261210/registration-otp-real-browser-r10/RESULT.json"
+        ],
+        "remaining": "Institutional items1-9, approved private native configuration, actual Linux HTTPS/runtime/SMTP/evidence/database acceptance, final official frontend profile, signed basic APK and physical acceptance."
+      }
+    },
+    {
+      "module": "Facial comparison",
+      "ui": "PARTIAL",
+      "backend": "PARTIAL",
+      "database": "PASS",
+      "integration": "NOT TESTED",
+      "production_runtime": "POLICY RESTRICTED",
+      "evidence": [
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r18/REVIEWED-RESULT.json",
+          "sha256": "09a5a46dfb069c706d8a244ad790a4d57597d353a863b8ec8ba9bdc0fa38f867"
+        }
+      ],
+      "remaining": "YuNet/SFace source retained;no genuine comparison/score or validated anti-spoofing acceptance. Authorized fixture/native runtime and institutional approval required."
+    },
+    {
+      "module": "Document requests",
+      "ui": "PASS",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PASS",
+      "production_runtime": "BLOCKED",
+      "evidence": [
+        {
+          "path": "docs/verification/local-development-20261210/WORKFLOW-HTTP-ACCEPTANCE-r1.json",
+          "sha256": "6bc6ad1b71101da0e381f1c3160ac79bd2bc7703a43414924323880ffd0c07c0"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/OLDER-DOCUMENT-CONTRACT.json",
+          "sha256": "7e9633330943fc5c7e7cddb7b5816b505b72689b7a070aa91a07708aebdd7c10"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/MOBILE-DOCUMENT-SCREEN-HTTP-r4.json",
+          "sha256": "dd090fa7626b67fb394ac8e03c7926f7cd187dabf844cfe014927ba29d20aadd"
+        }
+      ],
+      "remaining": "Real document policies/templates/fees/operator/retention approval and reviewed production migration/admission. Physical Android document submission and paper printing not tested.",
+      "latest_local_evidence": "Actual current mobile form logic for all three types\u2192Axios/CSRF\u2192PHP/MariaDB\u2192admin queue passed;20 checks include approved fictional policy/fee acknowledgements,auto-approval and the intentional24-hour duplicate409. Native controls,issuance and real policies remain separate.",
+      "current_scope": "Three actual mounted mobile forms/Axios/CSRF/PHP/MariaDB plus actual compiled administrator manual PDF review/approval/download/print-window,status and owned notification checks under fictional policies.",
+      "document_pdf_acceptance": [
+        {
+          "document_type": "Barangay Business Clearance",
+          "automatic_population": "PASS_LOCAL",
+          "actual_compiled_pdf_review": "PASS_LOCAL",
+          "manual_content_approval": "PASS_LOCAL",
+          "stored_preview_download_print_bytes": "PASS_LOCAL",
+          "native_pdf_reader_visual": "PASS_LOCAL",
+          "resident_admin_status_notifications": "PASS_LOCAL",
+          "physical_android_document_submission": "NOT TESTED",
+          "physical_printing": "NOT TESTED",
+          "production_readiness": "BLOCKED_APPROVED_TEMPLATE_AND_POLICY",
+          "approved_pdf_sha256": "efe64080bed72fb60adffe6cdfeb1ee1b5ca558f16c169c0be500b31efed5e8a"
+        },
+        {
+          "document_type": "Barangay Certification",
+          "automatic_population": "PASS_LOCAL",
+          "actual_compiled_pdf_review": "PASS_LOCAL",
+          "manual_content_approval": "PASS_LOCAL",
+          "stored_preview_download_print_bytes": "PASS_LOCAL",
+          "native_pdf_reader_visual": "PASS_LOCAL",
+          "resident_admin_status_notifications": "PASS_LOCAL",
+          "physical_android_document_submission": "NOT TESTED",
+          "physical_printing": "NOT TESTED",
+          "production_readiness": "BLOCKED_APPROVED_TEMPLATE_AND_POLICY",
+          "approved_pdf_sha256": "ac9eb051de35bfcdda9d26584b823ae4b20d603b417c5ba318745004383b8b96"
+        },
+        {
+          "document_type": "Certificate of Indigency",
+          "automatic_population": "PASS_LOCAL",
+          "actual_compiled_pdf_review": "PASS_LOCAL",
+          "manual_content_approval": "PASS_LOCAL",
+          "stored_preview_download_print_bytes": "PASS_LOCAL",
+          "native_pdf_reader_visual": "PASS_LOCAL",
+          "resident_admin_status_notifications": "PASS_LOCAL",
+          "physical_android_document_submission": "NOT TESTED",
+          "physical_printing": "NOT TESTED",
+          "production_readiness": "BLOCKED_APPROVED_TEMPLATE_AND_POLICY",
+          "approved_pdf_sha256": "82d5c8f259b0c572cd510eb6ecf562826c2e97df3a5fb15cf66882d1be228f77"
+        }
+      ]
+    },
+    {
+      "module": "Automatic document processing",
+      "ui": "PASS",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PASS",
+      "production_runtime": "BLOCKED",
+      "evidence": [
+        {
+          "path": "docs/verification/local-development-20261210/WORKFLOW-HTTP-ACCEPTANCE-r1.json",
+          "sha256": "6bc6ad1b71101da0e381f1c3160ac79bd2bc7703a43414924323880ffd0c07c0"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/MOBILE-DOCUMENT-SCREEN-HTTP-r4.json",
+          "sha256": "dd090fa7626b67fb394ac8e03c7926f7cd187dabf844cfe014927ba29d20aadd"
+        }
+      ],
+      "remaining": "Real document policies/templates/fees/operator/retention approval and reviewed production migration/admission. Physical Android document submission and paper printing not tested.",
+      "latest_local_evidence": "Actual three mobile document forms automatically approved under explicitly fictional deterministic policies;duplicate409 remains enforced. No real policy activation or issuance.",
+      "current_scope": "Three actual mounted mobile forms/Axios/CSRF/PHP/MariaDB plus actual compiled administrator manual PDF review/approval/download/print-window,status and owned notification checks under fictional policies.",
+      "document_pdf_acceptance": [
+        {
+          "document_type": "Barangay Business Clearance",
+          "automatic_population": "PASS_LOCAL",
+          "actual_compiled_pdf_review": "PASS_LOCAL",
+          "manual_content_approval": "PASS_LOCAL",
+          "stored_preview_download_print_bytes": "PASS_LOCAL",
+          "native_pdf_reader_visual": "PASS_LOCAL",
+          "resident_admin_status_notifications": "PASS_LOCAL",
+          "physical_android_document_submission": "NOT TESTED",
+          "physical_printing": "NOT TESTED",
+          "production_readiness": "BLOCKED_APPROVED_TEMPLATE_AND_POLICY",
+          "approved_pdf_sha256": "efe64080bed72fb60adffe6cdfeb1ee1b5ca558f16c169c0be500b31efed5e8a"
+        },
+        {
+          "document_type": "Barangay Certification",
+          "automatic_population": "PASS_LOCAL",
+          "actual_compiled_pdf_review": "PASS_LOCAL",
+          "manual_content_approval": "PASS_LOCAL",
+          "stored_preview_download_print_bytes": "PASS_LOCAL",
+          "native_pdf_reader_visual": "PASS_LOCAL",
+          "resident_admin_status_notifications": "PASS_LOCAL",
+          "physical_android_document_submission": "NOT TESTED",
+          "physical_printing": "NOT TESTED",
+          "production_readiness": "BLOCKED_APPROVED_TEMPLATE_AND_POLICY",
+          "approved_pdf_sha256": "ac9eb051de35bfcdda9d26584b823ae4b20d603b417c5ba318745004383b8b96"
+        },
+        {
+          "document_type": "Certificate of Indigency",
+          "automatic_population": "PASS_LOCAL",
+          "actual_compiled_pdf_review": "PASS_LOCAL",
+          "manual_content_approval": "PASS_LOCAL",
+          "stored_preview_download_print_bytes": "PASS_LOCAL",
+          "native_pdf_reader_visual": "PASS_LOCAL",
+          "resident_admin_status_notifications": "PASS_LOCAL",
+          "physical_android_document_submission": "NOT TESTED",
+          "physical_printing": "NOT TESTED",
+          "production_readiness": "BLOCKED_APPROVED_TEMPLATE_AND_POLICY",
+          "approved_pdf_sha256": "82d5c8f259b0c572cd510eb6ecf562826c2e97df3a5fb15cf66882d1be228f77"
+        }
+      ]
+    },
+    {
+      "module": "Fees and payment records",
+      "ui": "PARTIAL",
+      "backend": "PARTIAL",
+      "database": "PASS",
+      "integration": "PARTIAL",
+      "production_runtime": "POLICY RESTRICTED",
+      "evidence": [
+        {
+          "path": "docs/verification/local-baseline-20261209/frontend-operational-redesign-followup/RESULT.json",
+          "sha256": "5050a92b8423eaa6e0f4c0d604bfd5d85ed5c7de52a50db84504720d1327f931"
+        },
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r18/REVIEWED-RESULT.json",
+          "sha256": "09a5a46dfb069c706d8a244ad790a4d57597d353a863b8ec8ba9bdc0fa38f867"
+        }
+      ],
+      "remaining": "Pricing distinctions/search and cashier boundaries tested with fictional adapters. Physical cash,refund/PDF/report end-to-end and named cashier/real fee approvals pending."
+    },
+    {
+      "module": "Appointments",
+      "ui": "PARTIAL",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PASS",
+      "production_runtime": "PASS",
+      "evidence": [
+        {
+          "path": "docs/verification/local-development-20261210/HTTP-ACCEPTANCE-r3.json",
+          "sha256": "6932c7ba07455daf8c5f6a409dc32e01aabf58fa775da441ec26fd8d2b9094f6"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/ADMIN-RESIDENT-SYNC-r1.json",
+          "sha256": "d09edfc77679a2c4645cb1af106dffab1f5df8a22974d28ed4903f6629ebce84"
+        },
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r18/REVIEWED-RESULT.json",
+          "sha256": "09a5a46dfb069c706d8a244ad790a4d57597d353a863b8ec8ba9bdc0fa38f867"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/MOBILE-SCREEN-HTTP-r1.json",
+          "sha256": "506a2efae6ccf60e5778312fea5de1feeda010a627481e8aa32ae681866bd2f3"
+        }
+      ],
+      "remaining": "Preserve accepted workflow;no duplicate production booking.",
+      "latest_local_evidence": "Actual current mobile form logic loaded server officials/capacity,reviewed and submitted one automatically approved booking,then reflected cancellation in history. Admin API visibility passed;native widgets/date picker/device networking not accepted.",
+      "current_scope": "APT-00000011 mobile/database/live-admin verified;v14 calendar physically accepted."
+    },
+    {
+      "module": "Automatic appointment processing",
+      "ui": "PARTIAL",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PASS",
+      "production_runtime": "PASS",
+      "evidence": [
+        {
+          "path": "docs/verification/local-development-20261210/HTTP-ACCEPTANCE-r3.json",
+          "sha256": "6932c7ba07455daf8c5f6a409dc32e01aabf58fa775da441ec26fd8d2b9094f6"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/ADMIN-RESIDENT-SYNC-r1.json",
+          "sha256": "d09edfc77679a2c4645cb1af106dffab1f5df8a22974d28ed4903f6629ebce84"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/MOBILE-SCREEN-HTTP-r1.json",
+          "sha256": "506a2efae6ccf60e5778312fea5de1feeda010a627481e8aa32ae681866bd2f3"
+        }
+      ],
+      "remaining": "Preserve accepted workflow;no duplicate production booking.",
+      "latest_local_evidence": "Actual current screen submission automatically approved;rapid duplicate button events produced one mutation. Existing native capacity/concurrency evidence retained. Physical-device booking remains pending.",
+      "current_scope": "APT-00000011 mobile/database/live-admin verified;v14 calendar physically accepted."
+    },
+    {
+      "module": "Complaints",
+      "ui": "PARTIAL",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PARTIAL",
+      "production_runtime": "PARTIAL",
+      "evidence": [
+        {
+          "path": "docs/verification/local-development-20261210/WORKFLOW-HTTP-ACCEPTANCE-r1.json",
+          "sha256": "6bc6ad1b71101da0e381f1c3160ac79bd2bc7703a43414924323880ffd0c07c0"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/ADMIN-RESIDENT-SYNC-r1.json",
+          "sha256": "d09edfc77679a2c4645cb1af106dffab1f5df8a22974d28ed4903f6629ebce84"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/MOBILE-SCREEN-HTTP-r1.json",
+          "sha256": "506a2efae6ccf60e5778312fea5de1feeda010a627481e8aa32ae681866bd2f3"
+        }
+      ],
+      "remaining": "Preview removal/replacement and authorized staff-response synchronization not separately physically confirmed.",
+      "latest_local_evidence": "Owner v10 complaint success preserved. Actual current mobile form\u2192multipart Axios/CSRF\u2192PHP/MariaDB receipt and admin API visibility passed;double-click sent one mutation. Native image attachment/admin browser handling remain separate.",
+      "current_scope": "Owner v14 camera/gallery plus attachment upload/admin viewing PASS;local actual upload/retrieval PASS."
+    },
+    {
+      "module": "OroBot",
+      "ui": "PARTIAL",
+      "backend": "PASS",
+      "database": "NOT TESTED",
+      "integration": "PARTIAL",
+      "production_runtime": "PASS",
+      "evidence": [],
+      "remaining": "Preserve resource safeguards;no repeated model benchmark.",
+      "current_scope": "Genuine Qwen acceptance reused;owner phone functional result and v14 positioning pass."
+    },
+    {
+      "module": "Notifications",
+      "ui": "PARTIAL",
+      "backend": "PARTIAL",
+      "database": "PASS",
+      "integration": "PARTIAL",
+      "production_runtime": "PARTIAL",
+      "evidence": [
+        {
+          "path": "docs/verification/local-development-20261210/ADMIN-RESIDENT-SYNC-r1.json",
+          "sha256": "d09edfc77679a2c4645cb1af106dffab1f5df8a22974d28ed4903f6629ebce84"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/SCHEDULED-NATIVE-r1.json",
+          "sha256": "258cf0784b7e833cbcebfc8bddb1c2b2356edc8da98a77543f70cf0d8051e8d0"
+        }
+      ],
+      "remaining": "Local in-app status update notification passed. Scheduled queue races use inert transport;production dispatcher/table/unit activation and real authorized-recipient delivery remain unapproved. SMS postponed.",
+      "current_sms_followup": {
+        "controlled_live_delivery": "PASS_PROVIDER_DELIVERED_OWNER_RECEIVED",
+        "source_post_commit_hooks": "CONNECTED_DOCUMENT_UPDATES_AND_VERIFIED_MANUAL_ACTIVATION",
+        "five_scope_database_outbox_native_ledger": "PASS_INERT_PROVIDER_ONLY_45_CHECKS",
+        "native_private_curl_composition": "NOT_TESTED",
+        "automatic_worker_enabled": false,
+        "production_enabled": false,
+        "additional_live_sms": 0,
+        "evidence": "docs/verification/final-runtime-20261211-r4/RESULT.json",
+        "live_acceptance": "docs/verification/textbee-integration-20261211/live-acceptance-r1/RESULT.json"
+      }
+    },
+    {
+      "module": "Reports and analytics",
+      "ui": "PARTIAL",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PARTIAL",
+      "production_runtime": "PARTIAL",
+      "evidence": [
+        {
+          "path": "docs/verification/local-baseline-20261209/frontend-operational-redesign-r1/RESULT.json",
+          "sha256": "48f02719617dc1f758199cbaa1f70a90bf037e05a4f80830b87935030c31fdc0"
+        },
+        {
+          "path": "docs/verification/local-baseline-20261209/frontend-operational-redesign-followup/RESULT.json",
+          "sha256": "5050a92b8423eaa6e0f4c0d604bfd5d85ed5c7de52a50db84504720d1327f931"
+        },
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r18/REVIEWED-RESULT.json",
+          "sha256": "09a5a46dfb069c706d8a244ad790a4d57597d353a863b8ec8ba9bdc0fa38f867"
+        },
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r20/RESULT.json",
+          "sha256": "ffa1c056753eb2cf4d8395a1de2343dc7b5a65503a3d034dcc178745666526c5"
+        },
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r14-BOUNDED-RESULT.json",
+          "sha256": "34fe3d3ca2615f5470dce7df326b9b6672ab458fb2db24c4c7afee11cf2b5940"
+        },
+        {
+          "path": "docs/verification/admin-complete-visual-20261209/r15-BOUNDED-RESULT.json",
+          "sha256": "bdd0905198f1df451937e751da358ef66ae21b573571b780a1f2cc357c4066eb"
+        },
+        {
+          "path": "docs/verification/local-baseline-20261209/ADMIN-REDESIGN-CHECKPOINT.json",
+          "sha256": "3d83a92a25971c4bb089bce2273b457242fa3862e7147ed4c7454658f72b4b1b"
+        }
+      ],
+      "remaining": "Prior live database snapshot accepted.38 populated route views,8 tone rechecks,3 empty views and4 selected-print views verified locally. One remaining empty mobile report view memory-blocked;combined operational/live redesign acceptance pending."
+    },
+    {
+      "module": "Android installation",
+      "ui": "NOT TESTED",
+      "backend": "NOT TESTED",
+      "database": "NOT TESTED",
+      "integration": "PASS",
+      "production_runtime": "PASS",
+      "evidence": [
+        {
+          "path": "docs/verification/android-runtime-crash-20261209/OWNER-V10-V11-COMPARISON.json",
+          "sha256": "94591f32b2110e294983864f075f937399ee47fd46b720a8f6af67e512d7da51"
+        }
+      ],
+      "remaining": "Final publication remains held for remaining acceptance and policy requirements.",
+      "version13_current_status": "V13_OWNER_PHYSICAL_LAUNCH_LOGIN_DASHBOARD_SESSION_PASS_WORKFLOWS_PENDING",
+      "current_scope": "Original-signed v14 APK verified;owner physical install/startup/login/session pass."
+    },
+    {
+      "module": "Android startup",
+      "ui": "FAIL",
+      "backend": "NOT TESTED",
+      "database": "NOT TESTED",
+      "integration": "PASS",
+      "production_runtime": "PASS",
+      "evidence": [
+        {
+          "path": "docs/verification/android-runtime-crash-20261209/OWNER-V10-V11-COMPARISON.json",
+          "sha256": "94591f32b2110e294983864f075f937399ee47fd46b720a8f6af67e512d7da51"
+        },
+        {
+          "path": "docs/verification/android-runtime-crash-20261209/V10-V11-ARM64-SYMBOL-COVERAGE.json",
+          "sha256": "97244eed775ef889c1d323b607d51dc6b26d96cd7b8c3ce27ff4952c032f10b3"
+        },
+        {
+          "path": "docs/verification/android-runtime-crash-20261209/V10-V11-MANIFEST-COMPONENT-COVERAGE-r2.json",
+          "sha256": "e94401161175c54c72f7c349550d9181ad0231870551a139170b050b9b695394"
+        }
+      ],
+      "remaining": "Final publication remains held for remaining acceptance and policy requirements.",
+      "version13_current_status": "V13_OWNER_PHYSICAL_LAUNCH_LOGIN_DASHBOARD_SESSION_PASS_WORKFLOWS_PENDING",
+      "current_scope": "Original-signed v14 APK verified;owner physical install/startup/login/session pass."
+    },
+    {
+      "module": "Official APK download",
+      "ui": "PARTIAL",
+      "backend": "NOT TESTED",
+      "database": "NOT TESTED",
+      "integration": "PARTIAL",
+      "production_runtime": "PARTIAL",
+      "evidence": [],
+      "remaining": "Known-failed v11 artifact/alias preserved;normal download withheld by truthful notice. Restore existing button only after signed corrected artifact/startup/device acceptance.",
+      "version13_current_status": "V13_OWNER_PHYSICAL_LAUNCH_LOGIN_DASHBOARD_SESSION_PASS_WORKFLOWS_PENDING"
+    },
+    {
+      "module": "Mobile-to-admin integration",
+      "ui": "PARTIAL",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PARTIAL",
+      "production_runtime": "BLOCKED",
+      "evidence": [
+        {
+          "path": "docs/verification/local-development-20261210/REGISTRATION-CLIENT-HTTP-r4.json",
+          "sha256": "92301e72f6a6824b650dd99be8a96b2af79f1c02e9a52454d5c97524ba5e1f27"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-SYNC-r1.json",
+          "sha256": "7dc59448ba6bd7a79da5263887fcc909178f9305928952f57594a6228db46333"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/HTTP-ACCEPTANCE-r3.json",
+          "sha256": "6932c7ba07455daf8c5f6a409dc32e01aabf58fa775da441ec26fd8d2b9094f6"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/WORKFLOW-HTTP-ACCEPTANCE-r1.json",
+          "sha256": "6bc6ad1b71101da0e381f1c3160ac79bd2bc7703a43414924323880ffd0c07c0"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/ADMIN-RESIDENT-SYNC-r1.json",
+          "sha256": "d09edfc77679a2c4645cb1af106dffab1f5df8a22974d28ed4903f6629ebce84"
+        },
+        {
+          "path": "docs/verification/local-development-20261210/ACTUAL-MOBILE-SCREEN-INTEGRATION.json",
+          "sha256": "be88c28e142535353ed18f5d738bcb9b7d6f6545f95e152137fb8dd3757fe87e"
+        }
+      ],
+      "remaining": "APT-00000011 physical mobile/database/live-admin PASS and v14 complaint photo upload/admin viewing PASS. Three document workflows and genuine registration/manual activation PASS locally. v15 native registration and production policy-gated flows remain separate.",
+      "latest_local_evidence": "Document PDFs: three mobile forms -> actual database -> compiled admin -> manually approved bytes -> matching output -> resident/admin prepared status and owned notices. No new production transaction."
+    },
+    {
+      "module": "Retained document PDFs",
+      "ui": "PASS",
+      "backend": "PASS",
+      "database": "PASS",
+      "integration": "PASS",
+      "production_runtime": "BLOCKED",
+      "scope": "ACTUAL_LOCAL_FICTIONAL_ONLY",
+      "physical_android": "NOT TESTED",
+      "physical_printing": "NOT TESTED",
+      "evidence": [
+        {
+          "path": "docs/verification/document-pdf-20261210-r1/ACCEPTANCE-MATRIX.json",
+          "sha256": "e3621f401f4b690601b050ca6017443a509ea82eff5c4ab9c7224f7d51d113e9"
+        }
+      ],
+      "remaining": "Real template/policy/retention/role approval,production composition/migration authorization and physical document acceptance."
+    }
+  ],
+  "evidence_index": {
+    "registration": {
+      "path": "docs/verification/local-development-20261210/REGISTRATION-CLIENT-HTTP-r4.json",
+      "sha256": "92301e72f6a6824b650dd99be8a96b2af79f1c02e9a52454d5c97524ba5e1f27"
+    },
+    "intake_admin": {
+      "path": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-SYNC-r1.json",
+      "sha256": "7dc59448ba6bd7a79da5263887fcc909178f9305928952f57594a6228db46333"
+    },
+    "access_recovery": {
+      "path": "docs/verification/local-development-20261210/PERSONAL-TEST-ACCESS-ACCEPTANCE-r2.json",
+      "sha256": "e904b6d51d7e6b5a7bea43cd5eb3a4cb9f15eefd29004090206a44dcd3b4cdcb"
+    },
+    "appointments": {
+      "path": "docs/verification/local-development-20261210/HTTP-ACCEPTANCE-r3.json",
+      "sha256": "6932c7ba07455daf8c5f6a409dc32e01aabf58fa775da441ec26fd8d2b9094f6"
+    },
+    "documents_complaints": {
+      "path": "docs/verification/local-development-20261210/WORKFLOW-HTTP-ACCEPTANCE-r1.json",
+      "sha256": "6bc6ad1b71101da0e381f1c3160ac79bd2bc7703a43414924323880ffd0c07c0"
+    },
+    "admin_resident_sync": {
+      "path": "docs/verification/local-development-20261210/ADMIN-RESIDENT-SYNC-r1.json",
+      "sha256": "d09edfc77679a2c4645cb1af106dffab1f5df8a22974d28ed4903f6629ebce84"
+    },
+    "old_document_contract": {
+      "path": "docs/verification/local-development-20261210/OLDER-DOCUMENT-CONTRACT.json",
+      "sha256": "7e9633330943fc5c7e7cddb7b5816b505b72689b7a070aa91a07708aebdd7c10"
+    },
+    "scheduled_queue": {
+      "path": "docs/verification/local-development-20261210/SCHEDULED-NATIVE-r1.json",
+      "sha256": "258cf0784b7e833cbcebfc8bddb1c2b2356edc8da98a77543f70cf0d8051e8d0"
+    },
+    "android_symbols": {
+      "path": "docs/verification/android-runtime-crash-20261209/V10-V11-ARM64-SYMBOL-COVERAGE.json",
+      "sha256": "97244eed775ef889c1d323b607d51dc6b26d96cd7b8c3ce27ff4952c032f10b3"
+    },
+    "android_manifest": {
+      "path": "docs/verification/android-runtime-crash-20261209/V10-V11-MANIFEST-COMPONENT-COVERAGE-r2.json",
+      "sha256": "e94401161175c54c72f7c349550d9181ad0231870551a139170b050b9b695394"
+    },
+    "android_originals": {
+      "path": "docs/verification/android-runtime-crash-20261209/OWNER-V10-V11-COMPARISON.json",
+      "sha256": "94591f32b2110e294983864f075f937399ee47fd46b720a8f6af67e512d7da51"
+    },
+    "android_source_binding": {
+      "path": "docs/verification/android-runtime-crash-20261209/GIT-V10-PROVENANCE.json",
+      "sha256": "e28bef0e749976c1f905798db08b371868b7c95ca6cb8fd9892cfbc94b02885c"
+    },
+    "full_frontend": {
+      "path": "docs/verification/local-baseline-20261209/frontend-operational-redesign-r1/RESULT.json",
+      "sha256": "48f02719617dc1f758199cbaa1f70a90bf037e05a4f80830b87935030c31fdc0"
+    },
+    "focused_frontend": {
+      "path": "docs/verification/local-baseline-20261209/frontend-operational-redesign-followup/RESULT.json",
+      "sha256": "5050a92b8423eaa6e0f4c0d604bfd5d85ed5c7de52a50db84504720d1327f931"
+    },
+    "visual": {
+      "path": "docs/verification/admin-complete-visual-20261209/r18/REVIEWED-RESULT.json",
+      "sha256": "09a5a46dfb069c706d8a244ad790a4d57597d353a863b8ec8ba9bdc0fa38f867"
+    },
+    "current_colors": {
+      "path": "docs/verification/admin-complete-visual-20261209/r20/RESULT.json",
+      "sha256": "ffa1c056753eb2cf4d8395a1de2343dc7b5a65503a3d034dcc178745666526c5"
+    },
+    "empty_visual": {
+      "path": "docs/verification/admin-complete-visual-20261209/r14-BOUNDED-RESULT.json",
+      "sha256": "34fe3d3ca2615f5470dce7df326b9b6672ab458fb2db24c4c7afee11cf2b5940"
+    },
+    "print_visual": {
+      "path": "docs/verification/admin-complete-visual-20261209/r15-BOUNDED-RESULT.json",
+      "sha256": "bdd0905198f1df451937e751da358ef66ae21b573571b780a1f2cc357c4066eb"
+    },
+    "admin_redesign_checkpoint": {
+      "path": "docs/verification/local-baseline-20261209/ADMIN-REDESIGN-CHECKPOINT.json",
+      "sha256": "3d83a92a25971c4bb089bce2273b457242fa3862e7147ed4c7454658f72b4b1b"
+    },
+    "localhost_redesign": {
+      "path": "docs/verification/local-development-20261210/LOCAL-ADMIN-REDESIGN-R2-READINESS.json",
+      "sha256": "d5886856cb71392224634f2583e8c5a41bb32063594df519d80e77de9b400470"
+    },
+    "mobile_screen_integration": {
+      "path": "docs/verification/local-development-20261210/ACTUAL-MOBILE-SCREEN-INTEGRATION.json",
+      "sha256": "be88c28e142535353ed18f5d738bcb9b7d6f6545f95e152137fb8dd3757fe87e"
+    },
+    "mobile_service_screens": {
+      "path": "docs/verification/local-development-20261210/MOBILE-SCREEN-HTTP-r1.json",
+      "sha256": "506a2efae6ccf60e5778312fea5de1feeda010a627481e8aa32ae681866bd2f3"
+    },
+    "mobile_document_screen": {
+      "path": "docs/verification/local-development-20261210/MOBILE-DOCUMENT-SCREEN-HTTP-r4.json",
+      "sha256": "dd090fa7626b67fb394ac8e03c7926f7cd187dabf844cfe014927ba29d20aadd"
+    },
+    "compiled_local": {
+      "path": "docs/verification/local-baseline-20261209/LOCALHOST-INSPECTION-R2-COMPILE.json",
+      "sha256": "c5a1970d6d019450debe8a6230876b2d23f5081babe17c96bcfaae5b06fc93ad"
+    }
+  },
+  "gates": [
+    "Exact native startup cause and demonstrated correction",
+    "Reviewed separately authorized free-plan version12 build only after corrections/test",
+    "Supported physical Android startup and available end-to-end flows",
+    "Institutional real identity/biometric/key-custody/reviewer approval",
+    "Approved actual document fees/requirements/eligibility/cashier assignments",
+    "Consolidated deployment review and live acceptance"
+  ],
+  "no_new_backups_migrations_or_model_benchmarks": true,
+  "android_v12_candidate": {
+    "status": "V12_PHYSICAL_LOGIN_NATIVE_COOKIE_CRASH_CONFIRMED",
+    "date": "2026-12-10",
+    "candidate": "releases/android-v12-20261210-r1",
+    "review_sha256": "fa37e5193740007cefd57638879dd6ecc69bd624f61f00acbe2e281bd22701c4",
+    "start_script_sha256": "5c30955b0f3d10bfcb99a93734af76d1999bee11063a83ad5ded54c508ddd278",
+    "version_code": 12,
+    "package": "com.oroconnect.mobile",
+    "original_expo_project_and_signer_preserved": true,
+    "api": "https://oroconnect.tech/api/index.php",
+    "source_files": 232,
+    "distinct_mobile_regressions_passed": 514,
+    "actual_form_php_mariadb_checks_reused": 37,
+    "native_crash_cause": "Amplify Liveness1.13.0 -> aws-predictions2.42.0 selects OkHttp5.4.0 core while ReactNative0.81.5 and Expo filesystem select URLConnection4.9.2. Old JavaNetCookieJar references removed internal.Util.",
+    "runtime_startup": "OWNER_PHYSICAL_INITIAL_LAUNCH_PASS",
+    "gate_revision": "Owner permits likely native compatibility correction and tested candidate preparation without an exact v11 fatal trace;explicit ONE free-plan build authorization is still mandatory.",
+    "production": "R11_PRESERVED",
+    "official_download_replaced": false,
+    "new_builds": 1,
+    "remaining": [
+      "Prepare/freeze/review version13 source candidate and exact archive",
+      "Obtain separate authorization for ONE free-plan version13 build only after available checks",
+      "Verify actual signed version13 APK dependency bytecode,package,signer,API and checksum",
+      "Owner physical login,session/background-relaunch and available resident functions;no website publication until accepted",
+      "Local/full KYC lifecycle and genuine face engine/device capture still require appropriate test evidence and institutional authorization for real records"
+    ],
+    "independent_admin_backend_work": "314 distinct frontend assertions,38 populated page views,8 tone rechecks,3 empty and4 print views retained;actual local mobile screen/PHP/admin API synchronization37 checks matched by source pins.No unnecessary production changes or accepted database audit repeats.",
+    "build_id": "1d425e4d-2500-44ae-9b5d-7a38e3f43d48",
+    "build_status": "FINISHED",
+    "build_url": "https://expo.dev/accounts/ianjames123/projects/oroconnect-mobile/builds/1d425e4d-2500-44ae-9b5d-7a38e3f43d48",
+    "authorization_consumed": true,
+    "latest_status_receipt": "releases/android-v12-20261210-r1/BUILD-STATUS-LIGHT-20261210T001657883931Z.json",
+    "automatic_retry": false,
+    "publication_authorized": false,
+    "independent_admin_ui_followup": "Four empty desktop/mobile dashboard/report views now accepted;remaining previously memory-blocked reports390 passed and screenshot reviewed. No application source change.",
+    "local_development_session": "Quiet5sample admission passed;preserved loopback-only admin/API/database resumed with existing fictional accounts. HTTP401 anonymous/200CSRF and exact compiled assets verified;no reset,real email or production connection.",
+    "artifact_available": true,
+    "apk_sha256": "162fad15687b118cad0b7d58868fce2e0a4bf6f72371a192424c00e20deb9894",
+    "apk_bytes": 76275604,
+    "apk_verification": "releases/android-v12-20261210-r1/APK-VERIFICATION.json",
+    "login_runtime": "OWNER_PHYSICAL_LOGIN_NATIVE_CRASH_FAIL",
+    "owner_physical_report": "releases/android-v12-20261210-r1/OWNER-PHYSICAL-ACCEPTANCE.json",
+    "cookie_incident": "docs/verification/android-cookie-crash-20261210/INCIDENT-AND-CORRECTION.json"
+  },
+  "native_cookie_incident": {
+    "status": "CONFIRMED_NATIVE_COOKIE_ABI_DEFECT_CORRECTED_LOCALLY_ANDROID_DEVICE_ACCEPTANCE_PENDING",
+    "root_cause": "Amplify Liveness1.13.0 -> aws-predictions2.42.0 selects OkHttp5.4.0 core while ReactNative0.81.5 and Expo filesystem select URLConnection4.9.2. Old JavaNetCookieJar references removed internal.Util.",
+    "versions_compared": [
+      10,
+      11,
+      12
+    ],
+    "v10": "core4.12.0 and internal.Util definition present",
+    "v11_v12": "core5.4.0,legacy Util referenced but not defined",
+    "correction": "Application-scoped enforced OkHttp5.4.0 BOM plus matching URLConnection5.4.0;preBuild checks exact Android family and rejects unresolved/mixed/JVM core. Amplify,camera,MLKit and privacy controls retained.",
+    "proof": {
+      "APK-AND-METADATA-EVIDENCE-V10-V11-V12.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/APK-AND-METADATA-EVIDENCE-V10-V11-V12.json",
+        "sha256": "c77bd80c0d9cd0655ea771e1a289183e3133b429acca6751f5a58d54899b149a"
+      },
+      "before-configured-inspection-release-dependencies.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/before-configured-inspection-release-dependencies.json",
+        "sha256": "9deffa3ec82daeaad7d35f4a5cc8182edb54d1f5f0ed26727a6d67c9fc819cef"
+      },
+      "after-network-review-release-dependencies.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/after-network-review-release-dependencies.json",
+        "sha256": "3bd0e52ea787330fd03af5f0f0f290c7743935d1aac3a91ed78f93aef4ba0da6"
+      },
+      "NATIVE-COOKIE-JVM-REGRESSION.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/NATIVE-COOKIE-JVM-REGRESSION.json",
+        "sha256": "f85d3ed0bee7414193d1fe46b50b682b2e0eb56d3a46a581cc32614db7beb900"
+      },
+      "NATIVE-PHP-SESSION-r3.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/NATIVE-PHP-SESSION-r3.json",
+        "sha256": "2dd222abfde14d6382360bbc4b689c3ae58c76cda0cb3d51efbcf973ca85d3cf"
+      },
+      "CORRECTED-NETWORK-DEX.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/CORRECTED-NETWORK-DEX.json",
+        "sha256": "471ef7ba0505fc9957bc07a30ef145dd4bb2589c78421a8fb28a4299938d5881"
+      }
+    },
+    "checks": {
+      "exact_old_failure_reproduced": true,
+      "corrected_actual_android_cookie_decoder_on_jvm": true,
+      "real_loopback_jvm_http_checks": 13,
+      "actual_php_mariadb_auth_checks": 10,
+      "corrected_android_network_dex_linkage": true,
+      "actual_release_dependency_graph_and_insight": true,
+      "physical_android_corrected_login": false,
+      "android_vm_http_transport": false,
+      "process_restart_cookie_persistence": false
+    },
+    "existing_37_mobile_form_checks": "Preserved;candidate must recheck exact source pins before reuse. No form/backend source changed by this fix.",
+    "registration": "Production policy restriction retained;complete local implementation and prior synthetic/Tesseract evidence remain separate from real biometric activation.",
+    "new_eas_builds": 0,
+    "production_r11_changed": false,
+    "official_website_download_changed": false,
+    "remaining": [
+      "Prepare/freeze/review version13 source candidate and exact archive",
+      "Obtain separate authorization for ONE free-plan version13 build only after available checks",
+      "Verify actual signed version13 APK dependency bytecode,package,signer,API and checksum",
+      "Owner physical login,session/background-relaunch and available resident functions;no website publication until accepted",
+      "Local/full KYC lifecycle and genuine face engine/device capture still require appropriate test evidence and institutional authorization for real records"
+    ]
+  },
+  "android_v13_candidate": {
+    "status": "V13_PHYSICAL_CORE_WORKFLOWS_PASS_V14_LOCAL_REPAIRS_IN_PROGRESS",
+    "date": "2026-12-10",
+    "candidate": "releases/android-v13-20261210-r2",
+    "version_code": 13,
+    "review_sha256": "3ee0c19b7ff8ef88c476ed56f022c805a290f3782367695f1471e4340d955527",
+    "start_script_sha256": "d9b2f788393470c3af2f34c98d42279a4eb78d9ac2d284018c0d16dc753f7f46",
+    "source_files": 232,
+    "changed_uploaded_files": [
+      "android/app/build.gradle",
+      "eas.json"
+    ],
+    "original_project_package_signer_and_official_api_preserved": true,
+    "root_cause": "CONFIRMED_MIXED_OKHTTP_COOKIE_ABI",
+    "checks": {
+      "source_config_archive": 637,
+      "actual_android_cookie_decoder_on_jvm": "PASS",
+      "old_crash_negative_control": "PASS",
+      "jvm_loopback_http": 13,
+      "actual_php_mariadb_session": 10,
+      "actual_release_graph_and_insight": "PASS",
+      "network_d8_linkage": "PASS",
+      "typescript": "Exact unchanged TypeScript prior pass reused",
+      "hermes_release_export": "Fresh follow-up binding export PASS",
+      "operator_inert_guards": 15,
+      "previous_514_js_tests_and_37_form_checks": "EXACT_SOURCE_REUSED_NOT_NATIVE_PROOF",
+      "actual_agp_resource_merge_negative_and_positive": "PASS"
+    },
+    "not_yet_tested": [
+      "Physical v14 camera/gallery/file-URI upload and final UI acceptance",
+      "Native responsive layout acceptance at narrow widths and increased font scale",
+      "One separately authorized free v14 build,signature/package verification and physical acceptance",
+      "Approved real document requirements/fees/policy references and applicable authorized staff configuration",
+      "Institutional registration/KYC activation and remaining genuine facial/manual review/evidence lifecycle testing",
+      "Consolidated administrator/backend release acceptance and authorized deployment",
+      "TextBee integration deferred until physical v14 acceptance"
+    ],
+    "institutional_restrictions": [
+      "Real public registration,identity capture and biometrics remain restricted",
+      "Missing document fee/requirements/staff policies remain restricted"
+    ],
+    "new_eas_builds": 2,
+    "build_authorized": true,
+    "production_r11_changed": false,
+    "official_website_download_changed": false,
+    "automatic_retry": false,
+    "publication_authorized": false,
+    "build_id": "bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+    "build_status": "FINISHED",
+    "authorization_consumed": true,
+    "build_url": "https://expo.dev/accounts/ianjames123/projects/oroconnect-mobile/builds/bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+    "physical_device_tested": true,
+    "updated_at": "2026-12-10T06:51:59.878667+00:00",
+    "independent_admin_acceptance": {
+      "status": "SIX_FICTIONAL_DIALOG_DESKTOP_MOBILE_VIEWS_AND_KEYBOARD_PASS",
+      "modules": [
+        "Resident creation form open/cancel only",
+        "Announcement read-only dialog",
+        "Complaint detail dialog open/close only"
+      ],
+      "viewports": [
+        1440,
+        390
+      ],
+      "external_requests_blocked": true,
+      "database_writes": 0,
+      "production_changed": false,
+      "scope": "Actual compiled components;fixture adapters,not live operational acceptance",
+      "manual_screenshot_inspection": "Resident390,complaint1440,announcement390 inspected",
+      "earlier_stop": "r22 selector matched the backdrop button;no application defect or write inferred;corrected selector r23 passes"
+    },
+    "artifact_available": true,
+    "further_build_authorized": false,
+    "failed_task": ":app:mergeReleaseJavaResource",
+    "failure_root_cause": "Four dependency JARs duplicate META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+    "next": "Complete consolidatedv14 review and remaining acceptance;preserve production and obtain separate build authorization only when ready.",
+    "cloud_failure_evidence": "releases/android-v13-20261210-r1/BUILD-FAILURE-DIAGNOSTIC-20261210T040029Z.json",
+    "local_resource_merge_correction": {
+      "status": "REAL_AGP_NEGATIVE_AND_CORRECTED_RESOURCE_MERGE_PASS",
+      "agp": "8.11.0",
+      "gradle": "8.14.3",
+      "exact_source_packaging_block_sha256": "976842f3d68c40a0390dfb4d8c386877ff9296b2898e0a7a14f2962f37acee64",
+      "source_sha256": "99d223dfda844c72fe71e8dd28ec446eda2382e2436760b81190e70c8b22245b",
+      "excluded_path": "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+      "jars": [
+        {
+          "filename": "okhttp-urlconnection-5.4.0.jar",
+          "sha256": "bfa5095ca3143988de0fc9103581b72e0659307da48fa58cfb44a7ce092f0514",
+          "conflicting_resource_sha256": "225bdd4fa943150722ac28390759b688dd05b6a91cf413281d9d29d37d179d4d"
+        },
+        {
+          "filename": "okhttp-java-net-cookiejar-5.4.0.jar",
+          "sha256": "39e9358709ed73b568a9c4f5b1b2e4eba77e7ac0d371ad6c12318152ba764855",
+          "conflicting_resource_sha256": "ad97a96619380ea65534178c6dbd61e638f6c75f0da68ee7f01e2c80bb81908d"
+        },
+        {
+          "filename": "okhttp-coroutines-5.4.0.jar",
+          "sha256": "249bf0dfdf913d73afed31949fed79de8049b0fb90c82322c779aa898d3ad8a7",
+          "conflicting_resource_sha256": "458dd584af33e10503c70a82684b2ddc8971a9fc08ca04f313a198ad2cef0d2e"
+        },
+        {
+          "filename": "jspecify-1.0.0.jar",
+          "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+          "conflicting_resource_sha256": "a844d62b02a9eefd9d112e74fd660843d91cd8b81dce6ce60a9eaba605fa939c"
+        }
+      ],
+      "runs": [
+        {
+          "stage": "negative",
+          "exit_code": 1,
+          "seconds": 86.3,
+          "lowest_host_available_bytes": 208785408,
+          "safe_stop": null,
+          "exact_duplicate_reproduced": true,
+          "build_successful": false
+        },
+        {
+          "stage": "corrected",
+          "exit_code": 0,
+          "seconds": 72.9,
+          "lowest_host_available_bytes": 308523008,
+          "safe_stop": null,
+          "exact_duplicate_reproduced": false,
+          "build_successful": true
+        }
+      ],
+      "merged_outputs": [
+        {
+          "file": "app/build/intermediates/merged_java_res/release/mergeReleaseJavaResource/base.jar",
+          "sha256": "eba77e2b8ef441a2257c46dd467e7b88ced5fea4a993fe3e2e7a99e15230b9c5",
+          "ordinary_resource_preserved": true,
+          "service_descriptor_preserved": true,
+          "conflicting_osgi_metadata_absent": true
+        }
+      ],
+      "native_classes_removed": false,
+      "full_application_assembly_tested": false,
+      "android_runtime_tested": false,
+      "cloud_builds": 0,
+      "production_changes": 0,
+      "harness_corrections": "Initial Android user directory redirected into workspace; output assertion now compares exact input bytes including Windows newline. Successful merge tasks reused without rerunning."
+    },
+    "previous_review_sha256": "4ae4f7bee156734ec582ee22e8c4c0efa86f27098413a4d8bc5972b28d8292e0",
+    "previous_build_id": "a5682066-a23c-4352-8c9b-1a9090ba15a0",
+    "previous_build_status": "ERRORED",
+    "previous_one_build_approval_consumed": true,
+    "new_eas_builds_scope": "One approved initialv13 plus one separately approved correctedv13;one submission in this R2 candidate",
+    "authorized_builds_in_current_r2_candidate": 1,
+    "independent_registration_admin_fix": {
+      "status": "LOCAL_DATABASE_HTTP_AND_COMPILED_BROWSER_PASS",
+      "evidence": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-OTP-CONTRACT-r1.json",
+      "actual_http_tested": true,
+      "production_changed": false,
+      "frozen_apk_source_changed": false,
+      "http_evidence": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-OTP-VISIBILITY-after-host.json",
+      "visual_evidence": "docs/verification/local-development-20261210/registration-otp-real-browser-r7/RESULT.json",
+      "metadata_only_synthetic_review": true,
+      "real_biometric_or_activation_authority_granted": false
+    },
+    "apk_sha256": "c57bd870453bc4a05cf5a857c64e05b03c6b7dc90bf39f0a4832ddf97846b07a",
+    "apk_bytes": 76308074,
+    "full_signed_apk_static_verification": "PASS",
+    "full_signed_cookie_linkage": "PASS",
+    "owner_physical_acceptance": {
+      "status": "OWNER_PHYSICAL_V13_LAUNCH_LOGIN_DASHBOARD_AND_SESSION_PERSISTENCE_PASS",
+      "reported_at": "2026-12-10T05:07:58.708768+00:00",
+      "evidence_source": "Owner physical Android report in this conversation;no credentials or logs received",
+      "build_id": "bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+      "package": "com.oroconnect.mobile",
+      "version_code": 13,
+      "verified_candidate_sha256": "c57bd870453bc4a05cf5a857c64e05b03c6b7dc90bf39f0a4832ddf97846b07a",
+      "owner_reported_installed_version": "v13",
+      "installed_apk_digest_independently_read_from_phone": false,
+      "checks": {
+        "apk_installation": "PASS",
+        "application_opens_without_crash": "PASS",
+        "login_screen": "PASS",
+        "authorized_existing_resident_login": "PASS",
+        "resident_dashboard": "PASS",
+        "background_resume": "PASS",
+        "closed_and_reopened_session_persistence": "PASS"
+      },
+      "confirmed_cookie_crash_regression": "Owner no longer experiences prior login crash with this verified candidate",
+      "not_yet_physically_tested": [
+        "Invalid credentials and logout",
+        "Appointment creation/cancellation/admin update synchronization",
+        "All three document submissions and authorized processing",
+        "Complaint submission/update tracking",
+        "In-app notifications and announcements",
+        "Genuine mobile OroBot generation",
+        "Native camera,OCR,YuNet/SFace and complete authorized manual KYC lifecycle",
+        "Other supported Android versions/devices"
+      ],
+      "production_changes": 0,
+      "website_download_changed": false,
+      "publication_authorized_by_this_report": false,
+      "full_system_accepted": false
+    },
+    "confirmed_login_crash_regression": "PASS_ON_OWNER_PHONE",
+    "owner_workflow_evidence": "docs/verification/mobile-v14-20261210/OWNER-V13-WORKFLOW-BASELINE.json",
+    "appointment_end_to_end": "PASS_EXISTING_APT00000011",
+    "complaint_receipt_and_history": "OWNER_PHYSICAL_PASS",
+    "orobot": "OWNER_REPORTS_WORKING_PRIOR_GENUINE_WEB_EVIDENCE_PRESERVED"
+  },
+  "new_eas_builds_scope": "One approvedv12 and two separately approvedv13 attempts in current baseline;historicalv11 separate",
+  "android_v14_work_in_progress": {
+    "status": "V14_CONSOLIDATED_CANDIDATE_AWAITING_SINGLE_BUILD_APPROVAL",
+    "updated_at": "2026-12-10T06:51:59.878667+00:00",
+    "expected_version_code": 14,
+    "build_authorized": false,
+    "new_eas_builds": 0,
+    "apk_built": false,
+    "production_r11_changed": false,
+    "official_website_download_changed": false,
+    "v13_signed_baseline_preserved": true,
+    "native_baseline": {
+      "status": "SIGNED_V13_NATIVE_AND_DEPENDENCY_BASELINE_PRESERVED",
+      "unchanged_native_files": 54,
+      "literal_official_package_and_version_transforms_accounted_for": true,
+      "okhttp_bom_and_urlconnection_preserved": true,
+      "exact_osgi_resource_exclusion_preserved": true,
+      "native_gradle_or_dependency_changes": 0,
+      "signing_material_read": false,
+      "v14_signed_apk_verified": false
+    },
+    "corrections": [
+      {
+        "module": "Complaint camera",
+        "root_cause": "The official identity-policy wrapper also blocked ordinary complaint photography.",
+        "correction": "Separate authenticated current-owner complaint capture admission;identity evidence remains locked.",
+        "proof": "mobile-v14-boundary-adapters-r2",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Camera return",
+        "root_cause": "Actual installed v7 StackRouter.navigate creates a fresh MainTabs route after Camera and loses the mounted complaint draft.",
+        "correction": "popTo the existing MainTabs route with owner-bound image parameters;camera capture waits for onCameraReady.",
+        "proof": "mobile-v14-camera-return-r4",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Complaint gallery",
+        "root_cause": "Broad media-library permission was required before the supported system image picker.",
+        "correction": "Use selected-image picker consent for ordinary complaint photos;serialize picker launches;preserve cancellation.",
+        "proof": "mobile-v14-boundary-adapters-r2",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Bottom navigation",
+        "root_cause": "Three hidden service routes still participated in tab item layout.",
+        "correction": "Render only four operational routes in the bar while retaining all seven navigator routes and mounted stacks.",
+        "proof": "mobile-v14-boundary-adapters-r2",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "OroBot position",
+        "root_cause": "Absolute overlay could cover content.",
+        "correction": "Dedicated branded in-flow Home entry;existing chatbot and keyboard/focus protections retained.",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Appointment presentation",
+        "root_cause": "Calendar forced a vertical date list below400dp;confirmation used raw date/time strings;monthly API omitted display status.",
+        "correction": "Compact server-driven grid and optional date list;48dp columns;read-only slots with automatic assignment;formatted Approved confirmation. Additive monthly status distinguishes blocked/closed/holiday/no-slots without changing booking or claiming every zero is fully booked. Legacy R11 remains accepted.",
+        "verification": "Actual local calendar API plus component checks at320/360/375/390/412dp and font scales1/1.5/2;physical layout pending.",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Document availability",
+        "root_cause": "Resident could complete review before discovering missing approved requirements or current fee.",
+        "correction": "Catalogue availability explanation,refresh action,and disabled progression until both prerequisites exist;server guards retained.",
+        "production_state": "CONFIGURATION REQUIRED"
+      },
+      {
+        "module": "Restricted registration",
+        "root_cause": "Plain text restriction lacked a complete restricted-state layout.",
+        "correction": "Branded scrollable status card and Back to Login action;no activation.",
+        "production_state": "POLICY RESTRICTED"
+      },
+      {
+        "module": "Administrator registration intake",
+        "root_cause": "Email proof DTO omitted;isolated KYC metadata route was unwired;revision fields were plain long lists.",
+        "correction": "Bound current-revision consumed OTP proof;separate metadata-only synthetic admin admission;responsive labeled field cards.",
+        "verification": "Actual PHP/MariaDB and compiled desktop/mobile browser pass;pending fixture stays pending;provider/approval remain disabled."
+      }
+    ],
+    "verification": {
+      "initial_regression": "Initial adapter-import failures preserved;superseded by final complete sweep",
+      "final_mobile_regression": "525/525 pass across74files,no skipped cases or real network",
+      "actual_stack_router_and_camera_component": "Installed StackRouter and actual CameraScreen logic pass;native camera substituted",
+      "typescript": "PASS on final consolidated source",
+      "hermes_export": "PASS on frozen237-file candidate with official API and policy scope",
+      "actual_local_photo_multipart": "PASS;one fictional complaint,validated JPEG,owner/admin access,replay,corrupt rejection,notification",
+      "three_document_forms": "20 actual TypeScript/Axios/CSRF/PHP/MariaDB/admin checks pass under fictional policies;expiry failure preserved before renewal",
+      "calendar_api": "Actual authenticated monthly API status contract PASS;no new booking",
+      "admin_compiled_browser": "PASS at1440 and390px;development warning fully below header;no overflow/render exceptions/writes",
+      "production_appointment": "PASS for existing APT-00000011:phone,database,audit,notification,owner-confirmed admin display"
+    },
+    "unresolved": [
+      "Physical v14 camera/gallery/file-URI upload and final UI acceptance",
+      "Native responsive layout acceptance at narrow widths and increased font scale",
+      "One separately authorized free v14 build,signature/package verification and physical acceptance",
+      "Approved real document requirements/fees/policy references and applicable authorized staff configuration",
+      "Institutional registration/KYC activation and remaining genuine facial/manual review/evidence lifecycle testing",
+      "Consolidated administrator/backend release acceptance and authorized deployment",
+      "TextBee integration deferred until physical v14 acceptance"
+    ],
+    "required_external_policy_input": {
+      "documents": "For each of Business Clearance,Barangay Certification,Certificate of Indigency:approved requirements,eligibility rules,policy reference/version,current fee or explicit approved free policy,authorized staff/cashier scope,pickup/payment instructions. Synthetic policies are not production approval.",
+      "registration_kyc": "Approved registration/identity scope,accepted document profiles,consent/evidence access/retention/key custody,authorized reviewers and activation criteria. Ordinary complaint photos confer no KYC authorization."
+    },
+    "candidate": {
+      "path": "releases/android-v14-20261210-r1",
+      "review_sha256": "36cc8ea7961b74e335ebafbaa3039e9f6331e6964966ebff633d2ee8b6affa97",
+      "source_files": 237,
+      "preflight_checks": 647,
+      "operator_guard_tests": 15,
+      "build_submitted": false,
+      "physical_tested": false
+    },
+    "website_backend_packet": {
+      "path": "releases/consolidated-web-backend-v14-20261210-r1",
+      "status": "CONSOLIDATED_OFFICIAL_WEB_BACKEND_PACKET_HELD_FOR_FINAL_ACCEPTANCE",
+      "deployment_authorized": false
+    }
+  },
+  "current_acceptance_matrix": "docs/CURRENT-V14-ACCEPTANCE-MATRIX.csv",
+  "current_android_version": 14,
+  "current_android_apk_sha256": "35d5d4841ee65192fcf94f302b0fdda664c539faaba1ebcc6fef93b13f600c67",
+  "current_android_owner_physical_core": "PASS",
+  "current_basic_manual_local": "PASS",
+  "current_release_status": "docs/ANDROID-V14-RELEASE-STATUS.json",
+  "official_website_download_changed": false,
+  "production_r11_changed": false,
+  "new_eas_builds_this_approval": 1,
+  "basic_followup_review": "releases/basic-manual-local-review-20261210-r2",
+  "basic_actual_browser_approval_and_fresh_login": "PASS",
+  "basic_mobile_affected_tests": 48,
+  "basic_mobile_typescript": "PASS",
+  "textbee_offline_contract": "PASS_INERT_FIVE_SCOPE_SOURCE_POST_COMMIT_PHYSICAL_GENERIC_SMS_PASS",
+  "current_integration_report": "docs/UNIFIED-RELEASE-RETURN-20261211.txt",
+  "current_v15_evidence": "docs/verification/v15-integration-20261210-r1/ACCEPTANCE-STATUS.json",
+  "genuine_registration_gmail": "PASS_LOCAL_FICTIONAL_IDENTITY",
+  "physical_v14_attachment_upload_admin_view": "PASS_OWNER_REPORTED",
+  "textbee_status": "PHYSICAL_SINGLE_SMS_PASS_PRODUCTION_DISPATCH_NOT_ENABLED",
+  "v15_cloud_builds_started": 0,
+  "document_pdf_report": "docs/DOCUMENT-PDF-INTEGRATION-ACCEPTANCE-REPORT.txt",
+  "current_integration_followup": "docs/CURRENT-INTEGRATION-ACCEPTANCE-20261211.txt",
+  "current_textbee": "CONTROLLED_PROVIDER_AND_PHYSICAL_DELIVERY_PASS",
+  "resident_usage_followup": {
+    "status": "LOCAL_RESIDENT_HISTORY_PASS_PRODUCTION_AND_RELEASE_HELD",
+    "backend_new_checks": 46,
+    "existing_record_suite_total_checks": 306,
+    "mounted_frontend_tests": 11,
+    "mariadb_independent_count_checks": 14,
+    "actual_compiled_browser": "PASS_1440_AND_390",
+    "transaction_detail_scope": "Exact saved appointment/complaint/document links open full workflows; actual compiled browser and local MariaDB PASS at1440/390.",
+    "native_android_changed": false,
+    "mobile_changed": false,
+    "production_tested": false,
+    "production_changed": false,
+    "new_eas_builds": 0,
+    "new_service_records": 0,
+    "regression_note": "r1 counted only the old suite;new suite was excluded by filename. r2 correctly detected a test-fixture parse failure. r3 executed both selected files/all11. No omitted test is claimed passed.",
+    "compile_note": "First two native compiles failed in chunk rendering; second log confirms allocator exhaustion. Owned localhost services were paused,heap/native worker bounds reduced,and native job headroom increased to1GiB with128MiB host pressure stop retained. Third compilation passed;all prior failures preserved.",
+    "exact_link_browser_evidence": "docs/verification/resident-service-history-links-20261211/compiled-browser-r2/RESULT.json"
+  },
+  "basic_production_adapter_followup": {
+    "status": "SOURCE_CONDITIONALLY_WIRED_DEFAULT_DISABLED_NATIVE_ACCEPTANCE_HELD",
+    "source_dispatcher_wired": true,
+    "native_production_composition_tested": false,
+    "public_registration_enabled": false,
+    "affected_backend_suites": 22,
+    "mounted_admin_tests": 10,
+    "local_compiled_browser": "PASS_1440_AND_390_ACTUAL_PHP_MARIADB",
+    "local_actual_ocr_otp": "PASS_TESSERACT_TYPESCRIPT_CAPTURED_OTP",
+    "local_new_fictional_pending_accounts": 1,
+    "local_service_records_created": 0,
+    "real_email_sent_this_followup": 0,
+    "prior_genuine_gmail_activation_acceptance": "PRESERVED_LOCAL_FICTIONAL_IDENTITY",
+    "native_basic_capture_otp_activation_and_physical_v15": "NOT_TESTED",
+    "production_changed": false,
+    "evidence": [
+      "docs/verification/final-runtime-20261211-r4/RESULT.json",
+      "docs/verification/final-admin-basic-20261211-r1/RESULT.json",
+      "docs/verification/local-development-20261210/BASIC-OTP-REGRESSION-20261211-r2.json",
+      "docs/verification/local-development-20261210/FINAL-BASIC-UI-PENDING-r3.json",
+      "docs/verification/local-development-20261210/registration-otp-real-browser-r10/RESULT.json"
+    ],
+    "remaining": "Institutional items1-9, approved private native configuration, actual Linux HTTPS/runtime/SMTP/evidence/database acceptance, final official frontend profile, signed basic APK and physical acceptance."
+  },
+  "current_textbee_followup": {
+    "controlled_live_delivery": "PASS_PROVIDER_DELIVERED_OWNER_RECEIVED",
+    "source_post_commit_hooks": "CONNECTED_DOCUMENT_UPDATES_AND_VERIFIED_MANUAL_ACTIVATION",
+    "five_scope_database_outbox_native_ledger": "PASS_INERT_PROVIDER_ONLY_45_CHECKS",
+    "native_private_curl_composition": "NOT_TESTED",
+    "automatic_worker_enabled": false,
+    "production_enabled": false,
+    "additional_live_sms": 0,
+    "evidence": "docs/verification/final-runtime-20261211-r4/RESULT.json",
+    "live_acceptance": "docs/verification/textbee-integration-20261211/live-acceptance-r1/RESULT.json"
+  },
+  "final_source_followup": {
+    "status": "FINAL_SOURCE_INTEGRATION_LOCAL_PASS_RELEASE_HELD",
+    "report": "docs/FINAL-INTEGRATION-RELEASE-READINESS-20261211.txt",
+    "review_packet": "releases/final-runtime-integration-20261211-r1",
+    "production_base": "R11_PRESERVED",
+    "verified_production_stack": "UBUNTU_24_04_APACHE_MARIADB_NOT_NGINX_OR_FPM",
+    "host_evidence": "docs/verification/final-host-metadata-20261211-r1.json",
+    "basic": {
+      "status": "SOURCE_CONDITIONALLY_WIRED_DEFAULT_DISABLED_NATIVE_ACCEPTANCE_HELD",
+      "source_dispatcher_wired": true,
+      "native_production_composition_tested": false,
+      "public_registration_enabled": false,
+      "affected_backend_suites": 22,
+      "mounted_admin_tests": 10,
+      "local_compiled_browser": "PASS_1440_AND_390_ACTUAL_PHP_MARIADB",
+      "local_actual_ocr_otp": "PASS_TESSERACT_TYPESCRIPT_CAPTURED_OTP",
+      "local_new_fictional_pending_accounts": 1,
+      "local_service_records_created": 0,
+      "real_email_sent_this_followup": 0,
+      "prior_genuine_gmail_activation_acceptance": "PRESERVED_LOCAL_FICTIONAL_IDENTITY",
+      "native_basic_capture_otp_activation_and_physical_v15": "NOT_TESTED",
+      "production_changed": false,
+      "evidence": [
+        "docs/verification/final-runtime-20261211-r4/RESULT.json",
+        "docs/verification/final-admin-basic-20261211-r1/RESULT.json",
+        "docs/verification/local-development-20261210/BASIC-OTP-REGRESSION-20261211-r2.json",
+        "docs/verification/local-development-20261210/FINAL-BASIC-UI-PENDING-r3.json",
+        "docs/verification/local-development-20261210/registration-otp-real-browser-r10/RESULT.json"
+      ],
+      "remaining": "Institutional items1-9, approved private native configuration, actual Linux HTTPS/runtime/SMTP/evidence/database acceptance, final official frontend profile, signed basic APK and physical acceptance."
+    },
+    "textbee": {
+      "controlled_live_delivery": "PASS_PROVIDER_DELIVERED_OWNER_RECEIVED",
+      "source_post_commit_hooks": "CONNECTED_DOCUMENT_UPDATES_AND_VERIFIED_MANUAL_ACTIVATION",
+      "five_scope_database_outbox_native_ledger": "PASS_INERT_PROVIDER_ONLY_45_CHECKS",
+      "native_private_curl_composition": "NOT_TESTED",
+      "automatic_worker_enabled": false,
+      "production_enabled": false,
+      "additional_live_sms": 0,
+      "evidence": "docs/verification/final-runtime-20261211-r4/RESULT.json",
+      "live_acceptance": "docs/verification/textbee-integration-20261211/live-acceptance-r1/RESULT.json"
+    },
+    "resident_service_history": "PRIOR_ACTUAL_LOCAL_DATABASE_COMPILED_UI_AND_EXACT_LINK_PASS_PRESERVED",
+    "document_pdfs": "THREE_TYPES_LOCAL_GENERATION_REVIEW_DOWNLOAD_IMMUTABLE_REPRINT_PICKUP_PASS_PRESERVED",
+    "physical_v14": "PRESERVED_STARTUP_LOGIN_SESSION_NAVIGATION_CALENDAR_OROBOT_PHOTO_UPLOAD_ADMIN_VIEW_PASS",
+    "new_eas_builds": 0,
+    "new_live_sms": 0,
+    "new_real_emails": 0,
+    "production_changed": false,
+    "production_migration_executed": false,
+    "website_download_changed": false,
+    "public_registration_enabled": false,
+    "deployable": false,
+    "remaining": [
+      "Basic runtime is conditionally connected in source, with default denial retained. Actual approved native HTTPS/Linux/private SMTP/Tesseract/evidence/database composition remains unexecuted; do not substitute the fictional adapter or fabricate admission flags.",
+      "Institutional registration items1-9: eligible public registration, accepted ID editions/sides/fields, notices and consent, Gmail custody, authoritative Masterlist/matching, retention, evidence access, encryption/key custody and named manual reviewers/activation procedure.",
+      "For each document: approved requirements, eligibility, policy reference/version, current fee or explicit approved free policy, automatic/manual processing, financial staff and physical payment/pickup rules. Templates need approved wording/year/paper/signatory/control-number semantics.",
+      "Final official-origin administrator build/profile and complete source/dependency/security review; legacy enhanced OCR/face analytics are not admitted by the closed basic route set and must remain restricted until separately reviewed.",
+      "Native private TextBee transport/dispatcher acceptance and explicit service scope/quota/key/ledger approval. Generic physical SMS PASS is not proof that native production service workers ran. No further live SMS without separate authorization.",
+      "Compare existing production document-PDF schema and types, then review the three-table additive migration, dependency installation and rollback. No production migration or new backup was executed this turn.",
+      "Complete current pre-cutover backup/restore and guarded Apache routing/rollback preparation at the authorized release window. Preserve existing R11 and Qwen pressure/cgroup protections.",
+      "Separate exact-manifest free EAS build approval, fresh allowance/signer/version checks, signed v15 package/checksum verification and physical basic registration/device regression. No signed v15 APK exists.",
+      "Physical paper printing and production-authorized document/mobile flow acceptance; then separate production activation, deployment and APK publication authorization."
+    ]
+  },
+  "final_runtime_review_manifest_sha256": "23859310fae31658fec58d390ea0eace2929185b1f3e8a5cca90b42578288d08",
+  "final_runtime_review_receipt": "docs/verification/FINAL-RUNTIME-INTEGRATION-REVIEW-20261211-r1.json",
+  "unified_release_return": {
+    "status": "ORIGINAL_UNIFIED_RELEASE_RESTORED_FINAL_OFFICIAL_ASSETS_COMPILED_HELD",
+    "official_api": "https://oroconnect.tech/api/index.php",
+    "official_domain": "https://oroconnect.tech",
+    "production_database": "oro_live_v2",
+    "package": "com.oroconnect.mobile",
+    "original_signer_preserved": true,
+    "existing_admin_accounts_preserved": true,
+    "defense_expansion": "WITHDRAWN_FROM_ACTIVE_SOURCE_INACTIVE_HASHED_EVIDENCE_PRESERVED",
+    "defense_resources_deployed": false,
+    "new_architectural_changes_require_discussion": true,
+    "local_fictional_environment": "TEST_INFRASTRUCTURE_ONLY",
+    "public_registration": "DISABLED_UNTIL_INSTITUTIONAL_APPROVAL",
+    "facial_verification": "OPTIONAL_NOT_BASIC_PREREQUISITE",
+    "document_policies": "CONFIGURABLE_REAL_ISSUANCE_HELD_PENDING_AUTHORIZED_VALUES",
+    "textbee": "GENERIC_PHYSICAL_PASS_NATIVE_PHP_CURL_USAGE_PASS_PRIVATE_SERVICE_ACTIVATION_HELD",
+    "native_basic_production_composition": "NOT_ACCEPTED_OR_ACTIVATED",
+    "official_compiled_assets": "PASS_FINAL_BROWSER_ACCEPTANCE_PENDING",
+    "one_official_signed_build_authorized": true,
+    "build_attempts_consumed": 0,
+    "cloud_builds_submitted": 0,
+    "final_mobile_version_code": 15,
+    "frozen_historical_v15": "PRESERVED",
+    "new_deployments": 0,
+    "production_changed": false,
+    "report": "docs/UNIFIED-RELEASE-RETURN-20261211.txt",
+    "consolidated_institutional_decisions": "docs/OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt",
+    "historical_snapshot": true,
+    "superseded_by_current_report": "docs/COORDINATED-RELEASE-READINESS-20261211-r2.txt"
+  },
+  "current_unified_review": "releases/final-runtime-integration-20261211-r2",
+  "current_unified_review_manifest_sha256": "d3afe5ebcc3e3dcefed3bc220c15a089f49d4167c42c038357dc473f3845f558",
+  "current_official_build": {
+    "build_id": "48612f9a-a0ac-4754-ac38-d1a9b3ac401f",
+    "version_code": 15,
+    "status": "FINISHED",
+    "observed_at": "2026-12-11T02:05:11.390094+00:00",
+    "review_manifest_sha256": "c9b7121e0557dd48eddf9cae3487a2d727889cca8e70d85d5ddaeacce3985150",
+    "source_inventory_sha256": "f421e01491cec4ff6b8e361ed5167df41a399edef82cbe5d3e3f9b66bfdf6820",
+    "cloud_builds_submitted": 1,
+    "existing_one_build_authorization_consumed": true,
+    "automatic_retry": false,
+    "signed_artifact_verified": true,
+    "physical_v15_accepted": false,
+    "production_deployment_authorized": false,
+    "official_download_changed": false,
+    "production_r11_preserved": true,
+    "separate_defense_architecture": false,
+    "physical_v15_install_launch": "PASS_OWNER_REPORTED",
+    "physical_v15_evidence": "docs/verification/v15-owner-physical-acceptance-20261211.json",
+    "physical_v15_accepted_scope": "Installation/application operation and restricted registration presentation only; full registration not accepted."
+  },
+  "current_report": "docs/FINAL-COORDINATED-RELEASE-PROGRESS-20261211.txt",
+  "current_admin_queue_acceptance": {
+    "status": "PASS",
+    "mounted_tests": 17,
+    "compiled_widths": [
+      1440,
+      390
+    ],
+    "real_backend_tested_by_browser": false,
+    "real_remote_requests": 0,
+    "evidence": "docs/verification/final-official-ui-20261211-r4/RESULT.json"
+  },
+  "current_followup_review": "releases/final-runtime-integration-20261211-r3",
+  "current_followup_manifest_sha256": "3c74c5dc220df88f62cf814a25a5918578019e58a3ac31ed326c61e98c6a4a5b",
+  "coordinated_packet_production_deployable": false,
+  "current_registration_restoration": {
+    "status": "ORIGINAL_REGISTRATION_RESTORED_LOCAL_ACCEPTANCE_PASSED_NATIVE_ACCEPTANCE_PENDING",
+    "evidence": "docs/verification/original-registration-restoration-current-20261211.json",
+    "report": "docs/ORIGINAL-REGISTRATION-RESTORATION-20261211.txt",
+    "signed_v15_preserved": true,
+    "new_build_started": false
+  },
+  "current_native_schema_acceptance": {
+    "status": "COMPATIBLE_ADDITIVE_PLAN_REQUIRES_DEPLOYMENT_APPROVAL",
+    "evidence": "docs/verification/production-native-schema-owner-read-20261211.json",
+    "ddl_executed": false,
+    "native_web_runtime_tested": false
+  },
+  "current_coordinated_readiness": {
+    "status": "SIGNED_V16_VERIFIED_PHYSICAL_ACCEPTANCE_PENDING_PRODUCTION_HELD",
+    "report": "docs/COORDINATED-RELEASE-READINESS-20261211-r2.txt",
+    "evidence": "docs/verification/coordinated-release-readiness-current-20261211.json",
+    "android_review": "releases/android-final-v16-20261211-r2",
+    "android_manifest_sha256": "93a15842ea6bbf247e330f2a42008546aab48d520ae50c5c31e61a306c708b6a",
+    "website_backend_review": "releases/official-coordinated-deployment-20261211-r3",
+    "website_backend_manifest_sha256": "14ddbe0eea116e160556722204db127e0be1eab6bd944a44a707ab8bca328c18",
+    "build_authorized": true,
+    "production_deployable": false,
+    "production_changed": false
+  },
+  "current_authorization_ledger": {
+    "v15_builds_submitted": 1,
+    "v15_build_authorization_consumed": true,
+    "new_code16_builds": 1,
+    "code16_build_authorized": true,
+    "production_deployment_authorized": false,
+    "apk_publication_authorized": false,
+    "code16_build_authorization_consumed": true
+  },
+  "current_official_v16_build": {
+    "build_id": "49fb0b64-597b-469f-b6ca-e5d67d39f6c2",
+    "version_code": 16,
+    "status": "FINISHED",
+    "observed_at": "2026-12-11T05:48:41.853879+00:00",
+    "one_authorized_submission": true,
+    "authorization_consumed": true,
+    "original_signer_fresh_prebuild_check": "PASS",
+    "free_plan_fresh_prebuild_check": "PASS_9_OF_15_BEFORE_SUBMISSION",
+    "unexpected_keystore_creation_reported": false,
+    "source_inventory_sha256": "436f71ba8f596676a43fef3ebae982d948f30146550dfbef064d1db7a399c741",
+    "signed_artifact_verified": true,
+    "physical_code16_acceptance": "PENDING",
+    "automatic_retry": false,
+    "production_changed": false,
+    "apk_sha256": "11156537e50545bcdd9ad4cd2722bd9581fb854e09aa9394170c82c21825e4b1",
+    "apk_bytes": 76354570,
+    "test_download_url": "https://expo.dev/artifacts/eas/bmlGyJDXQg5RvVQJa92lkb1AXL-eUTmaQO4q4FcGKHc.apk",
+    "original_signer_sha256": "f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b"
+  },
+  "current_v16_registration_followup": {
+    "status": "V16_CONTAINS_RESTORED_REGISTRATION_BACKEND_ACTIVATION_HELD",
+    "date_manila": "2026-12-11",
+    "recorded_at": "2026-12-11T06:16:15.838883+00:00",
+    "owner_physical_evidence": {
+      "registration_screen_opens": true,
+      "restricted_notice_visible": true,
+      "full_four_step_registration": "NOT_TESTED_SERVER_RESTRICTED",
+      "retained_login": "NOT_CONFIRMED_IN_THIS_REPLY",
+      "other_v16_core_checks": "NOT_CONFIRMED_IN_THIS_REPLY"
+    },
+    "live_capability": {
+      "evidence": "verification/public-basic-registration-20261211T055951650901Z.json",
+      "http_status": 503,
+      "admitted": false
+    },
+    "last_successful_protected_policy_read": {
+      "evidence": "verification/active-production-policy-owner-read-20261211-r2.json",
+      "scope": "core-services-kyc-disabled",
+      "public_registration_authorized": false,
+      "real_id_processing_authorized": false,
+      "basic_artifacts_present": false
+    },
+    "latest_ssh_source_metadata": "UNCONFIRMED_EXIT_1_NO_RETRY_NO_PRIVATE_OUTPUT",
+    "release_mode_gate": {
+      "status": "PASS",
+      "checks": 8,
+      "evidence": "verification/v16-registration-admission-contract-20261211-r3.json",
+      "php_public_projection_executed": true,
+      "capability_response_substituted": true,
+      "native_widgets_substituted": true
+    },
+    "apk_rebuild_required_for_existing_four_step_flow": false,
+    "backend_requirement": "Reviewed backend/admin deployment plus approved private basic policy/runtime admission; changing a flag in R11 is insufficient.",
+    "otp_timing": "Review after evidence-bound details confirmation; genuine Gmail delivery previously accepted locally",
+    "facial_comparison_required": false,
+    "automatic_identity_activation": false,
+    "preserved_end_to_end_local": {
+      "checks": 18,
+      "actual_php_tesseract_mariadb_admin": true,
+      "native_widgets_substituted": true,
+      "captured_local_otp": true,
+      "evidence": "verification/restored-registration-http-20261211-r1.json"
+    },
+    "genuine_gmail_previous_acceptance": "PASS_PRESERVED_V15_INTEGRATION_ACCEPTANCE_REPORT_NOT_RESENT",
+    "fresh_existing_local_case": {
+      "status": "CURRENT_EXISTING_FICTIONAL_REGISTRATION_BACKEND_ACCEPTANCE_PASS",
+      "checks_passed": 8,
+      "new_registrations": 0,
+      "new_masterlist_records": 0,
+      "new_manual_decisions": 0,
+      "captured_local_admin_otp": true,
+      "local_authentication_and_access_audit_writes": true,
+      "genuine_emails_sent": 0,
+      "sms_sent": 0,
+      "production_changed": false,
+      "credentials_printed": false,
+      "automatic_retry": false
+    },
+    "new_offline_harness_initial_stops": {
+      "r1": "Missing fixture failure detail; preserved",
+      "r2": "React act combined refresh and promise resolution before effect ran; split act phases; no app correction required"
+    },
+    "institutional_approval": "NOT_OBTAINED_PREVIOUSLY_REPORTED_UNAVAILABLE",
+    "approval_handoff": "docs/REGISTRATION-V16-ACTIVATION-DECISION-20261211.txt",
+    "textbee": "POSTPONED_OWNER_INSTRUCTION_NO_KEY_OR_DEVICE_CHANGES",
+    "mobile_source_changes": 0,
+    "backend_source_changes": 0,
+    "new_eas_builds": 0,
+    "production_changed": false,
+    "emails_sent": 0,
+    "sms_sent": 0,
+    "sealed_android_manifest_unchanged": true,
+    "sealed_backend_manifest_unchanged": true
+  },
+  "current_registration_activation_preparation": {
+    "status": "REVIEWED_INACTIVE_REGISTRATION_ACTIVATION_PACKET_READY_FOR_INSTITUTIONAL_INPUT",
+    "date_manila": "2026-12-11",
+    "packet": "releases/registration-activation-v16-20261211-r2",
+    "manifest_sha256": "1cb83cbebf096435d068dd8b22f735cf8bf94a5452671c77f52273bcdfafb36a",
+    "source_manifest_sha256": "19f27f0477bb6b942d01d8b31f6bf72578a738f467010bc3296bac6267d49180",
+    "policy_drafts": 5,
+    "packet_files_verified": 15,
+    "runtime_source_entries": 665,
+    "new_checks": "39 actual PHP refusal checks for incomplete drafts;665 source bindings match sealed payload inventory;no completed app regression repeated",
+    "owner_action": "Have authorized controller complete DECISIONS-TO-COMPLETE.json/human decision handoff or identify existing approved sources;include role/authority,reference,version,effective/expiry dates.",
+    "institutional_approval_obtained": false,
+    "private_configuration_preparation": "Inactive preserve-existing-values changeset;actual paths/secrets/approved policy/receipts remain protected-server work",
+    "native_acceptance_precondition": "Do not assert accepted.physical_basic_registration before actual native acceptance. Agree a permitted controlled acceptance execution path before public admission;no fabricated pass or automatic fallback.",
+    "apk": "Retain signed code16;no new mobile defect or rebuild indicated",
+    "gmail_otp": "Review,evidence-bound",
+    "facial": "Optional;basic manual staff approval retained",
+    "textbee": "POSTPONED_NO_SEND_OR_WORKER_ACTIVATION",
+    "production_changed": false,
+    "apk_rebuilt": false,
+    "credentials_copied": false,
+    "public_registration_enabled": false,
+    "deployment_authorized": false
+  },
+  "registration_gate_audit": {
+    "status": "EXACT_REGISTRATION_GATES_AUDITED_STAFF_SCOPE_DEFECT_FIXED_RELEASE_HELD",
+    "date_manila": "2026-12-11",
+    "human_report": "docs/REGISTRATION-GATE-MAP-20261211.txt",
+    "gates": [
+      {
+        "id": "R11-CORE-ROUTE-FENCE",
+        "class": "RELEASE_SCOPE_POLICY",
+        "evidence": "Last protected config read:core-services-kyc-disabled;public/real-ID flags false;basic artifacts absent. Public GET503.",
+        "source": "backend/unified-router.php:20",
+        "action": "Deploy reviewed basic-capable backend and approved basic scope/config;do not flip identity flags while retaining core scope."
+      },
+      {
+        "id": "V16-CAPABILITY-CONTRACT",
+        "class": "CLIENT_PRESENTATION_AND_CONTRACT",
+        "source": "mobile/src/features/module01aIntegration/BasicRegistrationEntry.tsx:14",
+        "action": "Return valid basic capability response after actual server admission;no mobile rebuild indicated."
+      },
+      {
+        "id": "BASIC-SERVER-ENABLEMENT",
+        "class": "OPERATOR_RUNTIME_BINDING",
+        "required_variables": [
+          "OROCONNECT_UNIFIED_CONFIG",
+          "OROCONNECT_UNIFIED_CONFIG_SHA256",
+          "OROCONNECT_BASIC_REGISTRATION_EXECUTION_ENABLED",
+          "OROCONNECT_BASIC_REGISTRATION_APPROVAL_SHA256",
+          "OROCONNECT_BASIC_VHOST"
+        ],
+        "exact_current_production_values": "NOT_SEPARATELY_READ",
+        "source": "backend/services/BasicRegistrationPrivatePolicy.php:44",
+        "action": "Populate only with approved private artifacts/source/native bindings under deployment authority."
+      },
+      {
+        "id": "POLICY-RECORDS",
+        "class": "ADMINISTRATIVE_RELEASE_APPROVAL",
+        "institutional_keys": 11,
+        "artifacts": [
+          "basic",
+          "notices",
+          "profiles",
+          "retention",
+          "masterlist"
+        ],
+        "source": "backend/services/BasicRegistrationProductionPolicy.php:33",
+        "action": "Actual controller/custodian/reviewer decisions or existing approved sources;no fictional approvals."
+      },
+      {
+        "id": "NATIVE-TECHNICAL-BOUNDARY",
+        "class": "SECURITY_AND_CORRECTNESS",
+        "source": "backend/services/BasicRegistrationProductionRuntime.php:35",
+        "action": "Actual HTTPS/SAPI/vhost/origin/source,private evidence/key/upload,Tesseract,Gmail quota and DB checks;preserve ownership/CSRF/manual review."
+      },
+      {
+        "id": "NATIVE-PREACCEPTANCE-SEQUENCE",
+        "class": "PROJECT_RELEASE_PROCESS_PREREQUISITE",
+        "source": "backend/services/BasicRegistrationProductionPolicy.php:34",
+        "action": "Complete a genuine approved controlled native acceptance execution path before public admission;do not mark physical_basic_registration true solely to unlock a first test."
+      },
+      {
+        "id": "EXISTING-ADMIN-COMPATIBILITY",
+        "class": "CONFIRMED_DEFECT_LOCAL_FIXED_NOT_DEPLOYED",
+        "source": "backend/services/OfficialStaffCompatibility.php:18",
+        "action": "Use corrected backend revision preserving the same exact legacy staff map after private verification;assign actual verified reviewers independently."
+      },
+      {
+        "id": "CUTOVER",
+        "class": "DEPLOYMENT_AUTHORIZATION_AND_RECOVERY",
+        "action": "Current protected backup/isolated restore,writer closure,schema/runtime checks and exact coordinated authorization;keep SMS and unapproved issuance disabled."
+      }
+    ],
+    "apk_rebuild_required_for_existing_flow": false,
+    "signed_v16_unchanged": true,
+    "backend_review": "releases/official-coordinated-deployment-20261211-r4",
+    "backend_manifest_sha256": "459bff8209f81c9465250cb685d125a675f3b6d4a68c290b61fb5b4d3de6a1d4",
+    "payload_sha256": "5a63c53863a5a97d30220b2d995253c9e8e1f68023cc762d63969d3d639eaf12",
+    "activation_packet": "releases/registration-activation-v16-20261211-r3",
+    "activation_manifest_sha256": "fd535808a1e6fda517c94ab279404e9f189a104eb2146b79115540bff141c552",
+    "source_manifest_sha256": "a63c10b6d252c8d26eb1f310c198e74454e5dae928e7bdceb57ba94bc96e130c",
+    "local_scope_correction": "PASS_5_AFFECTED_SUITES",
+    "backend_source_delta": [
+      "backend/services/BasicRegistrationProductionPolicy.php",
+      "backend/services/OfficialStaffCompatibility.php"
+    ],
+    "other_backend_php_members_identical_to_prior_review": 261,
+    "mobile_gate_and_flow_source_members_identical": 11,
+    "isolated_actual_registration_form_api_tesseract_mariadb_admin": "PASS_18_PRESERVED_NO_UNCHANGED_WORKFLOW_RERUN",
+    "current_existing_local_account_admin_otp_and_login": "PASS_8_OWNER_RUN",
+    "genuine_gmail_inbox_acceptance": "PRIOR_PASS_REUSED_NO_EMAIL_RESENT",
+    "actual_android_full_registration": "NOT_TESTED_SERVER_ADMISSION_PENDING",
+    "actual_private_apache_basic_runtime": "NOT_ACCEPTED",
+    "institutional_approval_obtained": false,
+    "private_configuration_loaded": false,
+    "policy_vs_security_explanation": "Formal named records/digests and release receipt bits are project governance;they are not inherent Android/Expo/Gmail requirements or asserted universal legal requirements. Security and actual processing authorization remain required.",
+    "otp": "Review,evidence-bound,existing600second expiry/5attempts/60second resend;preserve approved sender and admin email grant",
+    "facial": "OPTIONAL_NOT_REQUIRED_BY_BASIC_MANUAL_PATH",
+    "textbee": "POSTPONED",
+    "production_changed": false,
+    "account_statuses_changed": false,
+    "existing_sessions_revoked": false,
+    "new_builds": 0,
+    "emails_sent": 0,
+    "sms_sent": 0
+  },
+  "current_registration_recovery_retention": {
+    "report": "docs/REGISTRATION-CURRENT-IMPLEMENTATION-20261211.txt",
+    "receipt": "docs/verification/registration-retention-release-current-20261211.json",
+    "backend_review": "releases/official-coordinated-deployment-20261211-r5",
+    "backend_manifest_sha256": "f954374d93325c076292ba2de4cbf0f7b2a61022206d85e50e80c4592dc6e0cd",
+    "activation_review": "releases/registration-activation-v16-20261211-r4",
+    "activation_manifest_sha256": "9251ea37881d2b008da64a661a2395c2ab5571c8f2effcbeb53c6f358e7f31d1",
+    "approval_form": "docs/REGISTRATION-OFFICIAL-DECISION-ONE-PAGE-20261211.txt",
+    "actual_http_checks": 15,
+    "actual_persistence_checks": 8,
+    "native_android_passed": false,
+    "public_registration_enabled": false,
+    "production_changed": false,
+    "signed_v16_unchanged": true,
+    "textbee": "POSTPONED"
+  }
+}

@@ -1,0 +1,132 @@
+COMPLAINT AUTOMATION -- CURRENT CONTRACT AND CONSOLIDATED ACCEPTANCE
+2026-12-05. SAME unified candidate; no service, migration, build or release approval.
+
+RESIDENT CONTRACT
+Existing /complaint/create multipart route and authenticated session. Category and
+description remain mandatory. The existing Android choices remain Infrastructure,
+Public Safety, Sanitation, Noise, Others. Existing server compatibility aliases
+Traffic/Security/Other/General are preserved, not claimed new official categories.
+Optional subject:180 Unicode code points. Description:1..10000 Unicode code points.
+No separately mandatory incident date/location was present in the existing
+specification; no new institutional requirements are invented. Residents can
+describe incident context in the description. No redundant name/address/contact
+entry; the authenticated verified user and linked resident record supply ownership.
+Optional JPEG/PNG uses the existing 5MiB full-decoder/protected-storage path.
+User-supplied ownership/status/response/resolution/reference/timestamps are denied.
+Legacy matching user_id is accepted but never grants authority; it may be omitted.
+
+request_key is now mandatory (existing Android already supplies one):16..128
+ASCII letters/digits/_/-. It is hashed privately. The authenticated user row is
+locked BEFORE dedupe lookup/insert. Same actor/key/payload returns the same row;
+changed payload returns409. Subject and evidence digest participate in the payload
+pin. MySQL row-lock concurrency remains to be accepted; memory tests do not prove it.
+On an unknown HTTP/commit outcome, reload My Complaints; never generate a fresh
+key to blindly resubmit. No automatic mutation retry was added.
+
+Valid submissions immediately persist received, DB timestamp, audit event and
+atomic in-app notice. Reference C- + minimum-eight-digit existing immutable DB id
+is server-derived, unique/stable within the official database; no second counter
+or duplicate complaint table. Receipt means recorded, not proven true or resolved.
+
+LIFECYCLE / AUTHORITY
+received -> under_review -> in_progress -> resolved -> closed
+Any unresolved received/review/in-progress case may be closed exceptionally with
+an explicit spam/invalid_submission/abuse/duplicate/outside_jurisdiction reason and
+staff explanation. These mechanical reason codes implement the owner's specified
+exception cases; they are not new complaint categories or automatic classifiers.
+Resolved closure uses resolved and requires an already recorded resolution.
+All status changes require current authorized admin role, expected_revision,
+handling reason <=2000 characters; resolving additionally requires actual
+resolution <=10000 characters. No new designated-staff role is invented. If the
+barangay wants non-admin case handlers, its role/capability mapping needs approval.
+No routine approval/reject button, no silent deletion, no terminal reopening or
+silent resolution replacement. Responding uses its existing separate endpoint;
+responses are versioned/audited and do not automatically resolve a complaint.
+Reasons/resolutions/official responses shown in this workflow are visible to the
+owning resident. Do not use these fields for undisclosed internal case notes.
+
+Old pending/rejected rows retain their original status and timestamps. They are
+explicitly labelled legacy; no historical receipt/rejection reason is fabricated.
+Legacy pending can enter review/in-progress or documented exceptional closure.
+Old rejected remains terminal. All original audit evidence is preserved.
+Current record + latest50 actual audit events are returned, with an explicit
+truncation flag. Older events remain in the existing audit store. No new bulk
+history export, public complaint report or unrestricted delete route was added.
+
+SCHEMA -- PREPARED ONLY
+backend/migrations/ComplaintLifecycleSchema.php supplies an explicit MySQL ALTER:
+adds nullable subject/resolution/closure_reason and expands status/default to the
+above lifecycle plus old pending/rejected values. No tables added, no data UPDATE,
+DELETE, reconstruction or backfill. Fresh backend/schema.sql matches this contract.
+SQLite disposable tests applied the three additive columns; repeating refuses
+duplicate columns rather than silently replacing records. No MySQL DDL was run.
+Before coordinated deployment: verified backup, actual schema comparison, admitted
+disposable migration rehearsal, native locking/transaction tests and reviewed
+migration execution. MySQL ALTER may auto-commit; do not promise transactional DDL.
+Rollback must preserve new statuses/reasons/resolutions/audits. Do not narrow the
+enum, drop populated columns or deploy an old client/server that rejects new
+statuses without a separately reviewed compatible rollback/restore plan.
+
+NOTIFICATIONS
+The same user_notifications and admin_action_audit_logs are reused. Receipt,
+handling/resolution/closure and official-response events enqueue in-app notices
+inside the SAME complaint transaction. Queue/audit failure rolls back business
+changes. Existing user/complaint locks serialize queue creation; replay never
+creates another notice. This replaces the complaint controller's best-effort
+post-commit notification side effect; unrelated notification/mail flows remain.
+Messages contain only tracking reference/generic event and an instruction to open
+My Complaints. No category, allegation, response, resolution, photo or resident
+profile is included in ordinary SMS. In-app notices are recorded, not proof read.
+
+Optional SMS reuses existing TextBee/SMSService. It is default OFF and never
+required for receipt/handling. Trusted private config must approve complaint_sms
+with approved=true, provider=textbee, contract=complaint-sms.v1, approval_reference,
+approval_sha256 and future expires_at; trusted genuine-development/official-release
+runtime plus OROCONNECT_COMPLAINT_SMS_APPROVED=1 and existing transport config are
+also required. No account, paid service, credential or message dispatch was created.
+Only latest eligible queued SMS can reserve one dispatch. Reservation commits
+before transport; provider acceptance is NOT delivery. Exception/unknown/late
+acknowledgment remains delivery_unknown; never automatically resend. Genuine
+SMS authorization, actual costs/allowance, delivery and provider-log reconciliation
+remain external acceptance, not inferred from fake senders.
+
+ANALYTICS / PRIVACY
+Existing Dashboard/ServiceAnalytics SQL status groups and submission-period trends
+are reused. Received, under_review, in_progress, resolved, closed and legacy
+pending display separately. Counts are current status of complaints created in the
+selected Manila cohort, not reconstructed past status. Submission trends count
+actual created rows. UI UTC DB timestamps are rendered/filtered in Asia/Manila.
+Existing resident history adds actual receipt/official-response audit events to
+existing status events; no allegation/response/attachment contents in aggregate or
+resident activity exports. Own detailed complaint screen remains protected by the
+existing authenticated SensitiveScreen native boundary; physical acceptance open.
+OroBot public guidance explains this exact workflow without fetching private cases,
+verifying allegations or claiming it resolved anything. Genuine AI remains default
+denied/unconfigured; guide and AI modes remain distinct.
+Emergency guidance uses no invented number/contact: OroConnect is not dispatch;
+contact official emergency services directly using verified contacts for danger.
+Only approved official contacts may later be supplied through the existing corpus.
+
+CONSOLIDATED ACCEPTANCE -- NO LAUNCH AUTHORIZATION
+Prepare ONE current disposable campaign under CONSOLIDATED-ACCEPTANCE.txt. Do not
+reuse older consumed complaint/P4A/P4B/P4C labs or historical pending/reject tests
+as current acceptance. No RAM polling, MariaDB/HTTP startup, build, upload or
+provider call is authorized by this document.
+1. Rehearse additive schema on a disposable MariaDB; preserve old rows/aliases.
+2. Real separate-connection same-key race -> one complaint/reference/audit/notice;
+   changed payload, other owner, stale updates, resolve/response races and faulted
+   audit/notice/commit/rollback -> documented safe state. Lock order actor then
+   complaint; confirm actual transaction behavior, no evidence overwrite/deletion.
+3. Admitted HTTP auth/session/CSRF: guest/pending/suspended/resident/staff roles,
+   strict duplicate JSON, multipart scalar/file limits, real uploaded-image MIME,
+   full decode/re-encode/private-path checks and cross-account evidence denial.
+4. Human admin + physical Android: selection/optional subject/photo, immediate
+   reference, all statuses/history/resolution, search/filter/timezone, handling
+   reasons/exception closure, Unicode, errors/unknown outcomes/refresh/back/logout,
+   screenshots/recordings/task switcher and authorized evidence access.
+5. Verify actual Dashboard cohort/trends and resident event history with recorded
+   counts; no confidential contents in aggregate/log/SMS. Confirm real in-app event
+   dedupe, then separately approved genuine SMS (acceptance != delivery).
+6. Preserve registration/genuine automatic-approval gates, current documents,
+   physical cash/receipts, appointments, analytics and OroBot. Production NO-GO
+   until consolidated acceptance and explicit coordinated release approval.

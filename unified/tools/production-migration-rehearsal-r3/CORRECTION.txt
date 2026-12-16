@@ -1,0 +1,25 @@
+R3 CORRECTION: migration client framing only; all34 SQL statements unchanged.
+
+Consumed R2 failed at migration step1 with client exit1 / server SQL1064.
+Its delimiter ORO_DDL_ +24 digest characters is32 bytes. MariaDB 10.11
+client/mysql.cc defines char delimiter[16] and strmake_buf truncates it to15.
+The remaining17 terminator characters are parsed as further SQL. Therefore a
+table may already have been created in the disposable snapshot before failure;
+do not assume DDL was rolled back or retry R2. No production DDL occurred.
+The owner reports worker/parent closed, private runtime empty, original R5
+artifacts preserved and production service generations unchanged.
+
+R3 uses ORO_ +8 digest characters (12 ASCII bytes), rejects delimiter collision,
+and leaves the complete original CREATE TABLE/TRIGGER/INDEX/ALTER bodies intact.
+All34 SQL hashes and packet SHA remain unchanged. No security check, resource
+limit, account data, encrypted backup, production config or app code is changed.
+No --force, ignored errors, trigger splitting or authentication rewrite added.
+Fresh private attempt namespace only; consumed R1/R2 stay unchanged.
+
+Primary source reviewed:
+https://raw.githubusercontent.com/MariaDB/server/10.11/client/mysql.cc
+delimiter[16] and com_delimiter strmake_buf confirm the capacity/truncation.
+Existing Windows MariaDB10.4.32 client --no-defaults --delimiter=... --help
+independently reproduced32-to15 truncation with no DB connection; this does not
+claim successful execution of the SQL on MariaDB10.11. Actual native R3 is still
+required to verify allDDL, old-row preservation and graceful unit closure.

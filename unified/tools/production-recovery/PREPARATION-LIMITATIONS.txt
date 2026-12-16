@@ -1,0 +1,37 @@
+ACTUAL EVIDENCE AND LIMITATIONS
+
+24 offline synthetic regression/failure tests PASS under Python -I -S -B.
+Five Bash command syntax checks PASS. The real Git Bash source-hash prefix ran
+locally and passed; embedded staging Python was parsed after shell unquoting.
+Earlier unexecuted staging quotation defect was corrected before approval/VPS use.
+No claim is made that Windows exercised Linux systemd, tmpfs, cgroup or fd passing.
+
+Two local GPG2.4.7 smoke fixtures failed to start their dedicated GPG agent.
+The saved short-path diagnostic says gpg-agent exited2 / No agent running.
+The underlying Windows agent failure is unresolved; do not infer a Linux result.
+Their dedicated agent-cleanup commands returned0. No real credential or resident
+record was used. Results and fictional fixture diagnostics are preserved under
+docs/verification/official-local-integration-20261208-r1, outside the upload scope.
+
+Linux GPG encryption is NOT TESTED. The actual approved backup execution must
+first pass real fictional-byte roundtrip, incorrect-fixture-phrase and corruption
+tests inside its protected unit. It stops before the actual phrase input and
+production dump on failure. The private agent executable/socket are also checked.
+Do not suppress these checks, relax filesystem/network guards, or claim verified
+backups from the offline test count.
+
+Production backup: NOT EXECUTED.
+Private restoration: NOT EXECUTED.
+Production migration/release: NOT AUTHORIZED OR EXECUTED by this package.
+Application/config archive extraction/startup rehearsal: NOT TESTED.
+Off-host recovery copy and offline passphrase custody confirmation: NOT VERIFIED.
+Cross-file/database atomic snapshot while writers remain active: NOT ESTABLISHED.
+Final controlled write window/backup/delta and migration rehearsal remain required.
+No new genuine SMTP, vision, OroBot or registration acceptance is claimed.
+
+The backup unit limits its own processes. The shared production database retains
+its existing configuration/resources; host reserve/pressure monitoring protects
+that workload while the read-only streaming dump is active. A restoration is fully
+inside the isolated unit and cannot use the production database socket/datadir.
+All unexpected failures preserve encrypted partial files/receipts; no retries,
+automatic removal, force kill, production rollback or account activation.

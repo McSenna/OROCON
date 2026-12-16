@@ -1,0 +1,33 @@
+{
+  "template_only": true,
+  "approval_status": "UNAPPROVED_NOT_EXECUTABLE",
+  "server_fragment": {
+    "registration_recovery": {
+      "execution_authorized": false,
+      "journal": {
+        "execution_authorized": false,
+        "dataset_id": null,
+        "directory": null,
+        "key_file": null,
+        "minimum_sequence": null,
+        "checkpoint_sha256": null,
+        "expires_at": null,
+        "approval_reference": null
+      },
+      "backup_directory": null,
+      "manifest_key_file": null
+    },
+    "registration_backup_inventory": {
+      "execution_authorized": false,
+      "inventory_file": null,
+      "inventory_sha256": null
+    }
+  },
+  "required_capabilities": [
+    "registration.recovery.initialize",
+    "registration.recovery.backup",
+    "registration.recovery.restore",
+    "registration.recovery.reconcile"
+  ],
+  "warning": "Fill only with approved private canonical paths/checkpoints/policy; no secret values in repository/chat. Do not initialize an old/lost journal."
+}

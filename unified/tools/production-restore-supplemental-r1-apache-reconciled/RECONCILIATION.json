@@ -1,0 +1,21 @@
+{
+  "status": "SERVICE_METADATA_RECONCILED_NO_RESTORE_ATTEMPT_CONSUMED",
+  "provenance": "Owner root-console metadata from srv2145834; prior failed pinned preflight checked original backup/config pins before service comparison",
+  "original_approved_manifest_sha256": "21584fe64b9d3bf99307abdfd8ff2d697dce963675fbe79e43e179bd16464608",
+  "apache_old_invocation": "e87ce5eebe58490480805501aba4456d",
+  "apache_current_invocation": "a7a00f0da0a447f0a5d4ed5f02bc6663",
+  "apache_active": true,
+  "apache_started_utc": "2026-12-08 06:25:31",
+  "mariadb_invocation_unchanged": "7c8c6540be9f48a3a8b59f347c1eceb6",
+  "mariadb_active": true,
+  "supplemental_remote_path_absent": true,
+  "source_change": "Exactly one expected Apache InvocationID constant; every other source byte identical",
+  "original_package_unchanged": true,
+  "resource_isolation_and_original_ciphertext_pins_unchanged": true,
+  "restoration_attempts_authorized": 1,
+  "restore_execution_count": 0,
+  "models_or_database_started": false,
+  "production_configuration_modified": false,
+  "automatic_retry": false,
+  "vps_requests": 0
+}

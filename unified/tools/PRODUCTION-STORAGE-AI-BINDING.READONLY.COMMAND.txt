@@ -1,0 +1,83 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 20s /usr/bin/python3 -I -S -B - <<'ORO_STORAGE_AI_BINDING_METADATA'
+from pathlib import Path
+import hashlib,json,os,re,stat,subprocess
+phase='HOST_AND_SERVICE_GENERATIONS'
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+    expected={'apache2.service':'a7a00f0da0a447f0a5d4ed5f02bc6663','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+    def generations():
+        result={}
+        for name,pin in expected.items():
+            p=subprocess.run(['/usr/bin/systemctl','show',name,'--property=ActiveState,InvocationID','--no-pager'],capture_output=True,text=True,timeout=3,check=True)
+            d=dict(x.split('=',1)for x in p.stdout.splitlines()if '='in x)
+            if d.get('ActiveState')!='active' or d.get('InvocationID')!=pin:raise RuntimeError('PRODUCTION_GENERATION_CHANGED_STOP')
+            result[name]=pin
+        return result
+    before=generations()
+    def same(a,b):
+        return all(getattr(a,k)==getattr(b,k)for k in ('st_dev','st_ino','st_uid','st_gid','st_mode','st_nlink','st_size','st_mtime_ns','st_ctime_ns'))
+    def trusted(name,pin=None,immutable=False):
+        p=Path(name);s=p.lstat()
+        if p.resolve()!=p or not stat.S_ISREG(s.st_mode)or s.st_uid!=0 or s.st_nlink!=1 or s.st_mode&0o022 or not 0<s.st_size<=1048576:
+            raise RuntimeError('ROOT_OWNED_FILE_CUSTODY_REQUIRED')
+        if immutable and s.st_mode&0o222:raise RuntimeError('IMMUTABLE_ARTIFACT_MANIFEST_REQUIRED')
+        raw=p.read_bytes()
+        if not same(s,p.lstat()):raise RuntimeError('SOURCE_CHANGED_STOP')
+        sha=hashlib.sha256(raw).hexdigest()
+        if pin and sha!=pin:raise RuntimeError('REVIEWED_SOURCE_CHANGED_STOP')
+        return raw,sha
+    phase='PRIVATE_ENVIRONMENT_STORAGE_PATH_ONLY'
+    trusted('/etc/oroconnect/load-production.php','c9636bcbf7b70c29927ab7cfc38a1b6a999d02a2840e5eb120ad807495899efc')
+    raw,env_pin=trusted('/etc/oroconnect/production.env','b6608293f280ef8cad235fe49b900aad32e7021ab6dd8194fb2fc7c2b11906bd')
+    fields={}
+    for line in raw.decode('utf-8','strict').splitlines():
+        m=re.fullmatch(r'\s*(OROCONNECT_[A-Z0-9_]+)\s*=\s*(.*?)\s*',line)
+        if not m:continue
+        if m[1] in fields:raise RuntimeError('DUPLICATE_PRIVATE_CONFIGURATION_KEY')
+        fields[m[1]]=m[2]
+    storage={'binding_present':'OROCONNECT_UPLOAD_ROOT'in fields,'directory_contents_read':False,'resident_files_read':0}
+    if storage['binding_present']:
+        value=fields['OROCONNECT_UPLOAD_ROOT']
+        if len(value)>1 and value[0]==value[-1]and value[0]in ('"',"'"):value=value[1:-1]
+        if not re.fullmatch(r'/[A-Za-z0-9_./-]{1,240}',value)or '..'in Path(value).parts:raise RuntimeError('LITERAL_STORAGE_PATH_REQUIRED')
+        p=Path(value);s=p.lstat()
+        if p.resolve()!=p or not stat.S_ISDIR(s.st_mode):raise RuntimeError('CANONICAL_STORAGE_DIRECTORY_REQUIRED')
+        storage.update({'path':str(p),'uid':s.st_uid,'gid':s.st_gid,'mode':oct(stat.S_IMODE(s.st_mode))})
+        marker=p/'.htaccess'
+        storage['protection_marker_present']=os.path.lexists(marker)
+        if os.path.lexists(marker):
+            m=marker.lstat()
+            storage['marker_metadata']={'regular':stat.S_ISREG(m.st_mode),'symlink':stat.S_ISLNK(m.st_mode),'uid':m.st_uid,'gid':m.st_gid,'mode':oct(stat.S_IMODE(m.st_mode)),'links':m.st_nlink}
+    presence={name:name in fields for name in ('OROCONNECT_IDENTITY_KEY_FILE','OROCONNECT_IDENTITY_ENCRYPTION_KEY','OROCONNECT_DOCUMENT_POLICY_FILE','OROCONNECT_REGISTRATION_POLICY_FILE')}
+    del raw,fields
+    phase='PRIVATE_CONFIGURATION_FILENAMES_ONLY'
+    config=Path('/etc/oroconnect');meta=config.lstat()
+    if config.resolve()!=config or not stat.S_ISDIR(meta.st_mode)or meta.st_uid!=0 or meta.st_mode&0o022:raise RuntimeError('PRIVATE_CONFIGURATION_DIRECTORY_CUSTODY_REQUIRED')
+    names=[]
+    for p in config.iterdir():
+        if len(names)>=128:raise RuntimeError('PRIVATE_CONFIGURATION_METADATA_BOUND')
+        if not re.fullmatch(r'[A-Za-z0-9_.-]{1,120}',p.name):raise RuntimeError('CONFIGURATION_FILENAME_REVIEW_REQUIRED')
+        s=p.lstat();names.append({'name':p.name,'regular':stat.S_ISREG(s.st_mode),'directory':stat.S_ISDIR(s.st_mode),'symlink':stat.S_ISLNK(s.st_mode),'uid':s.st_uid,'gid':s.st_gid,'mode':oct(stat.S_IMODE(s.st_mode))})
+    phase='PRESERVED_INSTALLED_ARTIFACT_METADATA_NO_MODEL_EXECUTION'
+    raw,install_pin=trusted('/opt/oroconnect-local-ai-benchmark-20261206-r1/work/INSTALLED.json',immutable=True)
+    install=json.loads(raw)
+    if install.get('schema')!='oroconnect.private-install.v1':raise RuntimeError('PRESERVED_INSTALLATION_SCHEMA_REQUIRED')
+    files=install.get('files',{})
+    model_pin=files.get('models/qwen3-0.6b-Q4_K_M.gguf');server_pin=files.get('runtime/llama-b13017/llama-server')
+    if model_pin!='7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa'or not isinstance(server_pin,str)or not re.fullmatch('[a-f0-9]{64}',server_pin):raise RuntimeError('PRESERVED_MODEL_BINDING_REQUIRED')
+    _,guard_pin=trusted('/opt/oroconnect-local-inference-code/native_job_guard.py','d50b16678b14463186ed153f18e965230b665d7c7ea295a96c348b25228b452a',immutable=True)
+    phase='FINAL_GENERATION_RECHECK'
+    if generations()!=before:raise RuntimeError('PRODUCTION_GENERATION_CHANGED_STOP')
+    print(json.dumps({'status':'PRODUCTION_STORAGE_AI_BINDING_READ_ONLY','environment_sha256':env_pin,'storage':storage,'configuration_key_presence_not_values':presence,'private_configuration_names_only':sorted(names,key=lambda x:x['name']),'ai':{'installed_manifest_sha256':install_pin,'recorded_server_sha256':server_pin,'recorded_model_sha256':model_pin,'native_guard_sha256':guard_pin,'model_files_opened':False,'models_executed':0},'production_generations_unchanged':True,'credentials_printed':False,'database_connections':0,'files_changed':0,'services_started':False},separators=(',',':')))
+except Exception as error:
+    code=str(error)if re.fullmatch('[A-Z][A-Z0-9_]{1,96}',str(error))else type(error).__name__
+    print(json.dumps({'status':'READ_ONLY_STOP_NO_CHANGES','phase':phase,'code':code,'automatic_retry':False},separators=(',',':')))
+    raise SystemExit(1)
+ORO_STORAGE_AI_BINDING_METADATA
+then oro_binding_exit=0; else oro_binding_exit=$?; fi
+printf 'PRODUCTION_STORAGE_AI_BINDING_EXIT_CODE=%s\n' "$oro_binding_exit"
+exit "$oro_binding_exit"
+)

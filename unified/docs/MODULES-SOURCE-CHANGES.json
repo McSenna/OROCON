@@ -1,0 +1,104 @@
+{
+  "baseline_manifest_sha256": "d35f26c0cca501f4e3fb0494235c98fec57ba6f3e7b8b385471aa77852b399ae",
+  "baseline_archive_sha256": "2e53293be1eb418a294011dcc5ff04666683bae60a6bc5b243d13dc3bb4be27f",
+  "changes": [
+    {
+      "path": "backend/controllers/UnifiedServicesController.php",
+      "change": "modified",
+      "before_sha256": "ad651e2401b95dd2e1b8f1d709e7bd84edfee0cd975e7770134c5bb74a9cb7e9",
+      "sha256": "32490b781878c3c746bb1f3b4c0fed1fc11cd9f093cd6ff8e05c9b943062fdca"
+    },
+    {
+      "path": "backend/services/DocumentFinanceService.php",
+      "change": "modified",
+      "before_sha256": "5afc0a9dda2e584b7cc7501e2c60700b1613b8eed5e0899d73c6fd3ef3a057d1",
+      "sha256": "29a08a8bbbdc1da98457759a394eb31b944ac91900fbc5f35d4066e0ad0efcf6"
+    },
+    {
+      "path": "backend/services/DocumentLedgerInbox.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "9d9743ace26ed279060fc9e44ce92ab25f88a777ee99c4a579551b03a468747f"
+    },
+    {
+      "path": "backend/services/DocumentWorkflowService.php",
+      "change": "modified",
+      "before_sha256": "26c19956d2e33a69c192c616608def95aa6e23d3f65c8c2b505833c3c5f7918e",
+      "sha256": "4e7a3a7750a50b61c133b39be8e6fe9d7025fae66626c34b4862de27f4f72123"
+    },
+    {
+      "path": "backend/services/ServiceAssistant.php",
+      "change": "modified",
+      "before_sha256": "73f19e3057382c06316727723bb607ee99b34d6ed21cc101cacefe9ec95a6620",
+      "sha256": "5fbc5ea608e965d746cccdef8de923f7dbc0cb86e6238b216c839185d4b24268"
+    },
+    {
+      "path": "backend/services/UnifiedAnalytics.php",
+      "change": "modified",
+      "before_sha256": "c35996737acfc2a07a87bca18e08066fb22c8a0808ccf4947da49dde2ade701f",
+      "sha256": "cb264fb4795bfa63229e5f4cbb9458cf791daed4ace5979a007c811bd7a7a7e6"
+    },
+    {
+      "path": "backend/services/UnifiedServerAuthority.php",
+      "change": "modified",
+      "before_sha256": "348278cd027691e609568234a1077f493c4e750acb1bc4ed642b6c67a8485531",
+      "sha256": "893964b2fe4ab451ef327aff96a8476043508e3fb4496a3f0d5582eca5c74297"
+    },
+    {
+      "path": "backend/tests/UnifiedServicesCompletionTest.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "57cf29c8c036333f94e99b820e690061822a04111f20179d8aa06dc9c2fa542c"
+    },
+    {
+      "path": "frontend/src/pages/DocumentFinance.jsx",
+      "change": "modified",
+      "before_sha256": "2d2fc9b3f8d6748e62d65bf30b4c6dcf9bd6290f3f9cc0d22190cd131aa29d25",
+      "sha256": "4f7fbc0fcfa52e6b922c34412d1f27059416e034f2e494262af77d6401c877ae"
+    },
+    {
+      "path": "frontend/src/pages/DocumentFinance.race.test.jsx",
+      "change": "modified",
+      "before_sha256": "3c4b2b1af17a3dd9013c38ff4527e24965e04a2eac89c2d7b8dbfae74777286a",
+      "sha256": "09956016d60632448c51ec568265877b1756f39ac7941187e2837680cfbaf6ac"
+    },
+    {
+      "path": "tools/modules-checkpoint.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "b09ba0ee2bd06f6922d4649187e66e090b7a5b87a7b213828ec534cef0484f19"
+    },
+    {
+      "path": "tools/modules-completion-checks.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "022fba09e8f35c27422b6c3113c0d605cae9177c7fea946998b348f11d607a80"
+    },
+    {
+      "path": "tools/preserve-accepted-1813.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "d09fc5f8dfa39aeb1952718c1d161a37df2d2fb7749ba5893bc5a8332d37a82f"
+    },
+    {
+      "path": "tools/registration-native-lab.py",
+      "change": "modified",
+      "before_sha256": "a9895cb601eea125af9999eeb7baed131945d82fc6fce569ad4a1e09d6dde4d1",
+      "sha256": "b9f5f4312ce97e0a5d062437cd90f4a3d43bcc7263ac23d0c94ae78a7f8b058b"
+    },
+    {
+      "path": "tools/registration-native.php",
+      "change": "modified",
+      "before_sha256": "ba6c4e78d349db54ba9f19ac27ab3cff54b8c8aaf25f4116463661aa8cd7aa12",
+      "sha256": "c5c83c5c5ada03623b5487e8921698009f56a2ae444686150ad401f02f2a09fd"
+    },
+    {
+      "path": "tools/unified-services-native.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "ac630c921402f3098824bf596835e760fb7756101b51de83cb3c6d7898eb99b1"
+    }
+  ],
+  "all_previous_paths_retained": true,
+  "mobile_source_unchanged": true
+}

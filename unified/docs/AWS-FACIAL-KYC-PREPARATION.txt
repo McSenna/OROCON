@@ -1,0 +1,158 @@
+AWS FACIAL KYC -- REQUIREMENTS AND OFFLINE REVIEW -- 2026-12-06
+PREPARATION ONLY. No AWS account, credential, IAM resource, provider call,
+biometric processing, database connection or deployment was performed.
+Owner confirms NO AWS ACCOUNT and requests requirements BEFORE account setup.
+TextBee is POSTPONED; preserve its configuration, key, device ID and consumed GET
+receipts. Gmail SMTP evidence is complete and is not repeated by this review.
+
+ACTUAL IMPLEMENTATION / VERIFICATION
+53 relevant unified manifest entries matched; accepted SHA256SUMS.txt remains
+acd6b5f3f5a40bbfb38530a62159473b4e2c48d32dd9486e06b3ee11f6d3a37f.
+PHP AWS SDK 3.409.1 is already isolated in ../provider-sdk-recovery. No install.
+RegistrationKycProvider.php implements real SDK CreateFaceLivenessSession,
+GetFaceLivenessSessionResults, DetectFaces and CompareFaces. TLS validation,
+connect timeout3s/total10s and SDK retries0. AuditImagesLimit0, inline images,
+no S3 OutputConfig or face collection. SimilarityThreshold0 is a response filter;
+it is NOT the acceptance threshold. Approved server policy makes that decision.
+RegistrationKycNativeSessionBroker.php uses STS AssumeRole, 900-second credentials
+and a StartFaceLivenessSession-only session policy with capture-deadline condition.
+900s token lifetime is distinct from the <=180s permission cutoff. IAM cannot
+scope these calls to a SessionId ARN; require server ownership/session binding.
+KycCaptureActivity.kt runs local ML Kit gesture guidance then real Amplify
+FaceLivenessDetector through a custom temporary-credential provider. Local turns/
+blinks and native completion are not genuine identity/PAD approval.
+Android pins: Amplify liveness1.13.0, ML Kit16.1.7, CameraX1.4.2. No build attempted.
+RegistrationGenuineRuntime composes owned portrait extraction, provider assessment,
+authority facts and IntakeAutomaticApproval. Actual activation is a separate
+transactional server policy decision, not a mobile callback or comparison alone.
+Synthetic runtime/SDK tests use fictional responses. They are not genuine KYC.
+
+Offline actual results, all exit0:
+KycAwsSdkTest.php:10 checks; real SDK serialization, intercepted HTTP, network0.
+RegistrationKycFoundationTest.php:84 passed, database_connected=false.
+RegistrationKycCapabilitiesTest.php:123 passed, provider/database calls0.
+KycPolicyProfileTest.php:62 checks, real approved layouts0, activated accounts0.
+TOTAL279 passed, failures0. Genuine authentication/PAD/face accuracy/Android/IAM
+enforcement/automatic genuine activation remain NOT TESTED.
+No AWS config/credentials files found at C:/Users/USER/.aws or repo .aws checks;
+AWS credential/profile/region variables and unified genuine config gate absent
+in THIS process. AWS CLI not found on THIS PATH. No secret file was read.
+These local observations do not inventory other users or remote infrastructure.
+
+MINIMUM AWS SERVICES AND PERMISSIONS -- NOT INSTALLED
+Use Rekognition Face Liveness, DetectFaces, CompareFaces and STS only for current
+provider path. Existing custom credentials provider needs no new Cognito user
+directory, Amplify hosted backend, S3 bucket or face-vector collection.
+Server principal:
+  rekognition:CreateFaceLivenessSession
+  rekognition:GetFaceLivenessSessionResults
+  rekognition:DetectFaces
+  rekognition:CompareFaces
+  sts:AssumeRole on EXACT approved native role ARN.
+Native role: rekognition:StartFaceLivenessSession only; trust the exact authorized
+server principal, not all account principals or the public. Restrict Rekognition
+actions to approved aws:RequestedRegion. Their Resource is * where AWS provides
+no resource-level scope; do not invent a session ARN. No broad FullAccess.
+Cloud account setup privileges and server bootstrap identity must be separately
+reviewed. A laptop does not automatically receive an EC2 workload role.
+
+REGION / OLD DOCUMENT DISCREPANCY
+Recommend Tokyo ap-northeast-1 FOR APPROVAL: AWS supports it and current unified
+runtime/native allowlists already admit it. No measured latency/lowest-cost/legal
+residency claim. Create/start/results/comparison must agree on region.
+Older AWS-OWNER-CHECKLIST.txt and registration-completion-r1 IAM templates recommend
+Malaysia ap-southeast-5. AWS supports Malaysia, but current runtime's five-region
+allowlist does not. Do not apply those old templates unchanged. After actual region
+approval, render fresh IAM policies from the same minimum actions and exact actual
+account/role ARNs; preserve historical templates. No cloud policy was installed.
+
+SECURE CREDENTIAL STORAGE AND CONFIGURATION BINDING PLAN
+Prefer approved short-lived federation/SSO/credential-process or server workload
+role compatible with the already installed PHP SDK default provider chain.
+Select one explicit profile alias (proposed oroconnect-kyc-dev). Do not create root
+access keys or put any AWS secrets in Android, Expo/EAS, source, argv, receipts or
+chat. SSO support exists in the SDK; account-specific federation is not configured.
+If temporary credentials require storage, use owner-only ACL-protected storage
+outside htdocs/Git and preserve existing profiles; do not overwrite default files.
+Review the credential process executable, profile/account/role association, expiry,
+fallback behavior and server process identity before credential resolution.
+The SDK default chain can contact credential endpoints; resolving it is NOT an
+offline check. No aws configure/login/get-caller-identity command was run.
+Nonsecret binding must pin actual account, region, server principal, native role,
+profile alias, SDK source, approved HTTPS development origin, six policy artifacts
+and trial caps/expiry. Hash nonsecret configuration, not secret/token contents.
+No populated binding/credential file is created while the account does not exist.
+Windows privateBytes() does not independently enforce Windows ACLs; a separate
+owner-SID/reparse/inheritance/custody review is mandatory before trial admission.
+Do not weaken that requirement or copy SMTP/TextBee credentials into AWS storage.
+
+PRIVACY / CALIBRATION / APPROVAL BLOCKERS
+D02: institution-approved exact three-ID variants, sides, portrait coordinates,
+quality criteria and fixture/device validation; Postal layout cannot be invented.
+D04: approved actual notices for upload_ocr, registration_submission, facial_capture
+and facial_processing; lawful basis/participants, access/custodians, region/transfer,
+per-category retention/holds/backup erasure, withdrawal/appeal and provider terms.
+AWS AI-services opt-out decision must precede authorized content processing.
+Inline bytes/no audit output does not prove immediate provider-wide erasure.
+Document authenticity, residency, eligibility and duplicates need actual approved
+authority data. AWS face similarity/liveness do not establish those facts.
+Six artifact kinds: trial,notices,profiles,retention,calibration,sources.
+Important engineering constraint: RegistrationRuntimeConfiguration::validate()
+requires approved calibration and thresholds before the genuine runtime starts.
+Older guidance proposes collecting calibration with approval OFF/thresholds unset.
+That collection mode is NOT admitted by the current unified runtime. Plan a narrow
+independently reviewed calibration-only/no-activation path OR an approved externally
+collected calibration artifact. No fake thresholds, flags or gate bypass; no code
+change is performed here. Production auto-approval stays disabled. Final genuine
+automatic approval remains mandatory after all conditions actually pass.
+Trusted nonproduction HTTPS backend and isolated DB/evidence/key custody remain
+unconfigured for live participants. No old lab is restarted. Android native build,
+effective STS/time permissions and physical device behavior remain unverified.
+
+COST / FREE ELIGIBILITY -- VERIFIED PUBLIC REFERENCES, NO BILLING AUTHORIZATION
+AWS Free Tier currently advertises $100 initial new-customer credits and up to
+$100 earned credits. Free plan is up to6 months or credit exhaustion; service
+access is restricted. No account yet => actual eligibility/Face Liveness access/
+credit coverage unknown. Do not activate paid-only services or upgrade implicitly.
+AWS Rekognition official US-East example: $0.015 per liveness check (first500000).
+At illustrative $0.001 per image API operation, two DetectFaces + one CompareFaces
+add $0.003: approximately $0.018 per completed assessment, $0.18 for ten. This is
+an illustrative estimate, NOT a Tokyo quote or a promise of zero charges. Confirm
+selected-region pricing and account credits before any provider call. Taxes,
+hosting, storage/logging/transfer and repeated/failed operations may add costs.
+No face collection/S3/EC2 purchase is required merely to prepare these adapters.
+Proposal for later approval: ten connectivity sessions / $1 API allowance, with
+explicit per-operation reservation caps and no automatic retries. Not adequate
+calibration sample size. Billing alerts are not a hard spend cap.
+
+EXACT NEXT OWNER ACTION -- NO ACCOUNT SETUP OR CALL AUTHORIZATION YET
+Identify who will own/recover the AWS account, approve billing, and authorize
+biometric trial processing (institution/data controller). Review Tokyo, the actual
+free-plan/service eligibility and a bounded trial budget. Account creation, IAM
+changes, credential login, any authenticated cloud preflight and live biometric
+trial each need their actual reviewed scope before execution. Do not supply secrets.
+Then owner setup sequence: institutional account email/recovery -> official AWS
+signup offer -> Free plan if suitable -> root MFA/no root keys -> named admin ->
+inspect region/service eligibility WITHOUT starting a liveness session -> review
+and install exact least-privilege policies -> private short-lived credentials ->
+offline artifact/ACL binding checks -> separately approved non-biometric identity
+and permission validation -> authorized calibration -> physical genuine acceptance.
+Do not enable auto-approval for calibration or use test responses for real accounts.
+After real calibration, acceptance must show genuine liveness + ID comparison +
+OTP/consents/authority facts -> one automatically approved development account ->
+fresh login, and pending/manual handling for failed/uncertain cases.
+
+OFFLINE REPRODUCTION (NO PROVIDER OR DB)
+From unified, in normal Windows PowerShell, one focused SDK test:
+& 'C:\xampp\php\php.exe' -n -d extension_dir=C:\xampp\php\ext -d extension=openssl -d extension=mbstring -d extension=fileinfo -d extension=gd 'backend/tests/KycAwsSdkTest.php'
+Immediately capture $LASTEXITCODE. This has already passed; no repeat required.
+Full registration-preflight.php --check-only requires populated approved artifacts
+and private paths/pins; it is not ready now. Do not substitute fixture approvals.
+
+OFFICIAL REFERENCES CHECKED 2026-12-06
+https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-faq.html
+https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-programming-api.html
+https://ui.docs.amplify.aws/android/connected-components/liveness
+https://docs.aws.amazon.com/service-authorization/latest/reference/list_rekognition.html
+https://aws.amazon.com/rekognition/pricing/
+https://aws.amazon.com/free/

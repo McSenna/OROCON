@@ -1,0 +1,101 @@
+CURRENT UNIFIED RELEASE UPDATE - 2026-12-11
+Separate defense routing/build expansion has been withdrawn. Existing official API,
+database,accounts,package and signer remain the final target. No defense resources
+were deployed. Useful runtime/SMS/UI/PDF/history improvements are preserved.
+One official signed v15 build is finished and verified;physical acceptance is
+pending. Real registration/issuance activation still needs institutional approval.
+Current plan: UNIFIED-RELEASE-RETURN-20261211.txt.
+One decision list: OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt.
+The dated details below are preserved acceptance history.
+Latest status: FINAL-COORDINATED-RELEASE-PROGRESS-20261211.txt.
+The ONE authorized v15 build48612f9a-a0ac-4754-ac38-d1a9b3ac401f is FINISHED.
+Signed APK/code15/original signer/official API/native linkage verified;physical
+v15 acceptance is pending. Build authorization is consumed;do not rerun a build.
+Website registration queue fix passes17 mounted and compiled1440/390 checks.
+All240 submitted mobile files remain unchanged. Production R11 stays unchanged.
+
+OROCONNECT FINAL INTEGRATION / HELD RELEASE REVIEW - 2026-12-11
+
+CURRENT RESULT
+Basic OCR/manual registration is now conditionally connected through the shared
+configuration, native HTTPS admission, origin/security rules, router, runtime
+factory, approved parser/image-quality policy, assigned reviewer and protected
+evidence/correction/manual-decision paths. It remains disabled without the pinned
+private server policy and institutional approval. Enhanced facial verification is
+not loaded for basic registration. This is source integration, not an executed
+production registration acceptance.
+
+The administrator manual-review interface no longer requests enhanced facial task
+data for basic submissions. The actual new compiled localhost frontend passed
+normal captured-OTP admin authentication and PHP/MariaDB review at1440/390px,
+with no overflow, render exceptions, browser writes or identity image requests.
+Both screenshots were visually inspected. They show the upper review/field
+layout; lower decision controls were verified by DOM, not a separate screenshot.
+Genuine Tesseract, TypeScript review, required correction reason, bound captured
+OTP and secure submission created one fictional pending account. It remains
+pending; no new service record or real email/SMS was created. The only changed
+local policy was renewal of an expired fictional-only12-hour test window, with
+the original private configuration and protected owner ACLs preserved. This is
+not institutional approval. Prior genuine Gmail/manual activation/login evidence
+is reused, not claimed repeated against the native production adapter.
+
+SMS source now connects committed document updates and verified manual account
+activation to the existing protected TextBee transport/outbox. Appointment,
+complaint and pickup callbacks retain their committed delivery identities. Five
+service scopes pass SQLite/outbox/native durable file-ledger tests with an inert
+provider. Reservations are persisted before POST; unknown delivery is never
+retried, stale document versions are refused, and quota/recipient/scope guards
+remain. No production transport/worker was enabled. Exactly one earlier generic
+SMS was provider-delivered and physically received; no additional message sent.
+
+VERIFICATION AND PRESERVED FAILURES
+22 affected backend suites PASS. Ten previously passing suites were reused only
+after exact source-pin verification. Ten mounted administrator tests PASS.
+Actual TypeScript/Tesseract/PHP/MariaDB/captured-OTP and compiled browser PASS.
+Evidence: verification/final-runtime-20261211-r4/RESULT.json,
+verification/final-admin-basic-20261211-r1/RESULT.json and
+verification/local-development-20261210/registration-otp-real-browser-r10/RESULT.json.
+Inherited cases in older suites must not be added twice to inflate totals.
+
+Historical renderer test found the old pre-pressure Qwen guard pin. The original
+renderer was preserved; a separately named data-only final renderer now passes39
+checks against the accepted guard. No private config was installed. The first
+new harness omitted pdo_sqlite for an existing suite; corrected grouping passes.
+Fixture preparation first missed a required correction reason, then was denied
+by expired fictional policy; both failures are preserved before the explicit
+isolated-window renewal and successful pending submission. These are not native
+camera, genuine email or production-adapter acceptance claims.
+
+HOST / ANDROID / DATABASE
+One read-only SSH metadata check verified Ubuntu24.04 with active Apache,
+MariaDB and OroBot; Nginx/PHP-FPM are absent. R11 routing/download alias remain.
+Accepted pressure guard and CPU1s/RAM2GiB/swap0/64task limits remain; approximately
+5.8GiB available and host swap unused at that observation. No restart or switch.
+
+Physical v14, original package/signer, working appointments and APT-00000011
+mobile/database/live-admin acceptance remain. Existing71FK/77unique audit is
+reused. Frozen240-file v15 review and source archive remain byte-identical.
+This turn changes backend/admin source only; no version16 is required by these
+changes. Fresh remote version/quota/signer checks and separate build approval
+still precede any v15 build. No signed v15 APK/checksum/download exists.
+
+RELEASE CONTENT / HOLDS
+The review packet contains current source, tests, bounded verification tools,
+sanitized receipts, checksums and deployment sequencing. It contains no active
+private configuration, credentials, database dump, APK or executable deployment
+operator. Local compiled assets target localhost and MUST NOT be published.
+This is held review material, not a complete deployment-ready release.
+
+Remaining gates:
+1. Basic runtime is conditionally connected in source, with default denial retained. Actual approved native HTTPS/Linux/private SMTP/Tesseract/evidence/database composition remains unexecuted; do not substitute the fictional adapter or fabricate admission flags.
+2. Institutional registration items1-9: eligible public registration, accepted ID editions/sides/fields, notices and consent, Gmail custody, authoritative Masterlist/matching, retention, evidence access, encryption/key custody and named manual reviewers/activation procedure.
+3. For each document: approved requirements, eligibility, policy reference/version, current fee or explicit approved free policy, automatic/manual processing, financial staff and physical payment/pickup rules. Templates need approved wording/year/paper/signatory/control-number semantics.
+4. Final official-origin administrator build/profile and complete source/dependency/security review; legacy enhanced OCR/face analytics are not admitted by the closed basic route set and must remain restricted until separately reviewed.
+5. Native private TextBee transport/dispatcher acceptance and explicit service scope/quota/key/ledger approval. Generic physical SMS PASS is not proof that native production service workers ran. No further live SMS without separate authorization.
+6. Compare existing production document-PDF schema and types, then review the three-table additive migration, dependency installation and rollback. No production migration or new backup was executed this turn.
+7. Complete current pre-cutover backup/restore and guarded Apache routing/rollback preparation at the authorized release window. Preserve existing R11 and Qwen pressure/cgroup protections.
+8. Separate exact-manifest free EAS build approval, fresh allowance/signer/version checks, signed v15 package/checksum verification and physical basic registration/device regression. No signed v15 APK exists.
+9. Physical paper printing and production-authorized document/mobile flow acceptance; then separate production activation, deployment and APK publication authorization.
+
+No EAS build, production deployment/migration, public registration activation,
+new live SMS/email or official APK replacement was performed. R11 is unchanged.

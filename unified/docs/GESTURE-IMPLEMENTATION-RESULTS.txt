@@ -1,0 +1,70 @@
+OROCONNECT UNIFIED GESTURE / REMAINING-FEATURE CHECKPOINT, 2026-12-04
+STATUS: PARTIAL implementation; production and genuine automatic-approval acceptance NO-GO.
+Accepted2138-entry checkpoint verified before changes; entire non-ZIP before-source
+preserved in checkpoints/gestures-before-2138-20261204.zip. Old ZIPs pinned in place.
+
+IMPLEMENTED
+- Real front-camera ML Kit yaw/eye detections and actual ordered Java temporal
+  progression, followed by original AWS liveness. No simulation/approval score.
+- Position/face/track checks, fixed budget, natural recapture, cancel/background,
+  permission/session guards, secure screen, owned camera release before handoff.
+- Document-quality v2: boundary candidates/margins, clipped-region components,
+  detail density and optional calibrated framing/orientation policy; safe feedback.
+- Institution-approved snapshot evaluator/publisher bound to exact draft owner,
+  revision and evidence, stable residency/duplicate/fraud scope, explicit actual
+  issuer/eligibility determinations, nonce/policy HMAC, immutable revision results.
+- Current cashier settlement is rechecked at release; fresh refund/void blocks it.
+- Required AWS inline storage approval and response-shape enforcement; no invented
+  S3/collection/deletion operation. Guarded local backup inventory erasure adapter
+  reuses existing retention engine. Retained purged tombstones deny restored files.
+
+ACTUAL OFFLINE CHECKS
+Java temporal engine22; generated frame-quality19; GD child31; attestation15;
+configuration102; registry40; provider storage/tombstone16; local backup fixture18;
+retention admission28; official SDK offline serialization10; cashier artifact53;
+base finance66 + additional19; upload boundary173; mocked KYC capabilities123;
+trusted exchange194 total (overlap); focused JS15; PHP syntax22; TS/lint PASS;
+upload inventory237 checks/218 leaves PASS. Per-suite counts; do not sum overlaps.
+Two earlier SDK test harness import failures remain preserved. The isolated test
+used a stale pre-unified relative import; corrected to existing pinned sibling
+provider SDK, no dependency install/network. Final10 SDK assertions passed.
+Initial custody read PermissionError preserved; separately authorized read-only
+custody verified all original baselines. See verification/GESTURE-SUMMARY.json.
+
+NOT TESTED / NOT APPROVED
+No Android/Kotlin/Gradle compilation, real camera/phone, APK, Metro export, genuine
+AWS/AI/mail dispatch, native MariaDB/HTTP or real erasure worker execution.
+Only ephemeral fictional backup fixtures erased; no existing evidence touched.
+No service startup/stop, memory polling, database or production connection.
+Original APK/mobile/signing, main XAMPP, DNS/firewall and production unchanged.
+Source custody:2388 sealed files,24 CheckpointB,178 mobile files,135 before snapshots
+and original APK passed; SDK54 lock and tracked Git baseline unchanged.
+
+REMAINING EXACT INPUTS / ENGINEERING
+Read GESTURES-AND-SOURCES-CONTRACT.txt for implemented contracts and limitations.
+Actual D02 layouts/sides/portrait regions, approved specimens and v2 calibration;
+nine D02/D04 decisions remain unapproved. Privacy notice/purposes/roles/keys/ACLs,
+retention/backup/restore/provider/opt-out approvals require controller/custodian.
+Institution must supply evidence-bound issuer authenticity, stable resident keys,
+jurisdiction/current status, complete duplicate scope, eligibility/fraud rules,
+freshness/export protocol and authorization. A masterlist/name match cannot do it.
+Treasurer must approve real cashier export/refresh and three-service fee/fiscal
+sheet; no invented official fiscal numbering/reissues/partial-refund authority.
+Assistant's broader generated-conversation scope remains an owner decision.
+OPEN coding includes robust perspective/text-rotation quality classification;
+whole-database restore/current-tombstone reconciliation; actual remote/archive
+storage adapters and issuer/service/fiscal connectors after their specifications.
+If exact gestures require trusted server assurance, local ML Kit is insufficient;
+authorized attested/provider capture/evaluation architecture remains OPEN.
+No blanket independent-engineering-complete claim. All93 original descriptions
+preserved; updated exact row statuses in ENGINEERING-REQUIREMENT-CLOSURE.csv.
+
+NEXT
+Resolve the actual D02/D04/institutional/treasury inputs and gesture-assurance
+scope; continue source-specific work from those contracts. Then one separately
+approved consolidated build/device/native/genuine acceptance sequence using
+ianjames123/oroconnect-mobile, not repeated local builds or old test labs.
+Future source handoff revised: native ML Kit/CameraX requires a NEW consolidated
+native build; existing signed APK is unchanged and does not contain this code.
+Production automatic approval stays disabled; final genuine automatic approval
+without administrator intervention remains mandatory and NOT demonstrated.

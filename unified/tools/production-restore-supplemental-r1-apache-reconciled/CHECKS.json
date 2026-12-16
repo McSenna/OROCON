@@ -1,0 +1,8 @@
+{
+  "status": "PASS_METADATA_CORRECTION_ONLY",
+  "source_otherwise_byte_identical": true,
+  "generation_guard_cases_passed": 4,
+  "bash_syntax_checks_passed": 4,
+  "inference_or_native_campaign_repeated": false,
+  "vps_requests": 0
+}

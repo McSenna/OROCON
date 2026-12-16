@@ -1,0 +1,154 @@
+OROBOT GENUINE AI -- OFFLINE PREPARATION -- 2026-12-06
+STATUS: OFFLINE PASS / LIVE NOT TESTED / PRODUCTION NO-GO.
+Existing unified application/provider retained. No production app, main database,
+credentials, original mobile tree, APK, signing, DNS or firewall changes.
+AWS facial KYC activation is POSTPONED; its 279-check report and source are preserved.
+Gmail results and TextBee configuration/private credentials/GET receipts preserved.
+
+ACTUAL CODE AND CURRENT BEHAVIOR
+backend/services/OroBotConversation.php: finite public topic/intent/language mapping,
+public workflow facts, current fee/requirements/schedule lookups, source lineage,
+sensitive-question rejection and constrained reply validation.
+backend/services/ServiceAssistant.php: existing grounded guide and chat composition.
+backend/services/ServiceAssistantRuntime.php: REAL optional AWS BedrockRuntimeClient
+Converse adapter; grounded_conversation generates prose, source_selection selects
+sources, extractive_answer selects exact approved paragraphs. The latter two are
+older modes, not the current mobile chat's genuine conversational acceptance.
+mobile/src/features/orobot: existing mascot, resident chat, public source labels,
+English/Filipino/mixed suggestions, six fixed navigation actions and memory-only
+ten-turn view. Background/blur/logout clears it. Not long-term personal memory.
+backend/controllers/UnifiedServicesController.php: authenticated existing assistant
+route, strict JSON and actor throttle. No model-directed transaction tools.
+Unconfigured/failed AI => explicit approved_guide or guide_unavailable, never fake AI.
+Fake callbacks and intercepted SDK tests are synthetic, not genuine model results.
+Genuine English/Filipino/mixed quality and physical Android remain NOT TESTED.
+
+EXISTING PROVIDER RECOMMENDATION -- NOT APPROVAL
+Reuse aws-bedrock-converse; no competing chatbot, provider SDK reinstall or new paid
+feature is required. Proposed Amazon Nova Micro amazon.nova-micro-v1:0, us-east-1
+DIRECT in-region. AWS model card currently lists Active and Converse support. The
+older EOL-no-sooner-than date is not a declaration the model has already retired.
+Do not use a us./eu. cross-region model ID or silently move regions. Foreign-region
+public-data processing still needs owner/content-authority terms review.
+The model has no native structured-output guarantee; strict JSON validation and
+honest fallback are required. Schema/numeric validation cannot prove all generated
+prose is semantically grounded. Genuine adversarial/multilingual review remains.
+Current source has no Gemini/OpenAI adapter. A different provider is a separate
+choice requiring a minimal reviewed adapter; it is not a required purchase.
+No AWS account exists (owner-confirmed). No credentials or account resource created.
+
+PREPARED CONFIGURATION -- DO NOT ACTIVATE
+docs/OROBOT-PROVIDER.disabled.json is an assistant_provider SNIPPET, not a full
+UnifiedDevelopment configuration. enabled=false, approved=false; approval refs,
+expiry and quota_directory are null. It contains no key or actual authorization.
+20 calls/2 per actor-minute are proposed bounds only. Do not copy it into production
+or fill approval booleans with fictional references to pass admission.
+Future approved fields use EXISTING ServiceAssistantRuntime::validate() contract:
+enabled,approved,provider,answer_mode,approval_reference,approval_sha256,region,
+model_id,expires_at,max_calls,per_actor_per_minute,quota_directory.
+Provider dispatch also needs admitted server configuration, provider_dispatch_enabled
+and OROCONNECT_ASSISTANT_PROVIDER_ENABLED=1. No switch was enabled by preparation.
+Existing client TLS verified, connect3s/request10s, retries0. Conversation maxTokens768,
+temperature0, input JSON<=32768 bytes, output JSON<=8192 bytes. Historical64-token
+configuration notes refer to source-selection mode, not current conversation mode.
+Quota reserves before dispatch using a private locked file; uncertain responses
+consume quota. It caps calls, not dollars. Policy changes change its quota pin;
+do not roll/reset policy to evade an approved lifetime budget. Windows ACLs require
+separate owner/service-SID custody review; chmod alone does not prove Windows privacy.
+
+CREDENTIAL STORAGE / IAM BINDING PLAN
+Reuse installed PHP AWS SDK3.409.1 with an explicit approved profile, proposed alias
+oroconnect-orobot-dev, preferably short-lived federation/SSO/workload credentials.
+Keep configuration/cache/credentials outside Git and htdocs, owner/service-account
+restricted ACLs, no reparse ancestors or overwriting existing default profiles.
+Do not put credentials in PHP source, notifications.local.php, mobile/EAS variables,
+chat, command arguments or diagnostic output. OroBot needs no Gmail/TextBee key.
+Use a separate least-privilege server role/profile; future account may be the SAME
+institution-approved AWS account as KYC, but OroBot needs no Rekognition permissions.
+Permit bedrock:InvokeModel on the exact chosen foundation-model ARN AND applicable
+account project as required by current AWS docs. Existing adapter omits projectIdentifier,
+so account default project applies. Confirm account/project retention and permission
+scope before invocation. No streaming/agents/tools/Marketplace subscriptions required
+by this Amazon text-model adapter. Do not follow broad FullAccess examples.
+SDK signs server-side using its credential chain; no separate model API key is
+required for this implementation. Do not generate a long-lived Bedrock bearer key
+just because a quick-start offers one. Do not resolve the default chain offline;
+it can contact credential endpoints. Actual IAM/authentication remains NOT TESTED.
+Bind nonsecret profile alias/account/region/model/project, content version/hash,
+authorization reference, expiry, quota policy and SDK source pin privately. Do not
+hash/publish secret bytes or tokens. No private credential/binding files created.
+
+SHARED ADMISSION BLOCKER -- DO NOT BYPASS
+UnifiedDevelopment::validate() denies genuine dispatch in isolated-development.
+Its genuine-development path calls RegistrationRuntimeConfiguration::load(), which
+requires registration/KYC artifacts including genuine-trial and calibration approval.
+Thus switching assistant_provider alone cannot enable the integrated live chat while
+KYC remains postponed. Those biometric requirements are NOT intrinsic OroBot needs.
+Do not fake KYC approvals or enable the KYC trial to test a chatbot. Next engineering
+review should choose a narrowly bounded provider-only public/synthetic smoke test
+separate from application HTTP admission, or an independently reviewed assistant-only
+development admission change. Neither exists as a live execution authorization here.
+Offline SDK test bypasses NO live guard: credentials=false and intercepted transport
+make genuine dispatch impossible. No live probe or alternate HTTP endpoint added.
+
+PRIVACY / PUBLIC CONTENT
+Only finite public topics, intent, language and approved public facts enter Converse.
+Raw questions/history, actor IDs, resident/account/complaint records, images,
+biometrics, passwords and OTP values are not forwarded. Sensitive detection is
+heuristic; finite projection is the separate boundary. Do not add free-form user
+fields to provider inputs or let content reviewers import resident records.
+Public content artifact: private canonical compact UTF8 JSON,<=512KiB/100 entries,
+hash/version/expiry, actual content authority and public-workflow contract. Current
+fees and schedule need authorized configuration; no invented prices/hours/contacts.
+Neither model output nor source-derived navigation can approve, pay, book, submit
+a complaint or mutate account/service records. Source assertions can still be wrong;
+review actual approved corpus and rendered explanations before live acceptance.
+AWS current Converse docs make retention dependent on account/project/model policy.
+Do not promise zero retention or infer it from clearing the local ten-turn view.
+Review invocation logging, account/project retention and approved region before calls.
+
+COSTS -- NO PAID ACTIVATION
+Bedrock is token-metered; model/region/tier/credits determine actual price. The
+rendered current AWS pricing page did not expose a usable Nova Micro unit-price
+table. Historical0.035USD/1M input and0.14USD/1M output figures are NOT adopted as
+a current quote. Obtain dated selected-region pricing before dispatch. Cost formula:
+inputTokens*inputRatePerMillion/1000000 + outputTokens*outputRatePerMillion/1000000.
+Input byte limits are not token counts; 20-call cap is not a guaranteed dollar cap.
+No guaranteed free inference assumed. New-account credit eligibility/service access
+needs confirmation. No subscription, account, inference charge or resource created.
+No vector database, Knowledge Base, Agents or fine tuning is needed for current scope.
+
+ACTUAL OFFLINE TESTS (ALL EXIT0)
+OroBotAwsSdkTest.php:59 assertions; real SDK/8 intercepted synthetic requests,
+network0, credential resolution false, database0. Valid model route, public envelope,
+768 output-token cap, no tools/history, PII block,429/no retries, duplicate keys,
+invalid sources/URLs/numbers/oversize/truncation, safe fallback and disabled config.
+OroBotConversationTest.php:94 assertions, fake transport, network/database0.
+ServiceAssistantCompletionTest.php:136 TOTAL assertions INCLUDING its66 workflow
+and33 analytics/assistant checks; do not sum66+99+136. Disposable SQLite MEMORY only;
+MySQL extension NOT loaded. No native database, main XAMPP or external network.
+Mobile focused tests:13 passed,0 failed; mocked native/network boundaries. Renderer
+deprecation warnings present, no test failure. Not real-device/HTTP acceptance.
+Totals:289 PHP assertions +13 mobile tests. New PHP test syntax PASS.
+18 relevant existing manifest entries verified before preparation; prior manifest
+acd6b5f3f5a40bbfb38530a62159473b4e2c48d32dd9486e06b3ee11f6d3a37f
+is preserved. Supplemental prep files have their own manifest, no accepted source
+or historical manifest rewrite. AWS report/279-check evidence retains original hashes.
+
+EXACT NEXT OWNER ACTION
+Review reuse of Bedrock/Nova Micro/us-east-1 with PUBLIC facts only. This does not
+authorize account creation, charges or provider requests. Confirm account/billing
+owner, public-content authority, actual quote and bounded expiry/budget first.
+Then review the minimal non-biometric provider-only test scope before credentials
+are provisioned/resolved. Genuine integrated acceptance additionally needs the
+assistant/runtime admission separation reviewed. No need to activate facial KYC.
+Later genuine acceptance must record real provider_used=true and successful actual
+model invocation, safe English/Filipino/mixed grounding, failure/quota behavior and
+no resident information transmission. Mocked AI or approved_guide cannot satisfy it.
+
+OFFICIAL SOURCES CHECKED 2026-12-06
+https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html
+https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
+https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html
+https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
+https://aws.amazon.com/bedrock/pricing/

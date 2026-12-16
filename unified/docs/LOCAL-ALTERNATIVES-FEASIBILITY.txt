@@ -1,0 +1,228 @@
+LOCAL KYC AND OROBOT -- FEASIBILITY / IMPLEMENTATION PROPOSAL -- 2026-12-06
+PLAN ONLY. No application changes, model/installer downloads, package installs,
+model inference, account creation, cloud calls, genuine emails or database access.
+No production/VPS/DNS/firewall/main XAMPP/APK/source/signing changes. AWS code and
+all earlier test evidence remain preserved. No paid service is proposed as required.
+
+OWNER DIRECTION / ACCEPTANCE MEANING
+The latest request selects a local, pending-until-authorized-staff-approval route.
+That is the proposed default for this plan. Earlier mandatory automatic-approval
+implementation/evidence is retained disabled, not deleted or declared accepted.
+Local OCR/match/PAD cannot silently satisfy earlier genuine automatic-approval
+acceptance. Do not mark biometrics verified from OCR, gestures or advisory scores.
+Actual staff activation must follow an approved scoped policy, not the old bypass.
+
+RECOMMENDED COMPONENTS / LICENSES / LIMITS
+1 Tesseract: retain existing RegistrationIntakeTesseractEngine/TesseractProcess,
+  provenance, ownership and bounded processing. No competing OCR service.
+  OCR extracts text, not ID authenticity, residence or a live person's identity.
+2 OpenCV with YuNet ONNX: face/landmark detection, alignment, upright/perspective/
+  quality preprocessing. YuNet directory MIT; OpenCV4.5+ code Apache2. No PAD.
+  Pick one exact artifact/revision after dependency tests; no floating latest tag.
+3 SFace ONNX from OpenCV Zoo: one-to-one aligned selfie vs ID-portrait comparison.
+  Directory explicitly licenses all files Apache2. Published benchmark figures are
+  not accuracy on Philippine ID photos or our users/phone. Model about36.9MB in
+  the cited OpenCV tutorial, excluding runtime/work buffers. No gallery search or
+  central face index. Keep raw cosine/distance score and model hash; do not map it
+  to AWS's0..100 confidence or reuse AWS thresholds. Calibrate separately.
+4 MiniFASNetV2 / V1SE: lightweight PASSIVE RGB anti-spoofing candidates; Apache2
+  repository. Upstream documents dependence on camera and scene. No equivalent
+  AWS/PAD certification or local attack accuracy established. Review exact weight/
+  training-data provenance and license before adoption, separately from code.
+  Upstream requirements pin torch1.2/numpy1.17/OpenCV4.2/Pillow7: NOT a compatible
+  modern deployment lock. Do not pip-install that legacy stack into this project.
+  Prefer hash-pinned ONNX CPU inference after a reviewed conversion/parity test;
+  conversion provenance, color/crop/scale normalization and preprocessing matter.
+  No broad deepfake/mask/injection-proof claim. Printed-photo/screen replay and
+  replayed/injected camera evidence must be explicit later tests.
+5 Ollama or llama.cpp: local inference RUNNERS, not models; both MIT. No paid API
+  key/account needed for local weights. Select one, not both for deployment.
+  Provisional preference: a pinned CPU llama.cpp/GGUF deployment for explicit
+  model/context/process control; Ollama is a convenient alternative if its measured
+  footprint is acceptable. No evidence either runner is already operational here.
+6 Qwen3-0.6B: Apache2 model candidate, quantized GGUF/CPU, non-thinking mode. Ollama
+  lists a523MB artifact; this is DISK size, not process RAM. Filipino/mixed guidance
+  and exact JSON/grounding still need testing. Do not download default qwen3:latest,
+  whose listed model is much larger. Pin weights/tokenizer/template/runtime hashes.
+7 Gemma3-270M or1B: alternative open-weight models under custom Gemma Terms, not
+  blanket Apache/MIT open-source licensing. Ollama lists292MB/806MB artifacts.
+  Terms/redistribution/use review needed; tiny sizes do not prove adequate Filipino
+  quality or faithful reasoning. Not preferred over Apache2 Qwen for this project.
+8 Existing OroBot approved_guide: immediate no-model fallback, retains public
+  knowledge/fee/schedule/citations/navigation. Additional memory is small relative
+  to an LLM but unbenchmarked. Clearly label NO AI USED; not genuine generation.
+
+ACCURACY / SECURITY DECISION
+Recommend OpenCV YuNet + SFace first, MiniFASNet as experimental advisory PAD,
+and mandatory staff review for the proposed local route. A model's output is not
+proof of document authenticity, residency or eligibility. A matching photo can
+still be stolen/spoofed. A valid OTP proves email access, not identity.
+Fresh randomized challenge, nonce, timestamp and head/blink sequence can improve
+capture binding but gestures alone are NOT PAD; an instrumented client can forge
+them. Multi-frame consistency/quality + PAD + identity comparison + staff policy
+remain distinct. Compromised-device/deepfake injection remains residual risk.
+No genuine assurance or production readiness can be established by synthetic IDs.
+
+RESOURCE FEASIBILITY -- NO NEW WORKLOAD STARTED
+Existing retained LAPTOP-PREPARATION.txt:3.81GiB installed, about427MiB available,
+2 logical CPUs,35.43GiB disk free at THAT old snapshot. Not today's measurement.
+Fresh read-only CIM query unavailable; Windows py launcher inaccessible in this
+execution context. Do not infer absent Python or current free memory from that.
+Owner-reported VPS allocation,2026-12-06: Hostinger KVM2,2vCPU,8GB RAM,100GB disk,
+8TB bandwidth,Ubuntu24.04LTS,Kuala Lumpur/Malaysia. This is dashboard/owner evidence,
+not an independent live inspection. CPU architecture/features, actual free RAM/disk,
+load,swap and production peak headroom remain UNVERIFIED. No VPS connection made.
+This allocation makes CPU OpenCV/SFace and a small quantized Qwen worker plausible;
+it does not establish safe cohosting or authorize installation/benchmark/deployment.
+Planning estimates ONLY, to be measured later at one job/worker concurrency:
+  bounded OpenCV/SFace/PAD worker: provision roughly256-512MiB incremental RAM;
+  Qwen0.6B quantized short-context: roughly1-2GiB process budget;
+  Gemma270M: roughly0.7-1.2GiB; Gemma1B: roughly1.5-2.5GiB.
+These are not guarantees, official minima or measured peaks. Decoder, allocator,
+KV cache, image dimensions, quantization, framework and request length change use.
+Do not load an LLM at the previously observed427-558MiB spare-memory levels. Existing
+512MiB native-lab threshold remains unchanged and is NOT LLM memory admission.
+Use guide fallback first. No PyTorch/Transformers/vLLM training stack, Docker/WSL
+stack, GPU or swap-as-RAM workaround is required for the proposed first experiment.
+On a resource-qualified DEVELOPMENT host, measure high-water RSS/commit, available
+memory and request latency. One vision job OR one generation, bounded queue, no
+simultaneous model loading, no application/service shutdown to force capacity.
+VPS feasibility requires spare memory/CPU AFTER Apache/PHP/MariaDB headroom and
+later approved measurements. A local laptop service is not an always-on production
+backend. Free software still consumes existing hardware, electricity/disk/hosting.
+Prefer evaluating the existing8GB VPS as the eventual host over this constrained
+laptop, without starting work on the production VPS now. Begin with Qwen0.6B,
+one inference job at a time and a bounded queue; do not assume2vCPU can provide
+interactive concurrent LLM/OCR/PAD service. Qwen1.7B or larger is not the initial
+recommendation. A future separately authorized read-only capacity observation
+must precede any production-host model installation. Development remains isolated.
+
+PROPOSED LOCAL ARCHITECTURE / EXISTING COMPONENTS TO REUSE
+Android capture -> authenticated PHP/CSRF + existing intake/draft/revision/consent/
+OTP/owned encrypted evidence -> private local worker -> typed assessment -> staff
+review -> audited authorized activation -> fresh login. No model may activate.
+Keep one existing MariaDB intake/evidence/audit system. No parallel registration DB.
+PHP resolves ownership/current revision, decrypts privately and passes bounded
+bytes to a fixed local worker over private IPC (Unix socket or no-shell stdin).
+Caller never provides paths, command flags, model URLs, scores or ownership claims.
+Worker has no DB credentials or internet; unprivileged, no request-controlled model
+load, one concurrency, decode/frame/CPU/time/output limits. Reuse existing image
+limits; new clip byte/duration/frame bounds must be measured and specified before
+implementation. Encrypted evidence/metadata and retention contracts remain reused.
+OpenCV runs as separate Python/C++ process; no PHP OpenCV extension is required.
+Ubuntu x86_64/ARM and Windows compatibility depends on actual architecture, pinned
+wheel/native packages and Python version. Propose an isolated supported3.11/3.12
+environment if needed; do not alter original Python/mobile/Expo dependencies.
+
+REQUIRED CODE CHANGES (FUTURE, NOT DONE)
+- RegistrationKycProvider/create/results and NativeSession currently assume AWS
+  streaming sessions, temporary credentials and region. Add an explicit local
+  assessment/capture strategy; do not forge AWS sessions/results or relabel local
+  output aws_server_api. Preserve AwsRekognitionKycProvider and tests intact.
+- RegistrationKycProfilePortrait explicitly requires the AWS adapter for genuine
+  documents. Generalize only through an accepted typed local evidence boundary,
+  preserving profile, crop, hash, ownership and quality guards.
+- Add private local worker/model manifest and a PHP adapter under existing kyc
+  services; proposed RegistrationLocalKycAssessment.php + local-kyc/worker module.
+  Result types identify engine/model hashes, raw score type, preprocessing and
+  calibration version, quality/failure reasons, pending/manual state. No invented
+  probability or uncalibrated passed flag. Preserve original evidence provenance.
+- Extend existing Android KYC flow in SAME unified/mobile tree for front-camera
+  short evidence capture/challenge upload using existing session and file ownership.
+  Reuse CameraX/gesture UI as appropriate; preserve AWS activity as optional code.
+  Current AWS-native bridge alone cannot perform the proposed local video capture.
+  An updated app/build and physical acceptance are required; installed production
+  APK is unchanged and is not claimed compatible with the new flow today.
+- RegistrationKycAdminReview has detail/record only and approval_available=false.
+  VerificationService activation is legacy-guarded for new intake. Add a dedicated
+  staff-reviewed intake decision using existing stores/transactions and actual
+  policy/capabilities, latest revision, OTP/consent, evidence and eligibility checks,
+  reason/audit/idempotency and lock checks. Do not remove legacy activation guard.
+  Retain pending while unreviewed, uncertain, failed or insufficient; deny self/
+  unauthorized approval. Staff approval must not falsify biometric_verified=true.
+- RegistrationRuntimeConfiguration/UnifiedDevelopment currently tie live provider
+  admission to AWS trial artifacts. Add explicit local/development admission after
+  review; do not invent AWS approvals or enable genuine cloud dispatch as a shortcut.
+- OroBot: new small local adapter returning existing explanation/source_indexes
+  through current reply validation. Reuse public facts/guide/corpus, quotas, private
+  context and fixed navigation. Keep Bedrock adapter unchanged. Current runtime
+  accepts AWS only, so pointing model_id at a local URL will NOT integrate a model.
+  No raw chat/history/resident data/tools to the local model. Single short-context
+  request, bounded output (initial256-token experiment), explicit timeout/fallback.
+  Do not truncate critical facts to fit: if full approved prompt exceeds context,
+  use guide. Do not force Bedrock temperature/settings onto another model; test
+  appropriate local decoding while keeping grounded validation/fallback.
+
+LOCAL AI NETWORK / PRIVACY
+Runner bound only to loopback/private Unix socket, never0.0.0.0 or a public proxy.
+No phone direct access; PHP alone calls it. Allow fixed endpoint/model, no URL
+parameters, redirects, model pulling/tools/cloud fallback. Ollama local-only mode
+can use OLLAMA_NO_CLOUD=1; this is a FUTURE setting, not applied. Pin portable
+runtime/models and control outbound traffic on the DEVELOPMENT worker only.
+No change to production nftables/ports. No telemetry/update/prompt logs assumed
+safe without checking actual selected binary/settings. Deletion covers frames,
+clips, portraits, embeddings, scores, backups and temporary copies; deleting a
+reference does not erase all copies. D02/D04 approval still needed for real use.
+Local hosting removes required cloud transfer for inference, not biometric privacy
+obligations. Keep notices, consent purposes, role audit, encrypted private storage,
+expiry/withdrawal/review and institutional custody. Do not invent retention periods.
+
+IMPLEMENTATION ORDER / APPROVAL BOUNDARIES
+A. Approve this plan: staff-assisted local KYC, AWS disabled/preserved, guide-first
+   OroBot. No application edits authorized by this review itself.
+B. Implement pure local result contracts/provider selection and staff-review
+   authorization tests with fictional data, no model downloads, DB/network/live email.
+C. Review exact model licenses/artifacts and isolated dependencies; then approved
+   local synthetic benchmark/download scope, one worker and no production contact.
+D. Implement owned capture -> local assessment -> staff decision, retaining real
+   Gmail transport and server OTP policy. Native registration OTP end-to-end expiry/
+   single-use acceptance remains separate; prior SMTP inbox success is preserved,
+   not substituted for end-to-end registration acceptance.
+E. If measured resources permit, add optional Qwen local generation; otherwise retain
+   approved guide and explicitly record genuine local AI as unavailable.
+F. After policy/participant authorization, perform physical-device, accuracy/PAD,
+   staff-decision and fresh-login acceptance in one isolated environment. Production
+   rollout is a later separately approved action. No new production commands here.
+
+OFFLINE TEST STRATEGY -- NOT EXECUTED IN THIS PLANNING TURN
+Initial synthetic-only tests prove mechanics, not biometric accuracy:
+  1 License/artifact hashes, runtime compatibility, no auto-download/egress.
+  2 Malformed/truncated/MIME mismatch/oversized images, zero/multiple faces,
+    invalid crops/orientation, camera denial/cancel/background and interrupted clips.
+  3 Ownership/session/revision/consent/OTP binding, foreign IDs, stale nonce,
+    duplicate upload/replayed clip/cross-account/mutated content rejection.
+  4 Local worker timeout/crash/NaN/infinite/malformed output/model hash mismatch
+    produces pending/manual, no activation or fake passed score.
+  5 Synthetic sample/fixture metadata cannot claim genuine identity/liveness.
+    Cartoon/blank fixtures may properly return no_face; do not force a match/PAD PASS.
+  6 Staff capability, reason, latest revision, review history, duplicate decision,
+    transaction rollback/concurrency and legacy guard; one approved synthetic account
+    only after authorized staff decision. Use disposable DB only when separately run.
+  7 Gmail expiration600s/wrong code/draft-email binding/single-use/replay tests reuse
+    existing contracts. No genuine email during initial offline tests.
+  8 OroBot public-only envelope, corpus/citations, changed/zero/unknown fees,
+    English/Filipino/mixed, adversarial facts, hallucinated claims, JSON/length bounds,
+    local model unavailable, timeout/low-memory fallback and no mutations.
+  9 Peak memory/latency at one bounded job; provider failure cannot stop existing
+    PHP/database. No lowering existing memory gates or stopping unrelated services.
+Later separately authorized consented testing is required for genuine match/PAD:
+  predeclared false-match/false-nonmatch and APCER/BPCER targets, independent held-out
+  identities/devices/lighting/ID ages/layouts; print/screen replay and injection
+  attempts, uncertainty and subgroup performance. Synthetic-only tests cannot
+  supply those rates, calibrate genuine thresholds or establish PAD certification.
+Existing AWS279 and OroBot289 PHP/13 mobile results are historical evidence reused,
+not rerun or counted as local-model tests. No local model has been downloaded/run.
+
+PRIMARY REFERENCES REVIEWED 2026-12-06
+https://docs.opencv.org/4.x/d0/dd4/tutorial_dnn_face.html
+https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
+https://github.com/minivision-ai/Silent-Face-Anti-Spoofing
+https://github.com/minivision-ai/Silent-Face-Anti-Spoofing/blob/master/requirements.txt
+https://huggingface.co/Qwen/Qwen3-0.6B
+https://ollama.com/library/qwen3
+https://ollama.com/library/gemma3
+https://ai.google.dev/gemma/terms
+https://docs.ollama.com/faq
+https://github.com/ollama/ollama/blob/main/LICENSE
+https://github.com/ggml-org/llama.cpp/blob/master/LICENSE

@@ -1,0 +1,16 @@
+{
+    "execution_enabled":  false,
+    "provider":  "textbee",
+    "recipient_display":  "ends6607",
+    "recipient_sha256":  "1484458f33f63ae2c8fc41ff62886197a5b2cfd2cceb342f8bb86351ed99351d",
+    "message_template":  "OroConnect SMS delivery test. Reference: {test_reference}. No action is required.",
+    "max_messages":  1,
+    "automatic_retry":  false,
+    "automatic_fallback":  false,
+    "device_id_source":  "existing_authorized_configuration_not_yet_private",
+    "api_key_source":  "unexposed_private_binding_required",
+    "api_authentication":  "NOT_TESTED",
+    "gateway_readiness":  "OWNER_REPORTED_AVAILABLE_DETAILS_UNVERIFIED",
+    "provider_contract":  "CURRENT_ROUTE_COMPATIBILITY_REVIEW_REQUIRED",
+    "production_changes":  false
+}

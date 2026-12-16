@@ -1,0 +1,71 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 35s /usr/bin/python3 -I -S -B - <<'ORO_RUNTIME_CUSTODY_READ_ONLY'
+from pathlib import Path
+import hashlib,json,os,re,stat,subprocess
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ROOT_HOST_REQUIRED')
+    root=Path('/root/oroconnect-backups/official-cutover-20261209-r1')
+    def require(value,code):
+        if not value:raise RuntimeError(code)
+    s=root.lstat();require(root.resolve()==root and stat.S_ISDIR(s.st_mode) and s.st_uid==0 and stat.S_IMODE(s.st_mode)==0o700,'PRIVATE_OPERATOR_ROOT_REQUIRED')
+    source=root/'control.py';s=source.lstat()
+    require(source.resolve()==source and stat.S_ISREG(s.st_mode) and s.st_uid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o400,'PINNED_CONTROL_CUSTODY_REQUIRED')
+    raw=source.read_bytes();require(hashlib.sha256(raw).hexdigest()=='2c3c10cf051bd8f2a4d5a8b81c063a6eca9ff61a0a15f41f317cafe05ed58722','PINNED_CONTROL_REQUIRED')
+    control={'__name__':'verified_read_only_control','__file__':str(source)}
+    exec(compile(raw,str(source),'exec'),control)
+    control['bootstrap']('3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e')
+    o=control['library']()
+    def metadata(path):
+        if not os.path.lexists(path):return {'present':False}
+        s=path.lstat()
+        return {'present':True,'uid':s.st_uid,'gid':s.st_gid,'mode':oct(stat.S_IMODE(s.st_mode)),'canonical':path.resolve()==path,
+            'directory':stat.S_ISDIR(s.st_mode),'regular':stat.S_ISREG(s.st_mode),'symlink':stat.S_ISLNK(s.st_mode),'links':s.st_nlink}
+    def services():
+        result={}
+        for name in ('apache2.service','mariadb.service','oroconnect-orobot.service'):
+            p=subprocess.run(['/usr/bin/systemctl','show',name,'--property=Id,LoadState,ActiveState,SubState,InvocationID,MainPID','--no-pager'],capture_output=True,text=True,timeout=4)
+            require(p.returncode in (0,1,4),'SERVICE_METADATA_REQUIRED')
+            result[name]=dict(x.split('=',1) for x in p.stdout.splitlines() if '=' in x)
+        return result
+    before=services();directories=[]
+    for path,mode in ((root,0o700),(root.parent,0o700),(o['SOURCE'],0o550),(o['PRIVATE'].parent,None)):
+        item={'path':str(path),'metadata':metadata(path)}
+        try:o['directory'](path,mode);item['reviewed_directory_guard']='PASS'
+        except Exception as e:item['reviewed_directory_guard']=str(e) if re.fullmatch('[A-Z0-9_]{1,100}',str(e)) else type(e).__name__
+        directories.append(item)
+    private=o['PRIVATE'];runtime=Path('/opt/oroconnect-release-runtime-20261208-r1')
+    paths=(private,private/'approval.json',private/'notifications.json',private/'orobot-factory.json',private/'runtime.json',
+        private/'ai-lock',private/'pdf-scratch',runtime,runtime/'release_orobot.py',Path('/etc/systemd/system/oroconnect-orobot.service'),
+        Path('/run/oroconnect-orobot-runtime/ADMISSION.json'),o['GATE'],o['GATE']/'active',o['GATE']/'loopback-tests')
+    records={}
+    for name in ('MIGRATION-RESULT.json','MIGRATION-CLOSURE.json','SWITCH-ATTEMPT.json','RUNTIME-ENVIRONMENT.json','OROBOT-UNIT.json','RUNTIME-RESULT.json','SWITCH-CONFIGURATION.json','SWITCH-RESULT.json','OPEN-ATTEMPT.json'):
+        p=root/name;entry={'present':os.path.lexists(p)}
+        if entry['present']:
+            v=json.loads(o['trusted'](p,1048576,mode=0o600))
+            entry.update({k:v[k] for k in ('status','operation','unit_closed','production_generations_unchanged','safe_reason') if k in v})
+            if name=='MIGRATION-RESULT.json':
+                details=v.get('details',{})
+                entry['details']={k:details[k] for k in ('ddl_statements','old_tables_preserved','new_tables_empty','table_integrity_checks','old_rows_equal_by_ephemeral_keyed_seal','existing_indexes_foreign_keys_triggers_preserved','production_migration_executed') if k in details}
+        records[name]=entry
+    vhosts=[]
+    for name,pin in o['VHOSTS'].items():
+        saved=o['trusted'](root/(name+'.before'),131072,pin,0o600)
+        current=o['trusted'](o['vhost_path'](name))
+        vhosts.append({'name':name,'sha256':o['digest'](current),'matches_reviewed_maintenance':current==o['maintenance_text'](saved.decode()).encode()})
+    http=subprocess.run(['/usr/bin/curl','--silent','--show-error','--head','--noproxy','*','--resolve','oroconnect.tech:443:127.0.0.1','--connect-timeout','3','--max-time','8','--output','/dev/null','--write-out','%{http_code}','https://oroconnect.tech/'],capture_output=True,text=True,timeout=10)
+    require(re.fullmatch('[0-9]{3}',http.stdout.strip()) is not None,'HTTPS_METADATA_REQUIRED')
+    after=services()
+    print(json.dumps({'status':'CUTOVER_RUNTIME_CUSTODY_READ_ONLY','directory_guards':directories,'runtime_path_metadata':{str(p):metadata(p) for p in paths},
+        'saved_receipts_allowlisted':records,'vhosts':vhosts,'local_https_root_head':{'exit_code':http.returncode,'status':http.stdout.strip(),'tls_verification_disabled':False},
+        'services':after,'service_generations_unchanged_during_diagnostic':before==after,'database_connections':0,'private_configuration_contents_read':False,
+        'files_changed':0,'services_started':False,'switch_retried':False,'migration_repeated':False},separators=(',',':')))
+except Exception as e:
+    code=str(e) if re.fullmatch('[A-Z0-9_]{1,120}',str(e)) else type(e).__name__
+    print(json.dumps({'status':'READ_ONLY_STOP','code':code,'files_changed':0,'switch_retried':False}));raise SystemExit(1)
+ORO_RUNTIME_CUSTODY_READ_ONLY
+then oro_custody_exit=0; else oro_custody_exit=$?; fi
+printf 'CUTOVER_RUNTIME_CUSTODY_READONLY_EXIT_CODE=%s\n' "$oro_custody_exit"
+exit "$oro_custody_exit"
+)

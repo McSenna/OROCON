@@ -1,0 +1,121 @@
+ORIGINAL FEATURE04 / FEATURE08 -- ACTIVITY, RECORDS AND ANALYTICS
+2026-12-04. Same unified candidate,13-feature scope, existing Expo project.
+Production NO-GO. No native lab, RAM check, build, upload or provider execution.
+
+BASELINE / EXACT CHANGES
+Verified every2738 entry of accepted manifest
+aa476511da34f0998224029d065f7d2d4b383faf6d11146bda7da02b08c42e4f.
+Before-source archive: docs/checkpoints/activity-records-before-20261204.zip,
+SHA256 3e53db2ed12c56af4af0cca8dd5fc599a09209de539dfdf23a7e8c3f3078931f.
+ACTIVITY-RECORDS-SOURCE.json/.diff identify exact new/modified files and hashes.
+Existing original requirement wording, other modules, decisions and all historical
+evidence are preserved. Original feature numbers are distinct from roadmap module
+numbers: Feature04 maps to analytics/module05; Feature08 uses existing records and
+cross-module/module08 integration. No new module or parallel database was added.
+
+FEATURE04 -- INDEPENDENT REQUESTED ENGINEERING COMPLETE LOCALLY
+The actual Dashboard now uses authenticated backend aggregates rather than totals
+calculated from downloaded/capped lists. Existing announcements/shortcuts remain.
+The existing ServiceAnalytics page/report shares the same server implementation.
+One read-only repeatable-read snapshot covers cohort groups and detailed queries.
+Current population/registration backlog are explicitly separate from period
+activity. Distinct linked accounts prevent duplicate masterlist links inflating
+registered/active counts. Active requires verified account + verified active
+resident and excludes the existing disabled @demo.invalid namespace.
+Pending new accounts, current pending/correction/manual-review backlog, new records,
+purok distribution, document type/status/preparation/release, audit-proven automatic
+approval, appointments and complaints all read actual stored records/statuses.
+No document cancellation state is invented. Existing date-specific booking API
+supplies actual available/occupied slots on explicit request, never inferred capacity.
+
+Financial statistics separate saved quotes, unpaid due, free, unknown/rejected
+not-due records, owned digital receipts, confirmed audited physical cash, refunds,
+voids and net event-period cash. Approval or fees are never collected revenue.
+Reversals are dated independently of collection: a later refund can make a period's
+net negative. Gross collection charts are labelled gross. No external ledger or
+online payment service was introduced. Historical recorded receipts remain
+distinct from new physical cash and are not relabelled online payments.
+
+Existing Recharts renders registration/document/appointment/complaint trends,
+gross physical collection trends, document type/status and current purok charts.
+Daily/weekly(Monday)/monthly grouping uses Manila dates. Complete successful
+queries permit explicit zero days; request failures/missing contracts are errors,
+never hardcoded data, NaN, cached old totals or fabricated zeros.
+Today/week/month/year/custom ranges; type/status/resident/purok/payment filters;
+loading/error/empty/refresh and stale-response guards; current load time, selected
+dates, applied filters and exact definitions are visible. No continuous polling,
+WebSocket, external analytics service or new dependency. Existing booking/complaint
+logic was not rewritten. Printing uses the loaded filtered summary; physical
+browser print/visual acceptance is NOT TESTED.
+
+FEATURE08 -- INDEPENDENT REQUESTED ENGINEERING COMPLETE LOCALLY
+Resident Management keeps existing search, account/status filters, official
+corrections/resubmission and pagination. Added exact purok filter and consolidated
+authorized profile/activity/transaction views. Profile fields are explicitly
+whitelisted. Ordinary resident API responses no longer include face_image.
+No passwords/OTPs/raw government-ID images/biometric data or audit payloads enter
+these ordinary record views. Financial/resident services check verified roles
+server-side; resident transaction queries always enforce the authenticated owner,
+including when a forged resident filter is supplied. Receipt routes remain intact.
+
+Activity reads existing account/resident/intake records, verification timelines,
+successful recorded automatic activation operations, document/status/automatic
+approval audit, financial audit, appointment/complaint records and recorded status
+changes. Current record snapshots are labelled record_snapshot, not fabricated
+historical activation or transition events. Missing/deleted events are not rebuilt.
+No invasive device/location/keystroke tracking and no new history writer/table.
+Complaint contents/images and raw biometrics are excluded from ordinary history.
+
+Digital transaction rows show request reference, authorized resident identifier,
+type, original saved fee/version, actual recorded amount, current payment state,
+owned receipt, recorded date/staff, release state and retained refund/void reasons.
+Existing fee versions/owned cashier receipts remain authoritative; no current
+price change rewrites old requests. Searches are parameterized; page sizes<=100;
+counts and rows share consistent reads. No full PHP datasets for dashboard totals.
+Existing official XLSX export remains active/approved-source/whitelist constrained,
+now parameterized by name/contact/address search, status and purok. Account-demo
+association filters apply only to the screen, explicitly stated in the UI; they
+are not an authorization to widen the official export. Actual XLSX bytes tested.
+
+ACTUAL LOCAL VERIFICATION
+See verification/activity-records-20261204-r1/*.json and exclusive retained logs.
+Final PHP php-r3.json:14 commands exit0, including9 syntax checks.
+AdministrativeRecordsTest:59 new checks,306 including247 inherited document checks.
+Actual in-memory SQLite queries: resident/distinct/demo/registration state counts,
+types/statuses/audit-only approvals, gross versus unpaid/free/unknown, physical
+cash/refund/void/net, cross-period reversal, Manila boundaries and filters,
+appointment/complaint statuses, owner tampering, search injection, pagination,
+profile/history sources, empty DB, missing table errors/read rollback and real XLSX.
+Regressions: DocumentAutomation247; ServiceAnalytics114; physical payment79
+additional +99 inherited; catalogue/PDF155. Counts overlap, not a unique aggregate.
+Final admin-r5.json:49 mounted dashboard/records and existing resident/document/
+cashier tests in7 files PASS, plus changed-file lint PASS with no final warnings.
+Tests mock network responses; they are NOT human Chrome/device acceptance.
+Intermediate test/lint failures and fixes remain in prior logs. Fixed a deferred
+resident page reset that could undo immediate navigation after a list refresh;
+refresh now resets page in the data commit rather than a later rows-length effect.
+Also aligned the date-change test with the new month default (the prior test set
+the input to its existing value) and removed synchronous effect-state initialization
+in the new records loader. No security gate was weakened to pass tests.
+
+PRESERVATION / LIMITS
+CUSTODY.json independently verifies2388 sealed files,24 CheckpointB files,178
+original mobile files,135 historical snapshots, original APK,70/267/442 pinned
+handoffs, all218 mobile upload files, SDK54 lock, owner decisions and original
+tracked source. No registration/document/cash/receipt/verification business
+implementation was changed. All database activity here was isolated synthetic
+SQLite; main XAMPP and production were never connected to, queried or signalled.
+No claim about live DB contents/running generation follows from source hashing.
+
+No further independent coding gap identified for THIS Feature04/08 read-model
+scope. Actual MariaDB transaction/SQL/index/EXPLAIN/concurrency, admitted HTTP/role/
+session, real Chrome charts/search/export/print, existing resident APK receipt views
+and coordinated cross-module acceptance remain NOT TESTED in this task.
+Source-specific genuine registration, D02/D04, provider/service authority inputs
+and production approval remain OPEN elsewhere; this change does not complete them
+or make them new dependencies for ordinary internal statistical arithmetic.
+Data owners must supply/correct real records and authorized administrator roles;
+no official census/fiscal authority or reconstructed historical event is invented.
+Next: include these completed read models in the existing single consolidated
+acceptance campaign after its actual prerequisites and explicit approval. No new
+lab/generation, Module01B trial, unrelated assistant work or deployment was launched.

@@ -1,0 +1,38 @@
+TEXTBEE — CURRENT PUBLIC CONTRACT REVIEW — 2026-12-10 ASIA/MANILA
+No account request,key read,SMS,plan change,device registration or production edit.
+
+PRIMARY SOURCES CHECKED
+https://textbee.dev/docs/api-reference
+https://textbee.dev/docs/sending-sms/sending-sms
+https://textbee.dev/docs/pricing
+
+Confirmed source discrepancy: existing SMSService constructs the old
+/api/v1/gateway/devices/{id}/send-sms URL. Current official documentation specifies
+POST /api/v1/gateway/send-sms with deviceId in the body. The documentation does
+not establish whether the old route still exists; this is not proof that route
+choice caused the preserved HTTP404. A current device/account/key binding check
+remains necessary. Do not repeat the historical send to diagnose it.
+
+Prepared TextBeeV1Contract.php performs no I/O. It builds the current explicit
+device-bound request using an existing committed delivery identity, recognizes
+idempotency keys, validates Philippine recipient/message bounds, distinguishes
+queue acceptance from handset delivery and normalizes read-only free usage.
+It is intentionally not wired into the active dispatcher or legacy SMSService.
+The existing guarded notification outboxes and disabled-by-default gates remain.
+Final reviewed integration must pass the committed delivery identity through the
+sender and persist the provider batch identifier before any authorized live send.
+Do not replace that identity with a newly generated value during a retry.
+
+Documented Free limits are one active device,50 daily messages and300 per billing
+period. These are published limits,not observed account allowance. Read the
+actual account via GET /api/v1/billing/usage only after private authorized binding;
+sent and received messages both consume allowance. The documented daily window
+uses UTC,so do not reset the local reservation counter using Manila midnight.
+No paid upgrade or automatic retry is prepared or authorized.
+
+Public API metadata: GET /api/v1/gateway/devices/{id} and GET /api/v1/billing/usage.
+Do not fetch message histories or print device/account IDs,keys,phone numbers,
+SIM metadata or SMS contents in diagnostics. Prove current verified account,
+registered/online/enabled gateway,SIM capacity and private key binding first.
+Separately approve one live test recipient/send,then distinguish provider
+acceptance,phone dispatch and carrier delivery. HTTP200 alone is not delivery.

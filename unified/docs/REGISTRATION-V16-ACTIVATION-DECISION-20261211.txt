@@ -1,0 +1,119 @@
+SUPERSEDED FOR V18 - RETAINED FOR DATED DECISION HISTORY.
+The current v18 full-registration hybrid authorization handoff is
+releases/registration-v18-candidate-20261212-r1/HYBRID-AUTO-MANUAL-AUTHORIZATION.txt.
+This dated v16 handoff is retained for traceability and is not the active v18 form.
+
+DECISION REQUIRED FROM THE BARANGAY / PROJECT DATA CONTROLLER
+Approve, decline, or return for correction the v18 full-registration policy for
+OCR-assisted registration, Gmail OTP, official Masterlist matching, conditional
+automatic account activation, and manual staff review. The approver must have
+written authority for this processing. A software build or defense approval is
+not institutional authorization.
+
+Decision: [ ] Approve [ ] Decline [ ] Return for correction
+Authorized approver/name and role: __________________________________________
+Delegation/authority reference: _____________________________________________
+Approval reference/version: __________________ Effective/expiry: _____________
+Protected final-document/artifact location: __________________________________
+Automatic activation expressly authorized: [ ] Yes [ ] No
+Manual review and staff activation authorized: [ ] Yes [ ] No
+Public registration and real ID processing authorized: [ ] Yes [ ] No
+Do not enter passwords, keys, OTPs, identity images, or resident records here.
+
+EXACT ACTIONS FOR THE AUTHORIZED BARANGAY REPRESENTATIVE
+1. Identify the accountable personal-information controller and confirm their
+   written authority to approve resident registration and identity evidence use.
+2. With the official Masterlist custodian, approve eligibility/jurisdiction,
+   authoritative Masterlist/version, eligible record status, exact matching and
+   duplicate rules, and correction/appeal handling for no-match or ambiguity.
+3. Decide explicitly whether automatic activation is authorized. If yes, approve
+   the complete conditions below. Do not authorize an unconditional name-only
+   or OCR-only approval. If no, v18 hybrid automatic activation remains disabled.
+4. Approve the exact ID editions/types, front/back sides, fields and OCR profile
+   versions. Assign authorized identity reviewers to resolve uncertain fields,
+   evidence conflicts, and identity/authenticity questions.
+5. Approve the exact automatic-match criteria: exactly one eligible, active,
+   unlinked Masterlist resident; no duplicate account/link; required OCR fields
+   present and reviewable; exact name rules documented; at least one approved DOB
+   or address corroboration; no unresolved conflict; current-revision Gmail OTP
+   consumed and bound to the same evidence and applicant details.
+6. Approve the manual-review triggers: no or multiple matches, already-linked
+   resident, duplicate account, missing/uncertain OCR, mismatched attributes, or
+   other identity conflict. State how staff request correction, reject with a
+   reason, approve, link, activate, and require a fresh resident login.
+7. Name the least-privilege reviewer accounts and separately identify the
+   Masterlist custodian, privacy lead, evidence/key custodian, and Gmail operator.
+   Supply account IDs through the protected operational channel, not this form.
+8. Approve the actual applicant notices, processing purpose/legal basis, consent
+   where applicable, contact/help route, rights, and allowed staff access.
+9. Approve evidence/OCR/consent/decision/audit retention triggers and periods,
+   deletion/hold authority, encrypted private storage, key access/recovery/rotation,
+   backups, recovery tests, and access-audit/incident handling.
+10. With the existing Gmail operator, approve sender custody, OTP lifetime,
+    attempt/resend caps, delivery limits, and failure handling. Do not provide
+    mailbox credentials or OTP values in the approval packet.
+11. Return the signed final decision plus approved policy/artifact references,
+    effective/expiry dates, and protected artifact locations. The release operator
+    hashes the exact final approved bytes only after signature; the institution
+    must not accept a draft checksum or a digest generated from these placeholders.
+
+REQUIRED APPROVED POLICY REFERENCES / ARTIFACTS
+The controller must approve actual versions and references for: public
+registration; accepted document editions/layouts; capture and OCR; Masterlist
+eligibility/matching/corroboration/duplicate handling; privacy notices; retention;
+evidence access; encryption-key custody; named reviewers; and manual decisions.
+The private release record binds five approved artifacts: basic policy, notices,
+document profiles, retention/key custody, and Masterlist policy. Each artifact
+must be real and approved, not a synthetic fixture. Provide a reference/version
+and approval evidence for every required institutional item; no fictional digest.
+
+HYBRID SCOPE AND SAFEGUARDS
+Required v18 client scope: full-registration. The basic-ocr-manual-review scope
+does not support the requested hybrid automatic/manual workflow. Automatic
+activation is permitted only by the explicit conditions in item 5 above. All
+uncertain, duplicate, linked, or ambiguous cases remain pending manual review.
+Automated facial recognition/biometric scoring stays disabled. TextBee/SMS stays
+postponed and disabled. Preserve existing accounts, Masterlist records, sessions,
+services, and historical applications.
+
+DEMO BUILD STATUS - SEPARATE FROM PUBLIC REGISTRATION
+The existing module01b-development profile is synthetic-only but builds a
+Metro-dependent debug client configured for 127.0.0.1. It is not a standalone
+phone demonstration of the end-to-end workflow. A usable isolated demo needs an
+approved, reachable nonproduction HTTPS backend and a reviewed standalone demo
+configuration with isolated database/session/evidence/mail boundaries. Those are
+not currently available; no demo APK is being built or pointed at production.
+Fictional automated/manual test results may not be represented as real identity
+verification or institutional acceptance.
+
+ENGINEERING AND RELEASE ACTIONS - AFTER APPROVAL
+Engineering verifies genuine native HTTP/MariaDB acceptance, evidence encryption,
+Gmail delivery acceptance, approved document-profile calibration, reviewer
+assignment, security/retention review, physical Android update/login, and backup/
+restore/rollback. The release record must bind the actual source manifest,
+database, package, existing signer, acceptance receipts, and validity dates.
+Never mark an unperformed acceptance as passed. Then request one separately
+recorded production release authorization covering the exact coordinated
+backend/admin source pair, reviewed migration, private runtime/configuration,
+public-registration activation, and one consolidated v18 EAS build/publication.
+Policy approval alone does not authorize deployment or production writes.
+
+RELEASE OPERATOR BOUNDARY
+Keep v18 package com.oroconnect.mobile, existing Expo project/remote signer,
+version code 18, official HTTPS API, and full-registration scope. The existing
+app-config guard must reject a missing/placeholder approval digest. The final
+digest is SHA-256 of exact, signed, canonical approved document bytes; verify it
+independently and pin the same real value in the release record and build input.
+No digest is supplied or generated from this draft. Preserve the current live
+database/configuration until the separate coordinated release authorization.
+
+SMS AND DOCUMENT ISSUANCE
+TextBee remains postponed; no SMS decision is needed for Gmail/manual registration.
+Document issuance policies, fees/templates/signatories, and payment rules remain
+separate decisions. Do not infer them from registration approval or invent policy.
+
+NO APPROVAL IS IMPLIED
+This unsigned draft authorizes no real ID processing, public registration,
+automatic activation, production configuration/database write, EAS build, or
+deployment. Keep the existing restricted state until the real approvals,
+acceptance evidence, and separate release authorization are complete.

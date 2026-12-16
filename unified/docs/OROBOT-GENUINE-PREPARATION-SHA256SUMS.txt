@@ -1,0 +1,4 @@
+b199c0e134dd551f1cf4a9aeec14feaae084f0be383e6b617e045d723d8a5017  backend/tests/OroBotAwsSdkTest.php
+9a0d9c370397e8f9b57c69617f2dc02eb58c1a9749e48966849e70506890bf80  docs/OROBOT-PROVIDER.disabled.json
+068bbbc7eea5b9fb8081c979c8310d0b077ea4329012ba993e26c850f1722823  docs/OROBOT-GENUINE-PREPARATION.txt
+1996ae0e30c62c54ae141336668fc714e45c1a0de7dc9db2a748023f9eb1a4ab  docs/verification/orobot-genuine-preparation-20261206-r1/RESULTS.json

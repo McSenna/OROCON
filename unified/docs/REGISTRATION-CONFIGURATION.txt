@@ -1,0 +1,123 @@
+PRIVATE GENUINE DEVELOPMENT CONFIGURATION -- PREPARATION ONLY
+No populated configuration, enabled process gate, credentials or policy approval.
+Use source schema RegistrationRuntimeConfiguration.php, not guessed JSON values.
+
+1 SERVER ADMISSION
+OROCONNECT_UNIFIED_CONFIG: canonical private file OUTSIDE htdocs; <=16KiB.
+OROCONNECT_UNIFIED_CONFIG_SHA256: reviewed exact config digest, server process only.
+OROCONNECT_GENUINE_TRIAL_ENABLED=1: separately authorized process dispatch gate.
+environment=genuine-development; production_enabled=false; mail_transport=smtp;
+provider_dispatch_enabled=true. Defaults deny; never set these in Android/HTTP.
+Private root must be an oroconnect-unified-* directory OUTSIDE webroot, with private
+datadir beneath it, no symlinks. DB127.0.0.1, dedicated random namespace/user,
+neither3306 nor33938; >=24-byte password; verify SELECT DATABASE, server port,
+user and actual datadir on every admitted DB boundary. No main XAMPP DB.
+Private config/storage/key custody: Unix restrictive modes; Windows restrictive ACL
+must be independently reviewed. Do not equate a path/hash with ACL approval.
+
+2 SIX PINNED ARTIFACTS
+registration_artifacts.{trial,notices,profiles,retention,calibration,sources} each
+has canonical private path and SHA256. Each artifact needs version, approved_by,
+approval_reference; signatures/hashes alone are not legal approval.
+trial: issued_at/expires_at, scope genuine-development, production_activation=false,
+genuine_calls_authorized, participant_email_sha256[], distinct operator_email_sha256[],
+reviewer_user_ids[], explicit operation/OTP caps, approved account/region/native
+role and HTTPS dev origin. No real emails/secret credentials go into repository.
+notices: exact approved bodies/version/hash for upload_ocr,registration_submission,
+facial_capture,facial_processing. No placeholders accepted as approved text.
+profiles: exact named variant/category/sides/portrait side, approval/validation hash,
+quality/crop criteria and per-side OCR label/date mapping. No invented Postal sides.
+retention: justified category triggers/durations/holds/deletion/backup rules.
+calibration: approved genuine evidence/version/hash/region and actual thresholds.
+sources: approved issuer/version/key references and automated authenticity,
+eligibility/fraud producers. The producer is not implemented by a signed-file reader.
+No minimum arbitrary threshold, legal retention period or spending amount supplied.
+
+3 PRIVATE KEYS AND TRANSPORT
+identity_key_file,kyc_metadata_key_file,trial_grant_key_file each exactly32 bytes,
+separate key IDs/custodians/rotation plan. Never in env exported to mobile/upload.
+review_key is server-only64hex. Require encrypted originals plus metadata.
+AWS SDK3.409.1 autoloader/private deployment must be integrity-pinned; reviewed
+SDK dependencies/CA bundle and trusted server credentials outside webroot.
+Use server workload/assumed-role credentials; never ship AWS keys in APK/EAS env.
+Server IAM: only reviewed Rekognition Create/GetFaceLivenessSession, CompareFaces
+and DetectFaces, STS AssumeRole for exact native role. Native session role/policy:
+StartFaceLivenessSession ONLY with expiry; no Get/Compare/approval operations.
+No AWS resources or policies were created. Validate least privilege against actual
+SDK operations. Tokyo ap-northeast-1 is an admitted candidate, not an owner choice.
+Official availability/permissions references:
+https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-faq.html
+https://docs.aws.amazon.com/general/latest/gr/rekognition.html
+https://docs.aws.amazon.com/service-authorization/latest/reference/list_rekognition.html
+The code's five reviewed initial regions are not an exhaustive AWS region list.
+No current Free credit/quota/price or zero-cost live call is assumed.
+
+SMTP: existing PHPMailer, approved sender/host/user, password in a private file,
+port465+smtps OR587+starttls, server TLS validation, timeout10s, debug off.
+Approve actual email dispatch separately; real OTP is not the fake transport.
+Private durable quota folder is created by admitted runtime, serialized/exclusive
+counter updates; reserve BEFORE dispatch; corruption/exhaustion/expiry denies.
+Participant grant issuance helper creates an exclusive private bearer file, never
+prints grant, and does not approve identity. Future authorized issuance ONLY:
+php tools/issue-registration-trial-grant.php (read its exact argv contract first).
+No token/participant was issued during preparation.
+
+4 HTTPS DEVELOPMENT GATEWAY
+Approved distinct nonproduction hostname, normal trusted certificate/TLS, exact
+/api/index.php path, same origin admin/API; no production domain, CA bypass or
+forwarded-header trust. SAPI/port pinned: loopback cli-server33939 behind reviewed
+HTTPS proxy OR reviewed apache2handler/fpm-fcgi443. Apache/FPM needs server-only
+OROCONNECT_GENUINE_VHOST marker bound to origin/database generation. Never accept
+that value from an HTTP header. Genuine cookies Secure,HttpOnly,Strict; cookie
+name differs per mode and dedicated DB. No gateway was configured or tested.
+
+5 CHECK ONLY AFTER PRIVATE ARTIFACT PREPARATION/AUTHORIZATION
+From unified (substitute only controller-approved canonical private path and pin):
+C:\xampp\php\php.exe -n -d extension_dir=C:\xampp\php\ext -d extension=fileinfo -d extension=mbstring -d extension=openssl -d extension=gd -d extension=pdo_mysql tools\registration-preflight.php --check-only <PRIVATE_CONFIG_PATH> <CONFIG_SHA256>
+This tool reads artifacts/extensions/key availability only. It creates no DB/client,
+does not start services or issue provider/mail calls. It explicitly does NOT prove
+DB identity, private ACL, live HTTPS, SMTP delivery or genuine acceptance. Stop on
+BLOCKED_NO_EXECUTION/nonzero. No populated private config exists in this candidate.
+
+6 MOBILE/BUILD ADMISSION
+Existing project ianjames123/oroconnect-mobile; projectId
+611892ec-c705-455a-99dd-8983f07c95ae. Expo54.0.37 React19.1.0 RN0.81.5 locked.
+Default current profile is SYNTHETIC LOOPBACK ONLY. Genuine build additionally
+requires OROCONNECT_GENUINE_DEVELOPMENT_BUILD=1,
+OROCONNECT_GENUINE_BUILD_APPROVAL_SHA256=<reviewed nonsecret build approval>,
+EXPO_PUBLIC_GENUINE_DEVELOPMENT=1, EXPO_PUBLIC_UNIFIED_LAB=1 and the reviewed
+HTTPS EXPO_PUBLIC_UNIFIED_API_BASE. Do not add participant/AWS/SMTP secrets.
+Keep __DEV__ admission for temporary client; this is not official release readiness.
+Any new endpoint/env/native-source change needs new exact source-scope verification.
+Do not run the EAS build command until project privacy, auth, Free allowance, exact
+archive, endpoint, native bridge and owner build approval are verified.
+
+DEFINITIVE RUNTIME EXTENSIONS -- 2026-12-03 (NO OPERATION AUTHORIZATION)
+Authority sources: transport=private-inbox-v1; automated_processor_authorized=true
+only AFTER institution approval; approval_reference; request_ttl_seconds1..3600;
+approved issuer HMAC key references. Request/result contract/source fields in
+RegistrationAuthorityExchange/TrustedIdentityFacts. Request nonce/digest and bool
+duplicate_account_clear required. Actual automated producer still not supplied.
+
+Retention: execution_authorized remains false until approved. Each category has
+explicit trigger(created/submitted/processed) and duration_seconds; source_images
+or intake_metadata only in this CLI. Optional expire_active_cases requires explicit
+approval; running/reserved/uncertain cases stop. worker_user_ids and separate
+hold_release_user_ids must identify assigned verified staff. No automatic schedule
+is installed. Operator command, after separate actual policy/operation review:
+php tools/registration-retention.php <erase|purge-metadata|retention_hold|retention_release|consent_withdrawn> <actor_id> <intake_id> <evidence_id> <request_id> <policy_version> [hold_id]
+No real identifiers/credentials are included. --check-only does not connect/erase.
+Source file, metadata and derivative erasure are distinct; provider/backup copies
+and legally retained consent/audit/legacy records require approved separate scope.
+
+Official release: raw environment=official-release, production_enabled=true is
+accepted ONLY with OROCONNECT_RELEASE_EXECUTION_ENABLED=1, private official_release
+path/pin, OROCONNECT_RELEASE_APPROVAL_SHA256, reviewed config SHA and accepted lease
+manifest. validate() requires eight named acceptance gates, existing signer,
+source/acceptance/database identity and all six artifact hashes. It normalizes
+internally into the SAME genuine composition; it does not bypass trial/provider/
+consent/security controls. No populated official configuration is supplied.
+Public build approval metadata selects UI; it is not provider or account authority.
+Use an independent build-approval record before final source freeze; do not create
+a self-referential manifest (a file cannot contain its own SHA). Server release
+admission later pins the frozen reviewed source and real acceptance evidence.

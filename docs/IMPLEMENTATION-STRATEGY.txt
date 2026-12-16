@@ -1,0 +1,32 @@
+DEFENSE2 IMPLEMENTATION-FIRST WORKBENCH
+
+One continuing candidate: development/defense2. Continue work here rather than
+creating new disconnected feature/demonstration candidates. Existing sealed
+candidates, working trees, failed Checkpoint B and r2 harness remain unchanged.
+Module01A remains PARTIAL; no registration acceptance session ran in this stage.
+
+The eight-row IMPLEMENTATION-GAPS.csv is based on actual source, not a claim of
+production or device functionality. Complexity is an engineering scope estimate,
+not a promised completion time. Order:01B independent foundation ->02/04 ->03
+->05 ->06 ->07 ->08 -> one coordinated acceptance. Provider-dependent01B work
+can proceed once its specific privacy/layout/SDK/calibration gates are resolved.
+Independent synthetic work need not wait for another registration demonstration.
+
+This candidate combines the checksum-verified integrated01A backend, corrected
+SDK54 mobile source and a snapshot of current admin frontend sources. BASELINE.json
+records source pins and byte hashes. Shared mobile node_modules is a junction to
+the verified SDK54 tree, used only for read/build/test tooling: no install, update
+or dependency edit was run. Package/lock/signing identity are unchanged.
+
+No development server, database, demo launcher, production host or normal app
+bootstrap has been started. Existing copied lab runners are historical source,
+NOT the launch procedure for this workbench. Do not invoke them or start the app
+against its inherited production-default API configuration. The later coordinated
+lab must first supply a separately verified development-only transport/database
+boundary. Current01B has no HTTP route or navigation link and cannot collect real
+biometrics by default. Do not run the retired or prepared acceptance sessions.
+
+Module02/04 next: add synthetic-testable fee configuration/snapshots and requester
+verification as narrow slices over DocumentRequestCatalog/DocumentWorkflowService.
+Official fee amounts, staff authority and any production migration remain gated.
+Do not replace working appointment/complaint modules or invent business policies.

@@ -1,0 +1,100 @@
+AUTOMATED DOCUMENT APPROVAL AND GENERATION -- LOCAL RESULTS
+2026-12-04. One unified candidate; original13 scope. Production NO-GO.
+
+BASELINE
+Accepted starting manifest:2556 entries,
+1b76ad9fa6c68a23aca39b862d96d184904a55b61bca754ac467e0ee4f2c94da.
+All entries were verified before editing. A targeted before-source archive is
+docs/checkpoints/document-automation-before-20261204.zip, SHA256
+82bc0ee2ad285f206709652f76d2ae0420983dfc042473e33342564347281481.
+DOCUMENT-AUTOMATION-SOURCE.json/.diff give exact new/modified files and before/after
+hashes. The new manifest includes the source, reports and original template copies.
+
+PASS -- LOCAL IMPLEMENTATION / SYNTHETIC VERIFICATION
+Automatic approval: actual DocumentWorkflowService.create now binds the saved
+policy/fee/applicant/business information and runs server eligibility inside the
+same transaction. Approved stored-fact rules with complete authorized evidence
+produce pending->approved without administrator approval or prepayment. Decisions,
+context/policy/evidence hashes and status audit are retained in existing tables.
+approved_by stays NULL for server decisions, including later staff preparation.
+Missing required form information returns correction errors. Missing rules/evidence,
+inactive/unverified ownership, failed or uncertain predicates cannot auto approve.
+Routine staff status controls cannot bypass automatic-policy eligibility.
+The existing trusted signed-source exceptional evaluation and histories remain.
+
+Resident autofill: authenticated catalogue exposes only the current verified,
+active resident's applicable profile fields read only. No client identity override
+is posted by the form. Corrections direct the resident to authorized staff.
+Actual first/middle/last/suffix, birthdate, address/house/purok and policy-required
+existing fields are reused. Nationality is NOT guessed to mean citizenship.
+Business/purpose input remains the existing approved five business fields/purpose
+contract; no unsupported mandatory activity or new personal fields are invented.
+
+Admin preparation: default queue now includes approved requests. Saved applicant
+and business information are visible. Ordinary approved requests expose preview/
+print/ready/release, with no routine approve/reject step. Pending exceptions retain
+authorized review/rejection. Approval is distinct from generation/issuance/release.
+Explicit policy-required processing proof and separate pickup proof remain guarded.
+
+PDFs: all three original PDF assets were missing in this candidate. Exact original
+bytes were copied locally, with provenance and original hashes verified unchanged.
+Existing renderers now consume saved request-time fields in admitted runtime.
+Tests generated actual PDF bytes from all three existing templates using synthetic
+saved values. Original template artwork/signatories are unchanged. Current approved
+template hash admission and legibility guards remain. No invented official number,
+seal or signature. Physical print layout/signatory acceptance is NOT TESTED.
+
+Physical payment/receipts: existing admin price UI, current fee display, saved fee
+version, owned internal cashier/receipt/audit/refund/void/analytics remain intact.
+Preparation/preview/ready no longer incorrectly require advance payment.
+Release still requires requester/pickup checks and actual confirmed physical cash
+for a positive saved fee. Explicit zero needs no confirmation or paid receipt.
+No online checkout or external payment ledger is introduced or required.
+
+SMS: ready transition atomically queues one owned in-app notice and durable audit
+outbox. Composition uses document type, request reference, saved amount/free terms,
+pickup instructions and Barangay Hall. Post-commit dispatch reserves once before
+calling the existing TextBee transport. Exceptions/uncertain outcomes do not resend.
+Provider accepted is NOT handset delivery. Authorized configuration is disabled
+by default and was not supplied/activated. Actual SMS: NOT TESTED.
+
+ACTUAL FINAL TESTS
+php-r6.json:22/22 commands exit0, including11 syntax checks.
+DocumentAutomationTest:82 new checks;247 including inherited tests. Covers actual
+submission for all3 services, profile ownership, snapshots, actual PDFs, missing/
+ineligible/uncertain inputs, policy guards, stale fee, rollback, cash/free release,
+owned receipts, notice composition/reservation/replay/transport/audit failures.
+Other applicable PHP suites: eligibility165; catalogue/PDF155; physical payment79
+additional +99 inherited; cashier workflow19 additional +66 inherited; cashier
+export53; unified services161; analytics114; trusted exchange194. Counts overlap;
+they are NOT reported as a unique aggregate. Inert creation locking79; strict
+JSON155. No MySQL driver in these checks, no native concurrency claim.
+admin-r2.json:37 mounted tests in4 files PASS; changed admin ESLint PASS.
+mobile-r2.json:35 selected document/navigation/security/release tests PASS;
+TypeScript and changed mobile ESLint PASS. No dependencies changed.
+Earlier failures and corrections remain in exclusive per-run logs; they are not
+overwritten or hidden. Final automated failures:0. No full-system acceptance claim.
+
+CUSTODY / SCOPE
+Fresh CUSTODY.json PASS:2388 sealed files,24 CheckpointB files,178 original mobile
+files,135 prior snapshots;70/267/442 pinned handoffs; original tracked tree,
+original APK, SDK54 lock, D02/D04 rows and original template bytes unchanged.
+Initial sandbox-protected evidence read required read-only escalation; it then
+passed. No protected file permissions or historical receipts were changed.
+No services started, no RAM checks, no MariaDB/HTTP lab, no main-XAMPP/production
+database access, no provider call, no VPS/DNS/firewall action, no APK/build/upload.
+All SQL testing used disposable in-memory SQLite; callbacks were synthetic only.
+
+PARTIAL / EXTERNAL AND DEFERRED
+Actual three-service eligibility/requirements/source records and policy approval
+are absent. Business clearance and indigency are never inferred from KYC alone.
+The stored-fact engine cannot replace an unavailable authoritative registry or
+unsupported actual eligibility rule; its real connector requires the institution's
+specification. Exact remaining inputs: DOCUMENT-AUTOMATION-POLICY.txt and existing
+SERVICE-FISCAL-CONFIGURATION.csv. Approved actual fees, staff/representative rules,
+template/signatory/required reference metadata and TextBee authority/config remain.
+Native MariaDB/locking/HTTP, human Chrome, physical Android, physical print and
+genuine SMS delivery are NOT TESTED. Registration D02/D04/genuine KYC/automatic
+registration acceptance remains unresolved. No registration account was activated.
+Next: obtain the named service policy inputs, then one separately approved combined
+acceptance campaign. No new generation/lab or production release was launched.

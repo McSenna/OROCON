@@ -1,0 +1,162 @@
+LOCAL KYC / OROBOT ISOLATED IMPLEMENTATION -- 2026-12-06
+STATUS: PARTIAL. Offline infrastructure PASS. Genuine local inference, PAD,
+Android acceptance and deployment NOT TESTED / NOT ENABLED. Production NO-GO.
+This supplements the accepted unified candidate; its sealed manifest is unchanged.
+
+IMPLEMENTED -- ADDITIVE FILES, NO ACCEPTED APPLICATION FILE REPLACED
+backend/services/local/LocalAiJobGuard.php
+  One nonblocking OS job lock shared by local vision and text generation when
+  composed with the SAME private directory. Resource admission: >=512MiB available
+  for vision; >=1536MiB for Qwen. Windows requires a trusted custody/memory probe;
+  no permissive production default. Existing unrelated services are never stopped.
+backend/services/local/LocalVisionProcess.php
+  Trusted pinned worker/manifest, no shell, bounded stdin/stdout, 30s parent deadline,
+  own-child-only termination. No model installation, downloads or network worker.
+backend/services/local/LocalOwnedEvidence.php
+  Reuses RegistrationKycDocumentSource and RegistrationKycEvidenceEnvelope.
+  Current owner/intake/revision/source hash, synthetic approved-profile crop region,
+  upright-source binding, authenticated encrypted capture and digest validation.
+  No new storage service or upload endpoint. Private read port must be composed by
+  trusted development backend with the existing B2 storage implementation.
+backend/services/local/LocalKycAssessment.php
+  Reuses RegistrationKycService begin/consents and existing encrypted attempt-store
+  contract. Nonce/version/request replay checks; reserve before inference; immutable
+  original-document hash; owned selfie hash; strict bound worker result. No image
+  bytes in attempt metadata. Advisory raw cosine score remains private. Worker
+  failure, no faces, unavailable resources or invalid output -> pending/manual
+  review, never fabricated scores or verified biometrics. Uncertain DB commit or
+  context change requires reconciliation; no blind retry/provider launch.
+backend/services/local/LocalStaffApproval.php
+  Separate explicit server-authorized synthetic staff decision over existing A2,
+  KYC/users/residents tables. No migration or public route. Same PDO transaction,
+  row locks on MySQL, current version, sealed submission, unique operation receipt,
+  authorized verified staff, trusted checks, no self-review, rollback/idempotency.
+  Only an explicit fictional staff approval updates user/resident to verified and
+  increments auth_version for fresh login. Scores do not approve. Missing approval
+  facts cannot be replaced by client booleans; uncertain review can stay pending.
+  No genuine authority implementation supplied: institution policy and actual OTP,
+  identity/residency/duplicate evidence must independently support future checks.
+backend/services/local/LocalOroBot.php
+  Fixed loopback Ollama GET /api/tags verifies configured model-manifest digest;
+  POST /api/chat uses qwen3:0.6b only. No pulls/tools/cloud/redirects/proxy. Default
+  disabled, no digest configured. Requires the private shared guard before calls.
+  Short public topic/intent/language + facts only, no raw question/history/resident
+  data. 2048 context, 256 output tokens, non-thinking, keep_alive=0. Conservative
+  4000-byte input bound; no facts silently truncated. Responses bounded16KiB and
+  strict canonical compact JSON, finite completion required. Existing reply source/
+  numeric/unsafe-link checks and existing approved-corpus validator are reused.
+  Unavailable/low-memory/busy/malformed/unpinned results use the labeled approved
+  guide. Generative prose is not a guarantee against semantic hallucination; live
+  model/corpus/language acceptance is required. Current facts remain authoritative.
+local-ai/vision_worker.py, models.disabled.json
+  Real OpenCV FaceDetectorYN/FaceRecognizerSF API path: pinned YuNet, upright ID
+  portrait-region crop, exactly one detected face per image, alignCrop, feature,
+  one-to-one SFace cosine comparison. Input size/dimension/hash/crop bounds,
+  private model hash/license admission, one OpenCV thread, no embeddings returned.
+  No weights/dependencies installed. Shipped model config denies all inference.
+  Tesseract and OCR provenance are reused unchanged; no competing OCR engine.
+mobile/src/features/kycFoundation/localCaptureFlow.ts
+  Real Expo front-camera operation, explicit permission/cancel handling, existing
+  CaptureFiles ownership/preparation/cleanup, short synthetic session, no gallery
+  presented as liveness. Background/cancel retires flow, denies replay and clears
+  only owned temporary files. Not mounted in production navigation. Network port
+  deliberately has no default URL. Device behavior/process-death cleanup untested.
+
+TESTS AND ACTUAL RESULTS
+New PHP: LocalAlternativesTest127 + LocalOwnedEvidenceTest12 +
+         LocalVisionProcessTest4 =143 assertions PASS.
+  SQLite :memory: only for staff transaction/rollback/idempotency tests; no MariaDB.
+  Actual pinned Python subprocess tested ONLY with disabled manifest: correctly
+  refused; no model loaded. Inference/scoring and Ollama transports use explicit
+  test doubles, not genuine verification. No fabricated score is used for users.
+Python:10 unittest methods PASS, including malformed JSON/images, size/hash/model
+  admission, zero/multiple faces, nonfinite/out-of-range scores and safe result.
+Mobile:48 distinct targeted tests PASS: first47, then the changed local-flow suite
+  7/7 (6 existing plus1 new cancellation-during-admission case). No physical phone.
+TypeScript --noEmit PASS; new mobile source ESLint PASS;9 new PHP files syntax PASS.
+Preserved regressions rerun: KYC84+123+62+AWS SDK10; OroBot94+SDK59 =432 assertions
+  PASS, all intercepted/synthetic. Prior independent289 OroBot preparation evidence
+  is retained; its remaining136 checks were not unnecessarily rerun here.
+First regression run:3 failures because default CLI lacked GD. Original FAIL logs
+  preserved. Those3 programs then passed with per-process -d extension=gd only.
+  Existing duplicate-mysqli CLI warning remains; no php.ini/service changes made.
+English/Filipino/Bicolano: public language descriptor and synthetic localized
+  response handling PASS. Genuine model fluency, factual reliability and human
+  Bicolano acceptance NOT TESTED. Guide fallback is primarily existing English.
+
+EVIDENCE / REPRODUCTION
+docs/verification/local-alternatives-20261206-r1/ original logs, RESULTS.json,
+  BASELINES.json (read-only accepted-artifact preservation receipt).
+docs/verification/local-alternatives-20261206-r1-gd/ corrected CLI regression logs.
+docs/verification/local-alternatives-20261206-r1-final/ final PHP pin/security checks.
+  Raw original failed outputs were not rewritten or relabeled as PASS.
+Local helper run_offline_checks.py creates results directories exclusively, no
+  automatic retry. Do not rerun a consumed output directory. Fixed programs only;
+  no package install, genuine provider, native DB, production launcher or secrets.
+Additional check results are recorded separately from the first run.
+The accepted SHA256SUMS.txt remains the authority for old files; the new
+LOCAL-ALTERNATIVES-SHA256SUMS.txt covers additive implementation/evidence only.
+
+LIVENESS / ANTI-SPOOF EVALUATION -- NOT IMPLEMENTED AS A PASSING DETECTOR
+MiniFASNetV2/V1SE remain evaluation candidates. Repository Apache2 does not establish
+exact weight/training-data rights, conversion correctness or attack performance.
+Upstream torch1.2/numpy1.17/OpenCV4.2/Pillow7 pins are unsuitable for blind install
+on current Python3.14 / Ubuntu24.04. No legacy stack installed. A hash-pinned CPU
+ONNX conversion needs reference parity, exact RGB/crop/scale preprocessing, model
+rights and runtime/accuracy validation before enabling a passive detector.
+Every current local result says PAD not_performed and biometric_verified=false.
+One front photo, OCR, blinking/head turns or matching faces alone do not prove live
+identity. No local result can satisfy the retained genuine automatic-approval gate.
+PAD requires authorized held-out print/screen replay/injection attack testing and
+APCER/BPCER targets. Matching needs ID/phone-specific false-match/nonmatch calibration.
+
+RESOURCES -- MEASURED VS ESTIMATED
+Measured this laptop: Python3.14.3, available433MiB, cv2/numpy/onnxruntime absent.
+No model downloaded or heavyweight runtime launched under insufficient resources.
+Vision >=512MiB and Qwen >=1536MiB available are conservative initial admission
+limits, not measured performance guarantees. Peak RSS/latency must be benchmarked.
+User-reported VPS: Ubuntu24.04,2vCPU,8GB RAM,100GB disk,Kuala Lumpur. It was NOT
+contacted; actual headroom/load/architecture remain unknown. PHP/MariaDB must retain
+adequate reserve. Expect CPU latency and fallback under load; never run two jobs.
+YuNet/SFace weights roughly <1MB/~37MB; Qwen quantized package roughly523MB. Loaded
+RAM is materially larger. Actual pinned artifacts/runtime/dependency lock pending.
+
+REMAINING DEVELOPMENT / DEPLOYMENT REQUIREMENTS
+1 In a separately authorized isolated worker environment with sufficient RAM,
+  review exact YuNet/SFace/Qwen artifact licenses/revisions, download and pin them;
+  lock compatible OpenCV/NumPy and Ollama runtime versions after real tests.
+  No server installation command was executed or silently approved by this work.
+2 Compose existing B2 private document/capture storage, encryption key custody,
+  source/profile registry and same-PDO KYC store. Add authenticated local HTTP/
+  admin/mobile adapters behind explicit DEVELOPMENT admission after isolation and
+  policy review. Existing AWS-only HTTP runtime was not bypassed or repointed.
+  Current standalone ports are not an accepted end-to-end registration deployment.
+3 Same private shared job directory, restrictive OS custody, loopback-only runner,
+  model cache ownership; no public port. Require local-only/no-cloud configuration,
+  no prompt/biometric telemetry/logging, approved erasure/backups and access audit.
+4 D02 actual ID layouts/portrait regions/sides (Postal unresolved) and D04 notices,
+  consent, staff access, evidence/embedding deletion/retention/institutional custody.
+  Synthetic profile approval in tests is not approval of any genuine ID layout.
+5 Finish native registration OTP600s/binding/single-use acceptance separately;
+  prior verified Gmail SMTP results are preserved, not replaced by fixture facts.
+6 Real OpenCV and local Qwen benchmarks, authorized matching/PAD evaluation, staff
+  review/fresh-login DB+HTTP integration, physical front-camera/lifecycle acceptance,
+  English/Filipino/Bicolano quality review. No real IDs/biometrics without approval.
+7 Existing manual policy may approve after actual authorized checks. Earlier
+  genuine automatic-approval requirement/code remains preserved disabled and not
+  accepted; do not silently substitute this advisory implementation for it.
+
+No production/VPS/network provider calls, main XAMPP database connection, genuine
+email/SMS, dependency installation, build/signing/APK change or account creation.
+Only disposable in-memory fictional accounts changed in automated tests.
+
+PRIMARY REFERENCES (reviewed during feasibility, no paid service required)
+https://docs.opencv.org/4.x/d0/dd4/tutorial_dnn_face.html
+https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
+https://github.com/minivision-ai/Silent-Face-Anti-Spoofing
+https://github.com/minivision-ai/Silent-Face-Anti-Spoofing/blob/master/requirements.txt
+https://huggingface.co/Qwen/Qwen3-0.6B
+https://ollama.com/library/qwen3
+https://docs.ollama.com/api/tags
+https://docs.ollama.com/faq

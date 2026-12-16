@@ -1,0 +1,204 @@
+{
+  "status": "V13_PHYSICAL_CORE_WORKFLOWS_PASS_V14_LOCAL_REPAIRS_IN_PROGRESS",
+  "date": "2026-12-10",
+  "candidate": "releases/android-v13-20261210-r2",
+  "version_code": 13,
+  "review_sha256": "3ee0c19b7ff8ef88c476ed56f022c805a290f3782367695f1471e4340d955527",
+  "start_script_sha256": "d9b2f788393470c3af2f34c98d42279a4eb78d9ac2d284018c0d16dc753f7f46",
+  "source_files": 232,
+  "changed_uploaded_files": [
+    "android/app/build.gradle",
+    "eas.json"
+  ],
+  "original_project_package_signer_and_official_api_preserved": true,
+  "root_cause": "CONFIRMED_MIXED_OKHTTP_COOKIE_ABI",
+  "checks": {
+    "source_config_archive": 637,
+    "actual_android_cookie_decoder_on_jvm": "PASS",
+    "old_crash_negative_control": "PASS",
+    "jvm_loopback_http": 13,
+    "actual_php_mariadb_session": 10,
+    "actual_release_graph_and_insight": "PASS",
+    "network_d8_linkage": "PASS",
+    "typescript": "Exact unchanged TypeScript prior pass reused",
+    "hermes_release_export": "Fresh follow-up binding export PASS",
+    "operator_inert_guards": 15,
+    "previous_514_js_tests_and_37_form_checks": "EXACT_SOURCE_REUSED_NOT_NATIVE_PROOF",
+    "actual_agp_resource_merge_negative_and_positive": "PASS"
+  },
+  "not_yet_tested": [
+    "Physical v14 camera/gallery/file-URI upload and final UI acceptance",
+    "Native responsive layout acceptance at narrow widths and increased font scale",
+    "One separately authorized free v14 build,signature/package verification and physical acceptance",
+    "Approved real document requirements/fees/policy references and applicable authorized staff configuration",
+    "Institutional registration/KYC activation and remaining genuine facial/manual review/evidence lifecycle testing",
+    "Consolidated administrator/backend release acceptance and authorized deployment",
+    "TextBee integration deferred until physical v14 acceptance"
+  ],
+  "institutional_restrictions": [
+    "Real public registration,identity capture and biometrics remain restricted",
+    "Missing document fee/requirements/staff policies remain restricted"
+  ],
+  "new_eas_builds": 2,
+  "build_authorized": true,
+  "production_r11_changed": false,
+  "official_website_download_changed": false,
+  "automatic_retry": false,
+  "publication_authorized": false,
+  "build_id": "bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+  "build_status": "FINISHED",
+  "authorization_consumed": true,
+  "build_url": "https://expo.dev/accounts/ianjames123/projects/oroconnect-mobile/builds/bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+  "physical_device_tested": true,
+  "updated_at": "2026-12-10T06:51:59.878667+00:00",
+  "independent_admin_acceptance": {
+    "status": "SIX_FICTIONAL_DIALOG_DESKTOP_MOBILE_VIEWS_AND_KEYBOARD_PASS",
+    "modules": [
+      "Resident creation form open/cancel only",
+      "Announcement read-only dialog",
+      "Complaint detail dialog open/close only"
+    ],
+    "viewports": [
+      1440,
+      390
+    ],
+    "external_requests_blocked": true,
+    "database_writes": 0,
+    "production_changed": false,
+    "scope": "Actual compiled components;fixture adapters,not live operational acceptance",
+    "manual_screenshot_inspection": "Resident390,complaint1440,announcement390 inspected",
+    "earlier_stop": "r22 selector matched the backdrop button;no application defect or write inferred;corrected selector r23 passes"
+  },
+  "artifact_available": true,
+  "further_build_authorized": false,
+  "failed_task": ":app:mergeReleaseJavaResource",
+  "failure_root_cause": "Four dependency JARs duplicate META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+  "next": "Complete consolidatedv14 review and remaining acceptance;preserve production and obtain separate build authorization only when ready.",
+  "cloud_failure_evidence": "releases/android-v13-20261210-r1/BUILD-FAILURE-DIAGNOSTIC-20261210T040029Z.json",
+  "local_resource_merge_correction": {
+    "status": "REAL_AGP_NEGATIVE_AND_CORRECTED_RESOURCE_MERGE_PASS",
+    "agp": "8.11.0",
+    "gradle": "8.14.3",
+    "exact_source_packaging_block_sha256": "976842f3d68c40a0390dfb4d8c386877ff9296b2898e0a7a14f2962f37acee64",
+    "source_sha256": "99d223dfda844c72fe71e8dd28ec446eda2382e2436760b81190e70c8b22245b",
+    "excluded_path": "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+    "jars": [
+      {
+        "filename": "okhttp-urlconnection-5.4.0.jar",
+        "sha256": "bfa5095ca3143988de0fc9103581b72e0659307da48fa58cfb44a7ce092f0514",
+        "conflicting_resource_sha256": "225bdd4fa943150722ac28390759b688dd05b6a91cf413281d9d29d37d179d4d"
+      },
+      {
+        "filename": "okhttp-java-net-cookiejar-5.4.0.jar",
+        "sha256": "39e9358709ed73b568a9c4f5b1b2e4eba77e7ac0d371ad6c12318152ba764855",
+        "conflicting_resource_sha256": "ad97a96619380ea65534178c6dbd61e638f6c75f0da68ee7f01e2c80bb81908d"
+      },
+      {
+        "filename": "okhttp-coroutines-5.4.0.jar",
+        "sha256": "249bf0dfdf913d73afed31949fed79de8049b0fb90c82322c779aa898d3ad8a7",
+        "conflicting_resource_sha256": "458dd584af33e10503c70a82684b2ddc8971a9fc08ca04f313a198ad2cef0d2e"
+      },
+      {
+        "filename": "jspecify-1.0.0.jar",
+        "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+        "conflicting_resource_sha256": "a844d62b02a9eefd9d112e74fd660843d91cd8b81dce6ce60a9eaba605fa939c"
+      }
+    ],
+    "runs": [
+      {
+        "stage": "negative",
+        "exit_code": 1,
+        "seconds": 86.3,
+        "lowest_host_available_bytes": 208785408,
+        "safe_stop": null,
+        "exact_duplicate_reproduced": true,
+        "build_successful": false
+      },
+      {
+        "stage": "corrected",
+        "exit_code": 0,
+        "seconds": 72.9,
+        "lowest_host_available_bytes": 308523008,
+        "safe_stop": null,
+        "exact_duplicate_reproduced": false,
+        "build_successful": true
+      }
+    ],
+    "merged_outputs": [
+      {
+        "file": "app/build/intermediates/merged_java_res/release/mergeReleaseJavaResource/base.jar",
+        "sha256": "eba77e2b8ef441a2257c46dd467e7b88ced5fea4a993fe3e2e7a99e15230b9c5",
+        "ordinary_resource_preserved": true,
+        "service_descriptor_preserved": true,
+        "conflicting_osgi_metadata_absent": true
+      }
+    ],
+    "native_classes_removed": false,
+    "full_application_assembly_tested": false,
+    "android_runtime_tested": false,
+    "cloud_builds": 0,
+    "production_changes": 0,
+    "harness_corrections": "Initial Android user directory redirected into workspace; output assertion now compares exact input bytes including Windows newline. Successful merge tasks reused without rerunning."
+  },
+  "previous_review_sha256": "4ae4f7bee156734ec582ee22e8c4c0efa86f27098413a4d8bc5972b28d8292e0",
+  "previous_build_id": "a5682066-a23c-4352-8c9b-1a9090ba15a0",
+  "previous_build_status": "ERRORED",
+  "previous_one_build_approval_consumed": true,
+  "new_eas_builds_scope": "One approved initialv13 plus one separately approved correctedv13;one submission in this R2 candidate",
+  "authorized_builds_in_current_r2_candidate": 1,
+  "independent_registration_admin_fix": {
+    "status": "LOCAL_DATABASE_HTTP_AND_COMPILED_BROWSER_PASS",
+    "evidence": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-OTP-CONTRACT-r1.json",
+    "actual_http_tested": true,
+    "production_changed": false,
+    "frozen_apk_source_changed": false,
+    "http_evidence": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-OTP-VISIBILITY-after-host.json",
+    "visual_evidence": "docs/verification/local-development-20261210/registration-otp-real-browser-r7/RESULT.json",
+    "metadata_only_synthetic_review": true,
+    "real_biometric_or_activation_authority_granted": false
+  },
+  "apk_sha256": "c57bd870453bc4a05cf5a857c64e05b03c6b7dc90bf39f0a4832ddf97846b07a",
+  "apk_bytes": 76308074,
+  "full_signed_apk_static_verification": "PASS",
+  "full_signed_cookie_linkage": "PASS",
+  "owner_physical_acceptance": {
+    "status": "OWNER_PHYSICAL_V13_LAUNCH_LOGIN_DASHBOARD_AND_SESSION_PERSISTENCE_PASS",
+    "reported_at": "2026-12-10T05:07:58.708768+00:00",
+    "evidence_source": "Owner physical Android report in this conversation;no credentials or logs received",
+    "build_id": "bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+    "package": "com.oroconnect.mobile",
+    "version_code": 13,
+    "verified_candidate_sha256": "c57bd870453bc4a05cf5a857c64e05b03c6b7dc90bf39f0a4832ddf97846b07a",
+    "owner_reported_installed_version": "v13",
+    "installed_apk_digest_independently_read_from_phone": false,
+    "checks": {
+      "apk_installation": "PASS",
+      "application_opens_without_crash": "PASS",
+      "login_screen": "PASS",
+      "authorized_existing_resident_login": "PASS",
+      "resident_dashboard": "PASS",
+      "background_resume": "PASS",
+      "closed_and_reopened_session_persistence": "PASS"
+    },
+    "confirmed_cookie_crash_regression": "Owner no longer experiences prior login crash with this verified candidate",
+    "not_yet_physically_tested": [
+      "Invalid credentials and logout",
+      "Appointment creation/cancellation/admin update synchronization",
+      "All three document submissions and authorized processing",
+      "Complaint submission/update tracking",
+      "In-app notifications and announcements",
+      "Genuine mobile OroBot generation",
+      "Native camera,OCR,YuNet/SFace and complete authorized manual KYC lifecycle",
+      "Other supported Android versions/devices"
+    ],
+    "production_changes": 0,
+    "website_download_changed": false,
+    "publication_authorized_by_this_report": false,
+    "full_system_accepted": false
+  },
+  "confirmed_login_crash_regression": "PASS_ON_OWNER_PHONE",
+  "owner_workflow_evidence": "docs/verification/mobile-v14-20261210/OWNER-V13-WORKFLOW-BASELINE.json",
+  "appointment_end_to_end": "PASS_EXISTING_APT00000011",
+  "complaint_receipt_and_history": "OWNER_PHYSICAL_PASS",
+  "orobot": "OWNER_REPORTS_WORKING_PRIOR_GENUINE_WEB_EVIDENCE_PRESERVED"
+}

@@ -1,0 +1,172 @@
+[
+  {
+    "path": "backend/services/DocumentFinanceService.php",
+    "before_sha256": "5c80ff2dde7658e734c1bd85a515359d685820a89b88ff4f607092cdef838c04",
+    "after_sha256": "9cf0d13766ea0d8ff12773f8cb64fdd4fc42452182fc8e347a1c5d10fcf587b4"
+  },
+  {
+    "path": "backend/services/DocumentFrameQuality.php",
+    "before_sha256": null,
+    "after_sha256": "d5886721e44d94892339157d3a98c53fc0bcd7dcabfdb281d3a58bb2f665fe02"
+  },
+  {
+    "path": "backend/services/DocumentImageQuality.php",
+    "before_sha256": "9550b05237227c7936420aed0a1ad754cd7e05e12ad1177b215f5f52c7ddf9a2",
+    "after_sha256": "1e0b25e054c065979a9b7a7e1178f24c65d01855ad9722ee0ae1736047225c55"
+  },
+  {
+    "path": "backend/services/IdentityUploadService.php",
+    "before_sha256": "d35210665e1fe97a15df1273a12e568c8da27bbcb2ae5223c2b48c88e44d33d3",
+    "after_sha256": "ad5277eff55d02db6e6da3cb3537f56af4dc0187ef2aa020c7a69b267a0fa4e5"
+  },
+  {
+    "path": "backend/services/RegistrationBackupAsset.php",
+    "before_sha256": null,
+    "after_sha256": "964fcc173882223d28062e13cee8ab4137c1af00db5b12c6e0ac04766abd08d3"
+  },
+  {
+    "path": "backend/services/RegistrationRetention.php",
+    "before_sha256": "1629dfd666deb26b1ecc1602aee0801da3b6a43a1a24798c40776deb7aa72d2e",
+    "after_sha256": "5b4ed45852a5e89fafd511eb4ee28523e22cf3eb28bbde453032a6d66414f5c5"
+  },
+  {
+    "path": "backend/services/RegistrationRetentionWorker.php",
+    "before_sha256": "fa387566c1585f36212704823e41ec517445197a2b180c707bba88de218e6946",
+    "after_sha256": "28b92eb50a9af04dc0a535630806a887d0110fb7f282e791f3c7424ecd64ac7d"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationAuthorityExchange.php",
+    "before_sha256": "3e55d70851d522db7ec1ccc38c434ff2ab49945e38df23ed9929924587ed3c66",
+    "after_sha256": "285df421a94bec7f3345e16b2a937ef3bbc1148ffb128a6d0aa464d2ffaf14cf"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationKycProvider.php",
+    "before_sha256": "0b9c9b4b840153f8a54b14663257b870e3f0ad9b981994717e178979154d5cee",
+    "after_sha256": "fe55a340d43df69a3aeb293e648eeec91f326807f38f671c9b8ac80182e15123"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationProviderStorage.php",
+    "before_sha256": null,
+    "after_sha256": "e834c2b1a94c88dbe064c65230bacdadb03d0b3fd99c606a23e81170a507ac69"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationRegistryProducer.php",
+    "before_sha256": null,
+    "after_sha256": "f63bbb56296331b702392079db32c1d4fa2fff83d3b9996e0dd65b512289160b"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationRuntimeConfiguration.php",
+    "before_sha256": "9c90f5edc7c18d363ea07110ca4a29e990be7b65f1b01570121f8a09313132bf",
+    "after_sha256": "59a03ba999db7242ac37f6630e50b084725701529af747f94d392dd78137ea19"
+  },
+  {
+    "path": "backend/services/kyc/RegistrationTrustedIdentityFacts.php",
+    "before_sha256": "fd991e15cb9e190e5c1893d5a03d6b911272d5a95beb4373f07c9680fa4b8669",
+    "after_sha256": "e7f957c57ac0c646fb0f765a265bc975769a681dce49b4eeba3dd8704c9b4748"
+  },
+  {
+    "path": "backend/tests/DocumentCashierWorkflowTest.php",
+    "before_sha256": "54e134556e7af5ff956a031197dfede4252d72583e3cc5812cb4ca2fa14230b0",
+    "after_sha256": "5ccf26808e6f8bc2da384e47ef5e27899a020cbc19bee9ecdf775077ad86e1b1"
+  },
+  {
+    "path": "backend/tests/DocumentFrameQualityTest.php",
+    "before_sha256": null,
+    "after_sha256": "1d33736cbccb282826354c7a2ed812d2375396d07dc2c7c9594fcbf59678af34"
+  },
+  {
+    "path": "backend/tests/KycAwsSdkTest.php",
+    "before_sha256": "0019e5dbcb4d3fd116e283134bedaeb48344fdc1a4f93bd8c43f80326143ff7d",
+    "after_sha256": "464482266c2e97d86ee21d2b68da1140c5e795b5efe90f76e6baec13635608fb"
+  },
+  {
+    "path": "backend/tests/RegistrationBackupAssetTest.php",
+    "before_sha256": null,
+    "after_sha256": "4448b097a27d4188d8242bf8ceb5bbd02740c0641f4824b2e418e38110066381"
+  },
+  {
+    "path": "backend/tests/RegistrationCompletionTest.php",
+    "before_sha256": "70cb4d2f02008a2fa05a1054cab271cee8ce3671c5e33f8046573fed44bf6ea0",
+    "after_sha256": "9f8ce15db1fe0879ada7beffc8cfa1ae1f41d2eef19fe6132c5b5dc7ca3308c8"
+  },
+  {
+    "path": "backend/tests/RegistrationRegistryProducerTest.php",
+    "before_sha256": null,
+    "after_sha256": "813908d56ef4dbc7638738dac9be73a156219902578f099f8f8493f2a3ce5951"
+  },
+  {
+    "path": "backend/tests/RegistrationRetentionWorkerTest.php",
+    "before_sha256": "2b4afed01b6aea3e59c460dc430b46fd6897cf9a8c48c48c59e9851c39c0e7e5",
+    "after_sha256": "8fb1cedadcc6f4c841d27969783af9c7a88838ee6d37fb5f3124796f0b62a2b7"
+  },
+  {
+    "path": "backend/tests/RegistrationStoragePolicyTest.php",
+    "before_sha256": null,
+    "after_sha256": "33b40ecb7133503f5aed774b59f637f8029cd427232aa2c16da39a46942eb637"
+  },
+  {
+    "path": "mobile/.easignore",
+    "before_sha256": "a4702224610a5586facbc895ec04e66b7167abedb843f3aa5519be1c433cf0b8",
+    "after_sha256": "08bf0e0c633ac49ee656c5d3827bce5147579575f2234c482c55953bb7693d70"
+  },
+  {
+    "path": "mobile/modules/oroconnect-kyc/android/build.gradle",
+    "before_sha256": "326d78727f1052eb7c6d8541511f687fc1e880fad6a9da2844fb135f0eda7f31",
+    "after_sha256": "9fdfecb72640534c4e9b2a4f761cfe73afebb52d428893340e8276771f50d9fc"
+  },
+  {
+    "path": "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/GestureCamera.kt",
+    "before_sha256": null,
+    "after_sha256": "0ec47aa22b0fbc0262ad1dd73d7ff412d5525e3948331a5f1f36490a3ef0f59d"
+  },
+  {
+    "path": "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/GestureSequence.java",
+    "before_sha256": null,
+    "after_sha256": "6197cc04de9dce5cca004e02a656f1327d9f1699b3faf485183f4954001e1a9f"
+  },
+  {
+    "path": "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/KycCaptureActivity.kt",
+    "before_sha256": "58585fe005b79ad66d5708adba0edd864ef3c9be085fd2b0fba221de4bc482fc",
+    "after_sha256": "dabc0c5c413fe4ee8a9fa74a092da323a4d0a90eef5cc0e3b29c6978a609ab31"
+  },
+  {
+    "path": "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt",
+    "before_sha256": "e2eb016c180976486f78157910067512123cffd8be7234a22f106aa620273835",
+    "after_sha256": "fa1842221021e7b1a282e28bd04c11a4da521947e56839496b49127a2d67b1ee"
+  },
+  {
+    "path": "mobile/src/features/registrationIntake/imageQualityFeedback.ts",
+    "before_sha256": "e094b609a504978b404cf1c797e2d83be51a0ace5093f361f4b2a61695495f8a",
+    "after_sha256": "45cb4b0926fcdd5a7b7c83a4d590a489eec3777ddddd8b42d7231801beada3a4"
+  },
+  {
+    "path": "mobile/tests/native/GestureSequenceTest.java",
+    "before_sha256": null,
+    "after_sha256": "ae568ced2cad2361f18798b4f922ab7d25a0f1ca61e9ab99b04c5de52c76ce2d"
+  },
+  {
+    "path": "tools/gesture-checks.py",
+    "before_sha256": null,
+    "after_sha256": "bcbf8227b58f25e35e84347eeb840dd1311ea3b35e4b280eaa3b2f8eb1eaae32"
+  },
+  {
+    "path": "tools/gesture-custody.py",
+    "before_sha256": null,
+    "after_sha256": "583954399ccc449fbfba6e947b2b56d91f27a64e4ac18006f1eddc45763b76d8"
+  },
+  {
+    "path": "tools/gesture-finalize.py",
+    "before_sha256": null,
+    "after_sha256": "48e85b38ba2ce522e219ec8e91b61d28a037f51e3dbb8621f9bf0ae0f908d6a1"
+  },
+  {
+    "path": "tools/gesture-preserve.py",
+    "before_sha256": null,
+    "after_sha256": "aecc391fba0da9dd3418878bb1ce8f1cbd868b379fa864d3258390a5055824f6"
+  },
+  {
+    "path": "tools/registration-retention-worker.php",
+    "before_sha256": "3cb676e05e06982aed215dd9488f32ecea7cb056ad400458881a7c64a6d8d36b",
+    "after_sha256": "15139e52e5f10b3130d3ade2965f74d1ee52815cdfb29a9b68ad51c06a01927b"
+  }
+]

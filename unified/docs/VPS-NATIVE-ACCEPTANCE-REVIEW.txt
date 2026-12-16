@@ -1,0 +1,180 @@
+VPS NATIVE ACCEPTANCE -- REVIEW ONLY -- 2026-12-07
+Defense:2026-12-08. Same unified application, existing VPS and Expo project.
+No VPS connection/upload/install/service/SQL/email/build was performed for this review.
+
+RECOMMENDATION
+Move the synthetic native MariaDB/HTTP campaign to the existing Ubuntu VPS.
+The laptop owner reports438MiB<512MiB,exit78,not started. Do not repeat RAM polls.
+Prior approved model execution demonstrated Linux cgroup isolation and available
+headroom, but DOES NOT establish current resources or a working database lab.
+Use installed PHP/MariaDB/Tesseract only. No Docker, paid API, upgrade, apt install,
+production schema or public test endpoint is needed for the proposed first run.
+
+CONFIRMED SOURCE COMPATIBILITY FINDINGS
+tools/registration-native.php verifies random database/schema/user/port/datadir,
+foreign-key/CHECK/strict mode and fictional-only accounts. Its PHP tests are reusable.
+tools/unified-services-native.php uses the SAME PDO for finance, document policy,
+physical cash/receipt/reversal/release, appointment/complaint/history/analytics.
+tools/registration_http_scenario.py is import-inert and its ordinary workflow,
+correction_workflow and unified_service_workflows use Python stdlib, real cookies,
+CSRF and loopback33939. Existing origin/host/SAPI gates can remain unchanged.
+
+Actual porting blockers, not application defects:
+1. registration-native-lab.py is WINDOWS ONLY: ctypes.windll, XAMPP executables,
+   CIM process identity, icacls, CREATE_NO_WINDOW and CTRL_BREAK_EVENT. Do not run
+   or disguise it on Linux. Replace only its process/configuration/cleanup layer.
+2. backend/integration/tests/Setup.php:26 hardcodes C:/Windows/Fonts/arial.ttf.
+   Proposed test-only correction: use a reviewed synthetic_font_path from the
+   disposable configuration, retaining the existing Windows fallback. Pin the
+   installed Linux font; genuinely verify resulting Tesseract output, no assumed
+   OCR PASS from a different font. No genuine ID layout is asserted by this fixture.
+3. integration/router.php already accepts config.tesseract_binary. Set that to
+   /usr/bin/tesseract in the DISPOSABLE configuration; no route change needed.
+4. Linux PHP -n needs explicit modules in dependency order (mysqlnd/PDO before
+   pdo_mysql), then mbstring,fileinfo,gd,curl and OpenSSL if not built in. Do not
+   copy Windows extension_dir or use system PHP configuration/secrets implicitly.
+5. integration/tests/Native.php:18 and scenario.workflow(race=True) contain old
+   Windows subprocess paths/flags. They are NOT called by the current campaign;
+   do not claim them ported or execute them. Preserve the current PHP CLI
+   race-approve/race-correct pair and its READY/GO barrier instead.
+
+FIRST REVIEWABLE ACTION -- NO DATABASE CONNECTION OR SERVICE START
+Prepared tools/vps-native-preflight.py, stdlib only, exact python3 -I -S -B.
+It checks srv2145834/root, current available RAM, existing binary custody/version,
+PHP modules/finfo/GD/process availability, installed font/hash, cgroup-v2, disk,
+two-second CPU metadata, and systemctl SHOW projections only.
+No application configuration/log/credential/database/biometric contents are read.
+No SQL, network request, package install, unit launch, attempt token or VPS file write.
+Missing dependencies STOP; no install permission is implied. Read-only compatibility
+PASS is not namespace enforcement, native acceptance or permission to run the lab.
+The readable reviewed Bash block is in verification/vps-native-acceptance-review-
+20261207-r1/01-COMPATIBILITY-READONLY.COMMAND.txt. It embeds the exact pinned probe
+and verifies its SHA before execution, with immediate VPS_NATIVE_PREFLIGHT_EXIT_CODE.
+Owner/authorized administrator must approve that scope before pasting it in root Bash.
+Do not upload the unified source or run a disposable database yet.
+
+PROPOSED EXECUTION DESIGN -- SEPARATE EXACT APPROVAL STILL REQUIRED
+After compatibility metadata, finish and offline-review the Linux-only launcher,
+test-fixture font delta, native guardian and minimal source bundle. Do not rebuild
+registration or duplicate its schema/services. Pin the actual source, diff and
+archive membership/bytes; preserve original3155 and current3191 source manifests.
+New review references current3191 pin:
+552929f9774f88c3312d8c782496e6d8e01b8385cf86a146f5487a1adc220958
+Only approved backend/tools/test/fixture/template/vendor leaves are uploaded.
+Exclude original mobile/APK, frontend, node_modules, .env, .local.php, credentials,
+historical/private evidence, production configuration and production data.
+No bundle has been created/uploaded; scope/size remain to be pinned with the port.
+
+One uniquely named transient systemd unit hosts the WHOLE disposable DB/PHP/client
+campaign, under DynamicUser and PrivateNetwork. The driver, PDO, HTTP and CLI
+workers share that private loopback namespace. The host production DB loopback
+and public internet are not in that namespace. Public Apache/FPM remain untouched.
+InaccessiblePaths hides /var/www,/var/lib/mysql,/run/mysqld,/etc/mysql,/etc/oroconnect
+and actual additional production paths discovered/approved before launch;
+ProtectHome/PrivateTmp hide root credentials and host temporary SQL sockets.
+Fixed approved source is read-only, all writes inside a fresh owned lab root.
+No Unix-socket or global-/etc/mysql fallback is permitted.
+
+VPS admission:>=4GiB MemAvailable (stricter than the retained512MiB minimum).
+Entire lab:oneCPU,CPUQuota100%,MemoryMax2GiB,MemorySwapMax0,Nice10,one campaign.
+Observe from INSIDE its living cgroup every<=2s. Preserve2GiB host reserve,
+no swap growth/OOM/max events, stop on sustained CPU/I/O/steal pressure.
+Use the VERIFIED in-unit supervision design, not heartbeat files or post-teardown
+cgroup polling. New database phase/argv must be reviewed; do not pass SQL work to
+the unchanged vision/orobot model guardian and mislabel it a model phase.
+Testing deadline20minutes, cleanup reserve5minutes, hard unit ceiling30minutes.
+No model benchmark/concurrent Qwen inference during this native core campaign.
+
+New runtime root:/run/oroconnect-unified-acceptance-<fresh16hex>,0700.
+New root receipts:/root/oroconnect-unified-acceptance-evidence-<same16hex>,0700.
+Fixed read-only source:/opt/oroconnect-unified-acceptance-source-<approved-source-pin>.
+All paths exclusively created; existing targets STOP without overwrite/retry.
+RuntimeDirectoryPreserve=yes retains failed/successful synthetic DB and logs.
+After the exact unit is closed, the root custodian secures ONLY the new runtime
+top directory root:root0700 before DynamicUser UID reuse can expose its contents.
+No recursive chown/chmod of existing paths and no evidence deletion.
+ATTEMPT/RESULT/source and runtime identity, actual counts, checks, final resources,
+normal shutdown and service metadata receipts are root-owned0600. Secrets are not
+printed; raw synthetic OTP inbox/session/config/datadir remain private.
+
+Initializer:mariadb-install-db --no-defaults FIRST, own empty datadir, no test DB.
+Run as the same isolated unprivileged identity as mariadbd. Initially Unix-socket
+authentication, private owned socket; no empty-password network-accessible bootstrap.
+Final bootstrap/account provisioning must be verified on the installed MariaDB
+version before review; no root credentials on argv and no --skip-grant-tables.
+Daemon:mariadbd --no-defaults FIRST, explicit own datadir/socket/pid/error log,
+127.0.0.1:33965 within namespace,skip-name-resolve,eventsOFF,binlogOFF,strict mode,
+32MiB InnoDB buffer,12connections. Never read the host my.cnf or use production root.
+Provision fresh random oroconnect_defense2_unified_<16hex>,oc_unified_<8hex>,
+>=32byte random password; test app gets only its schema grants. Separate same-lab
+shutdown account only; recheck PDO live DATABASE/port/datadir/CURRENT_USER/FK/CHECK
+and strict mode before setup, every accepted worker, and postchecks.
+PHP built-in server remains127.0.0.1:33939 IN THE PRIVATE NAMESPACE, not host/public.
+Private configuration:isolated-development,production_enabled=false,
+provider_dispatch_enabled=false,mail_transport=fake. No real SMTP/SMS/AWS/AI calls.
+Existing source setup/consent/CSRF/current-owner/approval guards remain unchanged.
+
+CHECKPOINTS AND ACTUAL COUNTS -- STOP ON FIRST REQUIRED FAILURE
+A:exact lab/unit+datadir+PDO/source/request binding;users3,intakes0,all intake
+  revision/evidence/operation/KYC counts0. Verify synthetic accounts only.
+B:first owned national synthetic upload/OCR/review/fakeOTP/submission:
+  users4,intakes1,pending new account1 before synthetic activation; original
+  provenance/current revision/consents/OTP draft-email binding and one submission.
+C:fictional-only automatic activation race:users4,one auto_approve receipt,fresh
+  resident login; no genuine-identity claim. Auth/non-admin/ownership denial.
+D:second driver synthetic registration:users5,intakes2; same-account D06 fresh
+  revision/evidence/review/OTP and race:stillusers5,intakes2,revision2; exactly
+  one consistent pending-or-verified terminal outcome and immutable operation proof.
+  Do not hardcode an activated second case when the valid correction race wins.
+E:actual SQL constraints/rollback/retention synthetic source;same PDO service
+  migrations,fee snapshots/free documents,cash/refund/void,owned real PDF,pickup
+  proof/release,appointment/complaint/history/notification/analytics HTTP.
+  Preserve numerical counts after every phase; do not infer counts from UI.
+Wrong/missing IDs or binding mismatch STOP; no checkpoint rerun or database reset.
+
+COVERAGE LIMITS / INDEPENDENT INTEGRATION
+The current campaign verifies valid fake-email OTP and destination/old-revision
+denial. It does NOT establish a genuine Gmail registration delivery or every
+600second expiry/incorrect-code/single-use race. Add focused isolated native cases
+for those gaps before claiming them PASS; preserve real cooldowns and TTL.
+PrivateNetwork intentionally blocks live SMTP; a later tightly scoped one-recipient
+Gmail registration acceptance requires separate approval/network admission.
+Completed Gmail standalone receipts remain accepted; no diagnostic resend.
+Current KYC HTTP/native capture wiring49PHP/493mobile checks and source inventory
+are retained. Real model engine PASS does not supply the still-required trusted
+private application factory/evidence writer/model runner. Prepare that composition
+independently; test it separately with approved fixtures, never fake provider scores.
+No genuine face/PAD/layout accuracy or physical Android PASS is implied by this run.
+OroBot genuine generation accepted;Filipino/Bicolano fluency remains incomplete.
+Staff approval/unverified activation guards remain; fictional synthetic activation
+is distinct from genuinely verified automatic registration acceptance.
+Existing Expo account/project/229-leaf upload inventory retained. EAS auth/free
+allowance/download privacy/source archive/native APK/approved dev endpoint still
+need their exact review before cloud upload/build. No Gradle/EAS call now.
+This automated namespace lab is intentionally not accessible to Chrome/Android.
+Do not expose it or remove the production hold for physical testing. Later private
+device-accessible dev runtime and final coordinated deployment need approval.
+
+CLEANUP / FAILURE
+Driver finally:stop its exact PHP child gracefully, mysqladmin/mariadb-admin using
+--defaults-file=OWN_PRIVATE_STOP_INI as first option and shutdown, wait for OWN
+captured daemon generation to exit. Never target a PID/port alone;never host SQL.
+Unit identity and owned children/cgroup/listeners must be closed independently;
+production Apache/FPM/MariaDB unit generations remain unchanged from metadata.
+Resource stop sends only the owned driver's graceful cancellation;reserve cleanup
+time. Final unit guard uses SendSIGKILL=no: no force-kill or broad pkill fallback.
+Unconfirmed graceful closure means STOP_PRESERVE_STATE requiring owner review,
+not PASS. Root-secure retained lab evidence only after closure is established.
+Do not drop/delete retained failure records, reuse attempt IDs, restart or retry.
+
+READINESS
+RECOMMENDED VPS ROUTE; Linux campaign NOT YET EXECUTABLE/ACCEPTED.
+Prepared read-only probe has offline tests; real VPS compatibility NOT TESTED.
+Exact next approval:the bounded metadata-only probe, not database startup/upload.
+Then pin/review the small Linux harness/font/bootstrap delta and authorize one
+disposable campaign. No application business-logic correction is justified yet.
+Production remains NO-GO;main XAMPP is not touched by this review.
+
+Primary technical references (installed versions still need verification):
+https://www.freedesktop.org/software/systemd/man/systemd.exec.html
+https://mariadb.com/docs/server/clients-and-utilities/deployment-tools/mariadb-install-db

@@ -1,0 +1,103 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 90s /usr/bin/python3 -I -S -B - <<'ORO_PUBLIC_CONNECTIVITY_READ_ONLY'
+from pathlib import Path
+import hashlib,json,os,re,shutil,stat,subprocess
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ROOT_HOST_REQUIRED')
+    def command(args,timeout=5,limit=65536):
+        try:
+            p=subprocess.run(args,stdin=subprocess.DEVNULL,capture_output=True,timeout=timeout)
+            return {'exit_code':p.returncode,'stdout':p.stdout[:limit].decode('utf-8','replace'),'truncated':len(p.stdout)>limit}
+        except subprocess.TimeoutExpired:return {'exit_code':124,'stdout':'','truncated':False}
+    def services():
+        result={}
+        for name in ('apache2.service','mariadb.service','oroconnect-orobot.service'):
+            r=command(['/usr/bin/systemctl','show',name,'--property=Id,LoadState,ActiveState,SubState,InvocationID,MainPID','--no-pager'])
+            result[name]={'exit_code':r['exit_code'],'properties':dict(x.split('=',1) for x in r['stdout'].splitlines() if '=' in x)}
+        return result
+    before=services()
+    root=Path('/root/oroconnect-backups/official-cutover-20261209-r1')
+    s=root.lstat()
+    if root.resolve()!=root or s.st_uid!=0 or not stat.S_ISDIR(s.st_mode) or stat.S_IMODE(s.st_mode)!=0o700:raise RuntimeError('PRIVATE_OPERATOR_CUSTODY_REQUIRED')
+    def receipt(name):
+        p=root/name
+        if not os.path.lexists(p):return {'present':False}
+        s=p.lstat()
+        if p.resolve()!=p or s.st_uid!=0 or not stat.S_ISREG(s.st_mode) or s.st_nlink!=1 or stat.S_IMODE(s.st_mode)!=0o600 or s.st_size>1048576:raise RuntimeError('SAVED_RECEIPT_CUSTODY_REQUIRED')
+        v=json.loads(p.read_bytes())
+        return {'present':True,**{k:v[k] for k in ('status','database','biometric_processing','document_policy_restrictions_retained','unit_closed','production_generations_unchanged') if k in v}}
+    ss=command(['/usr/bin/ss','-H','-ltnp'])
+    web_listeners=[line for line in ss['stdout'].splitlines() if len(line.split())>=4 and re.search(r':(?:80|443)$',line.split()[3])]
+    apache=command(['/usr/sbin/apache2ctl','-S'])
+    vhosts=[line.strip() for line in apache['stdout'].splitlines() if 'oroconnect.tech' in line or re.match(r'\s*\*:(80|443)\b',line)]
+    configtest=command(['/usr/sbin/apache2ctl','configtest'])
+    local_http=[]
+    for route in ('/','/api/index.php/release/capabilities'):
+        args=['/usr/bin/curl','--silent','--show-error','--noproxy','*','--resolve','oroconnect.tech:443:127.0.0.1','--connect-timeout','2','--max-time','5','--output','/dev/null','--write-out','%{http_code}']
+        if route=='/':args.append('--head')
+        r=command(args+['https://oroconnect.tech'+route],7)
+        local_http.append({'route':route,'curl_exit_code':r['exit_code'],'status':r['stdout'].strip(),'tls_verification_disabled':False})
+    ip=shutil.which('ip');addresses=[];routes={}
+    if ip:
+        r=command([ip,'-j','address','show','scope','global'])
+        if r['exit_code']==0:
+            for item in json.loads(r['stdout']):
+                addresses.append({'interface':item.get('ifname'),'addresses':[{k:a[k] for k in ('family','local','prefixlen','scope') if k in a} for a in item.get('addr_info',[])]})
+        for family in ('-4','-6'):
+            r=command([ip,'-j',family,'route','show','default'])
+            routes[family]={'exit_code':r['exit_code'],'routes':json.loads(r['stdout']) if r['exit_code']==0 else []}
+    dns=[]
+    for family,label in (('AF_INET','A'),('AF_INET6','RESOLVER_IPV6_MAY_INCLUDE_DNS64')):
+        probe="import socket,json;\ntry:\n print(json.dumps({'addresses':sorted({r[4][0] for r in socket.getaddrinfo('oroconnect.tech',443,socket."+family+",socket.SOCK_STREAM)})}))\nexcept OSError as e:\n print(json.dumps({'error_class':type(e).__name__,'errno':e.errno}))"
+        r=command(['/usr/bin/python3','-I','-S','-B','-c',probe],7,8192)
+        dns.append({'type':label,'exit_code':r['exit_code'],'result':json.loads(r['stdout']) if r['exit_code']==0 else None})
+    ufw=shutil.which('ufw');ufw_result={'installed':bool(ufw)}
+    if ufw:
+        r=command([ufw,'status','verbose'],7)
+        ufw_result.update(exit_code=r['exit_code'],truncated=r['truncated'],web_policy_lines=[line for line in r['stdout'].splitlines() if re.search(r'^(Status:|Default:|Logging:)|\b(?:80|443)(?:/tcp)?\b|Apache',line,re.I)])
+    nft=shutil.which('nft');nft_result={'installed':bool(nft)}
+    if nft:
+        r=command([nft,'-j','-n','list','ruleset'],7,262144);nft_result.update(exit_code=r['exit_code'],truncated=r['truncated'])
+        if r['exit_code']==0 and not r['truncated']:
+            entries=json.loads(r['stdout']).get('nftables',[])
+            chains=[e['chain'] for e in entries if 'chain' in e];rules=[e['rule'] for e in entries if 'rule' in e]
+            reachable={(c['family'],c['table'],c['name']) for c in chains if c.get('hook')=='input'}
+            while True:
+                previous=set(reachable)
+                for rule in rules:
+                    if (rule['family'],rule['table'],rule['chain']) in reachable:
+                        for expr in rule.get('expr',[]):
+                            for key in ('jump','goto'):
+                                if key in expr and isinstance(expr[key],dict) and 'target' in expr[key]:reachable.add((rule['family'],rule['table'],expr[key]['target']))
+                if reachable==previous:break
+            nft_result['input_chains']=[{k:c[k] for k in ('family','table','name','hook','policy','prio') if k in c} for c in chains if (c['family'],c['table'],c['name']) in reachable]
+            selected=[{k:rule[k] for k in ('family','table','chain','handle','expr') if k in rule} for rule in rules if (rule['family'],rule['table'],rule['chain']) in reachable]
+            nft_result['input_rule_count']=len(selected);nft_result['input_rules']=selected[:120];nft_result['input_rules_truncated']=len(selected)>120
+    iptables=shutil.which('iptables');iptables_result={'installed':bool(iptables)}
+    if iptables:
+        r=command([iptables,'-S'],6)
+        iptables_result.update(exit_code=r['exit_code'],truncated=r['truncated'],input_and_web_rules=[line for line in r['stdout'].splitlines() if line.startswith(('-P INPUT ','-A INPUT ')) or re.search(r'--dports? (?:80|443)(?:\b|,)|--dports? [0-9,]*,(?:80|443)(?:\b|,)',line)])
+    gate=Path('/var/lib/oroconnect-release-window-20261209-r1')
+    hashes={}
+    for name in ('oroconnect.conf','oroconnect-ssl.conf'):
+        p=Path('/etc/apache2/sites-available')/name
+        hashes[name]={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'enabled_target_matches':(Path('/etc/apache2/sites-enabled')/name).resolve()==p}
+    bindv6=Path('/proc/sys/net/ipv6/bindv6only')
+    after=services()
+    print(json.dumps({'status':'PUBLIC_HTTPS_CONNECTIVITY_READ_ONLY','expected_vps_ipv4':'76.13.183.204','services':after,'services_unchanged_during_diagnostic':before==after,
+        'web_listeners':{'exit_code':ss['exit_code'],'listeners':web_listeners},'apache_configtest_exit_code':configtest['exit_code'],'apache_vhosts':vhosts,
+        'ipv6_bindv6only':bindv6.read_text().strip() if bindv6.exists() else None,'local_https':local_http,'interface_addresses':addresses,'default_routes':routes,'dns':dns,
+        'maintenance_active_marker_present':os.path.lexists(gate/'active'),'loopback_test_marker_present':os.path.lexists(gate/'loopback-tests'),
+        'open_receipt':receipt('OPEN-RESULT.json'),'migration_closure':receipt('MIGRATION-CLOSURE.json'),'vhost_file_metadata':hashes,
+        'ufw':ufw_result,'nftables':nft_result,'iptables':iptables_result,'provider_firewall':'NOT_OBSERVABLE_FROM_GUEST_OS_REQUIRES_HOSTINGER_CONTROL_PANEL_IF_NEEDED',
+        'database_connections':0,'resident_rows_read':0,'configuration_changed':False,'services_started':False,'rollback_executed':False,'build_submitted':False},separators=(',',':')))
+except Exception as e:
+    code=str(e) if re.fullmatch('[A-Z0-9_]{1,160}',str(e)) else type(e).__name__
+    print(json.dumps({'status':'CONNECTIVITY_READ_ONLY_STOP','code':code,'configuration_changed':False}));raise SystemExit(1)
+ORO_PUBLIC_CONNECTIVITY_READ_ONLY
+then oro_network_exit=0; else oro_network_exit=$?; fi
+printf 'PUBLIC_HTTPS_CONNECTIVITY_READONLY_EXIT_CODE=%s\n' "$oro_network_exit"
+exit "$oro_network_exit"
+)

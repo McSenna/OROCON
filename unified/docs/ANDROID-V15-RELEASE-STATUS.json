@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_PREFLIGHT_PASS_BUILD_HELD",
+  "package": "com.oroconnect.mobile",
+  "version_code": 15,
+  "official_api": "https://oroconnect.tech/api/index.php",
+  "original_signer_sha256": "f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b",
+  "candidate": "releases\\android-v15-20261210-r1",
+  "public_archive_sha256": "a38ac22a908a53e23715ad6f11cab36386f52902a90ea4b7ea5d3794a2b74dd8",
+  "review_manifest_sha256": "336c0f326fcf35547ebd8f6d769e3e38d6f84e62f3d9b7efa7a9aa7d55e2c13c",
+  "source_files": 240,
+  "preflight_checks": 653,
+  "signed_apk_generated": false,
+  "cloud_build_authorized": false,
+  "cloud_build_submitted": false,
+  "production_changed": false,
+  "physical_v15": "NOT_TESTED",
+  "report": "docs/V15-INTEGRATION-ACCEPTANCE-REPORT.txt",
+  "technical_hold": "Independent production basic registration runtime/admission is not completed",
+  "textbee": "POSTPONED_NOT_BLOCKER"
+}

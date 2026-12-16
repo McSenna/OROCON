@@ -1,0 +1,99 @@
+R5 SAVED-RECEIPT RECONCILIATION -- 2026-12-07 -- READ ONLY, NO RETRY
+
+SOURCE
+Owner-supplied terminal attachment5492c23c-c33c-4bfb-8c42-a752e6b35ac6.
+Transcript contains garbled pasted command echoes. Its full JSON readback was
+parsed independently with JSONDecoder, not executed as shell instructions.
+Lab:ab7578f51266e343
+Invocation:bf25f345b7624bb6a92f71199ec7303a
+Source:1873cfab431a074d2b44bb0f129c7fc6482380416e4ac43cc8e56bf9b217de61
+All three attempt/result/campaign identifiers match. Sealed R5 remains unchanged.
+
+ACTUAL PASS EVIDENCE
+27 HTTP scenario assertions passed, none failed before the CLI stop:
+three-seed/zero-intake initial checkpoint, CSRF and synthetic policy, draft201,
+owned multipart national image201, upload replay409, cross-session draft denial,
+real Tesseract exact fictional extraction and cached repeat with no new archive,
+missing-CSRF denial, review/digest, bound OTP destination, fake OTP issue/verify,
+submission201/pending account, retired anonymous ownership, restricted applicant
+login/status, denial of full resident capability and admin queue.
+Protection marker created0600,45bytes,expected fixed deny content hash matches.
+These are native automated synthetic results, not human UI/device acceptance,
+genuine email OTP, actual applicant identity/PAD or genuine automatic approval.
+Only initial DB counts were retained. Do not invent final total or independently
+verified exact account count from the HTTP assertions alone.
+
+SPECIFIC REMAINING STOP
+Native PHP worker label php-f27cc365cbeb,exit1:
+tools/registration-native.php prepare-attempt46c0b3087cc2e87b3690417d0700b796.
+Driver safe_reason:NATIVE_COMMAND_FAILED. This is AFTER registration workflow,
+while preparing a synthetic KYC attempt for later transaction/race tests.
+Source reads dispatcher/factory, owned encrypted ID fixture, notices, KYC begin,
+synthetic provider start and assessment, then checks synthetic/no-activation view.
+The driver discards the safe JSON output on a nonzero CLI exit. The command's
+private log is retained. Owner's guarded read-only CLI diagnostic then PASS/exit0:
+safe_error NATIVE_OPERATION_UNCONFIRMED. Its original receipt lacks exception class
+and phase, so it cannot itself identify a specific exception or SQL failure.
+The preceding recorded HTTP401 is an expected applicant/admin access rejection;
+it is not evidence the prepare-attempt CLI failed because of HTTP authentication.
+Do not infer cause from the generic wrapper code alone. The independent real
+composition reproduction and minimal correction below provide supporting evidence.
+
+CONFIRMED REPRODUCIBLE CLI BOOTSTRAP DEFECT
+HTTP bootstrap defines OROCONNECT_UNIFIED_ACTIVE after admission. registration-
+native.php never did so. Its clean environment does not set the legacy upload-
+root override. oroconnect_uploads_root() therefore falls back to backend/uploads
+in the CLI, while HTTP stored the encrypted evidence in private-images.
+RegistrationSyntheticRuntime's actual owned factory calls verifiedEvidence ->
+readEncrypted -> directory/root. It fails with IdentityUploadException at the wrong
+root. The CLI catch maps that exception class to NATIVE_OPERATION_UNCONFIRMED.
+This occurs before KYC begin/provider start; changing scores, consent or ownership
+would not fix it. The same issue affects later CLI retention/evidence operations.
+
+REPRODUCTION AND CORRECTION
+NativeRegistrationContextTest uses the REAL synthetic dispatcher/factory, path
+resolver, cipher and evidence reader, ephemeral synthetic encrypted PNG/private
+configuration, and SELECT-only PDO doubles. No database/provider/real ID.
+Before admission:actual factory throws IdentityUploadException, matching the
+generic CLI mapping. After existing context admission:factory constructs and real
+encrypted original reads successfully. Wrong binding/digest/path/missing cipher,
+main-port identity and nonfictional-account scenarios remain denied.
+Baseline diagnosis21checks PASS; corrected actual CLI block24checks PASS.
+Two initial test-fixture errors (caught-variable reuse and testing the dispatcher
+rather than its lazy factory) were corrected; final focused checks have no failure.
+
+Minimal fix in tools/registration-native.php: after verified disposable database
+and fictional-only accounts, activate the SAME existing unified context and assert
+the resolved private-images root. Conflicting context fails closed. No global path
+helper, backend service, table, policy, consent, biometrics or approval change.
+CLI phase/exception-class/SQLSTATE diagnostics are now fixed/allowlisted; no error
+messages/queries/parameters/secrets. New driver stores safe CLI JSON before raising
+on a nonzero exit, preserving failure evidence without another ad-hoc raw-log read.
+R5 remains sealed/consumed. Fresh R6 review derives from R5; not yet uploaded/run.
+
+CLOSURE / RESOURCES
+mysqladmin0, all tracked processes absent, cleanup_errors empty, private ports
+33965/33939 closed with only actual TIME_WAIT socket rows, unit closed and root
+custody handoff/inode receipt verified. Production generations unchanged.
+Peak281657344bytes,OOM0,host_swap0,remaining available7220240384bytes.
+HTTP child exit-15 is the documented owned graceful terminate, not an unexplained
+model failure. No live model ran. Separate cleanup receipts absent because the
+normal driver/owner cleanup already completed. Do not rerun cleanup or R5.
+This is saved terminal evidence, not a new live process/service-health check.
+
+COMPLETED MINIMAL READ-ONLY ACTION -- DO NOT REPEAT
+tools/R5-CLI-FAILURE.READONLY.COMMAND.txt reads only the fixed failed CLI JSON,
+after exact root host/flags, receipt/lab/source/invocation, recorded closure,
+canonical root runtime device/inode, systemd alias and original worker/log
+UID/GID/executable/argv/cgroup/link/mode/bounds/snapshot checks. It prints only
+fixed safe_error/status fields, never raw log text. No config, password, OTP,
+identity image, PHP error log, database query, services or evidence write.
+Owner reported diagnostic PASS with generic error above. No further R5 action.
+
+REMAINING ACCEPTANCE
+Synthetic approval races, same-account correction/resubmission, constraints,
+retention/rollback and core-service native/HTTP checks were NOT REACHED in R5.
+Gmail standalone/vision/Qwen engine evidence is preserved; no successful benchmark
+is repeated. Real application model factories/runtime admission, full genuine
+registration OTP lifecycle, D02/D04, admitted HTTPS demo endpoint, reviewed
+standalone EAS build and physical Android acceptance remain open. Production NO-GO.

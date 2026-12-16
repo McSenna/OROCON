@@ -1,0 +1,126 @@
+OROBOT -- ORIGINAL FEATURE10 IMPLEMENTATION RESULTS
+2026-12-05 | SAME unified candidate; existing ianjames123/oroconnect-mobile project
+STATUS: LOCAL IMPLEMENTATION / OFFLINE VERIFICATION PASS.
+FINAL FEATURE ACCEPTANCE: PARTIAL. Genuine AI, admitted HTTP and physical Android
+have NOT been accepted. Production remains NO-GO.
+
+BASELINE
+Verified all 2,936 entries of accepted SHA256SUMS.txt:
+54fdf5f6969588f4b89d5ea2fb9e9e9fc41ce2b6c56ec63f7315edf2178a1e02
+Before-source archive docs/checkpoints/orobot-before-20261205.zip SHA256:
+ce3d960acbc95299a68e5a67cffb585926b5c0c30e89f678d636115d30e1f948
+The archive holds the original manifest and eligible text sources; binary assets
+and earlier large evidence archives are protected through their original hashes.
+Exact new/modified paths, before/after hashes and source diff: OROBOT-SOURCE.json
+and OROBOT-SOURCE.diff. Current complete candidate pin: SHA256SUMS.txt.
+
+IMPLEMENTATION
+1. Assets: owner-supplied OroBot poster retained as welcome512. One generated
+   transparent close-up follows the supplied headset, friendly face, Mayon motif
+   and royal-blue/gold/red/white branding. Its optimized avatar256/icon128 plus
+   welcome512 total 541,024 bytes. Native PNG decode/dimensions/transparency tested.
+   These are 3 assets, NOT six separately painted expression images. States use
+   the same local artwork with movement/eye overlays and meaningful badges.
+2. Resident UI: existing ServiceAssistant route now shows OroBot -- Your Virtual
+   Barangay Assistant, welcome artwork, suggested English/Filipino questions,
+   bubbles, source references/current fee+policy lineage, composer, thinking,
+   explicit error/retry, clear, bounded ten-turn local transcript, automatic
+   scroll, keyboard layout and >=48dp primary controls. No persistent chat store.
+3. Floating real-mascot button appears only on authenticated Home/Dashboard,
+   above the navigation bar, hidden on keyboard/inactive/guest states. Existing
+   Services entry opens the same route. No registration/KYC/payment-form overlay.
+4. Native Animated idle/welcome/responding movement and thinking timing, 120ms
+   eyelid blink every6s, success/error badges; reduced-motion defaults conservatively
+   on and disables loops/blinks. Timers/loops retire on state change/unmount.
+   Actual visual appearance/performance on budget Android remains NOT TESTED.
+5. Existing backend/provider reused. New chat composition accepts only existing
+   strict question/context_service request fields. Pure semantic classification
+   supports finite service topics, four intents, English/Filipino/mixed descriptors,
+   common aliases/spelling errors and one whitelisted follow-up topic.
+   The real AWS Bedrock Converse adapter generates prose, rather than selecting
+   sentences. Server sends ONLY public topics/intent/language/current facts,
+   never raw question/history/profile/credentials/IDs/biometrics. This intentionally
+   limits arbitrary phrasing/personalized or unrelated conversation. Bicol unclaimed.
+6. Current backend document fees and configured supporting-requirement policy;
+   today's public Manila appointment settings; current owner-defined registration,
+   documents, receipt, complaint and navigation workflow descriptions. Existing
+   hash/version/expiry corpus validator reused with an explicit new public-workflow
+   contract, preventing silent admission of old manual-approval explanations.
+   Unknown prices/policies/contacts/hours stay unknown. No resident-record retrieval.
+7. Documents: eligible automatic approval, existing verified profile reuse, saved
+   fee snapshots, staff preparation/print, physical pay upon pickup at Barangay Hall,
+   actual payment receipts, free-document handling and release verification.
+   Appointments: preferred date, server-assigned earliest eligible time SAME date,
+   automatic confirmation; full/blocked date requires a different chosen date.
+8. Authentication and strict duplicate-key request decoder preserved; existing
+   fail-closed actor limiter reused (12/minute), plus private pre-dispatch provider
+   call/per-actor budget. Three-second connect/ten-second transport timeout, no
+   retries/tools. Bounded canonical model JSON/completion/source indexes/numbers;
+   safe fallback on errors. Only six fixed existing navigation actions; no mutation
+   APIs or model URLs. Raw text is not logged by new code. Client clears/aborts on
+   blur/background/logout/account epoch; late results cannot revive retired chat.
+   Generation schema/numeric guards do NOT prove semantic truth. Genuine adversarial
+   and multilingual model evaluation is still mandatory.
+
+ACTUAL CHECKS (exclusive saved output under verification/orobot-20261205-r1)
+- backend-r2: 94 pure focused OroBot checks PASS, database connections0/provider
+  calls0. Fake provider transports clearly synthetic. Five PHP syntax checks PASS.
+- Six related PHP regression suites PASS, each using pure logic/SQLite memory:
+  ServiceAssistantCompletion:136 including inherited (37 additional);
+  ServiceAnalyticsCompletion:114 including inherited (15 additional);
+  AppointmentAutomation:78;
+  AppointmentReportingIntegration:311 including inherited (5 additional);
+  DocumentPhysicalPayment:79 physical +99 inherited;
+  AdministrativeRecords:306 including inherited (59 additional).
+  These suites OVERLAP; their totals must NOT be summed as unique checks.
+- focused-r1:41 selected mounted/mobile tests PASS.
+- mobile-r2:471 full mobile tests PASS,0 failed/0 skipped. TypeScript PASS.
+  Changed-file ESLint PASS with no output. React test-renderer deprecation
+  notices remain third-party test warnings, not physical-device evidence.
+- Initial mobile-r1:466 PASS/5 FAIL; unrelated payment/navigation test mocks
+  attempted to load new native dependencies. Added only child mocks, retained
+  original assertions, then reran focused/full suites successfully. Initial lint
+  had one mock display-name error and one ref-cleanup warning; both corrected.
+  All initial test outputs are retained; no failed evidence erased.
+- Actual local upload-scope scan:226 allowed leaves, all226 hashes/sizes match;
+  no unexpected leaves, secrets/credentials/test files denied. Existing installed
+  Expo54.0.37/React19.1.0/RN0.81.5 verified, package/lock unchanged.
+  Found and fixed ONE pre-existing build allowlist omission: already implemented
+  src/components/services/AppointmentReschedule.tsx was in the inventory but ignored
+  by .easignore. Its source is unchanged; exact leaf inclusion now verified.
+- Custody PASS:2,388 sealed files,24 retained Checkpoint B files,178 original
+  mobile files,135 previous snapshots; original tracked tree unchanged. Sealed
+  70/267/442-entry packages also verified. Original signed APK SHA256 unchanged:
+  ea57c366ee733b2a9ca67d52beabf52ecedda14c425a908d7eb9ed79dd5b7bb9
+  SDK54 lock unchanged:
+  3a3a5800492c12fd13926b99e6575c77e1b63ca321ce66299e030b04f4aad15c
+  Custody helper initially encountered protected-file access, then an omitted
+  .easignore archive lookup; hash-only access and lookup were corrected before
+  any inventory mutation. The exact-scope scanner was corrected to skip excluded
+  node_modules junctions before evaluating allowed leaves. No guard was bypassed.
+
+REMAINING CONFIGURATION / ACCEPTANCE
+See OROBOT-PROVIDER-AND-ACCEPTANCE.txt for current official-provider comparison,
+exact existing private configuration fields, proposed small trial budget and all
+required acceptance. Recommend existing Bedrock + Nova Micro as first candidate;
+current selected-region price, IAM/SDK, institutional content/data-transfer terms,
+approved current corpus/office contacts, expiry and call budget remain unapproved.
+No account/credit/quota is assumed. No genuine provider call occurred.
+Current default is an explicitly labeled non-AI approved guide. A working adapter
+and mocked prose cannot establish that genuine AI is operational.
+Native HTTP authentication/rate-storage/CSRF, real database compatibility in the
+consolidated campaign, genuine provider language/grounding and physical Android
+assets/motion/keyboard/routes/lifecycle/accessibility/performance NOT TESTED.
+No Metro/native export or Gradle/EAS build; no human browser or device PASS claimed.
+
+TRACKERS / PRESERVATION
+Existing master tracker and original93-row requirement table updated ONLY for
+Feature10/I05 and its consolidated acceptance addendum. Other original features,
+owner decision records and external D02/D04/KYC/automatic-approval gates retained.
+One candidate/project/application; no new chatbot app, dependency or schema.
+No native DB/HTTP service, RAM polling, Gradle/EAS, upload/OTA, provider, genuine
+personal data, production/main-XAMPP connection, firewall/DNS/service/signing/APK
+operation occurred. No disposable service was started, so none required cleanup.
+No live DB-content/service-health verification is inferred from hash-only custody.
+Next: owner reviews/approves actual provider/public-content inputs; execute actual
+AI/HTTP/Android scenarios only through separately authorized consolidated gates.

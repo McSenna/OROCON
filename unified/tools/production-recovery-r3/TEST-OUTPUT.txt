@@ -1,0 +1,71 @@
+Invocation: python -I -S -B test_worker.py -v
+test_admission_below_four_gib_stops_before_thread (__main__.RecoveryTests.test_admission_below_four_gib_stops_before_thread) ... ok
+test_collected_unit_not_found_is_expected (__main__.RecoveryTests.test_collected_unit_not_found_is_expected) ... ok
+test_control_characters_in_hidden_input_refused (__main__.RecoveryTests.test_control_characters_in_hidden_input_refused) ... ok
+test_cpu_pressure_and_counter_integrity (__main__.RecoveryTests.test_cpu_pressure_and_counter_integrity) ... ok
+test_crypto_negative_timeouts_do_not_count_as_security_pass (__main__.RecoveryTests.test_crypto_negative_timeouts_do_not_count_as_security_pass) ... ok
+test_crypto_protocol_requires_positive_roundtrip_and_both_rejections (__main__.RecoveryTests.test_crypto_protocol_requires_positive_roundtrip_and_both_rejections) ... ok
+test_external_symlink_refused_without_following_it (__main__.RecoveryTests.test_external_symlink_refused_without_following_it) ... ok
+test_gpg_socket_must_belong_to_private_home (__main__.RecoveryTests.test_gpg_socket_must_belong_to_private_home) ... ok
+test_internal_symlink_can_be_archived_without_dereference (__main__.RecoveryTests.test_internal_symlink_can_be_archived_without_dereference) ... ok
+test_live_client_is_socket_only (__main__.RecoveryTests.test_live_client_is_socket_only) ... ok
+test_network_restriction_checked_without_connections (__main__.RecoveryTests.test_network_restriction_checked_without_connections) ... ok
+test_non_tty_password_input_refused (__main__.RecoveryTests.test_non_tty_password_input_refused) ... ok
+test_output_cannot_overwrite_partial_ciphertext (__main__.RecoveryTests.test_output_cannot_overwrite_partial_ciphertext) ... ok
+test_password_never_in_argv_and_inherited_private_pipe (__main__.RecoveryTests.test_password_never_in_argv_and_inherited_private_pipe) ... ok
+test_pipeline_failure_does_not_expose_private_diagnostic (__main__.RecoveryTests.test_pipeline_failure_does_not_expose_private_diagnostic) ... ok
+test_private_client_has_no_default_socket_fallback (__main__.RecoveryTests.test_private_client_has_no_default_socket_fallback) ... ok
+test_resource_fault_signals_only_the_current_worker (__main__.RecoveryTests.test_resource_fault_signals_only_the_current_worker) ... ok
+test_resource_limits_and_read_only_production (__main__.RecoveryTests.test_resource_limits_and_read_only_production) ... ok
+test_restore_ram_storage_and_live_paths_inaccessible (__main__.RecoveryTests.test_restore_ram_storage_and_live_paths_inaccessible) ... ok
+test_short_or_unconfirmed_password_refused (__main__.RecoveryTests.test_short_or_unconfirmed_password_refused) ... ok
+test_source_cannot_restore_production_or_extract_over_live_files (__main__.RecoveryTests.test_source_cannot_restore_production_or_extract_over_live_files) ... ok
+test_source_scope_is_existing_database (__main__.RecoveryTests.test_source_scope_is_existing_database) ... ok
+test_unit_metadata_error_is_not_treated_as_closed (__main__.RecoveryTests.test_unit_metadata_error_is_not_treated_as_closed) ... ok
+test_unknown_mode_refused (__main__.RecoveryTests.test_unknown_mode_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.386s
+
+OK
+
+Invocation: python -I -S -B test_foreground.py -v
+test_all_python_sources_parse_without_site_or_relative_import_assumptions (__main__.ForegroundTests.test_all_python_sources_parse_without_site_or_relative_import_assumptions) ... ok
+test_generator_reproduces_pinned_commands_under_exact_python_flags (__main__.ForegroundTests.test_generator_reproduces_pinned_commands_under_exact_python_flags) ... ok
+test_hidden_input_does_not_fall_back_to_visible_echo (__main__.ForegroundTests.test_hidden_input_does_not_fall_back_to_visible_echo) ... ok
+test_interactive_wrappers_use_foreground_with_original_deadline_and_flags (__main__.ForegroundTests.test_interactive_wrappers_use_foreground_with_original_deadline_and_flags) ... ok
+test_new_commands_cannot_execute_consumed_remote_source (__main__.ForegroundTests.test_new_commands_cannot_execute_consumed_remote_source) ... ok
+test_noninteractive_preflight_keeps_original_short_deadline (__main__.ForegroundTests.test_noninteractive_preflight_keeps_original_short_deadline) ... ok
+test_only_reviewed_mask_admission_changes_worker_logic (__main__.ForegroundTests.test_only_reviewed_mask_admission_changes_worker_logic) ... ok
+test_security_limits_unchanged_despite_outer_foreground_option (__main__.ForegroundTests.test_security_limits_unchanged_despite_outer_foreground_option) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.038s
+
+OK
+
+Invocation: python -I -S -B test_masks.py -v
+test_actual_preflight_checks_archive_metadata_before_production_service_admission (__main__.MaskTests.test_actual_preflight_checks_archive_metadata_before_production_service_admission) ... ok
+test_archive_command_never_dereferences_masks_or_adds_dev_null_contents (__main__.MaskTests.test_archive_command_never_dereferences_masks_or_adds_dev_null_contents) ... ok
+test_archive_walk_accepts_only_reviewed_masks_and_keeps_other_external_gate (__main__.MaskTests.test_archive_walk_accepts_only_reviewed_masks_and_keeps_other_external_gate) ... ok
+test_both_observed_root_owned_masks_are_accepted_as_links (__main__.MaskTests.test_both_observed_root_owned_masks_are_accepted_as_links) ... ok
+test_failed_metadata_preflight_prevents_launch_and_hidden_input (__main__.MaskTests.test_failed_metadata_preflight_prevents_launch_and_hidden_input) ... ok
+test_indirect_or_changed_literal_target_is_rejected (__main__.MaskTests.test_indirect_or_changed_literal_target_is_rejected) ... ok
+test_multiple_link_count_is_rejected (__main__.MaskTests.test_multiple_link_count_is_rejected) ... ok
+test_non_root_link_group_is_rejected (__main__.MaskTests.test_non_root_link_group_is_rejected) ... ok
+test_non_root_link_owner_is_rejected (__main__.MaskTests.test_non_root_link_owner_is_rejected) ... ok
+test_null_must_be_exact_character_device (__main__.MaskTests.test_null_must_be_exact_character_device) ... ok
+test_null_owner_and_group_must_be_root (__main__.MaskTests.test_null_owner_and_group_must_be_root) ... ok
+test_null_symlink_alias_is_rejected (__main__.MaskTests.test_null_symlink_alias_is_rejected) ... ok
+test_only_two_inspected_paths_are_allowlisted (__main__.MaskTests.test_only_two_inspected_paths_are_allowlisted) ... ok
+test_other_character_device_major_or_minor_is_rejected (__main__.MaskTests.test_other_character_device_major_or_minor_is_rejected) ... ok
+test_other_external_target_is_rejected (__main__.MaskTests.test_other_external_target_is_rejected) ... ok
+test_regular_file_cannot_masquerade_as_mask (__main__.MaskTests.test_regular_file_cannot_masquerade_as_mask) ... ok
+test_unreviewed_mask_path_is_rejected_without_metadata_access (__main__.MaskTests.test_unreviewed_mask_path_is_rejected_without_metadata_access) ... ok
+test_unsafe_or_noncanonical_parent_is_rejected (__main__.MaskTests.test_unsafe_or_noncanonical_parent_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.156s
+
+OK
+

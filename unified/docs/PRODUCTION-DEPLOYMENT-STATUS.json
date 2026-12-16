@@ -1,0 +1,1863 @@
+{
+  "status": "V14_SIGNED_APK_OWNER_PHYSICAL_CORE_PASS_BASIC_MANUAL_LOCAL_ACTIVE",
+  "public_root": "https://oroconnect.tech",
+  "api": "https://oroconnect.tech/api/index.php",
+  "database": "oro_live_v2",
+  "separate_final_demo": false,
+  "existing_expo_project": "ianjames123/oroconnect-mobile",
+  "official_android_application": "com.oroconnect.mobile",
+  "production_verdict": "HOLD_CONSOLIDATED_RELEASE_PENDING_BASIC_REGISTRATION_AUTHORITY_DOCUMENT_POLICIES_AND_REMAINING_ACCEPTANCE; V14_PHYSICAL_CORE_PASS",
+  "plan_sha256": "1835259a9330a4de4b300f862fc2b581905dffdbecf6679276a704995801d29e",
+  "migration_input_checks": [
+    {
+      "path": "backend/schema.sql",
+      "sha256": "2b8d479e4c73b56dfc1622678ac76ac24057ee5a44bf47877e43bc320b25c682",
+      "matches_reviewed": true
+    },
+    {
+      "path": "backend/synthetic/auth/auth_version.sql",
+      "sha256": "f92c065aa8d51e1b2e381f1e76da7025ad4341a05539ac25cb1e54bf6694a3a8",
+      "matches_reviewed": true
+    },
+    {
+      "path": "backend/migrations/20261129_registration_intake_a2.sql",
+      "sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "matches_reviewed": true
+    },
+    {
+      "path": "backend/migrations/20261130_registration_kyc_development.sql",
+      "sha256": "3aaac8816d3396f49eb3ae9306fbc31140d9ccd69d2758375c364e065ff45164",
+      "matches_reviewed": true
+    },
+    {
+      "path": "backend/migrations/20261203_registration_completion.sql",
+      "sha256": "9b7714c8b2c10a349005b8d221c6f46ad2f8099b52753b9b02c97ae7ddebac9a",
+      "matches_reviewed": true
+    },
+    {
+      "path": "backend/migrations/UnifiedDocumentSchema.php",
+      "sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "matches_reviewed": true
+    },
+    {
+      "path": "backend/migrations/20261202_unified_documents.sql",
+      "sha256": "02172071e6b78604b57ac3b504e7b73c058d93c8c4f7956e35056a66a0e1d5bc",
+      "matches_reviewed": true
+    },
+    {
+      "path": "backend/migrations/UnifiedServicePolicySchema.php",
+      "sha256": "7e5cbf09323e71121cfabb728ce31caa33aed6df06beea07184cfcfdd36f9862",
+      "matches_reviewed": true
+    },
+    {
+      "path": "backend/migrations/appointments-no-show.sql",
+      "sha256": "2e5b9dedbb3c6ccb7d47ce3eb58a29114b605bb5eb22808a82828a48e73acf8c",
+      "matches_reviewed": true
+    },
+    {
+      "path": "backend/migrations/ComplaintLifecycleSchema.php",
+      "sha256": "ab1f5bbb1fcc6be0cacca57b14fa64164f494a8283693c5ac554212a277ba6e3",
+      "matches_reviewed": true
+    }
+  ],
+  "r9_evidence": "PASS_SYNTHETIC_FRESH_SCHEMA_NOT_EXISTING_PRODUCTION_UPGRADE",
+  "engineering_blockers": [
+    "Physical Android v11 crashes. Exact phone cause remains unconfirmed; original-APK emulator is blocked by ARM translation and native x86 diagnostic compilation is constrained by local RAM. No mobile runtime acceptance or new EAS build.",
+    "Physical Android installation/camera/navigation and device-to-production integration acceptance remain pending.",
+    "Live fictional resident write acceptance requires an authorized account and tested exclusion/cleanup path. No production resident records may be changed merely to demonstrate a passing test.",
+    "Real biometric activation and missing document fee/requirements/reviewer/cashier policies require legitimate institutional approval."
+  ],
+  "next_administrator_action": "None pending. Continue local corrections and verification; do not reapply accepted releases.",
+  "execution_authorized": true,
+  "services_started": false,
+  "database_connections": 0,
+  "network_requests": null,
+  "database_binding": "OWNER_REPORTED_ENABLED_HTTPS_LOADER_AND_DIRECT_SCHEMA_READBACK_VERIFIED",
+  "schema_observed_existing_tables": 28,
+  "backup_status": "R5_ENCRYPTED_BACKUP_PASS_AND_SAVED_RECEIPTS_RECONCILED",
+  "restoration_status": "R5_PRIVATE_RESTORATION_PASS_28_TABLES_SCHEMA_AND_ARCHIVE_VERIFIED_CLOSED",
+  "recovery_r2": {
+    "manifest_sha256": "7810a1384f9b9377ea4033d97cb60d0c916955d6e33969e48645d9258bd2bc01",
+    "package": "tools/production-recovery-r2",
+    "entries": 18,
+    "offline_tests_passed": 32,
+    "execution_authorized": true,
+    "foreground_public_text_test": "OWNER_REPORTED_PASS",
+    "attempt_consumed": true,
+    "worker_safe_reason": "EXTERNAL_BACKUP_SYMLINK_REVIEW_REQUIRED",
+    "unit_closed": true,
+    "production_generations_unchanged": true,
+    "hidden_input": "OWNER_REPORTED_PASS_NESTED_SERVICE_PROMPTS_COMPLETED"
+  },
+  "recovery_r3": {
+    "package": "tools/production-recovery-r3",
+    "manifest_sha256": "614f8c371e87337fd41da4f4b843d58b6c988960d9504d06443e3dc8a5d8b8b2",
+    "entries": 19,
+    "offline_tests_passed": 50,
+    "execution_authorized": true,
+    "source_roots_expanded": false,
+    "production_changes": false,
+    "execution_status": "BACKUP_PASS_RESTORE_FAILED_PRE_DECRYPTION_BOTH_CLOSED",
+    "staging": "OWNER_REPORTED_PASS",
+    "preflight": "OWNER_REPORTED_PASS",
+    "owner_operated_backup_executed": true,
+    "backup_attempt_consumed": true,
+    "backup_worker_status": "PASS",
+    "encryption_integrity_verified": true,
+    "backup_unit_closed": true,
+    "production_generations_unchanged": true,
+    "restoration_verified": false,
+    "saved_receipt_reconciliation": "PASS_OWNER_FIXED_RECORD_READBACK_EXIT_0",
+    "backup_result_path": "docs/verification/official-local-integration-20261208-r1/RECOVERY-R3-BACKUP-OWNER-RESULT.json",
+    "cross_database_file_snapshot_atomicity": "NOT_ESTABLISHED_LIVE_WRITES_CONTINUE",
+    "restore_attempt_consumed": true,
+    "restore_safe_reason": "BACKUP_PASSPHRASE_LENGTH_REQUIRED",
+    "restore_failure_phase": "HIDDEN_INPUT",
+    "restore_unit_closed": true,
+    "private_restore_runtime_empty": true,
+    "recovery_passphrase_status": "OWNER_CONFIRMED_NOT_RECOVERABLE"
+  },
+  "migration_preparation": {
+    "path": "docs/PRODUCTION-MIGRATION-RECONCILIATION.json",
+    "sha256": "3c2a90b610aa32c4426bb62834e87ab06ba30e9f1107aba4bcc26ba876292b39",
+    "candidate_ddl_statements": 34,
+    "new_tables": 16,
+    "historical_auth_and_kyc_branches_skipped": true,
+    "native_rehearsal": "R1_FAILED_WRONG_POSITIVE_EPOCH_ASSUMPTION; FRESH_R2_CORRECTION_OFFLINE_TESTED",
+    "rehearsal_package": "tools/production-migration-rehearsal-r2",
+    "rehearsal_manifest_sha256": "6bdaeeab84d7865a0ced9b58fc48bcb8ad19c1167dce06d3c2de3d3a18cbc6f3",
+    "staging": "OWNER_REPORTED_PASS_NO_DATABASE",
+    "r1_safe_reason": "EXISTING_AUTH_VERSION_INVALID_NO_REWRITE",
+    "r1_unit_closed": true,
+    "production_unchanged": true,
+    "authentication_rows_rewritten": 0,
+    "migration_statements_changed": false
+  },
+  "execution_statistics_scope": "Historical/top-level agent counts are not whole-session totals. Named receipts distinguish owner-operated live actions, local fixture tests, and agent public readbacks.",
+  "supplemental_restore": {
+    "package": "tools/production-restore-supplemental-r1",
+    "manifest_sha256": "21584fe64b9d3bf99307abdfd8ff2d697dce963675fbe79e43e179bd16464608",
+    "entries": 14,
+    "execution_authorized": true,
+    "executed": false,
+    "uses_existing_R3_backup_read_only": true,
+    "new_backup_allowed": false,
+    "offline_guard_tests_passed": 18,
+    "bash_syntax_checks_passed": 4,
+    "execution_status": "APPROVED_PENDING_OWNER_OPERATED_STAGING",
+    "attempt_consumed": true,
+    "result": "FAIL_HIDDEN_INPUT_BACKUP_PASSPHRASE_LENGTH_REQUIRED",
+    "unit_closed": true,
+    "production_unchanged": true
+  },
+  "local_capture_storage": {
+    "implementation": "backend/services/local/LocalPrivateCaptureStorage.php",
+    "status": "OFFLINE_FICTIONAL_CRYPTO_PASS_NOT_DEPLOYED",
+    "checks": 20,
+    "remaining": "Deploy approved private configuration/UID/key custody and local genuine boundary; execute native PDO, Linux custody and hosted acceptance.",
+    "ownership_resolver": "backend/services/local/LocalCaptureOwnership.php",
+    "ownership_tests_passed": 14,
+    "encrypted_workflow_integration_tests_passed": 9
+  },
+  "local_document_normalization": {
+    "status": "CORRECTED_OFFLINE",
+    "reason": "Sealed original SHA and normalized inference image SHA must be independently bound.",
+    "tests": "17 owned evidence +130 local alternatives +20 advisory +49 application wiring; overlapping offline coverage."
+  },
+  "recovery_r4": {
+    "status": "BACKUP_FAILED_HIDDEN_INPUT_CONSUMED_CLOSED_OWNER_REPORTED",
+    "owner_original_passphrase": "NOT_RECOVERABLE",
+    "old_ciphertexts": "PRESERVED; encryption integrity historical PASS, recovery usability unavailable without key",
+    "new_manifest_sha256": "5cca82e752cbdba804a21545268c4f4803f3d314af3ceb84046b0fb433d55dfa",
+    "package": "tools/production-recovery-r4",
+    "entries": 15,
+    "source_sha256": "00d35f80e312e41c5962fe0131d965fa7252dc8b88420f516975110f66f7c49b",
+    "production_deployment_authorized": false,
+    "old_attempts_not_retried": true,
+    "vps_requests": 0,
+    "execution_authorized": true,
+    "owner_passphrase_retention_confirmed": true,
+    "safe_reason": "BACKUP_PASSPHRASE_LENGTH_REQUIRED"
+  },
+  "recovery_r5": {
+    "status": "PASS_OWNER_SAVED_RECEIPTS_RECONCILED",
+    "manifest_sha256": "6d8d9dc1d847a865008f0572276e21b023c4464820461e147cc5fbe293413302",
+    "source_sha256": "e91d0ade4df16ff632c5556fe7b8f272316854f40d75f2b8760c55249399ac36",
+    "changes": "new attempt namespace and matching prompt label only",
+    "production_binding_unchanged": true,
+    "vps_requests": 0,
+    "backup_pass": true,
+    "restoration_pass": true,
+    "both_units_closed": true,
+    "production_generations_unchanged": true,
+    "table_integrity_checks": 28,
+    "schema_fingerprint_matches": true,
+    "evidence": "docs/verification/official-local-integration-20261208-r1/RECOVERY-R5-RECONCILED-OWNER-RESULT.json"
+  },
+  "release_scope": "core-services-kyc-disabled",
+  "institutional_kyc_approvals": "OWNER_CONFIRMED_NOT_AVAILABLE; DRAFT_DOCUMENTS_PREPARED_NOT_APPROVED",
+  "real_id_processing_authorized": false,
+  "biometric_processing_authorized": false,
+  "automatic_account_activation_authorized": false,
+  "core_release_offline": {
+    "backend_policy_checks": 72,
+    "unchanged_full_release_checks": 47,
+    "focused_mobile_tests": 14,
+    "mobile_typecheck": "PASS",
+    "production_switch_executed": false,
+    "apk_built": false,
+    "admin_compile": "PASS_REVIEW_ONLY"
+  },
+  "kyc_approval_mode": "manual_staff_review; automatic KYC approval not required",
+  "real_biometric_processing_authorized": false,
+  "migration_rehearsal_r2": {
+    "status": "OWNER_REPORTED_FAIL_PRESERVE_NO_RETRY",
+    "attempt": "migration-rehearsal-r2",
+    "safe_reason": "MIGRATION_STEP_1_PIPELINE_EXIT_0_1_SQL_1064",
+    "phase": "RAM_ONLY_RESTORATION",
+    "preflight_exit_code": 0,
+    "rehearsal_exit_code": 1,
+    "worker_and_parent_unit_closed": true,
+    "private_runtime_empty_after_unit": true,
+    "production_generations_unchanged": true,
+    "backup_artifacts_preserved": true,
+    "production_restore_executed": false,
+    "application_release_executed": false,
+    "automatic_retry": false,
+    "partial_private_ddl_possible": true,
+    "evidence_source": "Owner-supplied terminal JSON; original saved remote receipts unchanged"
+  },
+  "migration_rehearsal_r3": {
+    "status": "PASS_OWNER_TERMINAL_RESULT",
+    "manifest_sha256": "fdbd7bc350834d4d55791af4f3c5f4d5824821659e247b715920df7a37efabed",
+    "package": "tools/production-migration-rehearsal-r3",
+    "entries": 13,
+    "offline_tests_passed": 14,
+    "offline_tests_skipped": 1,
+    "sql_statements_unchanged": 34,
+    "vps_requests": 0,
+    "execution_authorized": true,
+    "production_migration_authorized": false,
+    "attempt": "migration-rehearsal-r3",
+    "source_sha256": "7197d0be418e342eaea448c98687da7baba6158e9c2942358954bfcb95691746",
+    "migration_packet_sha256": "1dc2957768132ea33b58074805ff0e5ba006f4462e9bfa4997dac7ceb4806aeb",
+    "preflight_exit_code": 0,
+    "rehearsal_exit_code": 0,
+    "ddl_statements": 34,
+    "old_tables_preserved": 28,
+    "new_tables_empty": 16,
+    "table_integrity_checks": 44,
+    "old_rows_equal_by_ephemeral_keyed_seal": true,
+    "existing_indexes_foreign_keys_triggers_preserved": true,
+    "private_database_stopped": true,
+    "private_mysqladmin_exit_code": 0,
+    "unit_closed": true,
+    "production_generations_unchanged": true,
+    "private_restore_runtime_empty_after_unit": true,
+    "backup_artifacts_preserved": true,
+    "peak_memory_bytes": 252825600,
+    "benchmark_swap_bytes": 0,
+    "oom_events": 0,
+    "production_database_connections": 0,
+    "production_migration_executed": false,
+    "deployment_executed": false,
+    "automatic_retry": false,
+    "models_executed": 0,
+    "plain_resident_rows_saved_here": false,
+    "remote_saved_receipt_readback": "NOT_REQUESTED_AGAIN; owner provided complete result and closure JSON"
+  },
+  "production_runtime_readonly": {
+    "status": "PASS_OWNER_METADATA_READBACK",
+    "database": "oro_live_v2",
+    "host": "srv2145834",
+    "port": 3306,
+    "datadir": "/var/lib/mysql/",
+    "application_account": "oro_live_svc@127.0.0.1",
+    "global_privileges": [
+      "USAGE"
+    ],
+    "schema_privileges": [
+      "DELETE",
+      "INSERT",
+      "SELECT",
+      "UPDATE"
+    ],
+    "schema_base_tables": 28,
+    "session_sql_mode": "STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION",
+    "global_sql_mode_unchanged": "STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION",
+    "foreign_key_checks": 1,
+    "check_constraint_checks": 1,
+    "password_meets_candidate_minimum": true,
+    "database_connection_attempts": 1,
+    "resident_rows_read": 0,
+    "database_writes": 0,
+    "certificate": {
+      "not_before": "2026-11-11T05:00:02Z",
+      "not_after": "2027-02-09T05:00:01Z",
+      "sha256": "59b2e9850d033becea68b0e24eaab8c4127a3be82237f66f6e33688a76448ea9",
+      "not_expired": true,
+      "hostname_matches": true,
+      "live_chain_validation": "NOT_PERFORMED_BY_OFFLINE_CERTIFICATE_METADATA"
+    },
+    "production_generations_unchanged": true,
+    "files_changed": 0,
+    "services_started": false,
+    "email_sent": 0,
+    "models_started": false,
+    "exit_code": 0
+  },
+  "production_connection_mail_wiring": {
+    "status": "OFFLINE_RELEASE_WIRING_PASS_NOT_DEPLOYED",
+    "connection_admission_protocol_checks": 22,
+    "native_session_set_verified": false,
+    "core_mail_transport_checks": 23,
+    "legacy_notification_configuration_transport_checks": 67,
+    "core_release_policy_checks": 72,
+    "overlapping_checks_not_one_live_suite": true,
+    "real_mail_sent": 0,
+    "native_database_connections": 0,
+    "private_json_notification_config_required": true,
+    "smtp_release_authorization_required": true,
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "starttls_certificate_validation": true,
+    "otp_values_and_credentials_redacted_from_logs": true,
+    "smtp_unit_transport_doubled": true,
+    "textbee_postponed": true,
+    "real_biometric_processing_authorized": false
+  },
+  "write_window_inventory": "OWNER_READ_ONLY_PASS_NO_CURRENT_APPLICATION_WRITER_CANDIDATES; RECHECK_AND_DRAIN_DURING_APPROVED_WINDOW_REQUIRED",
+  "hosted_orobot_preparation": {
+    "status": "OFFLINE_HOSTED_OROBOT_WIRING_PREPARED_NOT_DEPLOYED",
+    "php_admission_protocol_checks": 47,
+    "python_offline_tests": 6,
+    "model_benchmarks_repeated": false,
+    "services_started": false,
+    "hosted_native_admission_verified": false,
+    "production_factory_composition_complete": false,
+    "unit_template_requires_reviewed_install_manifest_hash": true,
+    "model": "Qwen3-0.6B-Q4_K_M",
+    "concurrency": 1,
+    "cpu_limit": 1,
+    "memory_max_bytes": 2147483648,
+    "swap_max_bytes": 0,
+    "bind": "127.0.0.1:11434",
+    "automatic_restart": false,
+    "prompts_logged": false
+  },
+  "expo_release_identity": {
+    "status": "EXPO_PROJECT_AND_SIGNER_METADATA_PASS_NO_BUILD",
+    "account": "ianjames123",
+    "project_id": "611892ec-c705-455a-99dd-8983f07c95ae",
+    "full_name": "@ianjames123/oroconnect-mobile",
+    "android_package": "com.oroconnect.mobile",
+    "default_signer_sha256": "f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b",
+    "signer_matches_preserved_apk": true,
+    "internal_distribution_privacy": "PUBLIC",
+    "public_download_retention": "OWNER_EXPLICITLY_REQUESTED_RETAIN_PUBLIC_APK_LINKS",
+    "subscription": "Free",
+    "billing_period": {
+      "start": "2026-12-01T00:00:00.000Z",
+      "end": "2027-01-01T00:00:00.000Z"
+    },
+    "android_builds_used": 0,
+    "android_builds_limit": 15,
+    "source_uploaded": false,
+    "keystore_downloaded": false,
+    "credentials_changed": false,
+    "project_created": false,
+    "build_started": false,
+    "subscription_changed": false,
+    "production_changed": false,
+    "release_pin": "UNAPPROVED_REQUIRED_BEFORE_BUILD"
+  },
+  "storage_ai_owner_binding": {
+    "status": "OWNER_REPORTED_PRODUCTION_STORAGE_AI_BINDING_READ_ONLY_PASS",
+    "exit_code": 0,
+    "environment_sha256": "b6608293f280ef8cad235fe49b900aad32e7021ab6dd8194fb2fc7c2b11906bd",
+    "storage": {
+      "path": "/var/lib/oroconnect/uploads",
+      "uid": 33,
+      "gid": 33,
+      "mode": "0750",
+      "protection_marker_present": true,
+      "marker_uid": 33,
+      "marker_gid": 33,
+      "marker_mode": "0640",
+      "marker_links": 1,
+      "resident_files_read": 0
+    },
+    "configuration_key_presence": {
+      "OROCONNECT_IDENTITY_KEY_FILE": false,
+      "OROCONNECT_IDENTITY_ENCRYPTION_KEY": false,
+      "OROCONNECT_DOCUMENT_POLICY_FILE": false,
+      "OROCONNECT_REGISTRATION_POLICY_FILE": false
+    },
+    "private_configuration_filenames": [
+      "database.ini",
+      "load-production.php",
+      "production.env",
+      "sus-registration.json"
+    ],
+    "ai": {
+      "installed_manifest_sha256": "cb259c364687b24edf81f4d7ed15700ba402c80f17fba9be859a0e4fd2e795fe",
+      "recorded_server_sha256": "1af2c02c89d4cc5357cc4a55f8c60458bbdc8efdc18efbb31e24652ff675d3d5",
+      "recorded_model_sha256": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+      "native_guard_sha256": "d50b16678b14463186ed153f18e965230b665d7c7ea295a96c348b25228b452a",
+      "models_executed": 0
+    },
+    "production_generations_unchanged": true,
+    "database_connections": 0,
+    "files_changed": 0,
+    "services_started": false
+  },
+  "latest_release_binding_changes": {
+    "status": "OFFLINE_RELEASE_BINDING_CHANGES_PASS_NOT_DEPLOYED",
+    "official_upload_binding_checks": 6,
+    "hosted_orobot_json_composition_checks": 16,
+    "preserved_gmail_literal_parser_checks": 18,
+    "existing_local_official_admission_checks": 13,
+    "existing_local_application_wiring_checks": 49,
+    "python_supervisor_offline_tests": 6,
+    "overlapping_protocol_checks_not_live_acceptance": true,
+    "php_wiring_runtime_extensions": [
+      "openssl",
+      "pdo_sqlite",
+      "sqlite3",
+      "mbstring"
+    ],
+    "synthetic_sqlite_memory_only": true,
+    "models_executed": 0,
+    "emails_sent": 0,
+    "production_database_connections": 0,
+    "production_modified": false,
+    "genuine_hosted_http_verified": false,
+    "new_apk_built": false,
+    "encrypted_final_backup_must_add_existing_private_upload_directory": true
+  },
+  "final_backup_additional_coverage_required": [
+    "/var/lib/oroconnect/uploads including existing protection marker and historical attachments",
+    "any separately referenced original encryption/key custody material discovered before switch"
+  ],
+  "r5_recovery_limitation": "Verified original database/application recovery remains PASS. Its ARCHIVE_PATHS did not include /var/lib/oroconnect/uploads; do not represent it as a complete private-attachment backup.",
+  "document_policy_status": "OWNER_ACCEPTED_RESTRICTED_DOCUMENT_MODULE; no invented fees/requirements/grants. Does not block independent modules. Later controlled backend configuration does not require APK rebuild.",
+  "document_rules_owner_readback": {
+    "status": "OWNER_REPORTED_EXISTING_DOCUMENT_RULES_READ_ONLY_PASS",
+    "exit_code": 0,
+    "database": "oro_live_v2",
+    "active_document_types": [
+      {
+        "id": 1,
+        "name": "Barangay Business Clearance",
+        "description": null,
+        "is_active": 1
+      },
+      {
+        "id": 2,
+        "name": "Barangay Certification",
+        "description": null,
+        "is_active": 1
+      },
+      {
+        "id": 3,
+        "name": "Certificate of Indigency",
+        "description": null,
+        "is_active": 1
+      }
+    ],
+    "document_types_columns": [
+      "id",
+      "name",
+      "description",
+      "is_active",
+      "created_at",
+      "updated_at"
+    ],
+    "document_related_tables": [
+      "document_requests",
+      "document_request_status_log",
+      "document_types"
+    ],
+    "inspected_private_configs_have_document_policy_identifiers": false,
+    "existing_admin_metadata": [
+      {
+        "id": 1,
+        "role": "admin",
+        "verification_status": "unverified"
+      }
+    ],
+    "deployed_document_controller_sha256": "b82058600d5acd163df89cb51d6079f46d0ad5ba3931dec71cd4b91dab7d9cec",
+    "deployed_controller_matches_current_root_or_candidate": false,
+    "effective_controller_business_rules_fully_reconciled": false,
+    "no_fees_requirements_or_cashier_assignments_found_in_inspected_storage": true,
+    "institutional_approval_inferred": false,
+    "resident_names_emails_biometrics_read": false,
+    "database_connections": 1,
+    "database_writes": 0,
+    "files_changed": 0,
+    "services_started": false,
+    "production_generations_unchanged": true
+  },
+  "report_compatibility_preparation": {
+    "status": "OFFLINE_REPORT_COMPATIBILITY_PASS_NOT_DEPLOYED",
+    "preserved_admin_id": 1,
+    "preserved_status": "unverified",
+    "activation_requires_pinned_private_core_release_mapping": true,
+    "changes_account_status": false,
+    "grants_document_financial_authority": false,
+    "bypasses_password_or_admin_otp": false,
+    "compatibility_checks": 24,
+    "core_policy_checks": 77,
+    "analytics_suite_checks": 114,
+    "overlap_not_unique_live_tests": true,
+    "database": "fictional SQLite memory only",
+    "production_connections": 0
+  },
+  "android_candidate": {
+    "status": "OWNER_APPROVED_SDK_CORRECTED_R3_SUBMITTED_NOT_COMPLETED",
+    "first_build_incident": {
+      "status": "OWNER_PROJECT_READ_ONLY_CANCELLATION_RECONCILED",
+      "build_id": "e021d1fd-d533-4b87-a895-708cb2a62ca0",
+      "observed_build_status": "CANCELED",
+      "original_default_signer_unchanged": true,
+      "original_signer_sha256": "f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b",
+      "unintended_extra_credential_binding_created": true,
+      "extra_binding_preserved_not_deleted_or_revoked": true,
+      "original_credential_record_untouched": true,
+      "free_plan_android_usage_observed": {
+        "value": 0,
+        "limit": 15
+      },
+      "scope_note": "The incident reader requested public fingerprint metadata only. Its keystores_downloaded:false field describes that reader, not internal credential handling by EAS Build CLI.",
+      "production_changed": false,
+      "automatic_retry": false
+    },
+    "corrected_review_manifest_sha256": "70186c1e0516e73aa0720140ce5e02641505daee6f636b4e2c90c36b39213c93",
+    "corrected_source_inventory_sha256": "b1659b0408c4b172eb20fd7918cd860a0465484da726acd12e15ac296115dbac",
+    "corrected_archive": {
+      "files": 229,
+      "unexpected": 0,
+      "changed": 0
+    },
+    "exact_eas_native_parser": {
+      "original_conditional_metadata_rejected": true,
+      "corrected_application_id": "com.oroconnect.mobile",
+      "corrected_version_code": 11
+    },
+    "new_build_requires_owner_review_after_incident": false,
+    "artifact_installed": false,
+    "production_deployed": false,
+    "owner_approval_record": "Owner executed hash-verified R2 submission command",
+    "owner_review_completed": true,
+    "build_id": "1a8ea5e0-35be-43d2-ad7a-bec72a06a575",
+    "build_status": "IN_QUEUE",
+    "build_observed_at": "2026-12-08T17:32:42.275Z",
+    "artifact_verified": false,
+    "historical_candidate_superseded_by": "android_r6"
+  },
+  "network_activity_scope": "Expo read-only queries, canceled first candidate, and owner-authorized corrected R2 submission. No direct VPS execution by agent; administrator readbacks recorded separately.",
+  "production_execution_authorized": false,
+  "website_apk_download_integration": {
+    "status": "WEBSITE_APK_DOWNLOAD_WIRING_PREPARED_NOT_PUBLISHED",
+    "layout_and_existing_public_classes_preserved": true,
+    "stable_url": "https://oroconnect.tech/downloads/OroConnect.apk",
+    "metadata_url": "https://oroconnect.tech/downloads/android-release.json",
+    "tests": {
+      "focused_component_and_public_navigation_tests": 27,
+      "files": 3,
+      "result": "PASS",
+      "network": "mocked_only"
+    },
+    "official_website_compile": "PASS_LOCAL_NOT_DEPLOYED",
+    "compiled_api_base_url": "https://oroconnect.tech/api/index.php",
+    "binary_publication_requires": [
+      "FINISHED existing Expo build",
+      "actual APK package and version11",
+      "cryptographically verified original signer",
+      "actual SHA256 and size",
+      "embedded active official backend configuration"
+    ],
+    "existing_live_link_changed": false,
+    "existing_live_link": "NO_LITERAL_APK_LINK_FOUND_IN_INSPECTED_ASSETS_OTHER_SOURCES_UNCONFIRMED",
+    "administrator_readonly_inventory_command": "tools/PRODUCTION-APK-DOWNLOAD.READONLY.COMMAND.txt",
+    "inventory_command_sha256": "32bdfc45dd3878a7ebf1dcb35c7cb35d2a1cb75b25c81685d72c4257cf53b71a",
+    "latest_existing_build": {
+      "status": "EXISTING_APK_BUILD_READ_ONLY",
+      "observed_at": "2026-12-08T17:32:42.275Z",
+      "build_id": "1a8ea5e0-35be-43d2-ad7a-bec72a06a575",
+      "build_status": "IN_QUEUE",
+      "package": "com.oroconnect.mobile",
+      "version_code": "11",
+      "completed_at": null,
+      "error_code": null,
+      "queue_position": null,
+      "estimated_wait_seconds": null,
+      "artifact_available": false,
+      "new_build_submitted": false,
+      "credentials_changed": false,
+      "production_changed": false,
+      "automatic_retry": false
+    },
+    "apk_downloaded": false,
+    "apk_published": false,
+    "anonymous_live_download_tested": false,
+    "physical_android_tested": false,
+    "production_migration_executed": false,
+    "production_deployed": false,
+    "successful_model_and_recovery_benchmarks_repeated": false,
+    "owner_current_site_readback": {
+      "status": "CURRENT_APK_DOWNLOAD_READ_ONLY",
+      "public_assets": [
+        {
+          "public_asset": "index.html",
+          "sha256": "1ae9be949398b9dd5e9652b22b9dac1580cf270ec7d6dd91597406be4cbd22f0",
+          "apk_links": [],
+          "contains_download_section": false
+        },
+        {
+          "public_asset": "/assets/index-T_GU_M2-.js",
+          "sha256": "368351f989a6d475d128f25eced5c516448c8072f48faf1eba74508131b946da",
+          "apk_links": [],
+          "contains_download_section": true
+        }
+      ],
+      "download_file_metadata": [],
+      "local_https_head_exit_code": 0,
+      "allowlisted_https_headers": [
+        "HTTP/1.1 200 OK",
+        "Content-Length: 690",
+        "Content-Type: text/html"
+      ],
+      "tls_verification_disabled": false,
+      "database_connections": 0,
+      "files_changed": 0,
+      "services_started": false,
+      "existing_link_modified": false,
+      "production_generations_unchanged": true,
+      "owner_reported_exit_code": 0,
+      "inference_scope": "No literal APK link found in inspected assets; no entries in the inspected docroot downloads directory. Other dynamic/external link sources were not ruled out. Local HTTPS through pinned loopback resolution succeeded; external phone download not tested."
+    }
+  },
+  "private_runtime_rendering": {
+    "status": "PURE_RENDERER_39_CHECKS_PASS_NOT_INSTALLED",
+    "preserves_existing_database_password": true,
+    "preserves_existing_gmail_configuration": true,
+    "automatic_approvals_or_biometric_authority_created": false,
+    "new_staff_financial_permissions_granted": false,
+    "files_populated_with_actual_credentials": false
+  },
+  "production_source_packet": {
+    "status": "PRODUCTION_SOURCE_REVIEW_PACKET_PREPARED_NOT_UPLOADED_OR_DEPLOYED",
+    "files": 629,
+    "archive_bytes": 36024320,
+    "archive_sha256": "51a5c8f7d8b54cc0515831d103fa3f039768db26a0db0005a644f456adc374f5",
+    "all_archive_members_readback_verified": true,
+    "existing_dependencies_reused": true,
+    "secrets_and_resident_records_included": false,
+    "private_runtime_configuration_populated": false,
+    "final_cutover_command_prepared": false,
+    "document_business_policy_reconciled": false,
+    "production_migration_executed": false,
+    "services_started": false,
+    "database_connections": 0,
+    "network_requests": 0,
+    "apk_included": false,
+    "source_upload_completed": true,
+    "root_staging_completed": false,
+    "staging_review_sha256": "c2f50b397fdf03970c713b5f168d5a35653cd208af35389923e663b37764106b",
+    "stage_command_sha256": "c8ecaa1aea56d0c93bd41965e352b0d7ae0db9fd9719ddf53f5cdd790e252fe3"
+  },
+  "document_fingerprint_owner_readback": {
+    "status": "OWNER_REPORTED_DOCUMENT_CODE_COMPARISON_PASS_READ_ONLY",
+    "exit_code": 0,
+    "source_sha256": "b82058600d5acd163df89cb51d6079f46d0ad5ba3931dec71cd4b91dab7d9cec",
+    "normalized_tokens_sha256": "dd8bfcf242c6e8cd1ce1106885681e4799ec201a957522296735b4e2aa4aee3c",
+    "comparison_to_preserved_root": {
+      "same_named_functions": 31,
+      "changed_named_functions": [
+        "certificationPdf",
+        "clearancePdf",
+        "clearancePreview",
+        "indigencyPdf"
+      ],
+      "installed_only_functions": [],
+      "local_only_functions": []
+    },
+    "institutional_fee_requirements_or_staff_approval_established": false,
+    "database_connections": 0,
+    "source_executed": false,
+    "literal_values_printed": false,
+    "files_changed": 0,
+    "production_generations_unchanged": true,
+    "evidence_source": "Owner supplied complete sanitized JSON and exit marker; not a new remote query"
+  },
+  "document_policy_owner_deferral": {
+    "status": "OWNER_AUTHORIZED_DOCUMENT_POLICY_DEFERRAL_NOT_POLICY_APPROVAL",
+    "recorded_at": "2026-12-08T17:32:29.594181+00:00",
+    "preserved_types": [
+      "Barangay Business Clearance",
+      "Barangay Certification",
+      "Certificate of Indigency"
+    ],
+    "fees_requirements_assignments_approval_references_available": false,
+    "unknown_fee_is_zero": false,
+    "document_submissions_restricted_until_policy_available": true,
+    "blocks_independent_module_release": false,
+    "later_policy_configuration_requires_android_rebuild": false,
+    "existing_configuration": {
+      "fees": "Existing permission-gated admin Document pricing panel and versioned backend fees",
+      "requirements": "Private versioned document_service_policy; controlled server configuration update",
+      "staff": "Private staff_capabilities, approved_service_policies and cashier contract; default deny"
+    },
+    "web_requirements_and_staff_assignment_editor_implemented": false,
+    "authority_created": false,
+    "fees_seeded": false,
+    "staff_accounts_modified": false,
+    "real_biometric_processing_authorized": false,
+    "production_changed": false
+  },
+  "android_previous_r2_failure": {
+    "build_id": "8f00640c-5ee8-406f-9e9c-46201f44b835",
+    "status": "ERRORED",
+    "cause": "Failed to find Build Tools revision 36.0.0",
+    "failure_logs_saved": true,
+    "retried": false
+  },
+  "release_scope_recorded_at": "2026-12-08T17:32:29.594181+00:00",
+  "production_source_upload": {
+    "exit_code": 0,
+    "stdout": "EXCLUSIVE_PRODUCTION_SOURCE_UPLOAD_VERIFIED_NOT_DEPLOYED\n",
+    "stderr": "",
+    "no_retry": true,
+    "archive_sha256": "51a5c8f7d8b54cc0515831d103fa3f039768db26a0db0005a644f456adc374f5",
+    "deployed": false
+  },
+  "cutover_release": {
+    "review_sha256": "3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e",
+    "operator_upload": "EXCLUSIVE_UPLOAD_VERIFIED_NOT_EXECUTED",
+    "archive_sha256": "ae1741be384da5cc82dc33ec22e0e7f6a2e2ad5810ac12302a5b272b5cc7dc5f",
+    "operator_staging_executed": true,
+    "live_operations_executed": true,
+    "combined_command_sha256": "7c56fabaad7322db3adbb7c5431de41ac6b23edef93238fed40775adf44b93d1",
+    "last_owner_result": {
+      "staging_exit_code": 0,
+      "preflight_exit_code": 0,
+      "window_exit_code": 1,
+      "safe_reason": "HTTPS_STATUS_UNCONFIRMED_503",
+      "final_backup_status": "NOT_CONFIRMED",
+      "migration_executed": false,
+      "live_switch_executed": false,
+      "maintenance_status": "UNCONFIRMED_REQUIRES_READ_ONLY_DIAGNOSTIC"
+    },
+    "gate_diagnosis": {
+      "status": "OWNER_READ_ONLY_DIAGNOSTIC_CONFIRMED_PUBLIC_GATE_PERMISSION_DEFECT",
+      "diagnostic_exit_code": 0,
+      "original_review_manifest_sha256": "3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e",
+      "cause": "mkdir(mode=0755) was masked to0700 by umask077; Apache UID could not stat the public active marker",
+      "observed_gate_uid": 0,
+      "observed_gate_gid": 0,
+      "observed_gate_mode": "0700",
+      "marker_mode": "0444",
+      "apache_uid_errno": 13,
+      "local_https_root_status": 200,
+      "vhosts_match_reviewed_maintenance": true,
+      "final_backup_directory_absent": true,
+      "write_window_receipt_absent": true,
+      "migration_started": false,
+      "switch_started": false,
+      "production_generations_unchanged": true,
+      "continuation_source_sha256": "c750b723ecb61fbd59ee602cb04084731183672b542a77080d552afb89b4ac24",
+      "continuation_command_sha256": "6bb9e838849359beb2d7ceb01e93c6a42651f6ab286fda2900a206fc39f4ef90",
+      "offline_checks": 14,
+      "linux_execution": "PENDING_AUTHORIZED_ADMINISTRATOR",
+      "sealed_operator_modified": false,
+      "consumed_entrypoint_retry": false
+    },
+    "final_backup": {
+      "status": "OWNER_REPORTED_FINAL_BACKUP_PASS_WRITES_REMAIN_CLOSED",
+      "source": "Actual administrator terminal output",
+      "continuation_exit_code": 0,
+      "gate_503_confirmed": true,
+      "database": "oro_live_v2",
+      "schema_sha256": "45f7c1c2e8693bff5607a797f477b4feca5e4f538bd91d3b690acb6c7a888a58",
+      "artifacts": {
+        "database.sql.gz.gpg": {
+          "bytes": 97985,
+          "sha256": "cd0b120b1d1cf58c426033f3bd55542c50823094494018bc59d231b0528c94c2"
+        },
+        "application.tar.gz.gpg": {
+          "bytes": 77013090,
+          "sha256": "11dc876e19ff23a7ae283dfb3f206b74bbdd087c3a2a10281b9fc7a17fe2d2ac"
+        }
+      },
+      "write_window_receipt_sha256": "49a55b64b602556ce500db500c4a8bd0b2ed5518f9a8772f11bcf5596d6bbc28",
+      "encryption_integrity_verified": true,
+      "private_uploads_included": true,
+      "live_writes_paused": true,
+      "restoration_verified_for_this_final_snapshot": false,
+      "existing_R5_restoration_evidence": "PRESERVED_PASS_NOT_REPEATED",
+      "unit_closed": true,
+      "production_generations_unchanged": true,
+      "production_migration_executed": false,
+      "application_release_executed": false,
+      "automatic_retry": false
+    },
+    "production_migration": {
+      "status": "OWNER_REPORTED_PRODUCTION_MIGRATION_PHASE_COMPLETED",
+      "phase": "--migrate",
+      "exit_code": 0,
+      "database": "oro_live_v2",
+      "review_manifest_sha256": "3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e",
+      "reported_marker": "OFFICIAL_CUTOVER_PHASE_COMPLETED",
+      "automatic_retry": false,
+      "source": "Actual administrator terminal output",
+      "maintenance": "REMAINS_ACTIVE",
+      "application_release_switched": false,
+      "detailed_worker_receipt": "SAVED_ON_VPS_CHECKED_BY_SEALED_CONTROL_NOT_YET_DISPLAYED_IN_CHAT"
+    },
+    "switch_stop": {
+      "source": "Actual administrator terminal output",
+      "phase": "--switch",
+      "exit_code": 1,
+      "safe_reason": "ROOT_DIRECTORY_CUSTODY_REQUIRED",
+      "automatic_retry": false,
+      "original_switch_retry_authorized": false,
+      "exact_failed_path": "REQUIRES_READ_ONLY_METADATA",
+      "backup": "FINAL_CLOSED_WRITE_BACKUP_PASS_PRESERVED",
+      "migration": "PRODUCTION_PHASE_PASS_NOT_TO_BE_REPEATED"
+    },
+    "runtime_location_correction": {
+      "status": "CORRECTED_RUNTIME_PLACEMENT_OFFLINE_REVIEW_PASS_NOT_EXECUTED",
+      "original_owner_approved_manifest": "3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e",
+      "actual_blocker": "/var/lib/oroconnect UID33 GID33 mode0750 fails root-owned credential-parent guard",
+      "correction": "Store private configuration under /etc/oroconnect/release-20261209-r1, root-owned parent; retain fixed AI job-lock path without storing credentials there",
+      "private_directory_mode": "root:33 0750",
+      "private_configuration_file_mode": "33:33 0400",
+      "existing_storage_ownership_or_permissions_changed": false,
+      "immutable_application_source_changed": false,
+      "sealed_cutover_operator_changed": false,
+      "completed_migration_repeated": false,
+      "backup_repeated": false,
+      "original_switch_entrypoint_retried": false,
+      "existing_kyc_and_document_restrictions_preserved": true,
+      "existing_ai_inaccessible_paths_cover_new_credentials": true,
+      "pure_php_configuration_checks_passed": 39,
+      "isolated_python_checks_passed": 8,
+      "command_sha256": "27fd85d44b451e8db43642ffb6b5c65cad90fcabd2cf788951957df5e8c4178e",
+      "continuation_source_sha256": "55afa7659678a60ed783a1841cf0aa94fa6d0f2b1ae7c788ef4025071ce3de56",
+      "relocated_renderer_sha256": "98bb8cb72b0dbeb19e3498b03808f5d2125437b98c59c1fd3d35b78bbe5b88bd",
+      "native_execution": "PENDING_AUTHORIZED_ADMINISTRATOR",
+      "live_checks": "EXECUTED_BY_APPROVED_TAIL_AFTER_RUNTIME_INSTALL_NOT_CLAIMED_PASS"
+    },
+    "runtime_continuation_stop": {
+      "status": "OWNER_REPORTED_RUNTIME_CONTINUATION_STOP_HTTP_SMOKE",
+      "exit_code": 1,
+      "safe_reason": "HTTPS_STATUS_UNCONFIRMED_200",
+      "exact_failed_route": "UNCONFIRMED_PENDING_READ_ONLY_DIAGNOSTIC",
+      "production_migration_repeated": false,
+      "automatic_retry": false,
+      "continuation_retry_authorized": false,
+      "source": "Actual administrator terminal output",
+      "next_action": "Saved receipts, planned vhost hashes, actual Apache UID private configuration admission and public root/capabilities/OCR status only; no CSRF request or real resident data"
+    },
+    "website_rewrite": {
+      "status": "PUBLIC_WEBSITE_REWRITE_CORRECTION_READY_NOT_EXECUTED",
+      "observed_apache_error": "AH00670",
+      "website_root_status": 403,
+      "capabilities_status": 200,
+      "kyc_ocr_status": 503,
+      "runtime_native_admission": "OWNER_DIAGNOSTIC_CONFIRMED_SAVED_PASS",
+      "actual_www_data_configuration": "PASS",
+      "existing_qwen_invocation_id": "7a007f1962ee4abaa8d37e59e990de64",
+      "original_review_manifest_sha256": "3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e",
+      "correction": "Only public Directory Options adds SymLinksIfOwnerMatch; verify immutable root-owned symlink-free public tree first; general FollowSymLinks and Indexes stay disabled",
+      "primary_reference": "https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html#rewriterule",
+      "application_source_changed": false,
+      "private_permissions_changed": false,
+      "existing_ai_restarted": false,
+      "migration_repeated": false,
+      "backup_repeated": false,
+      "externally_reopened": false,
+      "offline_checks_passed": 8,
+      "correction_command_sha256": "260e2be132ac257ea63f2e65364fc8f61c642d93fd99c35f68e214d0775e03c1",
+      "known_state_preopen_rollback_command_sha256": "226a16b7cf8cc81fb9bc6de46ec657880500eb390ab59dfc13c86fc962fd00b3",
+      "original_switch_plan_preserved": true,
+      "rollback_note": "Use the correction-aware pre-open rollback command if required; it admits only independently pinned original, maintenance, saved switch or correction hashes. It keeps maintenance and never restores the DB."
+    },
+    "website_smoke_owner_pass": {
+      "status": "OWNER_REPORTED_OFFICIAL_WEBSITE_AND_CORE_API_SMOKE_PASS_MAINTENANCE_RETAINED",
+      "source": "Actual administrator terminal output",
+      "reported_marker": "OFFICIAL_WEBSITE_API_SMOKE_PASS_MAINTENANCE_RETAINED_READY_FOR_REVIEWED_OPEN",
+      "exit_code": 0,
+      "existing_database": "oro_live_v2",
+      "production_migration_repeated": false,
+      "runtime_or_model_restart": false,
+      "external_access_reopened": false,
+      "authenticated_core_workflows": "NOT_YET_ACCEPTED",
+      "genuine_orobot_application_generation": "NOT_YET_ACCEPTED",
+      "physical_android_acceptance": "PENDING",
+      "real_biometric_processing_enabled": false,
+      "document_policy_restrictions_retained": true,
+      "automatic_retry": false
+    }
+  },
+  "android_r3_latest": {
+    "build_id": "1a8ea5e0-35be-43d2-ad7a-bec72a06a575",
+    "status": "ERRORED",
+    "error_code": "EAS_BUILD_UNKNOWN_GRADLE_ERROR",
+    "artifact_available": false,
+    "new_build_submitted": false,
+    "website_download_changed": false,
+    "logs_diagnosis": "MISSING_CMAKE_3.22.1_IN_REMOTE_BUILD_ENVIRONMENT"
+  },
+  "public_connectivity_incident": {
+    "status": "CONFIRMED_LEGACY_NFT_TCP_HOLD_REMOVED_AND_EXTERNAL_WEB_VERIFIED",
+    "owner_open_phase_exit_code": 0,
+    "owner_browser_error": "ERR_CONNECTION_TIMED_OUT",
+    "public_https_verified": true,
+    "public_dns_ipv4": "76.13.183.204",
+    "dns_matches_verified_upload_vps_ip": true,
+    "forced_ipv4_https_curl_exit_code": 28,
+    "tcp_probe_results": [
+      {
+        "port": 22,
+        "connected": true,
+        "elapsed_seconds": 0.118
+      },
+      {
+        "port": 80,
+        "connected": false,
+        "elapsed_seconds": 4.018,
+        "error_class": "TimeoutError"
+      },
+      {
+        "port": 443,
+        "connected": false,
+        "elapsed_seconds": 4.017,
+        "error_class": "TimeoutError"
+      }
+    ],
+    "dns_ipv6_resolver_result": "64:ff9b::4c0d:b7cc",
+    "ipv6_note": "Resolver DNS64 synthesis may occur; do not treat this as a confirmed published AAAA record",
+    "exact_network_blocker": {
+      "family": "inet",
+      "table": "oroconnect_nov27_hold_r1",
+      "chain": "ingress",
+      "priority": -310,
+      "tcp_drop_handle": 3,
+      "udp_drop_handle_preserved": 5,
+      "ports": [
+        80,
+        443
+      ],
+      "match": "iifname != lo; tcp dport {80,443}; drop",
+      "ufw_priority": 0
+    },
+    "application_rollback_executed": false,
+    "database_rollback_executed": false,
+    "new_build_submitted": false,
+    "apk_preparation": "R4_SUBMITTED_THEN_ERRORED_CMAKE_VALIDATOR; NO_AUTOMATIC_RETRY",
+    "next_command_sha256": "abb0577f5ec61944f2193aab38a0598b4c3402794eab0019964c62343d4ede92",
+    "hostinger_cloud_firewall": "NOT_OBSERVABLE_THROUGH_AVAILABLE_TOOLS_OR_GUEST_OS",
+    "vps_local_https_root": 200,
+    "vps_local_https_capabilities": 200,
+    "ufw_allows_tcp_80_443_ipv4_ipv6": true,
+    "maintenance_active_marker_present": false,
+    "root_cause_evidence": "docs/verification/official-local-integration-20261208-r1/PUBLIC-CONNECTIVITY-VPS-OWNER-RESULT.json",
+    "correction_review": "docs/verification/official-local-integration-20261208-r1/PUBLIC-WEB-INGRESS-CORRECTION-REVIEW.json",
+    "correction_executed": true,
+    "permanent_hold_reappearance_prevention_verified": false,
+    "owner_correction_exit_code": 0,
+    "http_redirect_status": 301,
+    "external_https_root_status": 200,
+    "external_login_page_status": 200,
+    "external_static_js_status": 200,
+    "external_static_css_status": 200,
+    "external_anonymous_me_status": 401,
+    "production_generations_unchanged": true,
+    "ufw_ssh_and_other_firewall_rules_unchanged": true,
+    "standard_persistence_matches": [],
+    "owner_correction_evidence": "docs/verification/official-local-integration-20261208-r1/PUBLIC-WEB-INGRESS-OWNER-RESULT.json",
+    "external_acceptance_evidence": "docs/verification/official-local-integration-20261208-r1/PUBLIC-WEB-ACCESS-VERIFIED-RESULT.json"
+  },
+  "android_r4_preparation": {
+    "status": "APPROVED_CONTINUATION_SUBMITTED_THEN_ERRORED_CMAKE_BANNER_VALIDATION",
+    "packet": "releases/android-20261209-r4",
+    "review_manifest_sha256": "9503b3cd0fc29cab2edf2012a5f1ded1912cd53d80fdfda02b50fa6d20744a5a",
+    "changed_uploaded_leaves": [
+      "eas-ensure-android-sdk.cjs",
+      "eas.json"
+    ],
+    "unchanged_uploaded_leaves": 228,
+    "application_package": "com.oroconnect.mobile",
+    "version_code": 11,
+    "api": "https://oroconnect.tech/api/index.php",
+    "original_signer_guard_preserved": true,
+    "subscription": "Free",
+    "automatic_retry": false,
+    "new_build_approved": true,
+    "build_submitted": true,
+    "website_download_updated": false,
+    "build_id": "82bfd6f0-a84e-42f3-868c-ebed91bab816",
+    "artifact_available": false,
+    "continuation_script_sha256": "8e5f10dad3d1d8b2b159a23af5dfdb135c84d1616b2cc66bcb970f80616a175f",
+    "cloud_failure": "ANDROID_CMAKE_EXECUTION_UNCONFIRMED",
+    "further_build_authorized": false
+  },
+  "post_deployment_audit": {
+    "owner_admin_login_and_gmail_otp": "PASS",
+    "protected_get_checks": 23,
+    "http_200": 17,
+    "evidence": "docs/verification/official-local-integration-20261208-r1/LIVE-ADMIN-AUDIT-OWNER-RESULT.json",
+    "targeted_code_correction": "DEPLOYED_OWNER_EXIT_0_EXTERNAL_HTML_JS_HASHES_MATCH",
+    "targeted_review_sha256": "7b9f59f30dd761e6e413f7e5da9a4068b6ca67042cbe270e2675785bcee06b5e",
+    "new_release": "/opt/oroconnect-official-release-20261209-r3",
+    "database_changed_by_read_fix": false,
+    "authenticated_recheck": "PASS_ALL_THREE_CORRECTED_GETS_OWNER_JSON_AUTH_STILL_200",
+    "functional_write_acceptance": "NOT_TESTED",
+    "genuine_orobot_application_generation": "PASS_R9_AUTHENTICATED_OWNER_ACCEPTANCE; POST_MAINTENANCE_RUNTIME_ADMISSION_PASS_NO_REPEATED_INFERENCE",
+    "active_source_root": "/opt/oroconnect-official-release-20261209-r10",
+    "frontend_ui_inventory": "ALL_ORIGINAL_ROUTES_PRESENT; TWO_MISSING_DASHBOARD_PANELS_RESTORED; 108_API_CALLS_ROUTE_REVIEWED"
+  },
+  "last_reconciled_at": "2026-12-09T23:52:05.568583+00:00",
+  "android_r5_preparation": {
+    "status": "APPROVED_ONE_BUILD_SUBMITTED_ERRORED_NATIVE_KYC_COMPILE",
+    "review_manifest_sha256": "0805a071b3777e77f115df049b6e907b24c578174d0796043fc85cb86d52422f",
+    "packet": "releases/android-20261209-r5",
+    "files": 230,
+    "unchanged_application_leaves": 228,
+    "full_expo_plugin_configuration": "PASS",
+    "native_parser_identity": "PASS",
+    "exact_eas_archive": "PASS",
+    "hook_checks": 25,
+    "build_submitted": true,
+    "fresh_one_build_approval_requested": true,
+    "automatic_retry": false,
+    "paid_builds_authorized": false,
+    "current_admission": "CONSUMED_BUILD_ERRORED_NO_ARTIFACT",
+    "active_android_builds": 0,
+    "fresh_one_build_approval": "OWNER_APPROVED_ONE_BUILD_CONSUMED",
+    "build_id": "007140a0-b169-4c6d-bc97-35ea99ff8c2b",
+    "actual_failure": "Cannot access class ListenableFuture",
+    "further_build_authorized": false
+  },
+  "receipt_access_correction": {
+    "status": "DEPLOYED_OWNER_EXIT_0_EXTERNAL_SOURCE_CHECKSUMS_MATCH",
+    "review_sha256": "66c5fd4924fcdf11b1614ee93b2ea96fc52e5082b09f3763ab3b3b90e54d4569",
+    "packet": "releases/production-finance-access-20261209-r1",
+    "backend_changed": false,
+    "financial_permissions_granted": false,
+    "local_tests_passed": 21,
+    "live_deployed": true,
+    "source_root": "/opt/oroconnect-official-release-20261209-r4",
+    "owner_exit_code": 0
+  },
+  "orobot_wire_correction": {
+    "status": "DEPLOYED_AND_GENUINE_APPLICATION_ACCEPTANCE_PASS",
+    "review_sha256": "93d6f9f9e2d4aacd55f593606e9ec0e76d90e243379f0ee0754ee56b952a1bbd",
+    "new_request_sent": true,
+    "resource_limits_changed": false,
+    "administrator_apply": "PASS",
+    "private_fallback_reason_codes": "READY",
+    "owner_exit_code": 0,
+    "source_root": "/opt/oroconnect-official-release-20261209-r5",
+    "genuine_application_evidence": "docs/verification/official-local-integration-20261208-r1/OROBOT-GENUINE-APPLICATION-OWNER-PASS.json",
+    "elapsed_ms": 6597
+  },
+  "admin_ui_restoration": {
+    "status": "OWNER_REPORTED_ADMIN_UI_DEPLOYED",
+    "owner_exit_code": 0,
+    "result_marker": "ADMIN_UI_RESTORATIONES_DEPLOYED_PRESERVED_DATABASE_AUTHENTICATED_RECHECK_PENDING",
+    "review_sha256": "b4bcdc5111e3e76ed18558ff88cdce32a7a9caf8d3ac03adb74d45b03d73aea3",
+    "source_root": "/opt/oroconnect-official-release-20261209-r6",
+    "public_files_changed": 3,
+    "database_connections": 0,
+    "database_writes": 0,
+    "backend_changed": false,
+    "model_changed": false,
+    "authenticated_visual_recheck": "OWNER_CONFIRMED_RESTORED_PANELS; LATER_R7_R9_STYLE_ANALYTICS_DOM_RENDER_ACCEPTANCE_PASS"
+  },
+  "admin_integration_correction": {
+    "review_sha256": "06dd9e245ef465473cccb35e13ca8f21fc513f92aab2c4fd086774b00e5062c2",
+    "application_files": 4,
+    "current_release": "/opt/oroconnect-official-release-20261209-r9",
+    "candidate_release": "/opt/oroconnect-official-release-20261209-r7",
+    "uploaded": true,
+    "applied": true,
+    "database_changes": false,
+    "model_changes": false,
+    "local_frontend_checks": 40,
+    "local_php_checks": 5,
+    "synthetic_visual_views": 7,
+    "mobile_viewport_recheck": true,
+    "public_asset_hashes_verified": true,
+    "active_release": "/opt/oroconnect-official-release-20261209-r9",
+    "authenticated_recheck": "PASS",
+    "human_visual_confirmation": "NOT_SEPARATELY_REPORTED; LIVE_DOM_RENDER_AND_COMPUTED_STYLES_PASS"
+  },
+  "apk_dependency_correction": {
+    "status": "REAL_CAMERAX_BINARY_COMPILER_PROBE_PASS; FULL_NATIVE_ONLINE_CHECK_IN_PROGRESS; NO_SUBMISSION",
+    "packet": "releases/android-20261209-r6",
+    "changed_uploaded_files": [
+      "eas.json",
+      "modules/oroconnect-kyc/android/build.gradle"
+    ],
+    "other_uploaded_files_preserved": 228,
+    "camera_future_without_dependency": "COMPILE_FAIL_REPRODUCED",
+    "camera_future_with_dependency": "COMPILE_PASS",
+    "fresh_cloud_build_approved": false
+  },
+  "android_r6": {
+    "approved_review_sha256": "679bd03e01833cd0b27d42fee01d53324b2538ca635f618948d3deacca084293",
+    "native_kotlin_compile": "PASS",
+    "build_id": "71dc3096-8127-4a3e-bba1-c6ae71967c58",
+    "build_status": "FINISHED",
+    "package": "com.oroconnect.mobile",
+    "version_code": 11,
+    "original_signer_preserved": true,
+    "apk_published": true,
+    "automatic_retry": false,
+    "signature_verification": "PASS",
+    "apk_sha256": "a9dce84d651dea51d81b531f7b4c2ef4ccb1fe49e46faf302e911a8418e98925",
+    "apk_bytes": 76220255,
+    "embedded_api_verified": true,
+    "native_camera_present": true,
+    "min_android_sdk": 24,
+    "physical_device_tested": true,
+    "anonymous_full_checksum_verified": true,
+    "website_button_verified": true,
+    "stable_url": "https://oroconnect.tech/downloads/OroConnect.apk",
+    "signer_sha256": "f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b",
+    "download_button_evidence": "docs/verification/official-local-integration-20261208-r1/APK-PUBLIC-BUTTON-ACCEPTANCE/RESULT.json",
+    "r8_download_button_verified": true,
+    "r8_button_evidence": "docs/verification/official-local-integration-20261208-r1/APK-PUBLIC-BUTTON-ACCEPTANCE-R8/RESULT.json",
+    "physical_installation": "PASS_OWNER_REPORT",
+    "physical_launch": "FAIL_KEEPS_STOPPING_OWNER_REPORT",
+    "mobile_login": "NOT_VERIFIED",
+    "mobile_workflows": "NOT_VERIFIED",
+    "runtime_crash_resolved": false,
+    "further_build_authorized": false
+  },
+  "operational_ui_r8": {
+    "review_sha256": "7748eb7ef2b874bbdec135ff955b84c4815dbf0a14342638834d9c0c7b30e2c7",
+    "uploaded": true,
+    "deployed": true,
+    "application_files": 3,
+    "backend_changed": false,
+    "real_kyc_enabled": false,
+    "demo_production_navigation_removed_in_candidate": true,
+    "private_synthetic_source_preserved": true,
+    "local_views_passed": 8,
+    "routing_changed": true,
+    "source_prepared": true,
+    "source_root": "/opt/oroconnect-official-release-20261209-r8",
+    "cache_shape_read_only_confirmation": "PASS_HTML_AND_DOWNLOAD_BLOCKS_EACH_PRESENT_ONCE",
+    "owner_continuation_exit_code": 0,
+    "public_assets_verified": true,
+    "authenticated_visual_acceptance": "DOM_POLICY_NAVIGATION_ACCEPTANCE_PASS_MANUAL_VISUAL_PENDING",
+    "new_vhost_hashes": {
+      "oroconnect.conf": "89032c27132335dffbf033df170f0ee886aa5d363ac778b7abed7bfd06405e76",
+      "oroconnect-ssl.conf": "b11a35b3378be1dcbabf240ae63b9bfe0c833e26353a12a569c44dd6387dfc8b"
+    },
+    "previous_admission_code": "SERVICE_GENERATION_CHANGED_STOP",
+    "previous_admission_exit_code": 1,
+    "previous_stop_phase": "ATOMIC_ROUTING_AND_CONFIGURATION_BINDING",
+    "previous_stop_code": "EXISTING_CACHE_POLICY_REQUIRED",
+    "demo_production_navigation_removed_verified": true
+  },
+  "orobot_current_runtime": {
+    "status": "ACTIVE_CORRECTED_RUNNER_NATIVE_ADMISSION_PASS",
+    "original_guard_stop_reason": "SUSTAINED_HOST_PRESSURE",
+    "historical_pressure_source": "NOT_RECORDED_NO_WORKLOAD_ATTRIBUTION",
+    "original_peak_bytes": 572907520,
+    "memory_max_bytes": 2147483648,
+    "current_invocation_id": "dc84deba1aac4215b7781d92be6029b5",
+    "corrected_runner_sha256": "40de63ca60c7548f62d67c04c814ed2a7b0a6dd2bc42e4584414c8399dd756c7",
+    "correction": "PAUSE_OWNED_SERVER_AND_WITHDRAW_ADMISSION_DURING_PRESSURE_RESUME_SAME_PROCESS_AFTER_QUIET",
+    "resource_limits_unchanged": true,
+    "automatic_restart": false,
+    "inference_retry": false,
+    "genuine_application_acceptance": "PASS_POST_PRESSURE_CORRECTION_ONE_REAL_QWEN_APPLICATION_REQUEST",
+    "prepared_continuation_sha256": "51b182035c542348f7880248ab37572fc7b822a2e3fa656ab70d4fa044f4639a",
+    "prepared_continuation_executed": true,
+    "current_runner_sha256": "40de63ca60c7548f62d67c04c814ed2a7b0a6dd2bc42e4584414c8399dd756c7",
+    "native_php_admission": "PASS",
+    "live_caps_metadata_verified": true,
+    "runtime_configuration_path": "/etc/oroconnect/release-20261209-r2/runtime.json",
+    "runtime_sha256": "7c6f640d7869aab4ed90149997ad65239d8d4fe24dfa980afd545dcae3135f1c",
+    "prior_rollback_runner_sha256": "744952c1774aa324902006373d9c18b4a26a45191fe9fc246164f4df92ad6dcb",
+    "previous_accepted_invocation_id": "f1ca1411a9ec45b7bc41b8391fe17eb7",
+    "post_maintenance_caps_and_runner": "PASS_OWNER_ROOT_ADMISSION_NO_NEW_INFERENCE"
+  },
+  "active_release": "/opt/oroconnect-official-release-20261209-r9",
+  "appointment_runtime_policy": {
+    "dated_settings_http_status": 200,
+    "weekly_policy_configured": true,
+    "bookings_closed": false,
+    "authorized_schedule_confirmation": "OWNER_CONFIRMED_WORKING_DAYS_AND_VERIFIED_PRESERVED_SOURCE",
+    "legacy_schedule_recovered_from_verified_source": true,
+    "dated_override_preserved_in_database": true,
+    "compatibility_deployed": true,
+    "live_availability_acceptance": "PASS_LEGACY_MONDAY_SATURDAY_SUNDAY_CLOSURE_OVERRIDE_AND_SLOTS",
+    "source_of_regression": "NEW_POLICY_OBJECT_REQUIRED_OLD_MATCHING_SCHEDULE_AUDIT_NOT_RECOGNIZED",
+    "policy_writes": 0,
+    "policy_source": "preserved_legacy"
+  },
+  "chart_measurement_issue": {
+    "status": "FIXED_LIVE_ZERO_WARNINGS_TWO_ROUTES_14_RENDERED_CHARTS",
+    "local_before_warnings": 14,
+    "local_after_warnings": 0,
+    "desktop_and_mobile_positive_dimensions": true,
+    "statistics_changed": false
+  },
+  "chart_schedule_r9": {
+    "review_sha256": "4c9ed7e51698f2414fd76baf546062d805960d52cede7e03b2817a4bc71e0c44",
+    "owner_exit_code": 0,
+    "application_files": 3,
+    "database_writes": 0,
+    "model_restart": false,
+    "public_assets_verified": true,
+    "authenticated_acceptance": "PASS"
+  },
+  "readiness_decision": "NO GO FOR ANDROID RELEASE ACCEPTANCE",
+  "readiness_limitations": [
+    "Physical Android acceptance FAILED at launch; remaining device workflows unverified",
+    "Authorized live resident write acceptance blocked by absence of safe fictional account and complete exclusion path",
+    "Real biometric activation and missing document policies remain blocked by institutional approval"
+  ],
+  "mobile_post_repair_checks": {
+    "unit_passed": 504,
+    "unit_failed": 0,
+    "typescript_no_emit_exit_code": 0,
+    "physical_device_tested": false
+  },
+  "frontend_current_regression": {
+    "cases_covered": 274,
+    "initial_passed": 271,
+    "stale_expectations_corrected": 3,
+    "affected_recheck_passed": 6,
+    "remaining_failed": 0,
+    "initial_failed_report_preserved": true
+  },
+  "production_relationship_audit": {
+    "status": "PASS_OWNER_REPORTED_NATIVE_READ_ONLY_AUDIT",
+    "command": "tools/PRODUCTION-RELATIONSHIP-AUDIT.POST-MAINTENANCE.COMMAND.txt",
+    "command_sha256": "2789be323d48537951b0fee6f0366aea4aba91c04b60e8e232f9847fe434054d",
+    "exit_code": 0,
+    "database": "oro_live_v2",
+    "foreign_keys_checked": 71,
+    "orphan_rows": 0,
+    "unique_indexes_checked": 77,
+    "duplicate_unique_key_groups": 0,
+    "unsupported_expression_indexes": [],
+    "snapshot_consistent": true,
+    "constraint_nullable_semantics_preserved": true,
+    "resident_values_printed": false,
+    "application_rows_returned_to_client": 0,
+    "database_connections": 1,
+    "database_writes": 0,
+    "migration_executed": false,
+    "files_changed": 0,
+    "repair_executed": false,
+    "identity_similarity_duplicates_tested": false,
+    "original_attempt": "Stopped by old service-generation guard before PHP/database connection; not repeated",
+    "restart_attribution": "Unattended package upgrades including libc6 coincide with restarts; no needrestart entries, exact trigger unproven",
+    "recorded_at": "2026-12-09T06:31:28.336232+00:00",
+    "evidence": "docs/verification/official-local-integration-20261208-r1/PRODUCTION-RELATIONSHIP-AUDIT-OWNER-PASS.json"
+  },
+  "post_maintenance": {
+    "reboot_observed": false,
+    "observed_uptime_seconds": 2507630,
+    "unattended_package_upgrade_in_restart_window": true,
+    "libc6_upgrade_observed": true,
+    "exact_service_restart_trigger": "UNCONFIRMED_NO_NEEDRESTART_JOURNAL_ENTRIES",
+    "owner_maintenance_recollection": "UNSURE",
+    "services_active": true,
+    "current_invocation_ids": {
+      "apache2.service": "9a8ba4d61d39412f9012d25aec7a5036",
+      "mariadb.service": "fc51c290c88f414f83d0c2473b117f3a",
+      "oroconnect-orobot.service": "dc84deba1aac4215b7781d92be6029b5"
+    },
+    "r9_routing_and_guarded_runtime_custody": "PASS_OWNER_ROOT_READBACK",
+    "public_html_js_css_match_after_maintenance": true,
+    "public_static_readback": "docs/verification/official-local-integration-20261208-r1/PUBLIC-OPERATIONAL-READBACK-1796797816379.json",
+    "configuration_changed_by_investigation": false,
+    "services_restarted_by_investigation": false
+  },
+  "android_runtime_crash": {
+    "evidence": "docs/verification/android-runtime-crash-20261209/OWNER-PHYSICAL-FAILURE.json",
+    "cause": "PENDING_ACTUAL_NATIVE_CRASH_TRACE",
+    "usb_authorization": "REQUESTED_NO_DEVICE_PRESENT_AT_INITIAL_CHECK",
+    "local_emulator": "NO_CONFIGURED_AVD_OR_SYSTEM_IMAGE",
+    "known_dependency_compatibility_issue": "react-native-screens 4 / native-stack 6 unsupported pairing; causal link not established",
+    "new_build_submitted": false,
+    "apk_replaced": false
+  },
+  "android_runtime_investigation": {
+    "physical_device": "UNAVAILABLE; OWNER_V11_DOWNLOAD_AND_INSTALL_PASS_LAUNCH_FAIL",
+    "physical_root_cause": "UNCONFIRMED",
+    "exact_apk_emulator": "Original signed ARM-only v11 installed on Android 11 x86 emulator. ARM native bridge failed; not evidence of the physical-phone cause.",
+    "native_alignment": "26 original native libraries inspected; ZIP/ELF alignment passed",
+    "native_x86_diagnostic": "Local debug build with separate development package and existing development key. First stop was missing development-profile flag; guarded continuation stopped for host memory reserve. No runnable corrected APK produced.",
+    "navigation": "Pinned navigation v7 applied locally; React/RN/screens/safe-area native versions unchanged. Strict dependency graph, 46 peer edges, TypeScript and 21 targeted cases passed. Compatibility correction is not established as the physical crash cause.",
+    "local_configuration": "Square existing branded 1024 icon selected; stale LAN extra removed; unsupported Metro key removed; manifest scheme and native light theme synchronized.",
+    "doctor": "17/18 before navigation dependency correction. Icon and unsupported Metro key corrected; intentional maintained-native synchronization warning documented. This is not a new post-navigation Doctor result.",
+    "source_configuration_checks": 23,
+    "new_eas_builds": 0,
+    "version12_candidate_sealed": false,
+    "physical_acceptance": false,
+    "evidence_directory": "docs/verification/android-runtime-crash-20261209",
+    "local_release_js_export": {
+      "status": "LOCAL_RELEASE_JS_EXPORT_PASS_NATIVE_RUNTIME_PENDING",
+      "seconds": 35.2,
+      "job_memory_max_bytes": 1073741824,
+      "evidence": "docs/verification/android-runtime-crash-20261209/NAVIGATION7-RELEASE-JS-NESTED-DEPENDENCY-CHECK-RESULT.json",
+      "native_startup_verified": false
+    },
+    "metro_local_dependency_resolution": "Canonical junction roots indexed; corrected navigation graph selected explicitly; normal nested dependency resolution retained. Four cache/resolution checks and actual Hermes export pass. Clean physical node_modules retains Expo defaults."
+  },
+  "admin_complete_ui_r10": {
+    "status": "OWNER_DEPLOYED_PUBLIC_EXACT_MATCH_AUTHENTICATED_VISUAL_PENDING",
+    "source_root": "/opt/oroconnect-official-release-20261209-r10",
+    "review_sha256": "37a82d028dfc8ec4dd95ce32777b24ef70e8419afc676707efd0185bbd3f01e1",
+    "public_evidence": "docs/verification/admin-complete-visual-20261209/PUBLIC-R10-EXACT-READBACK.json",
+    "local_real_component_views": 19,
+    "desktop_mobile_screenshots": 38,
+    "correction_recheck_screenshots": 12,
+    "render_exceptions": 0,
+    "page_overflow": 0,
+    "backend_changed": false,
+    "database_writes": 0,
+    "model_requests": 0,
+    "apk_changed": false,
+    "authenticated_acceptance": {
+      "evidence": "docs/verification/admin-complete-visual-20261209/R10-AUTHENTICATED-OWNER-ACCEPTANCE.json",
+      "corrected_controls_and_policy_locks": "PASS",
+      "page_overflow": false,
+      "heading_check_defect": "H1_ONLY_SELECTOR_MISCLASSIFIED_THREE_EXISTING_H2_TITLES",
+      "all_feature_writes_verified": false
+    }
+  },
+  "scheduled_notifications": {
+    "status": "SCHEDULE_RECORD_STORAGE_ONLY_PRODUCTION_DISPATCH_UNAVAILABLE",
+    "evidence": [
+      "backend/controllers/NotificationController.php",
+      "backend/cron/process_scheduled_notifications.php"
+    ],
+    "retired_worker_not_enabled": true,
+    "synthetic_ledger_not_activated_in_production": true,
+    "remaining": "Production dispatcher and provider acceptance/duplicate-delivery safeguards require implementation and controlled validation. Saving a schedule is not delivery."
+  },
+  "pending_release_repairs": {
+    "status": "R11_DEPLOYED_OWNER_EXIT_ZERO_PUBLIC_EXACT_READBACK_PASS",
+    "review_sha256": "d25572b6d128c81bc97165d50df775243aafc27f6498c4a825550ae68b334f40",
+    "command_sha256": "55074faea64a89e3f5ff6f155702b3691f956331f1d88ba0d2eb78e127cc1a9c",
+    "archive_sha256": "d37fce4974ffbf0b9b13d335292746b553e5e3612493451a1eabf994417f4d50",
+    "archive_bytes": 1228800,
+    "transfer_manifest_sha256": "097296e7d7c1c40186e6cff551e4592c8169a4c1b7a5e0b2cd842af2f5fa5827",
+    "base_manifest_sha256": "9069e41b2a872901a2270b7c60d677a68473eaceff1066304e106b484068d2f2",
+    "files": [
+      {
+        "path": "backend/controllers/NotificationController.php",
+        "bytes": 25711,
+        "sha256": "f9e69fee4f99a3acb7c8df75e358e88cbfb5085415212f14f5535a9054dc4e41"
+      },
+      {
+        "path": "backend/services/ScheduledNotificationTime.php",
+        "bytes": 1119,
+        "sha256": "819339a5dd679e0c40380c7883d545a6dc412934224465053c510b3f973b0a6b"
+      },
+      {
+        "path": "public/assets/index-Ut-nTDTF.js",
+        "bytes": 1172596,
+        "sha256": "ab88f118a7f3234fc2ace95e3d1c4b1c15147e8eabf458b79a5e535617adb687"
+      },
+      {
+        "path": "public/index.html",
+        "bytes": 690,
+        "sha256": "5a2c2d944837a93c43c06fc7cc0f494bb635c0c4491b1e42cd9f4a8e5cd0ef08"
+      }
+    ],
+    "database_writes": 0,
+    "new_eas_builds": 0,
+    "target_source_root": "/opt/oroconnect-official-release-20261209-r11",
+    "publication_notice": "Live: known failed v11 is not advertised for ordinary installation; original APK artifact and alias remain preserved.",
+    "scheduled_record_time": "Live strict future Manila parser. Additional browser-timezone correction is local only; no dispatcher enabled.",
+    "visual_permission_timeout": "Tool approval review timed out twice before launch. Owner then ran the exact local script; four views passed.",
+    "local_regression_evidence": "docs/verification/android-availability-20261209-r1/LOCAL-REGRESSION-RESULTS.json",
+    "owner_evidence": "docs/verification/android-availability-20261209-r1/R11-OWNER-DEPLOYMENT.json",
+    "public_evidence": "docs/verification/android-availability-20261209-r1/PUBLIC-R11-EXACT-READBACK.json"
+  },
+  "production_source": "R11_OWNER_DEPLOYED_PUBLIC_EXACT_MATCH",
+  "development_strategy": "LOCAL_FIRST_CONSOLIDATED_RELEASE; NO_MINOR_PRODUCTION_PATCHES",
+  "authoritative_baseline": "AUTHORITATIVE-BASELINE.json",
+  "local_development": {
+    "status_receipt": "docs/verification/local-development-20261210/LOCAL-SERVICES.json",
+    "admin_url": "http://127.0.0.1:33940",
+    "expo_qr": null,
+    "api_url": "http://127.0.0.1:33939/api/index.php",
+    "expo_url": null,
+    "network_discovery": "Active private IPv4/gateway adapter;ambiguous/wide subnets rejected;later network change detected and stale QR refused.",
+    "scope": "Actual unified source,private isolated fictional MariaDB,captured local OTP,no production/provider forwarding.",
+    "local_http_acceptance": "Appointment/document automatic approval and administrator visibility;complaint receipt/review/resident notification;reschedule/cancel/capacity passed. Actual mobile TypeScript registration upload,Tesseract,review,captured OTP and pending submission plus administrator visibility passed.",
+    "native_queue_acceptance": "Current MariaDB claim and cancellation races passed with inert transport;no worker activation.",
+    "native_android_acceptance": "NOT_PASSED_VERSION11_STARTUP_CAUSE_UNCONFIRMED",
+    "phone_expo_go_acceptance": "NOT_PASSED_DEPRIORITIZED_BY_USER",
+    "expo_go_required_for_independent_engineering": false,
+    "service_mode": "LOCALHOST_ONLY_RUNNING_READINESS_PENDING",
+    "new_eas_builds": 0,
+    "compiled_admin_receipt": "docs/verification/local-baseline-20261209/LOCALHOST-INSPECTION-COMPILE.json",
+    "admin_redesign": "Local KPI/filter/finance refactor and source tests;production deployment is correct,design changes remain unshipped. See ADMIN-REDESIGN-CHECKPOINT.json for actual visual scope and memory-stop limits.",
+    "actual_mobile_screen_integration": "ACTUAL-MOBILE-SCREEN-INTEGRATION.json:37 checks;actual current form logic/Axios/CSRF/PHP/MariaDB for appointment,complaint and all three documents. Native widgets are substitutes;no standalone/runtime acceptance inferred."
+  },
+  "android_v12_candidate": {
+    "status": "V12_PHYSICAL_LOGIN_NATIVE_COOKIE_CRASH_CONFIRMED",
+    "date": "2026-12-10",
+    "candidate": "releases/android-v12-20261210-r1",
+    "review_sha256": "fa37e5193740007cefd57638879dd6ecc69bd624f61f00acbe2e281bd22701c4",
+    "start_script_sha256": "5c30955b0f3d10bfcb99a93734af76d1999bee11063a83ad5ded54c508ddd278",
+    "version_code": 12,
+    "package": "com.oroconnect.mobile",
+    "original_expo_project_and_signer_preserved": true,
+    "api": "https://oroconnect.tech/api/index.php",
+    "source_files": 232,
+    "distinct_mobile_regressions_passed": 514,
+    "actual_form_php_mariadb_checks_reused": 37,
+    "native_crash_cause": "Amplify Liveness1.13.0 -> aws-predictions2.42.0 selects OkHttp5.4.0 core while ReactNative0.81.5 and Expo filesystem select URLConnection4.9.2. Old JavaNetCookieJar references removed internal.Util.",
+    "runtime_startup": "OWNER_PHYSICAL_INITIAL_LAUNCH_PASS",
+    "gate_revision": "Owner permits likely native compatibility correction and tested candidate preparation without an exact v11 fatal trace;explicit ONE free-plan build authorization is still mandatory.",
+    "production": "R11_PRESERVED",
+    "official_download_replaced": false,
+    "new_builds": 1,
+    "remaining": [
+      "Prepare/freeze/review version13 source candidate and exact archive",
+      "Obtain separate authorization for ONE free-plan version13 build only after available checks",
+      "Verify actual signed version13 APK dependency bytecode,package,signer,API and checksum",
+      "Owner physical login,session/background-relaunch and available resident functions;no website publication until accepted",
+      "Local/full KYC lifecycle and genuine face engine/device capture still require appropriate test evidence and institutional authorization for real records"
+    ],
+    "independent_admin_backend_work": "314 distinct frontend assertions,38 populated page views,8 tone rechecks,3 empty and4 print views retained;actual local mobile screen/PHP/admin API synchronization37 checks matched by source pins.No unnecessary production changes or accepted database audit repeats.",
+    "build_id": "1d425e4d-2500-44ae-9b5d-7a38e3f43d48",
+    "build_status": "FINISHED",
+    "build_url": "https://expo.dev/accounts/ianjames123/projects/oroconnect-mobile/builds/1d425e4d-2500-44ae-9b5d-7a38e3f43d48",
+    "authorization_consumed": true,
+    "latest_status_receipt": "releases/android-v12-20261210-r1/BUILD-STATUS-LIGHT-20261210T001657883931Z.json",
+    "automatic_retry": false,
+    "publication_authorized": false,
+    "independent_admin_ui_followup": "Four empty desktop/mobile dashboard/report views now accepted;remaining previously memory-blocked reports390 passed and screenshot reviewed. No application source change.",
+    "local_development_session": "Quiet5sample admission passed;preserved loopback-only admin/API/database resumed with existing fictional accounts. HTTP401 anonymous/200CSRF and exact compiled assets verified;no reset,real email or production connection.",
+    "artifact_available": true,
+    "apk_sha256": "162fad15687b118cad0b7d58868fce2e0a4bf6f72371a192424c00e20deb9894",
+    "apk_bytes": 76275604,
+    "apk_verification": "releases/android-v12-20261210-r1/APK-VERIFICATION.json",
+    "login_runtime": "OWNER_PHYSICAL_LOGIN_NATIVE_CRASH_FAIL",
+    "owner_physical_report": "releases/android-v12-20261210-r1/OWNER-PHYSICAL-ACCEPTANCE.json",
+    "cookie_incident": "docs/verification/android-cookie-crash-20261210/INCIDENT-AND-CORRECTION.json"
+  },
+  "native_cookie_incident": {
+    "status": "CONFIRMED_NATIVE_COOKIE_ABI_DEFECT_CORRECTED_LOCALLY_ANDROID_DEVICE_ACCEPTANCE_PENDING",
+    "root_cause": "Amplify Liveness1.13.0 -> aws-predictions2.42.0 selects OkHttp5.4.0 core while ReactNative0.81.5 and Expo filesystem select URLConnection4.9.2. Old JavaNetCookieJar references removed internal.Util.",
+    "versions_compared": [
+      10,
+      11,
+      12
+    ],
+    "v10": "core4.12.0 and internal.Util definition present",
+    "v11_v12": "core5.4.0,legacy Util referenced but not defined",
+    "correction": "Application-scoped enforced OkHttp5.4.0 BOM plus matching URLConnection5.4.0;preBuild checks exact Android family and rejects unresolved/mixed/JVM core. Amplify,camera,MLKit and privacy controls retained.",
+    "proof": {
+      "APK-AND-METADATA-EVIDENCE-V10-V11-V12.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/APK-AND-METADATA-EVIDENCE-V10-V11-V12.json",
+        "sha256": "c77bd80c0d9cd0655ea771e1a289183e3133b429acca6751f5a58d54899b149a"
+      },
+      "before-configured-inspection-release-dependencies.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/before-configured-inspection-release-dependencies.json",
+        "sha256": "9deffa3ec82daeaad7d35f4a5cc8182edb54d1f5f0ed26727a6d67c9fc819cef"
+      },
+      "after-network-review-release-dependencies.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/after-network-review-release-dependencies.json",
+        "sha256": "3bd0e52ea787330fd03af5f0f0f290c7743935d1aac3a91ed78f93aef4ba0da6"
+      },
+      "NATIVE-COOKIE-JVM-REGRESSION.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/NATIVE-COOKIE-JVM-REGRESSION.json",
+        "sha256": "f85d3ed0bee7414193d1fe46b50b682b2e0eb56d3a46a581cc32614db7beb900"
+      },
+      "NATIVE-PHP-SESSION-r3.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/NATIVE-PHP-SESSION-r3.json",
+        "sha256": "2dd222abfde14d6382360bbc4b689c3ae58c76cda0cb3d51efbcf973ca85d3cf"
+      },
+      "CORRECTED-NETWORK-DEX.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/CORRECTED-NETWORK-DEX.json",
+        "sha256": "471ef7ba0505fc9957bc07a30ef145dd4bb2589c78421a8fb28a4299938d5881"
+      }
+    },
+    "checks": {
+      "exact_old_failure_reproduced": true,
+      "corrected_actual_android_cookie_decoder_on_jvm": true,
+      "real_loopback_jvm_http_checks": 13,
+      "actual_php_mariadb_auth_checks": 10,
+      "corrected_android_network_dex_linkage": true,
+      "actual_release_dependency_graph_and_insight": true,
+      "physical_android_corrected_login": false,
+      "android_vm_http_transport": false,
+      "process_restart_cookie_persistence": false
+    },
+    "existing_37_mobile_form_checks": "Preserved;candidate must recheck exact source pins before reuse. No form/backend source changed by this fix.",
+    "registration": "Production policy restriction retained;complete local implementation and prior synthetic/Tesseract evidence remain separate from real biometric activation.",
+    "new_eas_builds": 0,
+    "production_r11_changed": false,
+    "official_website_download_changed": false,
+    "remaining": [
+      "Prepare/freeze/review version13 source candidate and exact archive",
+      "Obtain separate authorization for ONE free-plan version13 build only after available checks",
+      "Verify actual signed version13 APK dependency bytecode,package,signer,API and checksum",
+      "Owner physical login,session/background-relaunch and available resident functions;no website publication until accepted",
+      "Local/full KYC lifecycle and genuine face engine/device capture still require appropriate test evidence and institutional authorization for real records"
+    ]
+  },
+  "android_v13_candidate": {
+    "status": "V13_PHYSICAL_CORE_WORKFLOWS_PASS_V14_LOCAL_REPAIRS_IN_PROGRESS",
+    "date": "2026-12-10",
+    "candidate": "releases/android-v13-20261210-r2",
+    "version_code": 13,
+    "review_sha256": "3ee0c19b7ff8ef88c476ed56f022c805a290f3782367695f1471e4340d955527",
+    "start_script_sha256": "d9b2f788393470c3af2f34c98d42279a4eb78d9ac2d284018c0d16dc753f7f46",
+    "source_files": 232,
+    "changed_uploaded_files": [
+      "android/app/build.gradle",
+      "eas.json"
+    ],
+    "original_project_package_signer_and_official_api_preserved": true,
+    "root_cause": "CONFIRMED_MIXED_OKHTTP_COOKIE_ABI",
+    "checks": {
+      "source_config_archive": 637,
+      "actual_android_cookie_decoder_on_jvm": "PASS",
+      "old_crash_negative_control": "PASS",
+      "jvm_loopback_http": 13,
+      "actual_php_mariadb_session": 10,
+      "actual_release_graph_and_insight": "PASS",
+      "network_d8_linkage": "PASS",
+      "typescript": "Exact unchanged TypeScript prior pass reused",
+      "hermes_release_export": "Fresh follow-up binding export PASS",
+      "operator_inert_guards": 15,
+      "previous_514_js_tests_and_37_form_checks": "EXACT_SOURCE_REUSED_NOT_NATIVE_PROOF",
+      "actual_agp_resource_merge_negative_and_positive": "PASS"
+    },
+    "not_yet_tested": [
+      "Physical v14 camera/gallery/file-URI upload and final UI acceptance",
+      "Native responsive layout acceptance at narrow widths and increased font scale",
+      "One separately authorized free v14 build,signature/package verification and physical acceptance",
+      "Approved real document requirements/fees/policy references and applicable authorized staff configuration",
+      "Institutional registration/KYC activation and remaining genuine facial/manual review/evidence lifecycle testing",
+      "Consolidated administrator/backend release acceptance and authorized deployment",
+      "TextBee integration deferred until physical v14 acceptance"
+    ],
+    "institutional_restrictions": [
+      "Real public registration,identity capture and biometrics remain restricted",
+      "Missing document fee/requirements/staff policies remain restricted"
+    ],
+    "new_eas_builds": 2,
+    "build_authorized": true,
+    "production_r11_changed": false,
+    "official_website_download_changed": false,
+    "automatic_retry": false,
+    "publication_authorized": false,
+    "build_id": "bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+    "build_status": "FINISHED",
+    "authorization_consumed": true,
+    "build_url": "https://expo.dev/accounts/ianjames123/projects/oroconnect-mobile/builds/bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+    "physical_device_tested": true,
+    "updated_at": "2026-12-10T06:51:59.878667+00:00",
+    "independent_admin_acceptance": {
+      "status": "SIX_FICTIONAL_DIALOG_DESKTOP_MOBILE_VIEWS_AND_KEYBOARD_PASS",
+      "modules": [
+        "Resident creation form open/cancel only",
+        "Announcement read-only dialog",
+        "Complaint detail dialog open/close only"
+      ],
+      "viewports": [
+        1440,
+        390
+      ],
+      "external_requests_blocked": true,
+      "database_writes": 0,
+      "production_changed": false,
+      "scope": "Actual compiled components;fixture adapters,not live operational acceptance",
+      "manual_screenshot_inspection": "Resident390,complaint1440,announcement390 inspected",
+      "earlier_stop": "r22 selector matched the backdrop button;no application defect or write inferred;corrected selector r23 passes"
+    },
+    "artifact_available": true,
+    "further_build_authorized": false,
+    "failed_task": ":app:mergeReleaseJavaResource",
+    "failure_root_cause": "Four dependency JARs duplicate META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+    "next": "Complete consolidatedv14 review and remaining acceptance;preserve production and obtain separate build authorization only when ready.",
+    "cloud_failure_evidence": "releases/android-v13-20261210-r1/BUILD-FAILURE-DIAGNOSTIC-20261210T040029Z.json",
+    "local_resource_merge_correction": {
+      "status": "REAL_AGP_NEGATIVE_AND_CORRECTED_RESOURCE_MERGE_PASS",
+      "agp": "8.11.0",
+      "gradle": "8.14.3",
+      "exact_source_packaging_block_sha256": "976842f3d68c40a0390dfb4d8c386877ff9296b2898e0a7a14f2962f37acee64",
+      "source_sha256": "99d223dfda844c72fe71e8dd28ec446eda2382e2436760b81190e70c8b22245b",
+      "excluded_path": "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+      "jars": [
+        {
+          "filename": "okhttp-urlconnection-5.4.0.jar",
+          "sha256": "bfa5095ca3143988de0fc9103581b72e0659307da48fa58cfb44a7ce092f0514",
+          "conflicting_resource_sha256": "225bdd4fa943150722ac28390759b688dd05b6a91cf413281d9d29d37d179d4d"
+        },
+        {
+          "filename": "okhttp-java-net-cookiejar-5.4.0.jar",
+          "sha256": "39e9358709ed73b568a9c4f5b1b2e4eba77e7ac0d371ad6c12318152ba764855",
+          "conflicting_resource_sha256": "ad97a96619380ea65534178c6dbd61e638f6c75f0da68ee7f01e2c80bb81908d"
+        },
+        {
+          "filename": "okhttp-coroutines-5.4.0.jar",
+          "sha256": "249bf0dfdf913d73afed31949fed79de8049b0fb90c82322c779aa898d3ad8a7",
+          "conflicting_resource_sha256": "458dd584af33e10503c70a82684b2ddc8971a9fc08ca04f313a198ad2cef0d2e"
+        },
+        {
+          "filename": "jspecify-1.0.0.jar",
+          "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+          "conflicting_resource_sha256": "a844d62b02a9eefd9d112e74fd660843d91cd8b81dce6ce60a9eaba605fa939c"
+        }
+      ],
+      "runs": [
+        {
+          "stage": "negative",
+          "exit_code": 1,
+          "seconds": 86.3,
+          "lowest_host_available_bytes": 208785408,
+          "safe_stop": null,
+          "exact_duplicate_reproduced": true,
+          "build_successful": false
+        },
+        {
+          "stage": "corrected",
+          "exit_code": 0,
+          "seconds": 72.9,
+          "lowest_host_available_bytes": 308523008,
+          "safe_stop": null,
+          "exact_duplicate_reproduced": false,
+          "build_successful": true
+        }
+      ],
+      "merged_outputs": [
+        {
+          "file": "app/build/intermediates/merged_java_res/release/mergeReleaseJavaResource/base.jar",
+          "sha256": "eba77e2b8ef441a2257c46dd467e7b88ced5fea4a993fe3e2e7a99e15230b9c5",
+          "ordinary_resource_preserved": true,
+          "service_descriptor_preserved": true,
+          "conflicting_osgi_metadata_absent": true
+        }
+      ],
+      "native_classes_removed": false,
+      "full_application_assembly_tested": false,
+      "android_runtime_tested": false,
+      "cloud_builds": 0,
+      "production_changes": 0,
+      "harness_corrections": "Initial Android user directory redirected into workspace; output assertion now compares exact input bytes including Windows newline. Successful merge tasks reused without rerunning."
+    },
+    "previous_review_sha256": "4ae4f7bee156734ec582ee22e8c4c0efa86f27098413a4d8bc5972b28d8292e0",
+    "previous_build_id": "a5682066-a23c-4352-8c9b-1a9090ba15a0",
+    "previous_build_status": "ERRORED",
+    "previous_one_build_approval_consumed": true,
+    "new_eas_builds_scope": "One approved initialv13 plus one separately approved correctedv13;one submission in this R2 candidate",
+    "authorized_builds_in_current_r2_candidate": 1,
+    "independent_registration_admin_fix": {
+      "status": "LOCAL_DATABASE_HTTP_AND_COMPILED_BROWSER_PASS",
+      "evidence": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-OTP-CONTRACT-r1.json",
+      "actual_http_tested": true,
+      "production_changed": false,
+      "frozen_apk_source_changed": false,
+      "http_evidence": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-OTP-VISIBILITY-after-host.json",
+      "visual_evidence": "docs/verification/local-development-20261210/registration-otp-real-browser-r7/RESULT.json",
+      "metadata_only_synthetic_review": true,
+      "real_biometric_or_activation_authority_granted": false
+    },
+    "apk_sha256": "c57bd870453bc4a05cf5a857c64e05b03c6b7dc90bf39f0a4832ddf97846b07a",
+    "apk_bytes": 76308074,
+    "full_signed_apk_static_verification": "PASS",
+    "full_signed_cookie_linkage": "PASS",
+    "owner_physical_acceptance": {
+      "status": "OWNER_PHYSICAL_V13_LAUNCH_LOGIN_DASHBOARD_AND_SESSION_PERSISTENCE_PASS",
+      "reported_at": "2026-12-10T05:07:58.708768+00:00",
+      "evidence_source": "Owner physical Android report in this conversation;no credentials or logs received",
+      "build_id": "bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+      "package": "com.oroconnect.mobile",
+      "version_code": 13,
+      "verified_candidate_sha256": "c57bd870453bc4a05cf5a857c64e05b03c6b7dc90bf39f0a4832ddf97846b07a",
+      "owner_reported_installed_version": "v13",
+      "installed_apk_digest_independently_read_from_phone": false,
+      "checks": {
+        "apk_installation": "PASS",
+        "application_opens_without_crash": "PASS",
+        "login_screen": "PASS",
+        "authorized_existing_resident_login": "PASS",
+        "resident_dashboard": "PASS",
+        "background_resume": "PASS",
+        "closed_and_reopened_session_persistence": "PASS"
+      },
+      "confirmed_cookie_crash_regression": "Owner no longer experiences prior login crash with this verified candidate",
+      "not_yet_physically_tested": [
+        "Invalid credentials and logout",
+        "Appointment creation/cancellation/admin update synchronization",
+        "All three document submissions and authorized processing",
+        "Complaint submission/update tracking",
+        "In-app notifications and announcements",
+        "Genuine mobile OroBot generation",
+        "Native camera,OCR,YuNet/SFace and complete authorized manual KYC lifecycle",
+        "Other supported Android versions/devices"
+      ],
+      "production_changes": 0,
+      "website_download_changed": false,
+      "publication_authorized_by_this_report": false,
+      "full_system_accepted": false
+    },
+    "confirmed_login_crash_regression": "PASS_ON_OWNER_PHONE",
+    "owner_workflow_evidence": "docs/verification/mobile-v14-20261210/OWNER-V13-WORKFLOW-BASELINE.json",
+    "appointment_end_to_end": "PASS_EXISTING_APT00000011",
+    "complaint_receipt_and_history": "OWNER_PHYSICAL_PASS",
+    "orobot": "OWNER_REPORTS_WORKING_PRIOR_GENUINE_WEB_EVIDENCE_PRESERVED"
+  },
+  "android_v14_work_in_progress": {
+    "status": "V14_CONSOLIDATED_CANDIDATE_AWAITING_SINGLE_BUILD_APPROVAL",
+    "updated_at": "2026-12-10T06:51:59.878667+00:00",
+    "expected_version_code": 14,
+    "build_authorized": false,
+    "new_eas_builds": 0,
+    "apk_built": false,
+    "production_r11_changed": false,
+    "official_website_download_changed": false,
+    "v13_signed_baseline_preserved": true,
+    "native_baseline": {
+      "status": "SIGNED_V13_NATIVE_AND_DEPENDENCY_BASELINE_PRESERVED",
+      "unchanged_native_files": 54,
+      "literal_official_package_and_version_transforms_accounted_for": true,
+      "okhttp_bom_and_urlconnection_preserved": true,
+      "exact_osgi_resource_exclusion_preserved": true,
+      "native_gradle_or_dependency_changes": 0,
+      "signing_material_read": false,
+      "v14_signed_apk_verified": false
+    },
+    "corrections": [
+      {
+        "module": "Complaint camera",
+        "root_cause": "The official identity-policy wrapper also blocked ordinary complaint photography.",
+        "correction": "Separate authenticated current-owner complaint capture admission;identity evidence remains locked.",
+        "proof": "mobile-v14-boundary-adapters-r2",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Camera return",
+        "root_cause": "Actual installed v7 StackRouter.navigate creates a fresh MainTabs route after Camera and loses the mounted complaint draft.",
+        "correction": "popTo the existing MainTabs route with owner-bound image parameters;camera capture waits for onCameraReady.",
+        "proof": "mobile-v14-camera-return-r4",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Complaint gallery",
+        "root_cause": "Broad media-library permission was required before the supported system image picker.",
+        "correction": "Use selected-image picker consent for ordinary complaint photos;serialize picker launches;preserve cancellation.",
+        "proof": "mobile-v14-boundary-adapters-r2",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Bottom navigation",
+        "root_cause": "Three hidden service routes still participated in tab item layout.",
+        "correction": "Render only four operational routes in the bar while retaining all seven navigator routes and mounted stacks.",
+        "proof": "mobile-v14-boundary-adapters-r2",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "OroBot position",
+        "root_cause": "Absolute overlay could cover content.",
+        "correction": "Dedicated branded in-flow Home entry;existing chatbot and keyboard/focus protections retained.",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Appointment presentation",
+        "root_cause": "Calendar forced a vertical date list below400dp;confirmation used raw date/time strings;monthly API omitted display status.",
+        "correction": "Compact server-driven grid and optional date list;48dp columns;read-only slots with automatic assignment;formatted Approved confirmation. Additive monthly status distinguishes blocked/closed/holiday/no-slots without changing booking or claiming every zero is fully booked. Legacy R11 remains accepted.",
+        "verification": "Actual local calendar API plus component checks at320/360/375/390/412dp and font scales1/1.5/2;physical layout pending.",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Document availability",
+        "root_cause": "Resident could complete review before discovering missing approved requirements or current fee.",
+        "correction": "Catalogue availability explanation,refresh action,and disabled progression until both prerequisites exist;server guards retained.",
+        "production_state": "CONFIGURATION REQUIRED"
+      },
+      {
+        "module": "Restricted registration",
+        "root_cause": "Plain text restriction lacked a complete restricted-state layout.",
+        "correction": "Branded scrollable status card and Back to Login action;no activation.",
+        "production_state": "POLICY RESTRICTED"
+      },
+      {
+        "module": "Administrator registration intake",
+        "root_cause": "Email proof DTO omitted;isolated KYC metadata route was unwired;revision fields were plain long lists.",
+        "correction": "Bound current-revision consumed OTP proof;separate metadata-only synthetic admin admission;responsive labeled field cards.",
+        "verification": "Actual PHP/MariaDB and compiled desktop/mobile browser pass;pending fixture stays pending;provider/approval remain disabled."
+      }
+    ],
+    "verification": {
+      "initial_regression": "Initial adapter-import failures preserved;superseded by final complete sweep",
+      "final_mobile_regression": "525/525 pass across74files,no skipped cases or real network",
+      "actual_stack_router_and_camera_component": "Installed StackRouter and actual CameraScreen logic pass;native camera substituted",
+      "typescript": "PASS on final consolidated source",
+      "hermes_export": "PASS on frozen237-file candidate with official API and policy scope",
+      "actual_local_photo_multipart": "PASS;one fictional complaint,validated JPEG,owner/admin access,replay,corrupt rejection,notification",
+      "three_document_forms": "20 actual TypeScript/Axios/CSRF/PHP/MariaDB/admin checks pass under fictional policies;expiry failure preserved before renewal",
+      "calendar_api": "Actual authenticated monthly API status contract PASS;no new booking",
+      "admin_compiled_browser": "PASS at1440 and390px;development warning fully below header;no overflow/render exceptions/writes",
+      "production_appointment": "PASS for existing APT-00000011:phone,database,audit,notification,owner-confirmed admin display"
+    },
+    "unresolved": [
+      "Physical v14 camera/gallery/file-URI upload and final UI acceptance",
+      "Native responsive layout acceptance at narrow widths and increased font scale",
+      "One separately authorized free v14 build,signature/package verification and physical acceptance",
+      "Approved real document requirements/fees/policy references and applicable authorized staff configuration",
+      "Institutional registration/KYC activation and remaining genuine facial/manual review/evidence lifecycle testing",
+      "Consolidated administrator/backend release acceptance and authorized deployment",
+      "TextBee integration deferred until physical v14 acceptance"
+    ],
+    "required_external_policy_input": {
+      "documents": "For each of Business Clearance,Barangay Certification,Certificate of Indigency:approved requirements,eligibility rules,policy reference/version,current fee or explicit approved free policy,authorized staff/cashier scope,pickup/payment instructions. Synthetic policies are not production approval.",
+      "registration_kyc": "Approved registration/identity scope,accepted document profiles,consent/evidence access/retention/key custody,authorized reviewers and activation criteria. Ordinary complaint photos confer no KYC authorization."
+    },
+    "candidate": {
+      "path": "releases/android-v14-20261210-r1",
+      "review_sha256": "36cc8ea7961b74e335ebafbaa3039e9f6331e6964966ebff633d2ee8b6affa97",
+      "source_files": 237,
+      "preflight_checks": 647,
+      "operator_guard_tests": 15,
+      "build_submitted": false,
+      "physical_tested": false
+    },
+    "website_backend_packet": {
+      "path": "releases/consolidated-web-backend-v14-20261210-r1",
+      "status": "CONSOLIDATED_OFFICIAL_WEB_BACKEND_PACKET_HELD_FOR_FINAL_ACCEPTANCE",
+      "deployment_authorized": false
+    }
+  },
+  "updated_at": "2026-12-10T11:14:32.455025+00:00",
+  "current_android_version": 14,
+  "current_android_apk_sha256": "35d5d4841ee65192fcf94f302b0fdda664c539faaba1ebcc6fef93b13f600c67",
+  "current_android_owner_physical_core": "PASS",
+  "current_basic_manual_local": "PASS",
+  "current_release_status": "docs/ANDROID-V14-RELEASE-STATUS.json",
+  "official_website_download_changed": false,
+  "production_r11_changed": false,
+  "new_eas_builds_this_approval": 1,
+  "basic_followup_review": "releases/basic-manual-local-review-20261210-r2",
+  "basic_actual_browser_approval_and_fresh_login": "PASS",
+  "basic_mobile_affected_tests": 48,
+  "basic_mobile_typescript": "PASS",
+  "textbee_offline_contract": "PASS_NOT_WIRED_NO_LIVE_ACCEPTANCE",
+  "current_integration_report": "docs/V15-INTEGRATION-ACCEPTANCE-REPORT.txt",
+  "current_v15_evidence": "docs/verification/v15-integration-20261210-r1/ACCEPTANCE-STATUS.json",
+  "genuine_registration_gmail": "PASS_LOCAL_FICTIONAL_IDENTITY",
+  "physical_v14_attachment_upload_admin_view": "PASS_OWNER_REPORTED",
+  "textbee_status": "POSTPONED_BY_OWNER_NOT_V15_BLOCKER",
+  "v15_cloud_builds_started": 0
+}

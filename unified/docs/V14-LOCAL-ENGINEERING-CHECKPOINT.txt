@@ -1,0 +1,16 @@
+OROCONNECT CURRENT ENGINEERING CHECKPOINT — 2026-12-10T07:43:10.925921+00:00
+
+V14 original-signed APK verified;owner physical startup/login/session,tab layout,OroBot placement,calendar,complaint camera/gallery PASS. Production R11 and website download unchanged.
+One approved EAS build consumed. No second build,paid provider,automatic retry,TextBee send or production cutover.
+APT-00000011 remains accepted mobile-to-database-to-live-admin evidence. No duplicate booking.
+
+Basic registration: actual isolated TypeScript/Tesseract/captured OTP/encrypted intake/manual staff decision/Masterlist link/fresh login PASS. Rejection and permission/replay guards PASS. 52 actual HTTP checks;9 mounted staff-component checks;31 capability checks;35 notification checks.
+Found and fixed manual-state submission rollback: registration notification guard allowed only awaiting_biometrics;pending notices now also accept admin_review while automatic approval stays strict. Failed r2/r3 preserved.
+V14 cannot enable basic registration through backend configuration alone: compiled navigation gate and disabled updates require a future mobile JavaScript release,separately authorized. No new native change established.
+
+Remaining: complete basic mobile/server production admission;genuine Gmail registration delivery;authorized notices/profiles/key/retention/reviewers;three approved document configurations;physical attachment-upload/admin response acceptance;TextBee private gateway readiness and separately authorized send;final consolidated cutover/publication.
+See BASIC-REGISTRATION-ACTIVATION-CHECKLIST.txt and REMAINING-PRODUCTION-CONFIGURATION-DECISIONS.txt for one consolidated external-input inventory.
+
+FOLLOW-UP 2026-12-10T10:27:45.405285+00:00
+Actual compiled390/1440 admin evidence viewing/manual approval/fresh resident login PASS;48 affected mobile checks and final TypeScript PASS. Future basic mobile entry is server-capability controlled;enhanced facial routes remain separate. New mobile JavaScript is not in accepted v14 and has not been built.
+TextBee current contract reviewed against official API documentation;offline request/response/free-usage contract39checks PASS,no key or send. Active legacy sender is not rewired. Production adapter,real Gmail registration delivery,basic native acceptance and external policy/gateway decisions remain open.

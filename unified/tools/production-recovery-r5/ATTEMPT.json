@@ -1,0 +1,20 @@
+{
+  "status": "OWNER_REQUESTED_NEXT_SINGLE_RECOVERY_ATTEMPT_NOT_EXECUTED",
+  "prior_attempt": "R4 backup failed at hidden input, BACKUP_PASSPHRASE_LENGTH_REQUIRED; owner reports unit closed/production unchanged",
+  "prior_attempt_consumed": true,
+  "prior_original_manifest_sha256": "5cca82e752cbdba804a21545268c4f4803f3d314af3ceb84046b0fb433d55dfa",
+  "new_namespace": "/root/oroconnect-backups/official-upgrade-20261208-r5",
+  "source_difference": "Namespace/date suffix r4 -> r5 and corresponding SAME R4 -> SAME R5 prompt label only; every other byte identical. No algorithm/security/resource changes.",
+  "source_otherwise_byte_identical": true,
+  "bash_syntax_checks_passed": 5,
+  "embedded_staging_python_parse": "PASS",
+  "existing_checks_reused_without_benchmark_repetition": true,
+  "resource_limits_unchanged": true,
+  "production_binding_unchanged": true,
+  "new_recovery_passphrase_requirement": "20-256 UTF-8 bytes, confirm identical, securely retained offline by administrator",
+  "vps_requests": 0,
+  "backup_executed": false,
+  "restore_executed": false,
+  "production_deployment_executed": false,
+  "automatic_retry": false
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "verified_manifest_entries": 2104,
+  "manifest_sha256": "ae3ac09ea238a24b18718fe659fd87fc6d86ba9229d14f8d27cfaf54d6273f4f",
+  "archive_sha256": "7af8f49dc2c72d971d330ab7c8379e80dcb64aabca346b50c440d92232229f31",
+  "preserved_paths": [
+    "SHA256SUMS.txt",
+    "CHECKPOINT-GAP-CLOSURE-20261204.json",
+    "backend/services/UnifiedServerAuthority.php",
+    "docs/ENGINEERING-REQUIREMENT-CLOSURE.csv",
+    "docs/MASTER-COMPLETION.csv",
+    "docs/OWNER-EXTERNAL-ACTIONS.txt",
+    "docs/REGISTRATION-CAPABILITIES.csv"
+  ],
+  "scope": "Before bytes of every existing file permitted to change in this task; all other pinned bytes retained in place.",
+  "production_operations": 0,
+  "services_started": 0
+}

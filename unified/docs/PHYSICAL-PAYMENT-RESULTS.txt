@@ -1,0 +1,81 @@
+PHYSICAL PAYMENT / DOCUMENT PRICE CLARIFICATION -- IMPLEMENTATION RESULTS
+2026-12-04. Same unified candidate and original13 features; production NO-GO.
+
+PASS -- LOCAL IMPLEMENTATION AND SYNTHETIC TESTS
+Document Management now opens Manage document prices in its existing queue.
+The shared price form uses exact decimal PHP inputs (including zero), server-side
+fees.configure authorization and approved pricing reference. Saved prices create
+existing fee versions, never hardcoded mobile amounts or rewritten request fees.
+Residents see requirements, fee, total, Pay upon pickup and Barangay Hall.
+Submitting a request neither collects money nor creates a paid receipt.
+
+Recommended internal cashier: existing document_receipts plus atomic immutable
+physical_cash_received staff audit. An authorized verified admin/cashier enters
+actual cash received at pickup, confirms it explicitly, and the server rechecks
+ready status, exact saved amount, current requester/pickup checks and cashier
+policy. Owner/receipt IDs are server-controlled. No external ledger/export/gateway
+is needed. No new table or migration. External cashier adapters remain optional.
+Free documents require an explicit zero fee snapshot and existing release checks,
+but no cash confirmation, imported waiver or paid receipt. Missing price stays
+unknown, not free. Full refund/void reuse existing immutable reversal records.
+Reversed/unaudited/wrong-owner records cannot authorize release. Collection does
+not automatically release documents. Owned PDF/printable digital records state
+cash/Barangay Hall without claiming official fiscal-series authority. Analytics
+count recorded collections once and retain refund/void totals.
+
+LOCAL RESULTS (overlapping suites NOT summed)
+-79 focused physical-payment PHP checks PASS;99 inherited checks in same run.
+-35 mounted admin tests PASS, including pricing in Document Management, explicit
+ collection/reversal confirmations, zero, ownership/scope and uncertainty handling.
+-32 selected mobile tests PASS, including price/total/location, zero, request
+ submission without payment data, immutable quote version and original security.
+-155 strict JSON checks PASS with NO database driver.
+-Existing suites PASS: cashier export53; cashier workflow66 inherited+19 additional;
+ unified services161 total; catalogue/actual PDF155 total; analytics114 total;
+ trusted exchange194 total. These overlap; do not add them into a grand total.
+-Eight changed/new PHP files syntax PASS; TypeScript and admin/mobile lint PASS.
+-Actual TCPDF synthetic physical-payment PDF generated; no phone print claim.
+-Scope still218 exact upload leaves; only RequestDocumentScreen upload hash changed.
+ No upload or EAS/build/signing/project setting was performed.
+
+INITIAL FAILURES/WARNINGS PRESERVED
+One legacy test read a signed receipt using the unrelated fictional ledger; its
+fixture now uses the same composed authority that issued the receipt. The no-driver
+JSON guard correctly rejected the first runner command; corrected command passes.
+A new UI test had an ambiguous fictional label and a new test accessed a null fee;
+corrected tests pass. A case-insensitive Windows report-name collision preserved
+its original result; a distinct focused run records actual exit0. Initial protected
+read permission STOP was retained; the permitted read-only custody check PASSed.
+No application guard was weakened to satisfy a test. See retained logs/SUMMARY.json.
+
+PRESERVATION PASS
+2388 sealed files,24 CheckpointB records,178 original mobile files,135 prior
+snapshots and original signed APK hashes match. Accepted70/267/442-entry protected
+manifests match. Original tracked Git status and all nine D02/D04 rows unchanged.
+22 existing candidate files intentionally changed (14 source/tests,8 docs);
+6 source/test/tool files added. Every other accepted2501 path is byte-identical.
+Exact files/hashes/source diff: PHYSICAL-PAYMENT-SOURCE.json/.diff.
+Before archive and original accepted manifest retained; no historical evidence
+was overwritten. Existing registration/KYC/default-off genuine approval unchanged.
+
+NOT TESTED / NOT AUTHORIZED
+No native MariaDB, HTTP server, actual Chrome walkthrough, physical Android, APK
+build, real cash, SMS delivery, provider call, production/main-XAMPP connection,
+VPS/DNS/firewall/writer action or deployment. SQLite fixtures disappear with their
+processes; owned private PDF/export fixtures cleaned by tests. No database/HTTP
+service was started or required shutdown. Main XAMPP was not queried or signalled.
+Native concurrency and real operations await the ONE consolidated campaign.
+
+REMAINING INPUTS / EXACT NEXT ACTION
+Supply actual institution-approved three-document prices/explicit zero and named
+pricing/cashier/reconciliation staff plus the collection/receipt operating policy.
+Use PHYSICAL-PAYMENT-CLARIFICATION.txt and PHYSICAL-CASHIER.disabled.json as the
+private configuration specification. No actual authorization or fee is invented.
+Document eligibility rules/templates/requester policy and real notification
+acceptance remain original separate requirements. Genuine automatic registration
+approval and D02/D04 remain mandatory/unaccepted. No payment-provider account,
+external ledger export, official-series extension or additional feature is needed
+unless the institution explicitly requires that additional fiscal scope.
+
+Current manifest: SHA256SUMS.txt (hash reported after final sealing). This report
+is local source/test evidence, not configuration activation or release approval.

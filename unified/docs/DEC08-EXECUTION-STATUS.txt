@@ -1,0 +1,118 @@
+OROCONNECT DECEMBER 8 DEFENSE -- CURRENT EXECUTION STATUS -- 2026-12-06
+Same unified candidate, existing Expo project, official application identity.
+PRODUCTION NO-GO. This record is not deployment, build, genuine-mail or policy approval.
+
+WORK COMPLETED IN THIS CONTINUATION
+The selected private benchmark uses llama.cpp; the earlier additive local provider
+only spoke Ollama. Added LocalLlamaOroBot.php without changing either the accepted
+application files, preserved AWS/Ollama providers or approved benchmark package.
+Compose LocalLlamaQwenProvider with the existing LocalOroBot; no new public route.
+Fixed loopback /v1/chat/completions, pinned Qwen GGUF and runtime-archive identities,
+nonthinking256-token output, public facts only, no raw chat/history or credentials,
+no tools, pulls, proxies, redirects or automatic retries. Duplicate JSON keys,
+including nested/escaped aliases, are rejected while valid whitespace is accepted.
+The existing source/citation/numeric/content checks and labeled guide remain final.
+
+Default disabled. A trusted server admission callback is REQUIRED under the same
+vision/text job lock and >=4GiB available-memory check. requiredAdmission() describes
+the evidence shape ONLY; it is NOT installation or security proof. No runtime
+admission callback is configured in the application and no fake callback is mounted.
+Deployment must independently verify installed hashes/custody, exact generation,
+native1CPU/2GiB/zero-swap confinement, single concurrency, private network/outbound
+restrictions and reserve supervision before constructing the enabled provider.
+The temporary benchmark server is NOT an application service; its private network
+namespace cannot be called by host PHP, and cleanup ends it. A reviewed persistent
+private application-runtime composition remains necessary after measured acceptance.
+
+ACTUAL VERIFICATION
+LocalLlamaOroBotTest:103 focused checks PASS (synthetic transport/admission doubles).
+LocalAlternativesTest:127 regression checks PASS (SQLite :memory: only).
+OroBotConversationTest:94 regression checks PASS (synthetic provider).
+Actual PHP/cURL against our owned synthetic loopback server:5 cases PASS:
+ successful completion, redirect refusal,503 fallback, oversized response refusal,
+ duplicate-key refusal. Each made exactly1 POST; no Authorization/Cookie; inherited
+ proxy ignored; no retries. Owned synthetic HTTP server stopped. NO model inference.
+Mobile source/dependency/upload-scope check:245 checks PASS,226 files; no archive,
+ EAS upload, cloud build, Gradle run, APK replacement or signing change.
+PHP new-source/test syntax checks and Python test-driver AST results are retained
+ in verification/dec08-integration-20261206-r1. Counts are not summed across reruns.
+
+OTP AND DATABASE
+One official registration-otp-lab.py --check-only completed:available347MiB,
+ required512MiB, exit78, BLOCKED_NOT_STARTED/INSUFFICIENT_AVAILABLE_RAM.
+ No retry/polling, attempt consumption, disposable DB, HTTP lab or SMTP dispatch.
+ Existing Gmail authentication/acceptance/inbox/reconciliation remains verified;
+ standalone diagnostic is consumed and must not be resent. Actual integrated
+600s database expiry, concurrency/single-use and one pending account remain untested.
+ Current prepared OTP native lab uses fake mail ONLY and requires owner console.
+ Genuine registration mail needs an exact separately approved narrow admission;
+ never point a synthetic lab at Gmail or fabricate biometric/privacy approvals.
+ Main XAMPP mysqld PID9292 was observed running by read-only CIM; private-lab
+ defaults argument absent. No database contents/credentials were read or modified.
+ This is process presence, not a claim of independently compared table contents.
+
+VPS BENCHMARK -- EXISTING APPROVAL ONLY
+Approval manifest0b1a81043e91fb3b422e9f10698b42bb292e081d6bf767440fb727fb6b2590a1:
+71 entries PASS. Existing source upload receipt PASS,exit0; do not upload again.
+Root staging command supplied verbatim to owner. Staging/result output NOT YET
+RECEIVED. Do not infer staging, prerequisite, install, inference or cleanup PASS.
+After actual staging PASS, follow EXISTING OWNER-NEXT steps in order:check-only,
+private installation, sequential vision/OroBot, generation-bound cleanup/readback.
+Stop at each failed prerequisite/marker/exit; preserve all partial evidence.
+No new benchmark package, guessed sudo/root access, model job or VPS change here.
+
+CORE-SERVICE AND RELEASE PRIORITY
+Existing document prices/snapshots/automatic eligibility/physical cashier/receipts,
+appointments, complaints, notifications, admin reports/activity and role/ownership
+implementations remain accepted OFFLINE. Real MariaDB transactions/concurrency,
+HTTP sessions/CSRF and human/device workflows remain unaccepted; do not repeat
+source implementation as a substitute. Use existing consolidated campaign once
+resource/admission/configuration prerequisites pass, with graceful owned cleanup.
+
+1 Owner:run existing root staging line once and return actual output; no retry.
+2 Complete admitted benchmarks, record measured resources and human language quality.
+3 Confirm enough available memory before the NEXT separately scheduled native lab;
+ no repeated RAM polling or new database on this constrained laptop now.
+4 Approve actual D02 layouts/portrait regions/sides and D04 consent/custody/retention;
+ provide authorized staff/eligibility, document rules/templates/fees and schedules.
+ No genuine IDs or biometrics before authorization; Postal profile stays blocked.
+5 After benchmark acceptance, review private persistent runtime/HTTPS/storage/DB
+ composition, then one disposable consolidated acceptance and restore rehearsal.
+6 Existing Expo project only. Resolve internal-link privacy and confirm free quota,
+ current auth, exact source scope, endpoint, signer/ABI and build approval before
+ EAS upload. Development-client APK requires Metro; official standalone release
+ remains gated. Preserve original APK as backup; never call an export an APK.
+7 Physical Android capture/login/services/secure-screen/printing tests require owner.
+8 Exact coordinated database/backend/admin/APK deployment needs target fingerprint,
+ verified backup/restore, migration rehearsal, rollback and explicit operation approval.
+ Do not remove ingress hold, release writers or reuse retired public-opening commands.
+
+LOCAL KYC / SMS / DEMONSTRATION LIMITS
+Tesseract and YuNet/SFace worker/ownership/provenance ports exist; actual models
+ await benchmark. No validated local PAD model/attack calibration; gestures/face
+ matching/OCR are NOT liveness. Current local result remains pending/manual review,
+biometric_verified=false. Authorized staff approval is distinct from a model score.
+Earlier automatic-approval implementation/evidence preserved disabled; no claim
+of genuine automatic approval. AWS remains postponed with no paid activation.
+TextBee existing gateway/key binding/404 evidence preserved. Device/account not
+ confirmed available, so no API retry or SMS. Resume only when owner supplies access.
+Use only fictional accounts/documents and fake OTP in the disposable demonstration.
+Existing three seed accounts are lab fixtures, not deployed defense users. A new
+demo account must be created/verified in the admitted isolated session, never the
+main XAMPP or production database. No real biometric accuracy or language fluency
+is established by synthetic transport tests. Physical Android NOT TESTED.
+
+PRESERVATION EVIDENCE
+Accepted manifest:3155 entries unchanged, SHA256
+acd6b5f3f5a40bbfb38530a62159473b4e2c48d32dd9486e06b3ee11f6d3a37f.
+Local-alternatives supplement:55 entries unchanged; benchmark approval:71 unchanged.
+Protected verifier:2388 sealed files,24 Checkpoint B files,178 original mobile
+ files,135 historical snapshots PASS. Original APK SHA256 unchanged:
+ea57c366ee733b2a9ca67d52beabf52ecedda14c425a908d7eb9ed79dd5b7bb9.
+Sandbox initially denied private historical receipts/CIM; normal USER read-only
+ hash/metadata checks passed without broadening any ACL or reading credentials.
+No production operations, database connections, real email/SMS/biometrics, builds,
+source uploads, service restarts, firewall/DNS edits or account activation here.
+New files/evidence are covered by DEC08-INTEGRATION-SHA256SUMS.txt; older manifests
+are preserved unchanged. Do not reinterpret historical AWS-only checklists as
+authorization or evidence of local inference/production readiness.

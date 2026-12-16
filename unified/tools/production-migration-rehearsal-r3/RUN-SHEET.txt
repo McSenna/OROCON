@@ -1,0 +1,58 @@
+R3: bounded MariaDB client delimiter; see CORRECTION.txt. AllSQL unchanged.
+No native attempt authorized by local preparation alone.
+
+OFFICIAL MIGRATION REHEARSAL â€” ONE PRIVATE SNAPSHOT, NOT A PRODUCTION MIGRATION
+
+Target of the eventual release: https://oroconnect.tech, oro_live_v2, same app.
+This package performs no release switch, no live DDL, no email or model request.
+
+Uses the successful R5 encrypted artifacts READ ONLY. It neither repeats the R5
+backup nor reuses its consumed restore attempt. The original R5 implementation
+is loaded only after its source checksum and custody are verified, with a new
+private namespace and exact migration hook. R5 source/receipts/ciphertexts stay
+unchanged. No model download or dependency installation.
+
+Sequence, authorized VPS root console on srv2145834:
+1. 00-STAGE.READABLE.COMMAND.txt once. Checks two embedded SHA-256 values, R5
+   successful receipts/artifacts, production configuration/service generation,
+   executables and resources before creating the new private root. No DB starts.
+2. 01-CHECK-ONLY.COMMAND.txt once. No database, passphrase or attempt consumption.
+3. 02-REHEARSAL.COMMAND.txt once. Enter the SAME successfully retained R5 recovery
+   passphrase privately. Never send it in chat. The verified native supervisor
+   starts a socket-only disposable MariaDB instance in private tmpfs; production
+   database paths/socket/configuration and website directories are inaccessible.
+   Restore the existing snapshot, confirm original schema fingerprint, then run
+   the exact 34 additive statements. Complete trigger bodies are not split.
+   Verify all 28 original table contents with ephemeral-key streamed HMAC and
+   ordered primary keys; no plaintext rows or seals are printed/persisted.
+   Preserve old indexes/FKs/triggers and all other old column definitions; check
+   the two intentional enum/default changes. All 16 new tables must remain empty;
+   all 44 table integrity checks must pass. Graceful private DB shutdown and unit
+   closure are required. Private tmpfs vanishes only when the unit closes.
+4. 03-READBACK.COMMAND.txt reads sanitized saved evidence only, with no decryption.
+
+Limits retained: one CPU, 2 GiB memory, zero benchmark swap; >=4 GiB available at
+admission; preserve 2 GiB operating reserve; stop for sustained production load,
+host swap increase, limit/OOM event or integrity/custody failure. One attempt;
+no automatic retry, force kill, recursive deletion or production service changes.
+Unit: oroconnect-official-migration-restore-20261208-r3.service.
+New root: /root/oroconnect-backups/official-migration-rehearsal-20261208-r3.
+New files: immutable worker.py/MIGRATIONS.json; private gnupg and empty runtime
+mountpoint; exclusive STAGED/RESTORE launch/attempt/result/closure receipts and
+private GPG metadata. No production file, database or configuration is modified.
+
+On any failure/interruption: preserve state; do not rerun a consumed command.
+Return saved sanitized result/closure. Do not paste database logs, rows or keys.
+
+PASS requires details.migration_rehearsal.status=PASS; 34 DDL; 28 old tables
+preserved; 16 empty new tables; 44 integrity checks; worker/parent exit0, unit
+closed, private runtime empty, production generations unchanged and swap0.
+This is not a full live website, model, registration or physical APK acceptance.
+Windows offline review deliberately does not claim native Linux pipe-selector
+acceptance. Actual row-preservation streaming must pass in this Linux rehearsal.
+
+After PASS: review exact final source/runtime/HTTPS switch and controlled write
+window together, take the required final consistent encrypted recovery point,
+apply reviewed live DDL only under that separate change authorization, and switch
+the official app. Preserve new records on rollback; do not drop populated tables,
+narrow live enums or restore an old dump over newer production transactions.

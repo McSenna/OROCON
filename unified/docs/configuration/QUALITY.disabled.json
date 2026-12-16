@@ -1,0 +1,25 @@
+{
+  "template_only": true,
+  "approval_status": "UNAPPROVED_NOT_EXECUTABLE",
+  "detector": "document-quality.v3",
+  "frame_rules": {
+    "require_boundary": true,
+    "min_margin_fraction": null,
+    "min_area_fraction": null,
+    "max_clipped_component_fraction": null,
+    "min_edge_density": null,
+    "orientation": null
+  },
+  "perspective_rules": {
+    "require_four_corners": true,
+    "reject_clipped_edges": true,
+    "max_perspective_ratio": null,
+    "min_corner_angle": null,
+    "max_skew_degrees": null
+  },
+  "optional_approved_side_text_orientation": {
+    "min_confidence": null,
+    "required_rotate_degrees": null
+  },
+  "warning": "D02 representative fixtures/calibration and D04 approval required; test thresholds are not recommended genuine settings. Old v1/v2 receipts not rewritten."
+}

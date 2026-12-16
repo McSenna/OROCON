@@ -1,0 +1,14 @@
+{
+  "reason": "OWNER_CONFIRMED_ORIGINAL_R3_BACKUP_PASSPHRASE_NOT_RECOVERABLE",
+  "original_backup_preserved": true,
+  "old_encrypted_backup_recovery_status": "UNUSABLE_WITHOUT_ORIGINAL_KEY; no corruption established",
+  "new_operation": "one fresh encrypted production backup plus private RAM-only restoration verification",
+  "current_apache_invocation": "a7a00f0da0a447f0a5d4ed5f02bc6663",
+  "current_mariadb_invocation": "7c8c6540be9f48a3a8b59f347c1eceb6",
+  "source_baseline_sha256": "344d15ba078b8f1fb534549dc09cd5ac2d84dfb98e36077cc48ae9a2cab3f8b7",
+  "source_baseline_manifest_sha256": "614f8c371e87337fd41da4f4b843d58b6c988960d9504d06443e3dc8a5d8b8b2",
+  "new_execution_authorized": false,
+  "production_restore_authorized": false,
+  "deployment_authorized": false,
+  "vps_requests": 0
+}

@@ -1,0 +1,90 @@
+NATIVE VISION HANDOFF -- PREPARED FOR SEPARATE OWNER REVIEW, NOT EXECUTED
+
+The owner reports the replacement Linux supervision self-test PASS, actual child
+exit0, affinity1,768MiB cap, peak9773056 bytes, swap0/OOM0, production unchanged,
+unit closed and no models run. This is owner-reported evidence. The next command
+independently requires the saved private ATTEMPT/OUTPUT/RESULT binding and exact
+guardian source hash before reserving a model attempt. It does not repeat that
+self-test, a consumed r3 benchmark, or completed cleanup.
+
+Review the ENTIRE 01-VISION-ONLY-AFTER-APPROVAL.COMMAND.txt before execution.
+It is a readable Bash block with exact source embedded, no encoded archive or
+download. The corresponding owner_vision.py permits offline inspection.
+The prior self-test authorization was model-free; this model operation requires
+separate owner approval of its exact scope. No remote operation has run locally.
+
+EXACT FUTURE ROOT OPERATION
+On srv2145834 only, verify original58-member r3 bundle, installed r1 artifact
+inventory, both r2 closures, exact consumed r3 vision failure/closure, self-test
+receipts, unchanged production generations, absent native unit and all six old
+r3 OroBot records absent. All checks precede new evidence/code creation.
+Require >=4GiB available, existing CPU/disk admission and installed dependencies.
+Both new destinations must be absent; any existing entry means STOP, no overwrite.
+
+EXCLUSIVE NEW FILES ONLY
+/root/oroconnect-native-model-vision-20261207 (root-owned0700):
+  ATTEMPT.json, OUTPUT.txt, RESULT.json (root-owned0600, persistent, O_EXCL).
+/opt/oroconnect-local-inference-code (root-owned0555 after preparation):
+  native_job_guard.py, native_workload.py (root-owned0444).
+These two sources are BYTE-IDENTICAL to the previously reviewed local versions;
+the guardian is the one exercised by the successful self-test. No package/model
+installation, pip, apt, network download or production file modification occurs.
+Partial new state is preserved on failure. Source tightening chmod applies only
+to these newly created code files/directory, never old evidence or dependencies.
+
+The single fixed transient oroconnect-local-inference-test.service runs as a
+DynamicUser, in private network/tmp/devices and read-only host filesystem, with
+production application/database/configuration paths inaccessible. One CPU,
+768MiB total cgroup memory, swap0,>=2GiB operating reserve, one inference job,
+900-second native deadline,15-second native stop allowance; overall root command
+1100-second timeout includes preflight/hash reads/evidence preservation. Keep the
+root console open. Resource monitoring and actual child exit/marker checks stay.
+No heartbeat file and no polling a deleted workload cgroup for completion.
+
+WORKLOAD AND HONEST ACCEPTANCE BOUNDARY
+Uses unchanged r1 pinned OpenCV4.13.0/NumPy2.2.6, YuNet, SFace, system Tesseract;
+calls the existing pinned r3 vision() function, not its defective watchdog/main.
+YuNet rejects two synthetic non-face images; SFace runs genuine feature extraction
+and comparison on a synthetic non-identity tensor with norm/finite/reference
+checks. Existing Tesseract must extract the complete words ANA and SAMPLE from
+the corrected pinned fictional OCR fixture. No embeddings or personal data logged.
+This establishes engine execution, NOT a successfully detected real applicant,
+positive portrait-to-selfie accuracy, calibrated thresholds, validated PAD, physical
+gesture acceptance or complete facial KYC. A positive real-face trial requires
+properly authorized fixtures/participants; no fabricated likeness/liveness result.
+
+REQUIRED RESULT
+NATIVE_VISION_ENGINES_PASS_UNIT_CLOSED_OROBOT_NOT_STARTED
+NATIVE_VISION_EXIT_CODE=0
+Plus actual guard/worker/systemd exits0, production_unchanged=true,unit_closed=true.
+Output/result saved persistently even on normal workload failure. Only the exact
+recorded native invocation can be gracefully stopped on timeout/interruption.
+No PID guessing, old cleanup rerun, restart, reset, automatic retry or file deletion.
+Missing marker/nonzero/interruption: STOP and return actual output; preserve state.
+Do not proceed to OroBot or invent a cleanup command on an uncertain closure.
+
+OROBOT IS INDEPENDENT AND REMAINS UNSTARTED
+Do not run the original r3 OroBot launcher. After this result, review a separate
+OroBot-only native operation, reusing the same pinned code if verified unchanged.
+Qwen models/llama runtime/fallback and unused original r3 attempt remain preserved.
+
+LOCAL VERIFICATION
+54 final Python tests PASS:12 new owner-plan,21 guardian,6 previous self-test plan,
+15 vision-worker tests. Exact -I-S-B invocation and read-only laptop admission
+rejection exercised; all service/receipt samples in offline tests are synthetic.
+Initial new test run had one Windows path separator assertion failure (11/12);
+the assertion now uses as_posix. No Linux/application fix was inferred from it.
+Initial failure output is retained alongside final passing outputs.
+Bash syntax and generated/embedded Python syntax PASS. Mobile allowlist/sdk
+check245PASS,226files,no upload/archive. Native DB and physical Android NOT TESTED.
+Original21-member self-test and109-member r3 review manifests remain unchanged.
+
+APPLICATION/RELEASE BOUNDARY
+Pending/manual staff review and no biometric auto-activation remain enforced.
+No production database/HTTP, real SMTP/SMS, protected credential reads, APK change,
+Gradle/EAS transfer/build, live resident data or production deployment authorized.
+Trusted local inference-to-registration transport/client composition and real
+device acceptance remain outstanding. The native DB/HTTP campaign and600-second
+registration OTP acceptance require their existing separately admitted lab; no
+RAM polling or database startup performed during this preparation.
+Continue one unified candidate and existing Expo project. Production NO-GO.

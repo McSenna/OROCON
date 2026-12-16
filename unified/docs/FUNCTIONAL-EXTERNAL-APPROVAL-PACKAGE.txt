@@ -1,0 +1,151 @@
+CURRENT FEATURE13 INTEGRATION -- 2026-12-06
+FINAL-INTEGRATION-RESULTS.txt / FINAL-ORIGINAL-13-CLOSURE.csv are the current scoped
+integration results. FINAL-CONFIGURATION-CHECKLIST.txt consolidates remaining inputs;
+FINAL-INTEGRATION-MIGRATIONS.txt and FINAL-MIGRATION-ORDER.json supersede historical
+ledger/fresh-versus-old-schema notes. Original nine D02/D04 decisions unchanged.
+Physical cash uses existing internal cashier; no external ledger/gateway required.
+OroBot grounded generation is now source implemented; historical extractive-only
+descriptions are superseded. Native/HTTP/build/device/genuine acceptance remains
+NOT TESTED. No RAM polling, service, production or upload operation authorized.
+See FINAL-EAS-READINESS.txt; one existing project, no implicit setting/build approval.
+Production NO-GO; genuine automatic registration remains mandatory and unaccepted.
+
+HISTORICAL CONTEXT FOLLOWS (use current files above for current instructions):
+
+CURRENT DOCUMENT AUTOMATION: DOCUMENT-AUTOMATION-RESULTS.txt and DOCUMENT-AUTOMATION-POLICY.txt.
+Ordinary eligible approval runs at submission; physical payment stays at pickup.
+Approved service rules/signatories/SMS and combined genuine acceptance remain open.
+No extra online-payment provider, release, RAM check or lab is authorized here.
+
+ONE CONFIGURATION / APPROVAL PACKAGE -- 2026-12-04
+No production/build/provider/real evidence processing authorized. No extra Expo
+project. Keep one unified candidate and ianjames123/oroconnect-mobile.
+
+NEXT OWNER ACTION (no production operation): obtain the institution/controller/
+treasurer decisions below and complete the existing service/fiscal sheet. Return
+nonsecret approved references/versions or approved local document paths only.
+Never paste credentials, real IDs, biometrics, private ledger/registry rows or keys.
+Recommendations in ORIGINAL-PLAN-DECISIONS.csv are NOT approvals.
+
+EXACT NINE EXISTING D02/D04 QUESTIONS (preserved, NOT APPROVED)
+
+D02.1: Which exact versions of the three cards are accepted?
+Choices: Validate individual physical editions; defer unsupported editions
+Recommendation: Explicit three-category edition list; do not promise every issue
+Required input: Issuer, edition, authoritative blank/reference, version, named reviewer
+Approval authority: Owner chooses intended scope; institution validates permitted variants
+Status: NOT APPROVED
+
+D02.2: Which sides, fields and portrait location are required for each variant?
+Choices: Reference-backed sides/field/portrait maps; postpone unavailable layouts
+Recommendation: Use issuer-backed per-side references; Postal remains unresolved
+Required input: Exact sides, literal labels, date/ID formats, portrait region, orientation and quality fixtures
+Approval authority: Institution layout/identity authority plus technical reviewer
+Status: NOT APPROVED
+
+D02.3: Which privacy-safe references/fixtures and evidence prove profile readiness?
+Choices: Approved synthetic/blank fixtures and authorized sources; stay synthetic-only otherwise
+Recommendation: Safe annotated fixtures plus actual institutional source admission
+Required input: Fixture hashes, calibration criteria/report; actual issuer/source access and complete registry scope
+Approval authority: Institution/controller authorizes processors; owner names technical reviewer
+Status: NOT APPROVED
+
+D02.4: Have the chosen profiles passed actual parsing and Android capture tests?
+Choices: Run per-variant parser/camera/gallery/retake tests; remain unaccepted otherwise
+Recommendation: Later genuine/device positive and negative tests
+Required input: Actual approved APK/device/results after consolidated build; no tests now
+Approval authority: Owner session approval and institutional participant authorization
+Status: NOT APPROVED
+
+D04.1: What exactly will applicants read and authorize?
+Choices: Reviewed purpose-specific notices; keep real data disabled
+Recommendation: Actual versioned upload/OCR, submission, facial capture and facial processing notices
+Required input: Actual text/languages, lawful basis, purposes, contacts, refusal/appeal, participants, providers/regions/transfers
+Approval authority: Controller/DPO and applicable legal reviewer; student alone cannot approve
+Status: NOT APPROVED
+
+D04.2: Who may see evidence, and who controls encrypted storage and keys?
+Choices: Least privilege and named encrypted-key custody; avoid broad evidence access
+Recommendation: Purpose-limited reviewer access, audited export, named key/ACL custodian
+Required input: Role/read/display/export matrix, storage locations, key rotation/recovery, ACL verification
+Approval authority: Controller/DPO/security custodian
+Status: NOT APPROVED
+
+D04.3: How long is each category kept and when is it deleted?
+Choices: Justified category/case schedules; no invented indefinite retention
+Recommendation: Approve triggers/durations/actions/grounds/holds separately per category
+Required input: Approved durations and triggers for drafts/source/portraits/results/revisions/consents/audit/rejections/backups
+Approval authority: Controller/DPO/records/legal authority
+Status: NOT APPROVED
+
+D04.4: What happens in backups, preservation holds and restored copies?
+Choices: Minimized encrypted copies with hold/restore controls; avoid uncontrolled raw backups
+Recommendation: Inventory actual copies first, then object-specific erasure and restoration suppression
+Required input: Actual copy/object formats, provider terms, deletion/absence APIs if any, holds/restores and proof
+Approval authority: Controller/DPO, backup owner and provider contract owner
+Status: NOT APPROVED
+
+D04.5: Who handles withdrawal, corrections and deletion, and proves completion?
+Choices: Named authorized operation and proof; avoid ad-hoc deletion
+Recommendation: Use guarded local worker only after approved scope; separately track provider/backups
+Required input: Authorized operator/capabilities, channel/cadence, evidence categories, holds, reconciliation and proof
+Approval authority: Controller/DPO/operations; separate exact execution approval
+Status: NOT APPROVED
+
+OTHER REQUIRED INPUTS
+A. Registry/issuer data owner: authorized custodian/export protocol, stable
+pseudonymous identity keys, jurisdiction/status dates, complete current account
+scope, duplicate/fraud rules, actual evidence-bound issuer determination and
+eligibility rule/version. Approve source identity, key custody, refresh/expiry,
+correction/race rules. A resident-name or purok match is not authenticity.
+Manual per-case preapproval is manual review, not demonstrated unattended KYC.
+Use FUNCTIONAL-CONTRACTS.txt and configuration/REGISTRY.disabled.json.
+B. Backup/security custodian: actual source/backup/cloud/version/archive inventory,
+DB restore tooling and approved isolated/official operating boundaries; independent
+journal location excluded from restore, current external checkpoint, encryption/
+key rotation/recovery, DACL/permissions, legal holds, deletion/restore policy and
+authorized operators. Development journal10000-event bound needs an approved
+archive/rotation design before scale; no silent reset. No provider/archive adapter
+claimed for infrastructure not yet specified. See RECOVERY.disabled.json.
+C. Treasury/service authorities: complete SERVICE-FISCAL-CONFIGURATION.csv for
+three services; actual prices/explicit zero, waivers/effective dates and named
+pricing/collection/reconciliation staff. OWNER CLARIFIED: residents pay physically
+at Barangay Hall upon pickup. Internal staff collection/receipt/audit source is
+implemented; external cashier export, signed ledger producer, online gateway,
+wallet or payment subscription is NOT required. Free requests need no payment
+confirmation or paid receipt. Keep institutional eligibility/requester/release
+rules. Digital records remain NONFISCAL unless actual institution requirements
+say otherwise; no official fiscal-series or partial-refund extension is assumed.
+See PHYSICAL-PAYMENT-CLARIFICATION.txt and the disabled cashier template.
+D. Trusted development hosting/provider: approved private isolated DB and HTTPS
+backend, pinned artifacts/SDK/IAM/short-lived native role, actual region/account,
+participant admission, genuine consent, quotas/budget and D04 processing/retention/
+AWS AI-use opt-out decisions. Current architecture uses inline bytes, no S3 output
+or face collections; unavailable session data is not certified provider erasure.
+E. Calibration: actual approved per-edition/per-side OCR/portrait/quality policy
+and representative authorized data; Face Liveness/comparison thresholds and
+positive/negative/uncertain cases. No genuine calls or data collection in this step.
+F. Assistant/content authority: approve public corpus/requirements/current fees,
+model/IAM/region/budget and existing bounded grounded FAQ scope. Broader free-form
+generation is conditional additional scope, not silently considered implemented.
+
+ORDER AFTER APPROVALS (separate exact execution approval still required)
+1. Complete/review private artifacts from the disabled templates; never enable
+   false/null placeholders. Keep keys/credentials out of source and chat.
+2. Review actual host-specific backup/DB restore plan; initialize a genuinely
+   new journal only if no prior journal/deletions exist. For restored systems use
+   the existing CURRENT external journal/checkpoint; missing history is STOP.
+3. Admit trusted isolated development backend; separately approve guarded registry
+   import/recovery operations and verify artifacts/current scope. No automatic
+   production mutations, destructive erasure, generic SQL dump import or scheduler.
+4. One separately approved integrated EAS build using existing project and strict
+   upload scope; preserve production APK/signing and project privacy requirements.
+5. One consolidated native MariaDB/HTTP, browser/physical Android, positive/negative
+   document/gesture/provider/automatic-registration acceptance campaign. Verify
+   genuine no-admin automatic approval and failed/uncertain pending/manual review.
+6. Native backup/restore/retention/ACL and official fiscal operational acceptance
+   on approved disposable infrastructure. Then explicit coordinated release gate.
+
+No further blanket engineering prompt is needed. Conditional adapters/rules still
+require the actual approved source/policy specification. Genuine automatic approval
+is mandatory and UNACCEPTED. Production remains NO-GO.

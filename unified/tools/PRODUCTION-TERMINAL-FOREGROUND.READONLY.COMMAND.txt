@@ -1,0 +1,38 @@
+(
+set +x
+set +v
+if /usr/bin/timeout --foreground 45s /usr/bin/python3 -I -S -B -c '
+import getpass,hmac,os,signal,sys,termios,warnings
+def expired(*_):
+    raise TimeoutError()
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split(".")[0]!="srv2145834":
+        raise RuntimeError("EXPECTED_ADMINISTRATOR_HOST_REQUIRED")
+    if not sys.stdin.isatty() or not sys.stderr.isatty():
+        raise RuntimeError("ORIGINAL_CONSOLE_TERMINAL_REQUIRED")
+    if os.tcgetpgrp(sys.stdin.fileno())!=os.getpgrp():
+        raise RuntimeError("FOREGROUND_CONSOLE_REQUIRED")
+    before=termios.tcgetattr(sys.stdin.fileno())
+    signal.signal(signal.SIGALRM,expired)
+    signal.alarm(30)
+    print("CONSOLE_FOREGROUND_R2_TEST_PUBLIC_TEXT_ONLY_NO_PASSWORD",flush=True)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error",getpass.GetPassWarning)
+        entered=getpass.getpass("Type ORO-TERMINAL-CHECK-ONLY then Enter (hidden): ",stream=sys.stderr)
+    signal.alarm(0)
+    if termios.tcgetattr(sys.stdin.fileno())!=before:
+        raise RuntimeError("TERMINAL_SETTINGS_NOT_RESTORED")
+    if not hmac.compare_digest(entered,"ORO-TERMINAL-CHECK-ONLY"):
+        raise RuntimeError("PUBLIC_TEST_TEXT_MISMATCH")
+    print("CONSOLE_FOREGROUND_R2_HIDDEN_INPUT_PASS_NO_CREDENTIALS_NO_BACKUP",flush=True)
+except (Exception,KeyboardInterrupt) as error:
+    code=str(error) if type(error) is RuntimeError else type(error).__name__
+    print("CONSOLE_FOREGROUND_R2_INPUT_STOP code="+code,flush=True)
+    raise SystemExit(1)
+finally:
+    signal.alarm(0)
+'
+then oro_terminal_exit=0; else oro_terminal_exit=$?; fi
+printf 'CONSOLE_FOREGROUND_R2_INPUT_EXIT_CODE=%s\n' "$oro_terminal_exit"
+exit "$oro_terminal_exit"
+)

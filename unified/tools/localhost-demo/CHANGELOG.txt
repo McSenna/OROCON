@@ -1,0 +1,66 @@
+OROCONNECT LOCAL IMPLEMENTATION - 13 DECEMBER 2026
+
+Backend
+- Added an explicit private, hash-pinned XAMPP localhost-demo configuration for
+  oroconnect_local_demo:3306. The application has schema-scoped DML privileges;
+  production admission, session, CSRF, rate limits and ownership remain active.
+- Added a project PHP configuration with GD/Intl/PDO/cURL required by image
+  validation, OCR, PDF and database flows. Repaired the corrupt local mysql.db
+  privilege index after taking a private backup; no production database touched.
+- Connected the existing hybrid matching evaluator to the isolated adapter.
+  Birthdate/address and observed unchanged identity fields corroborate the unique
+  normalized Masterlist match. The synthetic artifact cannot admit production.
+- Enabled the local Postal ID profile while retaining provisional-layout manual
+  review and the existing production profile gates. No biometrics are invoked.
+- Allowed Gmail-format OTP capture only in the pinned local demo. No real mail
+  delivery or production notification transport is changed.
+- Routed administrator OTP resend through the same integration mail adapter.
+- Fixed manual approval after an unmatched registration has a provisional profile.
+  The unused pending profile is retained/inactivated with an audit entry, and the
+  official record is linked atomically. Existing verified or used links still deny.
+- Aligned local hybrid service assurance and /me capabilities with the committed
+  policy audit. Historical name-only approval restrictions remain unchanged.
+- Avoided inventing a first/middle-name split from multiword comma-form OCR names.
+- Configured demonstration fees through DocumentFinanceService, explicit cashier
+  capabilities, requester requirements and retained PDF review. Local generated
+  output retains a demonstration watermark. Three additive PDF tables are migrated.
+- OroBot detects borrowed service nouns more accurately, distinguishes Indigency
+  from Certification, uses live fees and returns short language-matched fallback
+  guidance. The existing provider adapter and privacy boundary are preserved.
+
+Administrator frontend
+- Added the unified local environment and dev:local/build:local commands.
+- Added a clear fictional/demo notice without changing the established UI design.
+- Retained the existing Axios rejection-handler correction that prevents the
+  undefined.call error. Its mounted regression passed against this source.
+- Contained the populated payment table at phone widths while keeping its own
+  horizontal scrolling and all columns.
+
+Mobile
+- Fixed synthetic correction uploads that incorrectly always submitted revision 1.
+- Offered the ID options returned by the server policy, including local Postal ID.
+- Kept synthetic Postal autofill admission explicit instead of enabling it for an
+  unconfigured ID profile. Existing unsupported-profile validation stays covered.
+- Used the selected Postal test fixture rather than the Driver's License fixture.
+- Fixed local TypeScript/Expo commands for the reused dependency tree's missing
+  executable shims. No APK, native dependency or EAS build was changed/submitted.
+
+Local tooling and deliverables
+- Added protected local launchers, private credentials/OTP access and a separate
+  runtime directory with Windows ACLs for the user, sandbox account and SYSTEM.
+- Added real HTTP/TypeScript/PHP/MariaDB registration, correction, document,
+  cashier, appointment, complaint, ownership, session and CORS campaigns.
+- Added metadata/foreign-key checks, parser/unit regressions, source syntax checks,
+  LAN/Expo manifest checks and compiled browser acceptance.
+- Exported OROCONNECT-LOCAL-FIXED.sql and restored it into a new temporary local
+  schema. Table-by-table row counts and 12 triggers match; repeating the additive
+  migration preserves records. The scratch schema alone is cleaned up afterward.
+- Prepared a verified production source candidate without local SQL, credentials,
+  upload keys, private policies, compiled local assets, dependencies or APKs.
+
+Limits retained
+- Real issuer ID layouts and real Gmail dispatch have no acceptance claim here.
+- Native Android camera/gallery, phone networking and physical print/cash handling
+  require device/operator acceptance. HTTP attachments and print intents were tested.
+- OroBot's actual AI provider was preserved, not called from the isolated demo.
+- TextBee remains postponed; automated biometrics remain disabled.

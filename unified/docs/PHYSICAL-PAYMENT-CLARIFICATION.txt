@@ -1,0 +1,80 @@
+OWNER SCOPE CLARIFICATION -- 2026-12-04
+Same unified candidate, original 13-feature scope and existing Expo project.
+OroConnect is NOT an online payment platform. No gateway, GCash, cards, wallet,
+online checkout or external payment service is required or added.
+
+ADMIN AND RESIDENT FLOW
+Document Management -> Manage document prices reuses the finance fee-version
+service. Authorized pricing administrators enter exact decimal PHP prices,
+including explicit zero, with the existing approved price-policy reference.
+No actual official amounts are supplied by development. Residents cannot set
+prices. The catalogue/review shows requirements, current price, total amount due,
+Pay upon pickup and Barangay Hall. Submitted requests retain the existing immutable
+server-side fee snapshot; changed current prices never rewrite it. Stale quote
+and required-policy checks are unchanged. Request submission does not create a
+paid receipt and does not require a payment.
+
+Process/automatically approve ELIGIBLE requests through the existing eligibility
+rules/source; notify readiness through the existing notification workflow. Those
+institutional eligibility and actual delivery prerequisites remain separate.
+When ready_for_pickup: authorized staff verifies the requester/pickup requirements,
+receives physical cash, enters the actual received amount and explicitly confirms
+receipt at the Barangay Hall. The server requires the exact saved fee. The same
+transaction creates ONE owned digital payment receipt and the staff collection
+audit. Recording cash does not silently release the document. Existing release
+checks remain. Free requests need an approved ZERO snapshot and requester/release
+checks, but NO payment confirmation, imported waiver or paid receipt.
+
+MINIMUM INTERNAL CASHIER ARCHITECTURE
+The existing document_receipts table is the internal payment book. Its original
+physical_cash_received audit records the actual staff declaration, request/owner,
+amount, operation, timestamp and approved cashier policy; the digest binds them.
+This is a physical collection recorded by authorized staff, not a resident's paid
+Boolean and not an external ledger inferred later from a generated receipt.
+The collection audit and receipt commit or roll back together. Exactly-once
+operation/receipt constraints, ownership, requester and reversal guards remain.
+No new table, migration, daemon, payment provider or external export is needed.
+Receipt/PDF is NONFISCAL; official treasury references/authority are not invented.
+Existing imported cashier/export/signed-ledger adapters remain compatible OPTIONAL
+sources; they are no longer a prerequisite for this internal physical workflow.
+Full authorized physical refund/void records reuse the existing immutable reversal
+table and audit. They require separate reconciliation capabilities and actual
+staff confirmation; original receipts remain readable, and reversed receipts
+cannot release documents. No partial-refund or official fiscal-series scope added.
+Analytics reuse recorded receipt/reversal amounts; request submission and zero-fee
+release do not fabricate collections.
+
+SERVER CONFIGURATION / AUTHORIZATION (NO RUNTIME ACTIVATION NOW)
+Disabled template: configuration/PHYSICAL-CASHIER.disabled.json. Merge only approved
+values into an independently reviewed private runtime configuration; do not enable
+the template or expose it as request data. document_cashier requires the documented
+contract, approved=true, actual synthetic_only mode, approval_reference, 64-hex
+approval_sha256 and unexpired integer expires_at. No such real approval is supplied.
+The approval reference must also be in approved_service_policies.cashier.collect.
+Use actual named administrator IDs for grants: fees.configure for prices;
+cashier.collect AND receipts.issue for collections; cashier.reconcile AND
+receipts.reconcile for physical reversals; existing requester/document grants
+remain separate. Broad admin role alone never grants collection authority.
+Pricing policy references still require approved_service_policies.fees.configure.
+Do not replace unrelated existing grants/policies when configuring these values.
+
+EXISTING AUTHENTICATION/CSRF AND STRICT JSON APPLY
+POST admin/services/cash-payments:
+request_id (positive int), amount_received_centavos (positive int equal to saved
+fee), cash_received_confirmed (true ONLY after actual staff receipt), operation_id.
+Server generates the collection/receipt IDs and ownership. No caller owner,
+approval, fee override or online payment token is accepted.
+POST admin/services/cash-payments/reconcile:
+receipt_id, kind (refund|void), reason_code, physical_action_confirmed=true,
+operation_id. Only owned physical records and authorized staff; full amounts only.
+Lost/uncertain responses: preserve operation, read/reconcile state; no automatic
+retry or second collection. An authorized recorded entry is not proof that money
+was physically received independently of the cashier's truthful declaration.
+
+STATUS
+Source and fictional local tests only. Native MariaDB/HTTP/concurrency, human
+browser, physical Android, actual cash operations and notification delivery remain
+NOT TESTED in this adjustment. Registration genuine automatic approval remains
+mandatory and unaccepted; no registration or KYC behavior is changed here.
+No production/VPS/DNS/firewall/main-XAMPP operation, APK build, upload, actual cash,
+real personal data, external service or treasury approval is authorized or created.

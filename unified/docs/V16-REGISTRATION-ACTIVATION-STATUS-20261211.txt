@@ -1,0 +1,131 @@
+OROCONNECT V16 - REGISTRATION ACTIVATION FOLLOW-UP - 2026-12-11
+The owner confirmed that v16 Registration opens and shows the current server
+restriction. Full native registration and the other v16 core upgrade checks are
+not inferred from that reply. Prior physical v14/v15 evidence remains preserved.
+
+DIAGNOSIS
+The live public basic-capability endpoint returns HTTP503. Last successful
+protected-policy read: core-services-kyc-disabled, public registration and real
+ID processing both false, no approved basic artifact references. The newest SSH
+source-metadata probe failed without private output; it does not replace that
+protected policy receipt or prove source freshness. No blind retry was performed.
+
+V16 ALREADY CONTAINS THE ORIGINAL FOUR-STEP FORM
+Eight new offline release-mode checks pass against source identical to signed
+v16: denied/fictional capabilities do not mount the form; the actual PHP public
+capability projection, when admitted in the test, reveals original Account Setup
+and four-stage progress. OTP is in Review and facial processing stays optional.
+The test substitutes the server response and native widgets. It does not prove
+actual Apache admission or Android capture. No new APK is indicated for exposing
+this existing workflow. A confirmed future mobile defect would be assessed then.
+
+REQUIRED BACKEND WORK
+Deploy the already reviewed independent basic router/runtime and administrator
+changes, with an actually approved private policy/source/database/runtime binding.
+Merely changing the old core-release flag is insufficient and would fail its
+validator. Basic runtime validates protected source, five policy artifacts, actual
+HTTPS Apache binding, private encrypted storage, genuine Tesseract, Gmail OTP
+quotas, assigned reviewers, Masterlist/duplicate safety and manual activation.
+Do not mark pending native/physical acceptance as passed to open the route.
+
+TEST EVIDENCE
+The previous18 actual restored-form/client/PHP/Tesseract/MariaDB/admin checks
+remain PASS: OCR, Review-bound local OTP, pending persistence, private evidence,
+Masterlist match, manual staff activation and fresh authenticated login. Native
+widgets were substituted and this test captured OTP locally. Earlier genuine
+Gmail delivery and full local activation acceptance are retained separately.
+The owner completed the prepared current-localhost check:8 checks PASS, exit0.
+The existing sealed intake/Masterlist link remains persisted, protected admin
+access and normal captured administrator OTP work, and fresh resident login/
+cookie session work. No new account, Masterlist record or decision was created.
+No real email/SMS or production change occurred. Initial automatic approval
+review had stopped before execution because workspace credits were exhausted;
+the successful normal-owner execution resolves that local test handoff.
+
+ONE APPROVAL HANDOFF
+REGISTRATION-V16-ACTIVATION-DECISION-20261211.txt assigns the exact decision set to
+the responsible barangay/controller, Masterlist custodian, privacy/evidence/key
+custodians, reviewers and Gmail operator. No actual approval has been obtained.
+The operator must bind their approved artifacts and actual native acceptance,
+then obtain coordinated production deployment authorization after current backup
+and restore checks. Development/build approval cannot substitute for that record.
+
+TextBee is postponed. Existing keys/device/delivery evidence remain unchanged.
+SMS is not a prerequisite for basic Gmail/manual-review registration. Existing
+accounts, sessions, records, R11, signed v16 and both sealed manifests are intact.
+No new app/backend source changes, cloud build, production activation, real email
+or SMS occurred during this diagnosis. This work updates tests and evidence only.
+
+CURRENT ACTIVATION PREPARATION - 2026-12-11
+Reviewed inactive packet: releases/registration-activation-v16-20261211-r2.
+Manifest SHA256: 1cb83cbebf096435d068dd8b22f735cf8bf94a5452671c77f52273bcdfafb36a
+The packet15 members and665 source bindings match the existing sealed production
+payload inventory. Five policy drafts remain unapproved;39 actual PHP checks
+confirmed their refusal. All completed app checks are reused rather than rerun.
+Private configuration is prepared as a preserve-existing-values changeset, not a
+replacement secrets file. Actual approval references/paths/receipts remain blank.
+Do not load the drafts or enable a server flag to bypass missing acceptance.
+The owner supplies the actual controller decision or approved document locations
+using DECISIONS-TO-COMPLETE.json and the human approval handoff. No institutional
+approval has been obtained. Native/private runtime and full Android registration
+acceptance remain pending;the existing policy requires actual physical acceptance
+before public admission. Agree a controlled authorized acceptance execution path;
+never mark that gate passed simply to perform its first test.
+Signed v16/backend payload remain unchanged. OTP stays in Review, facial remains
+optional,manual staff activation remains required,and TextBee remains postponed.
+No real email/SMS,build,deployment,public registration or credential copying occurred.
+
+CURRENT EXACT-GATE AUDIT AND STAFF COMPATIBILITY CORRECTION - 2026-12-11
+Read REGISTRATION-GATE-MAP-20261211.txt for exact fields,5 trusted basic variables,
+capability contract,error checks,security/admin/process distinction and actions.
+Current backend review: releases/official-coordinated-deployment-20261211-r4
+Backend manifest459bff8209f81c9465250cb685d125a675f3b6d4a68c290b61fb5b4d3de6a1d4
+Payload5a63c53863a5a97d30220b2d995253c9e8e1f68023cc762d63969d3d639eaf12
+Current inactive activation: releases/registration-activation-v16-20261211-r3
+Activation manifestfd535808a1e6fda517c94ab279404e9f189a104eb2146b79115540bff141c552
+Only2 runtime files differ from prior held backend;664 payload members and signed
+v16 remain unchanged. Existing narrow administrator compatibility would have
+been discarded when switching to basic scope;the affected correction now retains
+it behind actual private-release verification. It does not grant identity-review
+or financial authority or modify an account.5 affected suites PASS;the revised
+payload integrity/closure/bootstrap and inactive source binding pass. Existing
+18-form/API/database/admin and fresh8-check local evidence remain valid at their
+documented scopes;actual native/private registration acceptance remains pending.
+Do not use earlier copied component references inside historical packets to
+authorize a newer release. Use the current manifest references in this update.
+Formal approval records are project release-governance requirements,distinct
+from security checks and not asserted to be inherent Android/Expo/Gmail rules.
+Keep genuine processing permission,OTP/ownership/private evidence/manual review.
+Existing Gmail/admin email grant must be preserved when merging release metadata.
+The physical-preacceptance prerequisite needs actual approved native test evidence;
+signing a policy document cannot substitute for it. No gate was bypassed.
+No APK rebuild,production change,real email or SMS occurred.TextBee is postponed.
+
+CURRENT ISOLATED NATIVE PREPARATION AND POLICY RECOMMENDATIONS
+Six specific proposed decision groups and editable official decisions are in
+REGISTRATION-POLICY-RECOMMENDATIONS-20261211.txt. No approval was invented or loaded.
+The existing corrected R4 backend and inactive R3 private changeset are retained;
+REGISTRATION-ACTIVATION-VERIFICATION-CHECKLIST-20261211.txt binds their current
+manifests and current backup/restore/cutover/rollback requirements.
+
+A temporary Expo Go entry is staged from frozen v16 under .build-private;239 of
+244 source members, including registration/native/security components, are exact.
+Only test transport/entry/config/build-profile selection differs. This creates no
+APK, backend, database or official release architecture. It can use explicit USB
+loopback forwarding instead of the previous hotspot.24 offline transport/build
+guards and TypeScript pass. The official APK and both release packets are intact.
+
+Native execution remains NOT TESTED. The owner cannot free emulator memory and
+confirmed USB testing unavailable. No Android/adb/Metro process was launched.
+Native output must also be admitted by exact fictional-image hash before upload;
+native re-encoding is not assumed byte-identical to a desktop fixture. Separate
+genuine Gmail, exact signed-v16 and native Apache acceptance are not inferred.
+Review NATIVE-REGISTRATION-ACCEPTANCE-SETUP-20261211.txt for the prepared execution
+and evidence boundaries. No request to free memory or start another APK build.
+
+The retention review identified an additional activation dependency: approved
+basic-policy categories/triggers need a reviewed basic-scope retention procedure.
+The existing erasure worker deliberately admits genuine development only; its
+presence does not prove production basic erasure, holds or recovery accepted.
+No retention schedule, deletion interval or acceptance flag was enabled. Policy
+recommendations include proposed periods for review, not deployed settings.

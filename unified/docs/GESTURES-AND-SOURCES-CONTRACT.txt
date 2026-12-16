@@ -1,0 +1,149 @@
+OROCONNECT UNIFIED -- GESTURES / SOURCES / ERASURE, 2026-12-04
+Candidate source implementation; no operational or release acceptance.
+
+NATIVE INTERACTION
+GestureCamera.kt uses bundled ML Kit16.1.7 and CameraX1.4.2. Real front-camera
+frames feed GestureSequence.java: center -> applicant-left -> center ->
+applicant-right -> center/open eyes -> closed eyes -> reopened eyes.
+Multiple/lost/changed tracking resets the sequence; bad pose, unknown eye states,
+stale frames, cancellation and expiry cannot complete it. Monotonic45s budget;
+original server deadline is never extended. At least60s reserve at start,45s
+before AWS handoff. Frame close precedes owned CameraX unbind, detector close
+and AWS startup. Hardware handoff remains physically UNTESTED.
+FLAG_SECURE and original session/memory/credential/signing guards remain.
+No face images/landmarks/local scores are persisted, logged or emitted to JS.
+Native process/background interruption is terminal. Retry means a separately
+admitted fresh server attempt; never auto-reuse the AWS session.
+
+These gestures are CLIENT interaction, not PAD, recognition or trusted identity.
+AWS liveness and server face comparison remain separate mandatory checks; local
+completion does not grant approval or become a server-verified biometric fact.
+If independently trusted proof of this EXACT gesture sequence is mandatory,
+an institution-authorized provider/attested capture and calibrated server
+evaluator is still required. AWS's different challenge is not proof of exact
+left/right/blink. No such extra provider or assurance decision is invented.
+Real-phone applicant-left/right sign, tracking, blink timing, accessibility,
+different devices, denied permission, background and camera handoff are required.
+
+COMPATIBILITY / TERMS
+Expo54.0.37, React19.1.0, RN0.81.5 and npm lock retained. minSDK24 meets ML Kit's
+API23 minimum. CameraX1.4.2 matches Amplify liveness1.13.0's release catalogue.
+Declared compatibility is source review, NOT Gradle/dependency-resolution PASS.
+ML Kit's on-device SDK has no per-call charge; actual AWS usage remains separate.
+Google API/ML Kit terms apply (not a blanket Apache license for the model);
+controller must review usage/performance telemetry terms and D04 disclosure.
+Sources:
+https://developers.google.com/ml-kit/vision/face-detection/android
+https://developers.google.com/ml-kit/vision/face-detection/face-detection-concepts
+https://developers.google.com/ml-kit/guides
+https://developers.google.com/ml-kit/terms
+https://developer.android.com/media/camera/camerax/analyze
+https://raw.githubusercontent.com/aws-amplify/amplify-ui-android/release_liveness_v1.13.0/gradle/libs.versions.toml
+
+DOCUMENT QUALITY v2
+Existing bounded MIME/GD decoder, dimensions, focus and exposure remain. New
+DocumentFrameQuality measures coherent axis-edge boundary CANDIDATES, margins,
+candidate area, connected clipped-highlight fraction and edge/text-detail density.
+Optional approved image_quality.frame_rules keys, in this canonical order:
+require_boundary, min_margin_fraction, min_area_fraction,
+max_clipped_component_fraction, min_edge_density, orientation.
+orientation is any/landscape/portrait; EXIF-upright aspect is used. Decisions need
+actual D02 layouts and calibration, never fictional-test thresholds. Unknown
+boundary does not prove a complete ID. White paper can clip; highlight detection
+is not calibrated glare classification. Perspective corners and actual text
+rotation remain NOT ESTABLISHED. Actual OCR/parser uncertainty remains separate.
+v1 attestations cannot pass the new detector-version binding; do not rewrite
+old receipts. Obtain a newly authorized capture/measurement when integrated.
+
+AUTHORIZED REGISTRY PRODUCER
+Optional sources.local_registry has ordered keys:
+contract=registration-registry-snapshot.v1, execution_authorized=true,
+synthetic_only=false, issuer, snapshot_file, snapshot_sha256, jurisdiction,
+account_scope_sha256, eligibility_rule_sha256, max_age_seconds, expires_at.
+Issuer must be approved in sources. Private canonical JSON, <=1MiB, <=3000
+rows per collection, age<=3600s (actual approved shorter age must be supplied).
+No default source, access grant or real record has been configured.
+Snapshot keys:
+contract=registration-registry-records.v1, synthetic_only, exported_at,
+expires_at, jurisdiction, account_scope_sha256, complete_account_scope,
+documents, persons, accounts.
+documents[] keys:
+intake_id,user_id,revision,evidence_sha256,id_type,profile_id,identity_key,
+authenticity_state,eligibility_state,eligibility_rule_sha256,valid_until,
+source_reference.
+persons[] keys:
+identity_key,resident_id,jurisdiction,residency_state,valid_from,valid_until,
+fraud_state.
+accounts[] keys: identity_key,user_id,state.
+Source owner must supply stable pseudonymous keys, current residency,
+complete duplicate-account scope/refresh, actual issuer authenticity
+determinations BOUND TO THE OWNED IMAGE AND REVISION, eligibility rule/version
+and explicit decision, fraud rules, expiry, export custody and approval pin.
+A resident list/name/purok match alone provides NO document authenticity or
+registration eligibility. Public ID viewers are not assumed to be APIs.
+Negative, unknown, other-account, ambiguous, stale and changed evidence fail
+closed or return explicit negative facts. Final DB row locks remain necessary.
+Manual per-case export is manual-source review, not demonstrated unattended KYC.
+Publisher uses existing nonce/policy/context HMAC contract and exclusive
+<requestdigest>.result.json; a revised intake gets a different immutable result.
+Synthetic evaluator cannot publish in genuine mode. Tests use fictional
+determinations/keys only and do NOT confer real processing authority.
+
+PROVIDER AND BACKUP PRIVACY
+New REQUIRED retention.provider_storage ordered keys:
+contract=aws-inline-liveness.v1, approved=true, mode=inline-only,
+audit_images_limit=0, output_bucket=null, face_collection=null, terms_sha256,
+approval_reference, expires_at. Actual approved terms hash/ref is required;
+there is no fabricated notice, duration or opt-out approval.
+Adapter requests AuditImagesLimit0; never OutputConfig, IndexFaces or collections.
+Unexpected audit images/S3 output fail closed. Inputs/reference image stay in
+memory; existing persisted metadata remains under local retention controls.
+AWS says session data becomes unavailable after3min. This is NOT a certified
+deletion result or a promise about underlying provider retention/training.
+No DeleteFaceLivenessSession API or imaginary S3 deletion is implemented.
+Actual provider terms/Organizations AI opt-out/controller authorization remain.
+https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateFaceLivenessSession.html
+https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-faq.html
+
+Local backup category reuses existing retention holds, durable reservation,
+authorization, transaction guard and deletion receipts. No scheduler/default
+permission is enabled. registration_backup_inventory config ordered keys:
+execution_authorized, inventory_file, inventory_sha256.
+Inventory ordered keys: contract=registration-local-backups.v1,
+approval_reference,expires_at,complete_local_scope=true,writers_frozen=true,
+roots,copies. Private canonical file <=1MiB; private canonical roots outside
+htdocs; <=3000 copies. copies[] keys:
+evidence_id,plaintext_sha256,root,name,ciphertext_sha256,bytes.
+name must be64hex.enc; no paths from clients. Duplicate/shared copies, altered
+digests, traversal, unsafe roots, hardlinks and expired/revoked policy fail.
+Only approved individually addressable local copies are supported. All present
+copies are checked before erasure. Root/file OS custody must actually be secured;
+Windows ACLs and writer freeze need custodian verification, not a JSON assertion.
+No archive rewrite, object-version deletion, remote-provider erasure, physical
+secure-wipe or whole-backup completeness is claimed. Custodian must inventory
+the real backup architecture before selecting other source-specific adapters.
+Retained purged/unknown evidence tombstones now block central evidence reads
+even if its encrypted file is restored. Restoring an OLD database still needs
+a current independent tombstone journal and a reviewed restore procedure;
+that restore integration remains OPEN until the actual backup design is supplied.
+
+FINANCE
+Existing internal cashier/ledger, owner-bound receipt, refund and void retained.
+Document release now rechecks CURRENT payment/waiver fact, so a fresh source
+refund/void blocks release even before local reversal reconciliation. History
+PDF/read remains intact. Current source export must be refreshed and approved.
+Official fiscal series/numbering/reissues/partial refunds remain policy-dependent;
+existing OroConnect receipt remains NONFISCAL. No fees or treasury authority made up.
+
+ACCEPTANCE / NEXT WORK
+No Android native compile/build/export/device/provider/native DB/HTTP run in
+this step. Future consolidated build stays in ianjames123/oroconnect-mobile.
+218 exact upload leaves exclude credentials/signing keys/private data; no upload.
+Production and genuine automatic approval acceptance remain NO-GO.
+Remaining independent engineering: robust perspective/text-rotation quality
+classification before claiming complete R07; full restore/tombstone integration
+and other actual storage adapters once inventory exists. Source-specific issuer,
+service eligibility and fiscal coding depend on actual institutional rules;
+broader generated assistant scope still requires owner decision. These are not
+quietly classified as complete. Do not restart general test campaigns or build
+until the separately approved consolidated acceptance/build prerequisites exist.

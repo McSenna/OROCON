@@ -1,0 +1,79 @@
+OROCONNECT V15 INTEGRATION ACCEPTANCE CHECKPOINT
+
+Production R11 and the official APK download are unchanged. No v15 EAS build or
+public registration activation has been performed. The original-signed physically
+accepted v14 baseline remains preserved.
+
+COMPLETED THIS CAMPAIGN
+Genuine registration Gmail: one authorized mailbox, real SMTP TLS/authentication/
+DATA acceptance, owner Inbox receipt and bound OTP verification. Genuine Tesseract
+processed an authorized fictional image. The same registration was persisted as
+pending manual review, visible to the administrator, matched to a fictional
+Masterlist record, approved through the protected manual endpoint and activated.
+Fresh normal resident login and session succeeded. No facial provider or automatic
+identity approval was used. This is localhost acceptance, not production rollout
+or physical registration camera acceptance. OTP values are excluded from reports.
+
+Owner additionally confirms v14 photo upload and administrator viewing passed.
+Camera/Gallery capture, startup/login/session, bottom tabs, OroBot positioning and
+calendar remain accepted. Preview removal/replacement is not separately confirmed.
+APT-00000011 mobile/database/live-admin acceptance and genuine Qwen evidence are
+reused. No duplicate production transaction, model benchmark or integrity audit.
+
+REGRESSION RESULTS
+Mobile sweep: 532/533 initially; the sole failure was a stale enhanced-receipt test
+missing its required revision. The corrected affected 19 cases pass; malformed
+receipts remain rejected. Administrator frontend 319/319, mobile TypeScript and
+v15 basic-scope Hermes export pass. Seventeen selected backend suites pass after
+correct test-runtime isolation and exact SQL-fixture corrections. Earlier failed
+receipts remain preserved. SQLite/inert tests do not replace native concurrency.
+
+V15 PREPARATION
+Frozen public source: releases/android-v15-20261210-r1 (240 files).
+Existing project/package/API, original signer binding and accepted native stack
+are retained. Basic registration requires new mobile JavaScript; v14 cannot be
+enabled by backend configuration alone. No upload/build authorization is inferred.
+
+REMAINING IMPLEMENTATION AND RELEASE HOLDS
+1. Complete and test the independent production basic server adapter. The local
+   fictional adapter cannot serve as production admission. Advanced runtime still
+   combines facial/provider approval requirements; no such requirement was bypassed.
+2. Bind approved real document profiles/notices/retention/key/reviewer/Masterlist
+   rules using BASIC-REGISTRATION-ACTIVATION-CHECKLIST.txt. No invented approvals.
+3. Obtain the approved requirements/fees/policy versions and financial assignments
+   for all three document types. See REMAINING-PRODUCTION-CONFIGURATION-DECISIONS.txt.
+4. Finish frozen-source preflight, fresh cloud allowance/signer/active-build guards,
+   obtain one concrete v15 build approval, verify the signed APK and test the new
+   registration path physically before publication.
+5. Review the final website/backend package and guarded deployment procedure;
+   production/public registration/download changes remain unauthorized.
+
+TextBee is postponed by the owner and is not a v15 blocker. No SMS was sent.
+
+AUTOMATIC REVIEW LIMIT
+The proposed active second-dispatch guard test was rejected because it invoked
+the real delivery method. It was not run and was retired. The safer read-only
+reservation/result/temporary-file cleanup check passed without invoking delivery.
+
+DOCUMENT PDF FOLLOW-UP - LOCAL PASS, SEPARATE HELD REVIEW
+All three actual mobile document forms -> PHP/MariaDB automatic populated draft
+-> actual compiled admin manual content review/approval -> identical retained
+preview/download/print-window bytes -> prepared status and owned notifications
+passed.81 PDF checks,40 affected frontend cases and8 backend suites reconciled
+PASS. Actual downloaded PDFs rendered/inspected in Windows native reader. No
+physical printing or physical Android document submission acceptance is claimed.
+See DOCUMENT-PDF-INTEGRATION-ACCEPTANCE-REPORT.txt and
+releases/document-pdf-review-20261210-r1. The frozen v15 archive/240 sources/653
+preflight checks remain unchanged. Production R11 and download are untouched.
+
+BASIC PRODUCTION ADMISSION FOLLOW-UP
+Independent basic policy contract:69 inert checks PASS without facial/AWS
+prerequisites. It is not yet a wired runtime adapter;no public registration was
+enabled. See releases/basic-production-policy-review-20261210-r1/DO-NOT-DEPLOY.txt
+for the exact remaining loader/composition/HTTP/device and institutional holds.
+
+PRIVATE BASIC POLICY LOADER FOLLOW-UP
+Fourteen additional private-file/source-custody checks PASS. No HTTP dispatcher
+or public processing was enabled. The trusted policy inspector is implemented;
+production vhost/database/evidence/mail/manual-review composition and wiring
+remain unfinished. See basic-production-policy-review-20261210-r2.

@@ -1,0 +1,44 @@
+--- consumed-r1/worker.py
++++ fresh-r2/worker.py
+@@ -6,7 +6,7 @@
+ from pathlib import Path
+ import hashlib,hmac,json,os,re,selectors,stat,subprocess,sys,time
+ 
+-ROOT=Path('/root/oroconnect-backups/official-migration-rehearsal-20261208-r1')
++ROOT=Path('/root/oroconnect-backups/official-migration-rehearsal-20261208-r2')
+ BACKUP=Path('/root/oroconnect-backups/official-upgrade-20261208-r5')
+ LIBRARY_PIN='e91d0ade4df16ff632c5556fe7b8f272316854f40d75f2b8760c55249399ac36'
+ SCHEMA_PIN='45f7c1c2e8693bff5607a797f477b4feca5e4f538bd91d3b690acb6c7a888a58'
+@@ -32,7 +32,7 @@
+     # Two fixed unit-name locations: worker's cgroup identity and parent launcher.
+     if text.count('oroconnect-official-recovery-')!=2 or text.count('-20261208-r5.service')!=2:
+         raise RuntimeError('NATIVE_SUPERVISOR_SOURCE_CONTRACT_CHANGED')
+-    text=text.replace('oroconnect-official-recovery-','oroconnect-official-migration-').replace('-20261208-r5.service','-20261208-r1.service')
++    text=text.replace('oroconnect-official-recovery-','oroconnect-official-migration-').replace('-20261208-r5.service','-20261208-r2.service')
+     hook="        if schema(socket)!=record['details']['schema_sha256']:raise Stop('RESTORED_SCHEMA_FINGERPRINT_MISMATCH')\n"
+     if text.count(hook)!=1:raise RuntimeError('MIGRATION_HOOK_CONTRACT_REQUIRED')
+     text=text.replace(hook,hook+'        migration_details=migration(socket)\n')
+@@ -109,6 +109,12 @@
+             except subprocess.TimeoutExpired:pass
+         for i in range(len(error)):error[i]=0
+ 
++def validate_auth_versions(query,Stop):
++    # Canonical zero is a valid credential epoch, never a replacement for proof.
++    auth_column=query("SELECT COLUMN_TYPE,IS_NULLABLE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='oro_live_v2' AND TABLE_NAME='users' AND COLUMN_NAME='auth_version'")
++    if len(auth_column)!=1 or not re.fullmatch(r'bigint(?:\(20\))? unsigned\tNO',auth_column[0]):raise Stop('EXISTING_AUTH_VERSION_SCHEMA_INCOMPATIBLE_NO_REWRITE')
++    if query('SELECT COUNT(*) FROM users WHERE auth_version IS NULL OR auth_version<0 OR auth_version>18446744073709551615')!=['0']:raise Stop('EXISTING_AUTH_VERSION_INVALID_NO_REWRITE')
++
+ def migrate(lib,socket):
+     p=packet();Stop=lib['Stop'];tables=lib['TABLES']
+     def query(sql):return lib['command'](lib['client'](socket)+['--database=oro_live_v2','--execute='+sql],15).decode('utf-8').splitlines()
+@@ -124,7 +130,9 @@
+     for t,expected in expected_enums.items():
+         found=query("SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='oro_live_v2' AND TABLE_NAME='"+t+"' AND COLUMN_NAME='status'")
+         if found!=[expected]:raise Stop('EXACT_EXISTING_ENUM_REQUIRED_'+t.upper())
+-    if query('SELECT COUNT(*) FROM users WHERE auth_version IS NULL OR auth_version<1')!=['0']:raise Stop('EXISTING_AUTH_VERSION_INVALID_NO_REWRITE')
++    # CredentialVersion::normalize and the existing password-recovery migration
++    # define zero as a valid initial credential epoch. Preserve every value.
++    validate_auth_versions(query,Stop)
+     # Existing constraints/indexes/triggers are compared without exposing rows.
+     metadata_sql=("SELECT 'I',TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME,COALESCE(SUB_PART,0) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA='oro_live_v2' ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX;"
+         "SELECT 'F',TABLE_NAME,CONSTRAINT_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA='oro_live_v2' AND REFERENCED_TABLE_NAME IS NOT NULL ORDER BY TABLE_NAME,CONSTRAINT_NAME,ORDINAL_POSITION;"

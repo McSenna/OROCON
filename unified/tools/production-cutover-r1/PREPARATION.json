@@ -1,0 +1,12 @@
+{
+  "status": "CONCRETE_PRODUCTION_CUTOVER_PREPARED_NOT_AUTHORIZED_OR_EXECUTED",
+  "review_manifest_sha256": "3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e",
+  "transfer_manifest_sha256": "91c31ea98c63ddd02ede4c630e82d132184e9caa28b1ae2c33d7ad742dcf1b10",
+  "archive_sha256": "ae1741be384da5cc82dc33ec22e0e7f6a2e2ad5810ac12302a5b272b5cc7dc5f",
+  "archive_bytes": 337920,
+  "stage_command_sha256": "edb5210499feaa81f56666b5cec28d11e49d6170584573ed3ab1b08dff5e3f4a",
+  "offline_tests": 16,
+  "production_changed": false,
+  "live_maintenance_or_migration_executed": false,
+  "all_runtime_actions_require_owner_exact_review_approval": true
+}

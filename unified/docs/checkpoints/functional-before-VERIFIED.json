@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "entries_verified": 2249,
+  "manifest_sha256": "1205937dea1fd25c086b3f37b862bcd4383b39dff92e9be7d88e60444c523ccc",
+  "archive_sha256": "4214c5a1724b0f32aec7524e8b523c1de848af2c964074c79fe76b634655c5c7",
+  "older_archives": "unchanged in place",
+  "production_operations": 0
+}

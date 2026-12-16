@@ -1,0 +1,104 @@
+CURRENT GAP-CLOSURE CHECKPOINT, 2026-12-04
+Read GAP-CLOSURE-RESULTS.txt, OWNER-EXTERNAL-ACTIONS.txt and current93-row closure table.
+The following prior engineering report is HISTORICAL; its R07 unimplemented statement
+and old test counts are superseded by the measured detector/current reports. Genuine
+registration, corner recognition and consolidated acceptance are NOT declared complete.
+
+--- PRESERVED PRIOR REPORT ---
+OROCONNECT UNIFIED -- ENGINEERING-FIRST RESULTS, 2026-12-04
+This is implementation and lightweight verification, not deployment approval.
+
+Completed source changes
+-02/04: approved private policy parser, three-service catalogue, supporting fields/
+ requirements, immutable per-request policy pin, processing/pickup proof/attendance,
+ per-stage correction CAS/history, current identity context, trusted eligibility
+ port and transaction/audit-safe optional automatic DOCUMENT approval. No public
+ source-result/approval-Boolean endpoint. The real institutional producer is absent.
+-02: strict bounded document JSON; fixed undefined catalogue PDO; mobile/admin
+ policy+fee quote handoff and required-information guidance; same-byte template/
+ signatory hash authorization; unchanged locked transitions/history.
+-03: exact owner/fee/ledger/refund/void retained; safe reversal reasons/times shown;
+ payment PDF uses the installed TCPDF engine with explicit cURL and private cache
+ guards. Actual PDF generation passed; no print/save completion is claimed.
+-05: read snapshot, true resident/masterlist/provenance and linked/unlinked counts;
+ receipt lifetime cohort versus event-period reversals; empty/error/date-race UI.
+-06: native weak window baselines fix sticky FLAG_SECURE on reattach; background
+ hides admitted content while preserving form/picker/navigation state and native
+ lease; guest capture/liveness/status/review screens protected. Device NOT TESTED.
+-07: private pinned expiring corpus; registration/general guidance; current fees;
+ bounded memory-only conversation/citations/honest fallback; candidate genuine
+ Bedrock source-ranker port with bounded TLS/timeout/token/retry/budget behavior.
+ Actual provider/model/SDK/IAM/corpus approval is absent; genuine AI NOT TESTED.
+-08: shared controller/client/navigation contracts and deferred native campaign
+ extended. New policy DDL is additive; no migration or service was executed.
+-01B: existing genuine automatic approval architecture preserved. Shared strict
+ JSON/policy regressions pass. No fake biometrics or fabricated authority source.
+
+Actual completed checks (overlapping suite totals must not be added)
+165 document eligibility,155 catalogue/actual PDF,114 analytics,120 assistant,
+160 signed-ledger SQLite checks PASS. SQLite is in-memory synthetic, not MariaDB.
+406 field-policy and155 strict-JSON checks PASS.79 inert locking,33 history,
+4 document transaction and6 finance transaction guard checks PASS.
+49 focused mobile tests PASS; latest10 privacy/assistant/payment cases also PASS
+as a subset.11 mounted admin tests PASS, not human Chrome acceptance.
+TypeScript PASS. Changed lint PASS with final0 errors/0 warnings.164 PHP source
+syntax checks PASS; latest assistant source was also actually parsed/executed by
+its focused suite after adding the pinned-corpus loader.6 offline native-harness
+guards PASS.234 dependency/exact215-file upload-scope checks PASS; no upload.
+The source diff, hashes, report paths and raw nonsecret test output are retained.
+
+Failures retained and resolved within this pass
+-Early synthetic fixtures lacked purpose/explicit insert column lists; corrected
+ test schema/inserts. An assertion incorrectly matched a field NAME instead of
+ a resident VALUE; corrected. No production schema was involved.
+-Initial catalogue/PDF harness lacked cURL; actual TCPDF requires its constants
+ even for local text. Explicit extension guard/flags added, actual PDF now PASS.
+-One mobile assertion compared objects across separate VM prototypes; compare
+ serialized contract instead.49/49 final PASS.
+-After adding a corpus fixture, a quota test counted every JSON file as quota
+ state. It now selects only the64-hex policy-state filename.120 final PASS.
+-Earlier lint warnings about cleanup refs were fixed with stable ref captures;
+ warnings remain only in historical logs.
+-Custody read initially hit sandbox PermissionError; preserved that receipt and
+ the authorized read-only check subsequently passed. No auto-review rejected it.
+-Main XAMPP is observed running with the expected executable/configuration; the
+ auxiliary exact historical comparison remains UNVERIFIED at100ns because it
+ differs by0.8 microseconds from the recorded timestamp. Read the separate process
+ reconciliation. No service signal or DB connection was made; do not infer a restart.
+
+Engineering closure and limits
+Use the nine-column MASTER-COMPLETION.csv and requirement-level closure table.
+Registration/02/03/07 remain ENGINEERING PARTIAL for named source-specific or
+unapproved-policy requirements.04/05 are source-complete for the current contracts;
+06 is source-complete but native compilation/device behavior unaccepted.08 remains
+partial pending integrated acceptance and the preceding external inputs.
+R07 automatic blur/glare/corner detection is explicitly NOT IMPLEMENTED. Need
+accepted quality criteria/detector approach and representative approved fixtures;
+do not label manual preview as this feature or invent genuine acceptance limits.
+No mandatory genuine automatic registration approval or external policy gate was
+removed. Exact existing nine D02/D04 decisions and institutional source request
+remain the next inputs; student selection alone cannot authorize legal processing.
+Official payment numbering/reissue, real settled ledger producer, document proof/
+representative/eligibility/template/signatory/historical cutover and approved
+assistant content/provider/model/budget remain additional external decisions.
+
+Preservation and next action
+Protected2388 sealed files,24 retained CheckpointB files,178 original mobile files,
+135 prior snapshots, original APK hash and tracked Git status PASS. The accepted
+1851 checkpoint is preserved in docs/checkpoints before source edits. Main DB
+contents were NOT inspected; no connection/write, service operation, production
+operation, RAM poll, genuine provider call, source upload, Gradle/cloud build,
+APK replacement or new Expo project occurred. No temporary services need stopping.
+Local scope remains the same existing Expo project and official application identity.
+All earlier generated bundles are historical; the revised source requires one new
+build handoff/build after approval, not reuse of a stale export.
+Next owner action: review the exact external policy/source requirements in the
+tracker and existing decision sheet. Then authorize the one consolidated campaign
+only when resources, source inputs and provider/build/device approvals are ready.
+Do not run the retired one-time editing helpers or any old release/lab commands.
+
+Primary technical specifications consulted (not provider/institutional approval)
+MariaDB next-transaction READ ONLY/REPEATABLE READ:
+https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/set-commands/set-transaction
+AWS PHP Bedrock Converse message/config/output contract:
+https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/php_bedrock-runtime_code_examples.html

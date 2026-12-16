@@ -1,0 +1,257 @@
+DECEMBER 8 DEMONSTRATION READINESS -- 2026-12-07
+Preparation only. Production NO-GO. No VPS changes or deployment performed here.
+Reuse the same unified application, existing Expo project and original APK.
+
+CURRENT VERIFIED / UNVERIFIED
+R3 upload and staging: PASS. Owner-reported preflight exit: 0.
+R3 campaign: FAIL, exit 1, consumed; do not retry.
+Saved readback received in owner-provided C:/xampp/apache/conf/here.txt.
+Lab d6a232700ba1b43e; invocation c2063370ede441729c91bb12e64a0334.
+Startup errors empty; custody handoff verified; unit closed; production service
+generations unchanged. MariaDB initialization, provision and PHP setup exited 0.
+Initial three-seed/zero-intake checkpoint, CSRF bootstrap and synthetic policy
+checks PASS. First failure: register/intake expected HTTP 201; actual status/body
+was not retained by the scenario. No later registration/service acceptance ran.
+Driver reports NATIVE_DRIVER_FAILED and STOP_LISTENER_UNCONFIRMED; mysqladmin 0,
+all tracked processes absent, cleanup errors empty. Peak 255586304 bytes, no OOM.
+The bind-based post-close test does not distinguish TIME_WAIT from a listener;
+do not assert an open listener from that label. Saved UNIT.json is a STARTUP
+snapshot, not proof the unit is still active. Separate cleanup receipts absent.
+R2's symlink-custody failure was a harness defect, corrected in reviewed R3.
+Do not assume R3 has the same cause or attribute it to application code.
+No application correction is justified by this evidence alone.
+Confirmed compatibility defect: integration/router.php integrationBody() calls
+ctype_digit() for POST body length. The isolated PHP -n module lists and preflight
+checks omit ctype. GET CSRF/policy therefore do not establish POST readiness.
+An absent function would yield a caught Throwable/503 before draft persistence.
+Owner's exact read-only PHP probe confirms ctype_digit unavailable and ctype.so
+installed. Complete corrected-runtime capability probe then PASS:238functions,
+15classes,15extensions, PDO mysql/AES-256-GCM/GD true, no missing capabilities,
+no DB/network/services/config changes. Historical HTTP response remains unknown.
+R4 was executed once. Initialization/schema/seed/CSRF/policy and draft HTTP201
+passed; first owned multipart national image check failed. Recorded graceful
+closure/custody/production checks passed. Retained-state diagnostic then confirmed
+missing private-images/.htaccess, with directory0700. Original response is unknown.
+R5 restores exact prior-launcher deny content via exclusive0600 durable creation
+before database startup and captures safe multipart response metadata. Five harness
+changes; all backend bytes, schema, dependencies and existing guards preserved.
+See verification/linux-native-storage-fix-20261207-r5/OWNER-NEXT.txt.
+R5 not uploaded or executed; its new exact manifest requires approval. No further
+dependency installation or model/Gmail/PHP capability probe is indicated.
+
+R5 AUTHORIZED UPLOAD UPDATE -- 2026-12-07
+Owner approved manifest efeea4322cb7aaf3d1665a92cd977af4c134ca4cdc690145ef63327d72bc6fd8.
+One exclusive215040-byte upload PASS, exit0, no stderr, no retry. Remote archive
+SHA verified by the approved helper. All1205sealed review members reverified.
+Staging, preflight and campaign remain NOT EXECUTED pending owner root-console
+steps, one at a time. Sealed review documents above preserve preapproval status;
+current actual upload receipts are OWNER-UPLOAD-ATTEMPT/RESULT.json in R5 review.
+No production service, database, main XAMPP or existing lab operation occurred.
+
+R5 EXECUTION / R6 CORRECTION UPDATE -- 2026-12-07
+R5 owner-supplied saved JSON reconciled:27 HTTP checks passed through real OCR,
+fake OTP and immutable pending submission/access restrictions. No HTTP assertion
+failed. Subsequent CLI prepare-attempt exit1; safe errorNATIVE_OPERATION_UNCONFIRMED.
+Recorded mysqladmin0,owned processes absent,both ports TIME_WAIT-only/no listener,
+unit closed,root custody verified,production generations unchanged. No cleanup
+repeat. Guarded safe CLI readback completed; no further R5 actions are needed.
+Confirmed offline reproduction:CLI omitted existing unified private-storage context
+so its KYC factory read backend/uploads instead of the lab's encrypted images.
+Minimal fix after verified DB/fictional-account admission passes24 actual factory/
+codec/context checks;84 KYC foundation checks and31 Python harness tests PASS.
+R6 also retains safe CLI diagnostics before raising, preserving future failure
+details. No backend application, schema, dependencies, Android or policy change.
+See verification/linux-native-cli-context-fix-20261207-r6/OWNER-NEXT.txt; new exact
+approval required before upload/run. Current R6 native acceptance NOT TESTED.
+R5 saved success remains valid; later approval races/services were not reached.
+
+R6 ACTUAL EXECUTION UPDATE -- RESOURCE CANCELLATION, NO RETRY
+Owner-supplied readback reconciled,lab e5eb6c9c58d2a67a. Guardian stopped at
+SUSTAINED_HOST_PRESSURE;17 HTTP assertions passed before OTP verification and KYC
+preparation. No PHP/KYC exception or cli_failure was recorded. Last CLI counts0.
+Exact historical busy/I/O-wait/steal subtype was not retained; do not guess it.
+R6 context correction is not disproved by this cancellation. Memory reserve was
+healthy,swap0/OOM0. Recorded graceful DB/process/port/unit/custody closure passed
+and production generations unchanged. Do not repeat R6 or completed cleanup.
+Next:read-only current host pressure observation, with the same thresholds;
+then separately review a fresh identity if a safe window exists. No new app fix
+or benchmark repetition is justified. See R6-ACCEPTANCE-FINDINGS.txt.
+
+DECEMBER8 RESOURCE OBSERVATION / FRESH REVIEW
+Owner's10samples of2seconds show no hot interval,minimum6.697GiB RAM,swap0,
+production generations unchanged,R6closed. Historical pressure subtype remains
+unknown; no further resource probe or consumed-lab retry is requested.
+R7 fresh review adds only new unit/runtime/evidence identity and bounded pressure
+samples; same thresholds,limits,stop timing and cleanup.38Python tests PASS,
+PHP/driver/HTTP/backend/mobile bytes identical to R6. No model/Gmail repeat.
+See verification/linux-native-pressure-evidence-20261208-r7/OWNER-NEXT.txt.
+Not uploaded or started. New exact manifest approval required before VPS actions.
+
+APK PREPARATION -- MAY PROCEED LOCALLY NOW
+Read existing FINAL-EAS-READINESS.txt and LOCAL-APPLICATION-WIRING.txt.
+Current local check-upload.cjs: PASS, 248 checks, 229 allowed leaves, exit 0.
+Installed/locked SDK54 dependencies and allowlisted hashes checked; no archive,
+source upload, EAS account request, compilation, signing or installation occurred.
+Existing project: ianjames123/oroconnect-mobile, no duplicate project required.
+Do not build the current default development profile as a finished demonstration:
+it is a Metro-dependent debug client and points at phone-local 127.0.0.1.
+The official standalone profile remains approval-gated and targets production.
+Select and approve the actual private demonstration endpoint/access method first;
+then review the smallest profile/environment change and actual source archive.
+Verify free build allowance, authenticated artifact access and existing signer.
+Exact source transfer/build requires approval. Preserve installed official APK;
+do not silently replace it with either profile or publish an OTA update.
+
+ADMIN FRONTEND ENDPOINT RECONCILIATION -- SOURCE REVIEW, NOT BUILD/DEPLOYMENT
+frontend/src/api/unifiedEndpoint.js and vite.config.js already support a reviewed
+same-origin HTTPS genuine-development bundle. axios.js retains credentials and
+the CSRF adapter, and refuses unadmitted endpoints before sending requests.
+Use the same approved nonproduction HTTPS /api/index.php endpoint for admin and
+Android. Frontend variables:VITE_API_BASE_URL,VITE_GENUINE_DEVELOPMENT=1,
+VITE_GENUINE_BUILD_APPROVAL_SHA256; mode:genuine-development. Actual host/review
+hash is not invented here. Same-origin admin routing and browser cookie/TLS
+acceptance must be reviewed with the demo backend. No new provider/dependency,
+production URL substitution or weakening of endpoint guards is indicated.
+Mobile's current debug profile still needs a separately reviewed standalone
+demo build adjustment; admin build support does not resolve that APK requirement.
+
+VPS DEMONSTRATION BACKEND -- PREPARED SCOPE, NOT EXECUTION AUTHORIZATION
+1. Finish the freshly reviewed R5 isolated campaign after its exact approval.
+   R3/R4 are consumed; recorded R4 closure passed. Do not retry or repair old labs.
+2. Use separate private application root, database datadir/socket/schema/user,
+   evidence/key/configuration roots and scoped runtime units. Never seed from or
+   connect to production. Use fictional accounts, policies and service records.
+   Inspect installed MariaDB/PHP versions already verified; no reinstall needed.
+3. Use existing schema constructors and FINAL-MIGRATION-ORDER.json's fresh-schema
+   conditions. Do not glob migrations, import production data or apply old-schema
+   upgrades to fresh tables. Record schema fingerprints and exact seed counts.
+4. Compose the existing KYC and OroBot private factories with the actual confined
+   vision/llama runners and owned encrypted evidence/derivative storage. Benchmark
+   units were closed; their PASS is not proof these application services exist.
+   Retain one inference job, resource limits, private endpoints and fail-closed
+   runtime admission. No paid AWS calls or client-controlled similarity results.
+5. Keep database/model endpoints private. Prefer an explicitly reviewed private
+   HTTPS access route that the phone can actually use; do not open production
+   firewall ports, change DNS/Apache or repurpose the old reopening procedures.
+   A browser-only SSH forwarding route does not establish native APK connectivity.
+6. Bind existing private Gmail credentials only after scope review. Permit only
+   the authorized recipient and exact approved email count; no diagnostic resend.
+   Native database expiry/single-use tests do not themselves prove inbox delivery.
+7. Use accepted Tesseract, YuNet/SFace, CameraX/MLKit and Qwen implementations.
+   No model benchmark repeat or dependency change is required for this preparation.
+   Staff approval remains required for uncertain/unverified registration. Genuine
+   comparison and gestures must never be labeled validated anti-spoofing.
+8. Review exact upload/configuration/unit/database operations and compensation,
+   then obtain deployment approval before any VPS changes. Cleanup stops only
+   demonstration-owned units gracefully and preserves diagnostic evidence.
+
+MINIMUM END-TO-END ACCEPTANCE -- ACTUAL RESULTS REQUIRED
+[ ] One fictional registration: owned ID capture/upload -> real Tesseract OCR ->
+    review/correction with original provenance -> required-field validation.
+[ ] Physical Android front camera: permission/cancel, blink/left/right capture,
+    actual face detection/portrait-to-selfie comparison and safe failure behavior.
+    Positive/negative face accuracy and PAD remain unvalidated until authorized
+    fixtures/participants and actual results exist; do not fabricate similarities.
+[ ] Authorized genuine registration email: correct draft/email, DB-controlled
+    600-second expiry, wrong/expired/reused-code rejection, transactional use.
+[ ] One immutable submission creates exactly one pending account. Staff can
+    review; non-admin cannot approve; rejected/incomplete KYC cannot activate.
+    Test an authorized staff approval and fresh login separately from automatic
+    approval; never call staff approval genuine automatic approval acceptance.
+[ ] Authenticated OroBot uses real local inference with public grounded facts;
+    failure returns labeled guide; no private resident details reach the model.
+    English works; Filipino/Bicolano fluency remains incomplete per benchmark.
+[ ] Appointment: availability, booking/reschedule/cancel and capacity conflict.
+[ ] Documents: configured fee/free case, immutable fee snapshot, eligible request,
+    preparation/pickup notification, requester check, physical cash confirmation,
+    owned receipt and release. No online payment or paid receipt on submission.
+[ ] Complaint: owned submission/photo, reference/status, staff response/history.
+[ ] Admin: permissions, pending queue, activity/audit, reports and actual payments.
+[ ] APK: assembled artifact identity/signer/endpoint, native module load, HTTPS,
+    fresh login, navigation, background/resume, evidence cleanup and screen privacy.
+[ ] Demonstration closure: owned units/listeners closed, production generations
+    unchanged, no main-database connection, protected evidence and APK intact.
+
+REMAINING APPROVALS / LIMITATIONS
+D02 actual ID editions/sides/portrait layouts and D04 biometric notice, access,
+retention and authorized participant scope remain unresolved. Fictional fixtures
+do not establish authentic ID support. Genuine face processing requires that scope.
+TextBee gateway remains unavailable; preserve configuration, do not retry it.
+Automatic approval's synthetic implementation is not genuine final acceptance.
+Official deployment and production automatic approval remain NO-GO.
+Next owner involvement: approve the R5 upload/run manifest, then the concrete
+demonstration access/configuration and exact EAS build once ready. A successful
+synthetic native campaign will not itself authorize deployment or genuine email.
+
+R7 ACTUAL / R8 HARNESS-ONLY CORRECTION -- 2026-12-08
+R7 uploaded/staged/preflighted and executed once.78HTTP/workflow assertions PASS,
+including real synthetic OCR,fake OTP,pending submission,synthetic activation,
+fresh login and same-account correction/resubmission/approval races. No hot
+pressure samples. First negative schema mutation was correctly rejected by
+ownership trigger45000; harness incorrectly expected a foreign-key23 error.
+Recorded mysqladmin0,owned processes absent,ports/unit closed,custody verified,
+production generations unchanged. No cleanup repeat. R8 separates ownership/FK
+checks and requires exact error numbers;72PHP+8Python PASS(overlap). Backend,
+schema,models,mobile unchanged. Review exact new manifest before any fresh upload.
+Retention/core-service native acceptance remains unreached. See R7-ACCEPTANCE-FINDINGS.txt.
+Demo deployment/APK/model composition/HTTPS and real-face/OTP/device gates remain
+open; this evidence does not establish deployed functionality or production GO.
+
+R8 AUTHORIZED UPLOAD / STANDALONE DEMO SOURCE REVIEW -- 2026-12-08
+Owner approved0e8d47961b63a7ed285432675dc605cdfdfd734beb240b391535e880c60fe013.
+Exclusive194560-byte upload PASS,exit0,no retry. Staging/preflight/campaign not
+executed by this local work. No production/database/model/build action.
+Source review confirms a concrete standalone-local-KYC integration requirement:
+mobile/app.config.js rejects local+genuine together and only sets the reviewed
+HTTPS/KYC endpoint in genuine mode. Local mode remains loopback.
+mobile/src/features/kycFoundation/KycScreen.tsx also guards local capture with
+__DEV__; standalone release would therefore disable it. registrationRelease
+and endpoint/client admission must be reviewed together for an explicit private
+demonstration mode, not merely setting an EAS URL or removing __DEV__. Preserve
+server consent/ownership/synthetic-content authorization and production denial.
+No source/build-gate change is applied here; old mobile hashes remain unchanged.
+Next root action:approved R8 staging once; then preflight and campaign sequentially.
+
+R8 ACTUAL / R9 CORE-SERVICE FIX -- 2026-12-08
+R8 consumed:78workflow assertions PASS; native schema-constraints/retention/rollback
+exit0; services redacted OTHER_THROWABLE. Saved cleanup/custody/production checks
+PASS; no cleanup repeat. Actual local services reproduce finance request read
+omitting purpose, causing valid physical cash to fail current eligibility. Read
+complete request, retain all guards and response whitelists. Harness also requests
+analytics details explicitly and preserves bounded service-stage/domain errors.
+32service+14context memory checks,6transaction guards,physical-payment/automation/
+unified regressions and8Python package tests PASS(overlap). Corrected MariaDB/HTTP
+NOT TESTED. Review R9 exact manifest; preserve R8 and all successful engine/Gmail
+evidence. Demo services/HTTPS/APK/device and real-face/OTP gates still open.
+See R8-ACCEPTANCE-FINDINGS.txt; no deployed functionality or production GO claimed.
+
+R9 NATIVE CAMPAIGN RECONCILED PASS -- 2026-12-08
+Lab87e14a6b066b81eb;106HTTP/workflow and32native service assertions PASS(overlap),
+schema/retention/rollback/services exits0. Users3->5;intakes0->2;revisions0->3;
+residents0->3(includes service seed profile);pending1->2;one synthetic activation
+receipt. Corrected second case ended correction_requested revision2. No duplicate
+registration inferred from legitimate correction history. Full counts preserved
+in R9 OWNER-SUPPLIED-READBACK.json. mysqladmin0,processes absent,ports/unit closed,
+root custody verified,production generations unchanged. No further cleanup or
+campaign repeat. Synthetic only,no models or genuine email in this campaign.
+
+Next deployment admission blocker confirmed by actual source:isolated-development
+RegistrationHttpAdmission only admits loopback cli-server,while local application
+composition only admits isolated-development/synthetic_only. Genuine-development
+admits reviewed HTTPS but provider/consent/runtime contracts differ. Do not solve
+this by opening ports,forging forwarded headers,changing environment labels or
+removing guards. Implement explicit reviewed private demo admission with exact
+host/vhost/config binding,fictional-data scope and same DB/privacy protections.
+Existing mobile local-capture __DEV__/loopback gates also need an explicit
+standalone-demo mode. R9 PASS does not establish that hosted wiring already works.
+Owner-controlled HTTPS hostname requested; no DNS/TLS/firewall/vhost changes or
+EAS upload/build authorized by the campaign approval. Preserve model/Gmail PASS.
+
+OWNER FINAL DESTINATION CORRECTION -- 2026-12-08
+Earlier separate demo route/runtime and standalone-demo recommendations are
+superseded. Final target is the existing https://oroconnect.tech root/API and
+one existing production MariaDB database. Temporary verification is not the
+final destination. Follow PRODUCTION-DEPLOYMENT-PLAN.txt; R9 evidence retained.
+Official local-model composition, release CameraX capture admission, institutional
+policies, target-specific migration/restore and hosted/Android acceptance remain
+open. No source, production config, DB, APK or sealed evidence changed here.

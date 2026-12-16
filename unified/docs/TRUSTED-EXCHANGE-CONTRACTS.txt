@@ -1,0 +1,117 @@
+TRUSTED SOURCE CONTRACTS -- candidate adapters, NOT institutional approval
+All envelopes are compact UTF-8 JSON with JSON_UNESCAPED_SLASHES/UNICODE. Duplicate
+keys/noncanonical JSON are rejected. All files/keys are private outside webroot,
+no symlinks, bounded stable reads; Unix private permissions, Windows ACL acceptance
+still required. No private payload/image/path/key is returned to clients/logs.
+
+REGISTRATION (RegistrationAuthorityExchange/RegistrationTrustedIdentityFacts)
+Private sources artifact: existing version/approved_by/approval_reference plus
+transport=private-inbox-v1,automated_processor_authorized=true,request_ttl_seconds
+1..3600,expires_at and1..10 issuers. Each issuer: approved=true,verification_key_file,
+approval_sha256. Same artifact pin remains the eligibility policy pin.
+Server request file: sha256(canonical([owned_context,policy_pin])).request.json.
+Fields in order: contract=registration-authority.v1,request_sha256,nonce(32hex),
+context,policy_sha256,issued_at,expires_at capped at policy expiry.
+Context: intake_id,user_id,revision,id_type,profile_id,id_evidence_id,ID plaintext
+content SHA256. Only the server owned pending intake can supply these values.
+Result file: owned intake_id.json. Envelope ordered issuer,payload,hmac_sha256;
+HMAC-SHA256(payload,private32-byte issuer key). Payload is canonical object with
+same context,synthetic_only=false,verified_at,expires_at,eligibility_version,
+document_authenticity_passed,eligibility_policy_passed,fraud_review_clear,
+request_sha256,request_nonce,duplicate_account_clear,optional resident_link_id,
+source_approval_sha256,policy_sha256. No unknown keys. Source lifetime<=3600s;
+verified_at>=request issue; result expiry<=request expiry. Negative facts retained
+as negative. Source/request expiry and receipt/nonce bindings are rechecked at
+final automatic approval; retained approval operation includes authority receipt
+and request digests/times. HMAC authenticates the approved processor, not a
+government signature. Real issuer/source evaluation remains unimplemented until
+the actual authorized protocol is supplied. Expired requests are preserved and
+require reviewed correction/reconciliation; never overwrite or reset the nonce.
+
+DOCUMENT ELIGIBILITY (DocumentEligibilityInbox + existing decision/audit tables)
+Config document_eligibility: contract=document-eligibility-inbox.v1,approved=true,
+synthetic_only matching runtime,issuer,approval_reference,approval_sha256,
+expires_at,request_ttl_seconds1..3600,directory,key_file(private32bytes).
+Bound context ordered request_id,request_context_sha256,policy_sha256,
+operation_sha256. Request digest=SHA256(canonical([context,approval_sha256])).
+Exclusive digest.request.json fields ordered contract=document-eligibility-request.v1,
+context,request_sha256,nonce,issued_at,expires_at. Partial writes are preserved.
+Digest.result.json envelope ordered payload,hmac_sha256 over exact payload.
+Payload keys ordered contract=document-eligibility-result.v1,issuer,
+approval_sha256,synthetic_only,request_sha256,nonce,context,outcome,reason_code,
+source_evidence_sha256,issued_at,expires_at. Outcome eligible/ineligible/manual_review;
+reason safe lowercase code. Actual signed source evidence digest required.
+No result ->409 pending, no DB decision/status mutation. Admin UI retains the SAME
+operation during explicit pending observations; never polls or silently changes it.
+Invalid signature/binding/expiry/partial dispatch ->503 uncertainty guard. Existing
+transaction persists one decision and, only for eligible+approved auto policy,
+the audited document approval. It never releases documents or activates accounts.
+POST admin/services/eligibility uses existing admin/session/CSRF/capability guards
+and strict request_id/operation_id JSON; no client approval Boolean accepted.
+Real producer must consume requests and independently evaluate actual approved
+rules. The application does not fabricate it. Current private inbox has no network
+retry. Source-specific transport changes need the actual specification.
+
+FINANCIAL LEDGER (DocumentLedgerInbox -> UnifiedServerAuthority -> FinanceService)
+Existing document-ledger-inbox.v1 config now also requires expires_at. Policy mode,
+issuer,approval pin,private directory/key and max_age_seconds1..3600 are required.
+Existing immutable reference-hashed JSON/HMAC fields remain unchanged; see exact
+field order in DocumentLedgerInbox.php and synthetic UnifiedServicesCompletionTest.
+Signed kind/payment/waiver/refund/void binds owner/resident/request/amount/PHP/
+settled state/original receipt, issuer approval and source record digest/times.
+Unique payment references, reversal references, request receipt and operation
+constraints enforce the current replay contract; producer must specify a stable
+immutable namespace. A server request nonce is not invented for an existing
+settlement record. Ledger policy and fact expiry are checked at read and before
+receipt/reversal completion; transaction/audit rolls back on stale facts.
+Official fiscal numbering/reissue/partial refunds and real system-specific ledger
+producer remain dependent on the treasurer's actual contract. No live payment,
+cashier attestation, official fiscal receipt or financial approval is fabricated.
+
+DOCUMENT QUALITY
+Per genuine profile image_quality is a closed server-owned artifact: version,
+calibrated=true,calibration_sha256,min_short_edge,min_long_edge,max_pixels,
+sample_edge,laplacian_min,mean_min,mean_max,dark_fraction_max,bright_fraction_max,
+glare_fraction_hint,edge_contrast_min. Exact types/ranges in DocumentImageQuality.
+Genuine preflight rejects a missing policy or a quality_calibrated Boolean alone.
+The existing committed upload operation must also contain a calibrated successful
+assessment matching the exact owned evidence digest and current quality policy.
+Genuine OCR/review/submission preparation AND final automatic approval recheck
+that receipt. Missing/historical/duplicate/wrong-image/changed-policy receipts
+fail closed and require an explicit fresh retake revision; old rows are not repaired.
+Development defaults are provisional, not accepted card criteria or accuracy.
+Actual GD decoder child:192MiB/10s PHP bound,12s monotonic parent deadline,
+fixed command/no shell or network,4MB input/8192-byte result bounds/private tmpfile
+cleanup. Upload hard max2400px matches existing OCR normalization. Immutable
+operation response binds image/policy digests, measurements/reasons/hints. Client
+scores/ownership overrides are rejected by the existing closed multipart fields.
+EXIF orientation is parsed; OCR reuses existing upright normalization. Text/card
+orientation and corners are unknown. Highlight/border contrast are review hints,
+not validated reflection/crop detectors. Low focus/exposure needs explicit retake;
+no automatic upload replay. Client displays fixed advice; cancellation/fresh
+capture is explicit. Quality never confers identity/authenticity/eligibility.
+
+Private source/key/config readers compare stable inode/link/owner/permissions/
+size/mtime/ctime before-open/after-read/path-retention snapshots. A read's atime
+side effect is excluded; the other custody/content guards remain and path swaps
+or multiple hard links are rejected. Windows ACL acceptance is still required.
+
+Technical references, not threshold or institutional approval:
+https://www.php.net/manual/en/function.imagecreatefromstring.php
+https://www.php.net/manual/en/function.imagecopyresampled.php
+https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/php_bedrock-runtime_code_examples.html
+
+ASSISTANT
+Original audit requires genuine AI capability; guide-only fallback is not its
+acceptance. Existing default-disabled Bedrock Converse adapter supports approved
+answer_mode=source_selection(default64-token output) or extractive_answer(512).
+Only approved public facts and server-derived current_fee/requirements/service_
+guidance intent are sent; no raw questions, history, resident records or credentials.
+Extractive response is canonical {answer_passages:[{source_index,text}]}, at most3
+complete paragraphs whose exact bytes must occur as whole approved paragraphs.
+The core rejects invented/edited text; current fees/requirements and citations
+remain server-composed. This is genuine-model-assisted extractive FAQ code, not
+accepted genuine AI execution or a free-form policy generator. Missing/unapproved
+model/SDK/IAM/cost authorization means NON-AI fallback. Optional approved citation
+hosts are exact lowercase HTTPS FQDNs; credentials/query-string links are excluded.
+Client only opens a returned approved source after an explicit tap, no auth header.

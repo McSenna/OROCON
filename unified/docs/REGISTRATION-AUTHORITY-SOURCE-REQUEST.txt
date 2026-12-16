@@ -1,0 +1,115 @@
+OROCONNECT -- EXACT INSTITUTIONAL SOURCE SPECIFICATION REQUEST
+Status: REQUIRED, NOT APPROVED. No real ID/biometric data or secrets requested here.
+This is the specification to obtain from the barangay/institution's authorized
+identity/residency-data owner, privacy authority and technical source operator.
+
+WHAT TO REQUEST
+One versioned, named, institution-approved technical/policy specification covering
+the following THREE determinations. They may come from different approved systems;
+an authorized automated processor must combine them without inventing rules.
+
+1 DOCUMENT AUTHENTICITY SOURCE
+- Exact issuer, supported issued variants and document categories: National ID,
+  Postal ID, Driver's License only. Approve references, sides and identifier rules
+  under D02; a category name is not approval of every issuance variant.
+- Name the actual authorized issuer/validation system and its operator. Supply
+  its existing API/protocol specification, authorization/access conditions,
+  sandbox, response definitions and nonsecret error examples. If no automated
+  source is available, explicitly say so. Do not describe an assumed government
+  API or ordinary uploaded photograph as an authoritative source.
+- Define which authoritative result establishes valid/not-revoked/not-expired
+  authenticity, how the result is bound to this submitted ID and its holder,
+  whether issuer signatures/QRs are checked, and what cannot be determined.
+- Specify unsupported cards, conflicting fields, unavailable records, timeouts,
+  revoked/expired evidence and fraud signals; uncertainty must not mean PASS.
+OCR/format recognition/portrait extraction/face similarity alone are insufficient.
+
+2 RESIDENCY / REGISTRATION ELIGIBILITY SOURCE
+- Name the authoritative barangay resident/masterlist system or other approved
+  evidence source, responsible custodian, update process and actual access method.
+- Supply an approved versioned rule set: exact eligibility conditions, accepted
+  residency evidence, geographic/jurisdiction scope, effective dates, freshness,
+  treatment of new/unlisted/moved residents, exceptions and manual escalation.
+- Define exact applicant-to-record matching fields, normalization, collision/
+  namesake handling and stable record identifiers. A name match alone is not an
+  approval rule. Supply which system may assert eligibility and why it is trusted.
+- Define whether a verified existing unowned resident record may be linked, by
+  which exact rule, and how conflicting/owned records must be refused.
+The institution must approve these rules; the student implementation cannot decide
+that an address string or an unapproved spreadsheet establishes residency.
+
+3 DUPLICATE / FRAUD SOURCE
+- Define what constitutes an existing applicant/account/identity, authoritative
+  subject identifiers, lawful lookup scope and normalization. Distinguish a retry,
+  same-account correction, existing resident-without-login, namesake and fraud.
+- Define when duplicate_account_clear may be TRUE, FALSE or unavailable and which
+  automated source checks every relevant account. An incomplete lookup cannot
+  return clear. Define optional resident_link_id authority and race semantics.
+- Define conflicting sources, record merges, appeals, uncertainty and manual
+  review. Do not authorize a client/mobile caller to submit these determinations.
+
+COMMON TECHNICAL AND PRIVACY DETAILS REQUIRED
+- Named approver/approval reference/version/effective and expiry dates; processing
+  authority, sharing agreements, participant scope, data region, charges and limits.
+- Real source endpoint/transport specification, supported auth/TLS requirements,
+  network rules, request/response schema, retry/idempotency/rate and outage behavior.
+- Exact minimum applicant/evidence fields the processor may read, purpose-scoped
+  encrypted evidence retrieval method, staff/service identities and audit rules.
+  App-internal IDs alone do not let an external processor obtain an ID image.
+- Approved maximum result age/expiry and when changes invalidate prior results.
+- Issuer/key custody, rotation/revocation and delivery of credentials through an
+  approved secret channel OUTSIDE Git, chat, mobile binaries and ordinary reports.
+- D04 storage/retention/deletion/hold/provider/backup/restore policies and approved
+  privacy notice versions. No legal period or compliance approval is assumed.
+- Authorized privacy-safe positive/negative/uncertain/revoked/duplicate/namesake/
+  moved/unlisted fixtures and criteria for independent acceptance. No real IDs
+  should be sent through this conversation or committed to the repository.
+
+EXISTING OROCONNECT ADAPTER CONTRACT (NOT A GOVERNMENT API SPECIFICATION)
+The source operator/integrator must map the REAL approved systems to this existing
+contract, rather than replace registration or supply manually invented PASS flags.
+Transport currently implemented: private-inbox-v1, registration-authority.v1.
+An authorized automated processor reads an exclusive server-generated request:
+{
+  "contract": "registration-authority.v1",
+  "request_sha256": "<64 lowercase hex>",
+  "nonce": "<32 lowercase hex>",
+  "context": {
+    "intake_id": "<32 hex>", "user_id": "<positive server integer>",
+    "revision": "<positive server integer>",
+    "id_type": "national_id|postal_id|drivers_license",
+    "profile_id": "<approved issued-variant key>",
+    "id_evidence_id": "<32 hex>", "id_evidence_sha256": "<64 hex>"
+  },
+  "policy_sha256": "<reviewed sources artifact SHA256>",
+  "issued_at": "<server UTC epoch seconds>",
+  "expires_at": "<server UTC epoch seconds>"
+}
+The request hash binds the exact ordered context and source-policy digest. TTL is
+explicitly approved,1..3600 seconds; no suggested legal/result lifetime is implied.
+The private request filename is <request_sha256>.request.json. It is exclusive;
+partial/expired dispatch requires reconciliation, not silent replacement.
+
+The existing result filename is <intake_id>.json, private outside webroot. Envelope:
+{"issuer":"<approved source ID>","payload":"<exact JSON string>",
+ "hmac_sha256":"<HMAC-SHA256 of those exact payload bytes>"}
+Payload repeats ALL seven context fields EXACTLY and includes:
+request_sha256, request_nonce, synthetic_only=false, verified_at, expires_at,
+eligibility_version matching sources.version, document_authenticity_passed,
+eligibility_policy_passed, fraud_review_clear, duplicate_account_clear, and optional
+resident_link_id (positive integer or null). Determination fields are booleans,
+not text/confidence supplied by an applicant. Missing/negative/expired/mismatched
+or unsigned results cannot approve. Separate source evidence/provenance must be
+available for authorized audit; signed output does not itself make facts true.
+The approved issuer config contains approved=true, approval_sha256 and a private
+32-byte verification_key_file reference. Do NOT send the key with this request.
+
+CURRENT ENGINEERING BOUNDARY
+Request/result validation, freshness, nonce/context/policy binding and fail-closed
+consumption already exist in RegistrationAuthorityExchange/TrustedIdentityFacts.
+The actual authority producer and source-specific data-access adapter CANNOT be
+completed without the above specification, approved rules and source access.
+Once supplied, integrate that producer, test authorized real outcomes and retain
+manual review for unsupported/uncertain cases. All mandatory genuine conditions
+must pass before automatic activation; an administrator need not approve each
+successful eligible applicant. Production remains NO-GO until consolidated acceptance.

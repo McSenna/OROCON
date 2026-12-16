@@ -1,0 +1,78 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "native_DDL": "NOT TESTED",
+  "target_schema": "UNOBSERVED",
+  "automatic_migration": false,
+  "steps": [
+    {
+      "order": "0",
+      "condition": "REFERENCE_ONLY",
+      "path": "backend/schema.sql",
+      "sha256": "2b8d479e4c73b56dfc1622678ac76ac24057ee5a44bf47877e43bc320b25c682",
+      "instruction": "Existing exact base-schema fingerprint, no direct import/USE on old targets."
+    },
+    {
+      "order": "0a",
+      "condition": "ONLY_IF_COLUMN_ABSENT_SEPARATE_REVIEW",
+      "path": "backend/synthetic/auth/auth_version.sql",
+      "sha256": "f92c065aa8d51e1b2e381f1e76da7025ad4341a05539ac25cb1e54bf6694a3a8",
+      "instruction": "Single existing ALTER reference, not its synthetic installer; fresh schema already has it."
+    },
+    {
+      "order": "1",
+      "condition": "ONLY_IF_ALL_FOUR_A2_TABLES_ABSENT",
+      "path": "backend/migrations/20261129_registration_intake_a2.sql",
+      "sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "instruction": "Complete marked statements in file order; four tables/nine triggers."
+    },
+    {
+      "order": "2",
+      "condition": "ONLY_IF_ALL_THREE_KYC_TABLES_ABSENT",
+      "path": "backend/migrations/20261130_registration_kyc_development.sql",
+      "sha256": "3aaac8816d3396f49eb3ae9306fbc31140d9ccd69d2758375c364e065ff45164",
+      "instruction": "Complete marked statements; current revision-aware key already included."
+    },
+    {
+      "order": "3",
+      "condition": "OLD_SCHEMA_BRANCH_NOT_AFTER_FRESH_INSTALL",
+      "path": "backend/migrations/20261203_registration_completion.sql",
+      "sha256": "9b7714c8b2c10a349005b8d221c6f46ad2f8099b52753b9b02c97ae7ddebac9a",
+      "instruction": "Exact supported old index/three-trigger fingerprint required; unknown/partial STOP."
+    },
+    {
+      "order": "4",
+      "condition": "ONLY_IF_ALL_SIX_FINANCE_TABLES_ABSENT",
+      "path": "backend/migrations/UnifiedDocumentSchema.php",
+      "sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "instruction": "statements(mysql):9 ordered statements; choose generator OR SQL mirror."
+    },
+    {
+      "order": "4-mirror",
+      "condition": "ALTERNATIVE_TO_4_NOT_ADDITIONAL",
+      "path": "backend/migrations/20261202_unified_documents.sql",
+      "sha256": "02172071e6b78604b57ac3b504e7b73c058d93c8c4f7956e35056a66a0e1d5bc",
+      "instruction": "Verified identical canonical SQL mirror."
+    },
+    {
+      "order": "5",
+      "condition": "ONLY_IF_ALL_THREE_POLICY_TABLES_ABSENT",
+      "path": "backend/migrations/UnifiedServicePolicySchema.php",
+      "sha256": "7e5cbf09323e71121cfabb728ce31caa33aed6df06beea07184cfcfdd36f9862",
+      "instruction": "statements(mysql):4 ordered statements; depends on step4."
+    },
+    {
+      "order": "6",
+      "condition": "ONLY_IF_INSPECTED_OLD_ENUM",
+      "path": "backend/migrations/appointments-no-show.sql",
+      "sha256": "2e5b9dedbb3c6ccb7d47ce3eb58a29114b605bb5eb22808a82828a48e73acf8c",
+      "instruction": "Preserve all values/add no_show; skip matching fresh definition."
+    },
+    {
+      "order": "7",
+      "condition": "ONLY_IF_INSPECTED_OLD_COMPLAINT_SCHEMA",
+      "path": "backend/migrations/ComplaintLifecycleSchema.php",
+      "sha256": "ab1f5bbb1fcc6be0cacca57b14fa64164f494a8283693c5ac554212a277ba6e3",
+      "instruction": "statements(mysql):one explicit nullable columns+preserved expanded enum ALTER."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+(
+if /usr/bin/timeout 25s /usr/bin/python3 -I -S -B - <<'OROCONNECT_SCHEMA_METADATA'
+import hashlib,json,os,re,stat,subprocess
+from pathlib import Path
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+    def trusted(path,pin=None):
+        p=Path(path);s=p.lstat()
+        if p.resolve()!=p or not stat.S_ISREG(s.st_mode) or s.st_uid!=0 or s.st_nlink!=1 or s.st_mode&0o022 or not 0<s.st_size<=131072:raise RuntimeError('CONFIG_CUSTODY_STOP')
+        raw=p.read_bytes()
+        if pin and hashlib.sha256(raw).hexdigest()!=pin:raise RuntimeError('CONFIG_GENERATION_CHANGED_STOP')
+        return raw
+    def generation(name):
+        r=subprocess.run(['/usr/bin/systemctl','show',name,'--property=MainPID,InvocationID,ActiveState','--no-pager'],capture_output=True,text=True,timeout=3,check=True)
+        return dict(x.split('=',1) for x in r.stdout.splitlines() if '=' in x)
+    before={name:generation(name) for name in ('apache2.service','mariadb.service')}
+    expected={'apache2.service':'e87ce5eebe58490480805501aba4456d','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+    if any(v.get('ActiveState')!='active' or v.get('InvocationID')!=expected[k] for k,v in before.items()):raise RuntimeError('SERVICE_GENERATION_CHANGED_STOP')
+    trusted('/etc/oroconnect/load-production.php','c9636bcbf7b70c29927ab7cfc38a1b6a999d02a2840e5eb120ad807495899efc')
+    env=trusted('/etc/oroconnect/production.env','b6608293f280ef8cad235fe49b900aad32e7021ab6dd8194fb2fc7c2b11906bd')
+    wanted={'OROCONNECT_ENV':'production','OROCONNECT_DB_HOST':'127.0.0.1','OROCONNECT_DB_PORT':'3306','OROCONNECT_DB_NAME':'oro_live_v2','OROCONNECT_DB_USER':'oro_live_svc'}
+    values={}
+    for line in env.decode('utf-8','strict').splitlines():
+        m=re.fullmatch(r'\s*(OROCONNECT_[A-Z0-9_]+)\s*=\s*(.*?)\s*',line)
+        if not m or m[1] not in wanted:continue
+        if m[1] in values:raise RuntimeError('DUPLICATE_BINDING_STOP')
+        v=m[2]
+        if len(v)>=2 and v[0]==v[-1] and v[0] in ('"',"'"):v=v[1:-1]
+        values[m[1]]=v
+    if values!=wanted:raise RuntimeError('DATABASE_BINDING_CHANGED_STOP')
+    enabled=Path('/etc/apache2/conf-enabled/oroconnect-backend-v2.conf')
+    if enabled.resolve()!=Path('/etc/apache2/conf-available/oroconnect-backend-v2.conf'):raise RuntimeError('ENABLED_LOADER_CONFIG_CHANGED_STOP')
+    config=trusted(str(enabled.resolve())).decode('utf-8','strict')
+    blocks=re.findall(r'<Directory\s+["\']?([^"\'>]+?)["\']?\s*>(.*?)</Directory\s*>',config,re.I|re.S)
+    bound=[p.strip().rstrip('/') for p,b in blocks if re.search(r'^\s*php_value\s+auto_prepend_file\s+["\']?/etc/oroconnect/load-production\.php["\']?\s*$',b,re.I|re.M)]
+    if '/var/www/oroconnect/backend-next' not in bound:raise RuntimeError('HTTPS_DIRECTORY_LOADER_BINDING_UNCONFIRMED')
+    tables=['users','residents','appointments','document_requests','complaints','notifications','activity_logs',
+        'registration_intakes','registration_intake_revisions','registration_intake_evidence','registration_intake_operations',
+        'registration_kyc_attempts','registration_kyc_audit','registration_kyc_deletions','document_fee_versions',
+        'document_request_fees','document_requester_checks','document_receipts','document_receipt_events','document_finance_audit',
+        'document_request_policy_snapshots','document_requester_contexts','document_eligibility_decisions']
+    names=','.join("'"+x+"'" for x in tables)
+    where="TABLE_SCHEMA='oro_live_v2' AND TABLE_NAME IN ("+names+")"
+    queries=[
+        "SELECT JSON_OBJECT('kind','instance','hostname',@@hostname,'port',@@port,'version',VERSION(),'socket',@@socket,'read_only_transaction',@@tx_read_only)",
+        "SELECT JSON_OBJECT('kind','schema','name',SCHEMA_NAME,'charset',DEFAULT_CHARACTER_SET_NAME,'collation',DEFAULT_COLLATION_NAME) FROM information_schema.SCHEMATA WHERE SCHEMA_NAME='oro_live_v2'",
+        "SELECT JSON_OBJECT('kind','table','name',TABLE_NAME,'type',TABLE_TYPE,'engine',ENGINE,'collation',TABLE_COLLATION) FROM information_schema.TABLES WHERE "+where+" ORDER BY TABLE_NAME",
+        "SELECT JSON_OBJECT('kind','column','table',TABLE_NAME,'position',ORDINAL_POSITION,'name',COLUMN_NAME,'type',COLUMN_TYPE,'nullable',IS_NULLABLE,'extra',EXTRA) FROM information_schema.COLUMNS WHERE "+where+" ORDER BY TABLE_NAME,ORDINAL_POSITION",
+        "SELECT JSON_OBJECT('kind','index','table',TABLE_NAME,'name',INDEX_NAME,'non_unique',NON_UNIQUE,'position',SEQ_IN_INDEX,'column',COLUMN_NAME,'prefix_length',SUB_PART) FROM information_schema.STATISTICS WHERE "+where+" ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX",
+        "SELECT JSON_OBJECT('kind','foreign_key','table',TABLE_NAME,'name',CONSTRAINT_NAME,'column',COLUMN_NAME,'position',ORDINAL_POSITION,'references_schema',REFERENCED_TABLE_SCHEMA,'references_table',REFERENCED_TABLE_NAME,'references_column',REFERENCED_COLUMN_NAME) FROM information_schema.KEY_COLUMN_USAGE WHERE "+where+" AND REFERENCED_TABLE_NAME IS NOT NULL ORDER BY TABLE_NAME,CONSTRAINT_NAME,ORDINAL_POSITION",
+        "SELECT JSON_OBJECT('kind','trigger','name',TRIGGER_NAME,'table',EVENT_OBJECT_TABLE,'event',EVENT_MANIPULATION,'timing',ACTION_TIMING,'body_sha256',SHA2(ACTION_STATEMENT,256)) FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA='oro_live_v2' AND EVENT_OBJECT_TABLE IN ("+names+") ORDER BY TRIGGER_NAME"]
+    sql='START TRANSACTION READ ONLY; SET SESSION max_statement_time=5; '+'; '.join(queries)+'; ROLLBACK;'
+    command=['/usr/bin/mariadb','--no-defaults','--protocol=socket','--host=localhost','--user=root','--skip-password','--batch','--raw','--skip-column-names','--connect-timeout=3','--execute='+sql]
+    result=subprocess.run(command,capture_output=True,text=True,timeout=15)
+    if result.returncode:raise RuntimeError('SCHEMA_METADATA_QUERY_FAILED_NO_RETRY')
+    if len(result.stdout.encode('utf-8'))>1048576:raise RuntimeError('SCHEMA_METADATA_OUTPUT_LIMIT_STOP')
+    records=[json.loads(x) for x in result.stdout.splitlines() if x]
+    instances=[x for x in records if x.get('kind')=='instance']
+    if len(instances)!=1 or instances[0].get('hostname')!='srv2145834' or instances[0].get('port')!=3306:raise RuntimeError('DATABASE_INSTANCE_MISMATCH_STOP')
+    if not any(x.get('kind')=='schema' and x.get('name')=='oro_live_v2' for x in records):raise RuntimeError('BOUND_SCHEMA_ABSENT_STOP')
+    if before!={name:generation(name) for name in before}:raise RuntimeError('SERVICE_GENERATION_CHANGED_DURING_READ_STOP')
+    trusted('/etc/oroconnect/production.env','b6608293f280ef8cad235fe49b900aad32e7021ab6dd8194fb2fc7c2b11906bd')
+    print(json.dumps({'status':'OFFICIAL_SCHEMA_METADATA_READ_ONLY','database':'oro_live_v2','configured_user':'oro_live_svc','inspection_user':'local_socket_root_metadata_only','directory_loader_binding_verified':True,'service_generations_unchanged':True,'database_connections':1,'resident_rows_read':0,'files_changed':0,'migration_executed':False,'schema_sha256':hashlib.sha256(json.dumps(records,sort_keys=True,separators=(',',':')).encode()).hexdigest(),'records':records},separators=(',',':')))
+except Exception as e:
+    code=str(e) if type(e) is RuntimeError and re.fullmatch(r'[A-Z_]{1,90}',str(e)) else 'SCHEMA_METADATA_UNAVAILABLE_STOP_NO_RETRY'
+    print(json.dumps({'status':'READ_ONLY_STOP','code':code,'files_changed':0,'migration_executed':False}));raise SystemExit(1)
+OROCONNECT_SCHEMA_METADATA
+then oro_schema_exit=0; else oro_schema_exit=$?; fi
+printf 'OFFICIAL_SCHEMA_READONLY_EXIT_CODE=%s\n' "$oro_schema_exit"
+exit "$oro_schema_exit"
+)

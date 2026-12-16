@@ -1,0 +1,42 @@
+R2 ACTUAL EVIDENCE AND LIMITATIONS -- 2026-12-08
+
+32 offline synthetic regression/failure tests PASS under Python -I -S -B:
+24 retained recovery/security cases and 8 focused foreground-wrapper cases.
+Five Bash syntax checks, shell-unquoted embedded Python/readback syntax,
+real harmless local Git Bash source-hash prefix and command reproducibility PASS.
+The prior R1 approved package is unchanged; every member was hash-verified.
+
+Owner-provided Linux R1 evidence confirms actual fictional-byte GPG roundtrip,
+wrong-fixture-phrase rejection and ciphertext corruption rejection passed.
+The worker failed at HIDDEN_INPUT/RECOVERY_DEADLINE before reaching backup.
+The owned R1 unit was subsequently absent; Apache/MariaDB generations unchanged.
+The failed direct-console test reported FOREGROUND_CONSOLE_REQUIRED.
+The distinct --foreground direct-console PUBLIC-TEXT hidden-input test PASSED.
+No password was requested by that diagnostic.
+
+This identifies a missing --foreground argument in the interactive wrappers.
+Only that wrapper argument and fresh R2 path/unit identities change. All worker
+logic, encryption, isolation, ownership, limits and backup/restore operations
+are byte-identical after normalization of the three revision identifiers.
+
+IMPORTANT: direct-console input PASS is not proof that the nested systemd PTY
+backup workflow now works. That exact R2 workflow is NOT YET EXECUTED.
+All real GPG checks must pass again in the fresh R2 private environment before
+actual phrase input or production records. No timeout/deadline is extended.
+GNU --foreground leaves descendant timing to the existing worker900s deadline
+and systemd1000s runtime/30s graceful closure, with force-kill disabled.
+
+Linux R2 staging, backup and private restoration: NOT EXECUTED.
+Production migration/release: NOT AUTHORIZED OR EXECUTED by this package.
+Current production records and configurations are not changed by local work.
+No real recovery phrase is requested through chat or stored in any prepared file.
+Prior Windows fictional GPG agent failures remain preserved in R1 evidence;
+they neither negate the observed R1 Linux crypto PASS nor prove an R2 result.
+
+Private restoration remains RAM-only, socket-only, network-disabled and separate
+from production. Actual archive operational restoration/migration rehearsal,
+off-host recovery custody, final controlled write window/fresh backup or delta,
+trusted genuine application composition and hosted/device acceptance remain
+separate unfulfilled release gates. Do not call backups verified from test counts.
+All partial artifacts/receipts are preserved. No retries/deletion/force kill,
+production rollback, release switch or account activation is authorized here.

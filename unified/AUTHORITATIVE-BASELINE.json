@@ -1,0 +1,501 @@
+{
+  "status": "V14_SIGNED_APK_OWNER_PHYSICAL_CORE_PASS_BASIC_MANUAL_LOCAL_ACTIVE",
+  "source_root": "development/defense2/unified",
+  "components": {
+    "frontend": "frontend",
+    "backend": "backend",
+    "mobile": "mobile",
+    "local-ai": "local-ai",
+    "tools/official-release-config": "tools/official-release-config"
+  },
+  "production": {
+    "release": "R11",
+    "changes_paused_for_consolidated_local_verification": true,
+    "owner_apply_exit_code": 0,
+    "public_readback": "docs/verification/android-availability-20261209-r1/PUBLIC-R11-EXACT-READBACK.json"
+  },
+  "inventory": "docs/verification/local-baseline-20261209/SOURCE-INVENTORY.json",
+  "unshipped_changes": [
+    "2026-12-13 releases/hybrid-activation-tools-20261213-r1: consolidated institutional approval form, activation runbook, compose.php (builds the candidate, then the real inspect validator; tested PASS and refusals with unit fixtures), activate.sh (vhost pin switch, canary, verify, auto-rollback), restricted oromaint access setup, fees-apply. Nothing applied in production; registration still 503.",
+    "2026-12-13 Owner-directed official fee schedule: backend/migrations/20261213_official_fee_schedule.sql seeds document_fee_versions (Business Clearance 15000, Certification 7000, Indigency 0; policy OFFICIAL-SCHEDULE-2026; actor = lowest-id admin) only for types with no fee version. Idempotent; tested on disposable MariaDB. Not applied to oro_live_v2.",
+    "2026-12-13 Fees & Payment Records overview (/fees-payments): read-only GET admin/services/payment-summary + optional newest/oldest sort on services/transactions over existing document_fee_versions/document_request_fees/document_receipts; no schema change, no hardcoded fees; cash recording reuses existing admin/services/cash-payments. Existing nav entry renamed 'Cashier & pricing'. Backend AdministrativeRecordsTest 319 checks pass; FeesPayments race tests 8/8. Not deployed.",
+    "Mobile native/configuration/navigation corrections; no verified v12 APK.",
+    "37 actual mobile screen/Axios/CSRF/PHP/MariaDB checks passed for appointments,complaints and all three document forms. Canonical policies/fee acknowledgements,synthetic auto-approval,admin visibility and duplicate24h409 verified;native widgets substituted,not native startup acceptance. Separate labeled automation fixture preserves personal accounts and duplicate rules.",
+    "Owner confirms production deployment is correct;local coherent navy/gold KPI/filter/finance UI redesign,batched analytics loading,snapshot-bound reporting and nested print scoping.314 distinct frontend assertions,38 populated route views,8 tone rechecks,3 empty views and4 print-media views accepted;one empty mobile view memory-blocked. Actual r2 compiled frontend served on localhost only.",
+    "Password recovery rate-limit DATE_SUB syntax corrected after actual isolated MariaDB1064;development-only fictional email capture added. Dedicated accounts and ACL-validated private Notepad access helper prepared;normal password,OTP,CSRF,session and pending-status controls retained.",
+    "Synthetic registration/KYC client transport and inner intake origin gate aligned to the explicit local profile;private upload deny-marker setup corrected. Actual mobile TypeScript client upload/Tesseract/review/captured OTP/pending submission and administrator visibility passed locally;no native or real identity activation inferred.",
+    "Lightweight localhost-only continuation preserves fictional records without Metro or LAN listeners;Expo Go is optional and not a release-engineering blocker.",
+    "Frontend schedule-record wall-time handling in Asia/Manila.",
+    "Appointment settings saved-hours summary, explicit weekly-response validation and Manila calendar defaults; local mounted and desktop/mobile visual checks passed.",
+    "Strict backend schedule recipient/payload validation.",
+    "Correct placement of the existing SMTP command deadline on the SMTP object.",
+    "Local scheduled-email queue, Gmail adapter, protected HTTP/CLI composition and existing administrator UI implemented and tested with inert providers; not enabled. REVIEW table DDL and reviewed private policy/unit activation remain unapplied.",
+    "Selected-report printing scopes the current database report and excludes unrelated dashboard records and navigation; local mounted and browser print-media checks passed.",
+    "Explicit expiring isolated RFC1918 LAN/Expo Go profile with real screen-capture protection for fictional development only; native camera implementation retained. New private local MariaDB and actual local API workflows accepted; no production connection.",
+    "Runtime renderer reconciled to accepted protected credentials placement and pressure-safe Qwen runner, with explicit receipt-bound future targets."
+  ],
+  "current_runtime_renderer": "tools/official-release-config/OfficialCoreRuntimeConfiguration.php",
+  "historical_operators": [
+    "tools/production-cutover-r1",
+    "tools/production-runtime-placement-r1",
+    "releases/production-*"
+  ],
+  "historical_operator_rule": "Preserve as evidence. Do not execute old admission/switch operators against the current release or treat their source-bound rehearsal tests as the current regression suite.",
+  "release_gates": [
+    "Owner permits likely native compatibility correction and tested candidate preparation without an exact v11 fatal trace;explicit ONE free-plan build authorization is still mandatory.",
+    "Available local workflow and rendered UI acceptance.",
+    "One explicitly approved free-plan APK build after adequate verification.",
+    "Original signer/package/API verification; physical-device acceptance remains separate."
+  ],
+  "excluded_from_inventory": [
+    "Credentials, keys, dependencies, build output, resident data, uploads, private evidence, model binaries"
+  ],
+  "legacy_trees": "Reference only; never automatically overwrite this worktree or production.",
+  "production_migration_repeated": false,
+  "new_eas_builds": 3,
+  "android_v12_candidate": {
+    "status": "V12_PHYSICAL_LOGIN_NATIVE_COOKIE_CRASH_CONFIRMED",
+    "date": "2026-12-10",
+    "candidate": "releases/android-v12-20261210-r1",
+    "review_sha256": "fa37e5193740007cefd57638879dd6ecc69bd624f61f00acbe2e281bd22701c4",
+    "start_script_sha256": "5c30955b0f3d10bfcb99a93734af76d1999bee11063a83ad5ded54c508ddd278",
+    "version_code": 12,
+    "package": "com.oroconnect.mobile",
+    "original_expo_project_and_signer_preserved": true,
+    "api": "https://oroconnect.tech/api/index.php",
+    "source_files": 232,
+    "distinct_mobile_regressions_passed": 514,
+    "actual_form_php_mariadb_checks_reused": 37,
+    "native_crash_cause": "Amplify Liveness1.13.0 -> aws-predictions2.42.0 selects OkHttp5.4.0 core while ReactNative0.81.5 and Expo filesystem select URLConnection4.9.2. Old JavaNetCookieJar references removed internal.Util.",
+    "runtime_startup": "OWNER_PHYSICAL_INITIAL_LAUNCH_PASS",
+    "gate_revision": "Owner permits likely native compatibility correction and tested candidate preparation without an exact v11 fatal trace;explicit ONE free-plan build authorization is still mandatory.",
+    "production": "R11_PRESERVED",
+    "official_download_replaced": false,
+    "new_builds": 1,
+    "remaining": [
+      "Prepare/freeze/review version13 source candidate and exact archive",
+      "Obtain separate authorization for ONE free-plan version13 build only after available checks",
+      "Verify actual signed version13 APK dependency bytecode,package,signer,API and checksum",
+      "Owner physical login,session/background-relaunch and available resident functions;no website publication until accepted",
+      "Local/full KYC lifecycle and genuine face engine/device capture still require appropriate test evidence and institutional authorization for real records"
+    ],
+    "independent_admin_backend_work": "314 distinct frontend assertions,38 populated page views,8 tone rechecks,3 empty and4 print views retained;actual local mobile screen/PHP/admin API synchronization37 checks matched by source pins.No unnecessary production changes or accepted database audit repeats.",
+    "build_id": "1d425e4d-2500-44ae-9b5d-7a38e3f43d48",
+    "build_status": "FINISHED",
+    "build_url": "https://expo.dev/accounts/ianjames123/projects/oroconnect-mobile/builds/1d425e4d-2500-44ae-9b5d-7a38e3f43d48",
+    "authorization_consumed": true,
+    "latest_status_receipt": "releases/android-v12-20261210-r1/BUILD-STATUS-LIGHT-20261210T001657883931Z.json",
+    "automatic_retry": false,
+    "publication_authorized": false,
+    "independent_admin_ui_followup": "Four empty desktop/mobile dashboard/report views now accepted;remaining previously memory-blocked reports390 passed and screenshot reviewed. No application source change.",
+    "local_development_session": "Quiet5sample admission passed;preserved loopback-only admin/API/database resumed with existing fictional accounts. HTTP401 anonymous/200CSRF and exact compiled assets verified;no reset,real email or production connection.",
+    "artifact_available": true,
+    "apk_sha256": "162fad15687b118cad0b7d58868fce2e0a4bf6f72371a192424c00e20deb9894",
+    "apk_bytes": 76275604,
+    "apk_verification": "releases/android-v12-20261210-r1/APK-VERIFICATION.json",
+    "login_runtime": "OWNER_PHYSICAL_LOGIN_NATIVE_CRASH_FAIL",
+    "owner_physical_report": "releases/android-v12-20261210-r1/OWNER-PHYSICAL-ACCEPTANCE.json",
+    "cookie_incident": "docs/verification/android-cookie-crash-20261210/INCIDENT-AND-CORRECTION.json"
+  },
+  "native_cookie_incident": {
+    "status": "CONFIRMED_NATIVE_COOKIE_ABI_DEFECT_CORRECTED_LOCALLY_ANDROID_DEVICE_ACCEPTANCE_PENDING",
+    "root_cause": "Amplify Liveness1.13.0 -> aws-predictions2.42.0 selects OkHttp5.4.0 core while ReactNative0.81.5 and Expo filesystem select URLConnection4.9.2. Old JavaNetCookieJar references removed internal.Util.",
+    "versions_compared": [
+      10,
+      11,
+      12
+    ],
+    "v10": "core4.12.0 and internal.Util definition present",
+    "v11_v12": "core5.4.0,legacy Util referenced but not defined",
+    "correction": "Application-scoped enforced OkHttp5.4.0 BOM plus matching URLConnection5.4.0;preBuild checks exact Android family and rejects unresolved/mixed/JVM core. Amplify,camera,MLKit and privacy controls retained.",
+    "proof": {
+      "APK-AND-METADATA-EVIDENCE-V10-V11-V12.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/APK-AND-METADATA-EVIDENCE-V10-V11-V12.json",
+        "sha256": "c77bd80c0d9cd0655ea771e1a289183e3133b429acca6751f5a58d54899b149a"
+      },
+      "before-configured-inspection-release-dependencies.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/before-configured-inspection-release-dependencies.json",
+        "sha256": "9deffa3ec82daeaad7d35f4a5cc8182edb54d1f5f0ed26727a6d67c9fc819cef"
+      },
+      "after-network-review-release-dependencies.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/after-network-review-release-dependencies.json",
+        "sha256": "3bd0e52ea787330fd03af5f0f0f290c7743935d1aac3a91ed78f93aef4ba0da6"
+      },
+      "NATIVE-COOKIE-JVM-REGRESSION.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/NATIVE-COOKIE-JVM-REGRESSION.json",
+        "sha256": "f85d3ed0bee7414193d1fe46b50b682b2e0eb56d3a46a581cc32614db7beb900"
+      },
+      "NATIVE-PHP-SESSION-r3.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/NATIVE-PHP-SESSION-r3.json",
+        "sha256": "2dd222abfde14d6382360bbc4b689c3ae58c76cda0cb3d51efbcf973ca85d3cf"
+      },
+      "CORRECTED-NETWORK-DEX.json": {
+        "path": "docs/verification/android-cookie-crash-20261210/CORRECTED-NETWORK-DEX.json",
+        "sha256": "471ef7ba0505fc9957bc07a30ef145dd4bb2589c78421a8fb28a4299938d5881"
+      }
+    },
+    "checks": {
+      "exact_old_failure_reproduced": true,
+      "corrected_actual_android_cookie_decoder_on_jvm": true,
+      "real_loopback_jvm_http_checks": 13,
+      "actual_php_mariadb_auth_checks": 10,
+      "corrected_android_network_dex_linkage": true,
+      "actual_release_dependency_graph_and_insight": true,
+      "physical_android_corrected_login": false,
+      "android_vm_http_transport": false,
+      "process_restart_cookie_persistence": false
+    },
+    "existing_37_mobile_form_checks": "Preserved;candidate must recheck exact source pins before reuse. No form/backend source changed by this fix.",
+    "registration": "Production policy restriction retained;complete local implementation and prior synthetic/Tesseract evidence remain separate from real biometric activation.",
+    "new_eas_builds": 0,
+    "production_r11_changed": false,
+    "official_website_download_changed": false,
+    "remaining": [
+      "Prepare/freeze/review version13 source candidate and exact archive",
+      "Obtain separate authorization for ONE free-plan version13 build only after available checks",
+      "Verify actual signed version13 APK dependency bytecode,package,signer,API and checksum",
+      "Owner physical login,session/background-relaunch and available resident functions;no website publication until accepted",
+      "Local/full KYC lifecycle and genuine face engine/device capture still require appropriate test evidence and institutional authorization for real records"
+    ]
+  },
+  "android_v13_candidate": {
+    "status": "V13_PHYSICAL_CORE_WORKFLOWS_PASS_V14_LOCAL_REPAIRS_IN_PROGRESS",
+    "date": "2026-12-10",
+    "candidate": "releases/android-v13-20261210-r2",
+    "version_code": 13,
+    "review_sha256": "3ee0c19b7ff8ef88c476ed56f022c805a290f3782367695f1471e4340d955527",
+    "start_script_sha256": "d9b2f788393470c3af2f34c98d42279a4eb78d9ac2d284018c0d16dc753f7f46",
+    "source_files": 232,
+    "changed_uploaded_files": [
+      "android/app/build.gradle",
+      "eas.json"
+    ],
+    "original_project_package_signer_and_official_api_preserved": true,
+    "root_cause": "CONFIRMED_MIXED_OKHTTP_COOKIE_ABI",
+    "checks": {
+      "source_config_archive": 637,
+      "actual_android_cookie_decoder_on_jvm": "PASS",
+      "old_crash_negative_control": "PASS",
+      "jvm_loopback_http": 13,
+      "actual_php_mariadb_session": 10,
+      "actual_release_graph_and_insight": "PASS",
+      "network_d8_linkage": "PASS",
+      "typescript": "Exact unchanged TypeScript prior pass reused",
+      "hermes_release_export": "Fresh follow-up binding export PASS",
+      "operator_inert_guards": 15,
+      "previous_514_js_tests_and_37_form_checks": "EXACT_SOURCE_REUSED_NOT_NATIVE_PROOF",
+      "actual_agp_resource_merge_negative_and_positive": "PASS"
+    },
+    "not_yet_tested": [
+      "Physical v14 camera/gallery/file-URI upload and final UI acceptance",
+      "Native responsive layout acceptance at narrow widths and increased font scale",
+      "One separately authorized free v14 build,signature/package verification and physical acceptance",
+      "Approved real document requirements/fees/policy references and applicable authorized staff configuration",
+      "Institutional registration/KYC activation and remaining genuine facial/manual review/evidence lifecycle testing",
+      "Consolidated administrator/backend release acceptance and authorized deployment",
+      "TextBee integration deferred until physical v14 acceptance"
+    ],
+    "institutional_restrictions": [
+      "Real public registration,identity capture and biometrics remain restricted",
+      "Missing document fee/requirements/staff policies remain restricted"
+    ],
+    "new_eas_builds": 2,
+    "build_authorized": true,
+    "production_r11_changed": false,
+    "official_website_download_changed": false,
+    "automatic_retry": false,
+    "publication_authorized": false,
+    "build_id": "bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+    "build_status": "FINISHED",
+    "authorization_consumed": true,
+    "build_url": "https://expo.dev/accounts/ianjames123/projects/oroconnect-mobile/builds/bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+    "physical_device_tested": true,
+    "updated_at": "2026-12-10T06:51:59.878667+00:00",
+    "independent_admin_acceptance": {
+      "status": "SIX_FICTIONAL_DIALOG_DESKTOP_MOBILE_VIEWS_AND_KEYBOARD_PASS",
+      "modules": [
+        "Resident creation form open/cancel only",
+        "Announcement read-only dialog",
+        "Complaint detail dialog open/close only"
+      ],
+      "viewports": [
+        1440,
+        390
+      ],
+      "external_requests_blocked": true,
+      "database_writes": 0,
+      "production_changed": false,
+      "scope": "Actual compiled components;fixture adapters,not live operational acceptance",
+      "manual_screenshot_inspection": "Resident390,complaint1440,announcement390 inspected",
+      "earlier_stop": "r22 selector matched the backdrop button;no application defect or write inferred;corrected selector r23 passes"
+    },
+    "artifact_available": true,
+    "further_build_authorized": false,
+    "failed_task": ":app:mergeReleaseJavaResource",
+    "failure_root_cause": "Four dependency JARs duplicate META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+    "next": "Complete consolidatedv14 review and remaining acceptance;preserve production and obtain separate build authorization only when ready.",
+    "cloud_failure_evidence": "releases/android-v13-20261210-r1/BUILD-FAILURE-DIAGNOSTIC-20261210T040029Z.json",
+    "local_resource_merge_correction": {
+      "status": "REAL_AGP_NEGATIVE_AND_CORRECTED_RESOURCE_MERGE_PASS",
+      "agp": "8.11.0",
+      "gradle": "8.14.3",
+      "exact_source_packaging_block_sha256": "976842f3d68c40a0390dfb4d8c386877ff9296b2898e0a7a14f2962f37acee64",
+      "source_sha256": "99d223dfda844c72fe71e8dd28ec446eda2382e2436760b81190e70c8b22245b",
+      "excluded_path": "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+      "jars": [
+        {
+          "filename": "okhttp-urlconnection-5.4.0.jar",
+          "sha256": "bfa5095ca3143988de0fc9103581b72e0659307da48fa58cfb44a7ce092f0514",
+          "conflicting_resource_sha256": "225bdd4fa943150722ac28390759b688dd05b6a91cf413281d9d29d37d179d4d"
+        },
+        {
+          "filename": "okhttp-java-net-cookiejar-5.4.0.jar",
+          "sha256": "39e9358709ed73b568a9c4f5b1b2e4eba77e7ac0d371ad6c12318152ba764855",
+          "conflicting_resource_sha256": "ad97a96619380ea65534178c6dbd61e638f6c75f0da68ee7f01e2c80bb81908d"
+        },
+        {
+          "filename": "okhttp-coroutines-5.4.0.jar",
+          "sha256": "249bf0dfdf913d73afed31949fed79de8049b0fb90c82322c779aa898d3ad8a7",
+          "conflicting_resource_sha256": "458dd584af33e10503c70a82684b2ddc8971a9fc08ca04f313a198ad2cef0d2e"
+        },
+        {
+          "filename": "jspecify-1.0.0.jar",
+          "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+          "conflicting_resource_sha256": "a844d62b02a9eefd9d112e74fd660843d91cd8b81dce6ce60a9eaba605fa939c"
+        }
+      ],
+      "runs": [
+        {
+          "stage": "negative",
+          "exit_code": 1,
+          "seconds": 86.3,
+          "lowest_host_available_bytes": 208785408,
+          "safe_stop": null,
+          "exact_duplicate_reproduced": true,
+          "build_successful": false
+        },
+        {
+          "stage": "corrected",
+          "exit_code": 0,
+          "seconds": 72.9,
+          "lowest_host_available_bytes": 308523008,
+          "safe_stop": null,
+          "exact_duplicate_reproduced": false,
+          "build_successful": true
+        }
+      ],
+      "merged_outputs": [
+        {
+          "file": "app/build/intermediates/merged_java_res/release/mergeReleaseJavaResource/base.jar",
+          "sha256": "eba77e2b8ef441a2257c46dd467e7b88ced5fea4a993fe3e2e7a99e15230b9c5",
+          "ordinary_resource_preserved": true,
+          "service_descriptor_preserved": true,
+          "conflicting_osgi_metadata_absent": true
+        }
+      ],
+      "native_classes_removed": false,
+      "full_application_assembly_tested": false,
+      "android_runtime_tested": false,
+      "cloud_builds": 0,
+      "production_changes": 0,
+      "harness_corrections": "Initial Android user directory redirected into workspace; output assertion now compares exact input bytes including Windows newline. Successful merge tasks reused without rerunning."
+    },
+    "previous_review_sha256": "4ae4f7bee156734ec582ee22e8c4c0efa86f27098413a4d8bc5972b28d8292e0",
+    "previous_build_id": "a5682066-a23c-4352-8c9b-1a9090ba15a0",
+    "previous_build_status": "ERRORED",
+    "previous_one_build_approval_consumed": true,
+    "new_eas_builds_scope": "One approved initialv13 plus one separately approved correctedv13;one submission in this R2 candidate",
+    "authorized_builds_in_current_r2_candidate": 1,
+    "independent_registration_admin_fix": {
+      "status": "LOCAL_DATABASE_HTTP_AND_COMPILED_BROWSER_PASS",
+      "evidence": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-OTP-CONTRACT-r1.json",
+      "actual_http_tested": true,
+      "production_changed": false,
+      "frozen_apk_source_changed": false,
+      "http_evidence": "docs/verification/local-development-20261210/REGISTRATION-ADMIN-OTP-VISIBILITY-after-host.json",
+      "visual_evidence": "docs/verification/local-development-20261210/registration-otp-real-browser-r7/RESULT.json",
+      "metadata_only_synthetic_review": true,
+      "real_biometric_or_activation_authority_granted": false
+    },
+    "apk_sha256": "c57bd870453bc4a05cf5a857c64e05b03c6b7dc90bf39f0a4832ddf97846b07a",
+    "apk_bytes": 76308074,
+    "full_signed_apk_static_verification": "PASS",
+    "full_signed_cookie_linkage": "PASS",
+    "owner_physical_acceptance": {
+      "status": "OWNER_PHYSICAL_V13_LAUNCH_LOGIN_DASHBOARD_AND_SESSION_PERSISTENCE_PASS",
+      "reported_at": "2026-12-10T05:07:58.708768+00:00",
+      "evidence_source": "Owner physical Android report in this conversation;no credentials or logs received",
+      "build_id": "bc1ff2ce-1aff-4194-9fe3-70449a6fc263",
+      "package": "com.oroconnect.mobile",
+      "version_code": 13,
+      "verified_candidate_sha256": "c57bd870453bc4a05cf5a857c64e05b03c6b7dc90bf39f0a4832ddf97846b07a",
+      "owner_reported_installed_version": "v13",
+      "installed_apk_digest_independently_read_from_phone": false,
+      "checks": {
+        "apk_installation": "PASS",
+        "application_opens_without_crash": "PASS",
+        "login_screen": "PASS",
+        "authorized_existing_resident_login": "PASS",
+        "resident_dashboard": "PASS",
+        "background_resume": "PASS",
+        "closed_and_reopened_session_persistence": "PASS"
+      },
+      "confirmed_cookie_crash_regression": "Owner no longer experiences prior login crash with this verified candidate",
+      "not_yet_physically_tested": [
+        "Invalid credentials and logout",
+        "Appointment creation/cancellation/admin update synchronization",
+        "All three document submissions and authorized processing",
+        "Complaint submission/update tracking",
+        "In-app notifications and announcements",
+        "Genuine mobile OroBot generation",
+        "Native camera,OCR,YuNet/SFace and complete authorized manual KYC lifecycle",
+        "Other supported Android versions/devices"
+      ],
+      "production_changes": 0,
+      "website_download_changed": false,
+      "publication_authorized_by_this_report": false,
+      "full_system_accepted": false
+    },
+    "confirmed_login_crash_regression": "PASS_ON_OWNER_PHONE",
+    "owner_workflow_evidence": "docs/verification/mobile-v14-20261210/OWNER-V13-WORKFLOW-BASELINE.json",
+    "appointment_end_to_end": "PASS_EXISTING_APT00000011",
+    "complaint_receipt_and_history": "OWNER_PHYSICAL_PASS",
+    "orobot": "OWNER_REPORTS_WORKING_PRIOR_GENUINE_WEB_EVIDENCE_PRESERVED"
+  },
+  "new_eas_builds_scope": "One approvedv12 and two separately approvedv13 attempts in current baseline;historicalv11 separate",
+  "android_v14_work_in_progress": {
+    "status": "V14_CONSOLIDATED_CANDIDATE_AWAITING_SINGLE_BUILD_APPROVAL",
+    "updated_at": "2026-12-10T06:51:59.878667+00:00",
+    "expected_version_code": 14,
+    "build_authorized": false,
+    "new_eas_builds": 0,
+    "apk_built": false,
+    "production_r11_changed": false,
+    "official_website_download_changed": false,
+    "v13_signed_baseline_preserved": true,
+    "native_baseline": {
+      "status": "SIGNED_V13_NATIVE_AND_DEPENDENCY_BASELINE_PRESERVED",
+      "unchanged_native_files": 54,
+      "literal_official_package_and_version_transforms_accounted_for": true,
+      "okhttp_bom_and_urlconnection_preserved": true,
+      "exact_osgi_resource_exclusion_preserved": true,
+      "native_gradle_or_dependency_changes": 0,
+      "signing_material_read": false,
+      "v14_signed_apk_verified": false
+    },
+    "corrections": [
+      {
+        "module": "Complaint camera",
+        "root_cause": "The official identity-policy wrapper also blocked ordinary complaint photography.",
+        "correction": "Separate authenticated current-owner complaint capture admission;identity evidence remains locked.",
+        "proof": "mobile-v14-boundary-adapters-r2",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Camera return",
+        "root_cause": "Actual installed v7 StackRouter.navigate creates a fresh MainTabs route after Camera and loses the mounted complaint draft.",
+        "correction": "popTo the existing MainTabs route with owner-bound image parameters;camera capture waits for onCameraReady.",
+        "proof": "mobile-v14-camera-return-r4",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Complaint gallery",
+        "root_cause": "Broad media-library permission was required before the supported system image picker.",
+        "correction": "Use selected-image picker consent for ordinary complaint photos;serialize picker launches;preserve cancellation.",
+        "proof": "mobile-v14-boundary-adapters-r2",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Bottom navigation",
+        "root_cause": "Three hidden service routes still participated in tab item layout.",
+        "correction": "Render only four operational routes in the bar while retaining all seven navigator routes and mounted stacks.",
+        "proof": "mobile-v14-boundary-adapters-r2",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "OroBot position",
+        "root_cause": "Absolute overlay could cover content.",
+        "correction": "Dedicated branded in-flow Home entry;existing chatbot and keyboard/focus protections retained.",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Appointment presentation",
+        "root_cause": "Calendar forced a vertical date list below400dp;confirmation used raw date/time strings;monthly API omitted display status.",
+        "correction": "Compact server-driven grid and optional date list;48dp columns;read-only slots with automatic assignment;formatted Approved confirmation. Additive monthly status distinguishes blocked/closed/holiday/no-slots without changing booking or claiming every zero is fully booked. Legacy R11 remains accepted.",
+        "verification": "Actual local calendar API plus component checks at320/360/375/390/412dp and font scales1/1.5/2;physical layout pending.",
+        "physical_v14": "NOT TESTED"
+      },
+      {
+        "module": "Document availability",
+        "root_cause": "Resident could complete review before discovering missing approved requirements or current fee.",
+        "correction": "Catalogue availability explanation,refresh action,and disabled progression until both prerequisites exist;server guards retained.",
+        "production_state": "CONFIGURATION REQUIRED"
+      },
+      {
+        "module": "Restricted registration",
+        "root_cause": "Plain text restriction lacked a complete restricted-state layout.",
+        "correction": "Branded scrollable status card and Back to Login action;no activation.",
+        "production_state": "POLICY RESTRICTED"
+      },
+      {
+        "module": "Administrator registration intake",
+        "root_cause": "Email proof DTO omitted;isolated KYC metadata route was unwired;revision fields were plain long lists.",
+        "correction": "Bound current-revision consumed OTP proof;separate metadata-only synthetic admin admission;responsive labeled field cards.",
+        "verification": "Actual PHP/MariaDB and compiled desktop/mobile browser pass;pending fixture stays pending;provider/approval remain disabled."
+      }
+    ],
+    "verification": {
+      "initial_regression": "Initial adapter-import failures preserved;superseded by final complete sweep",
+      "final_mobile_regression": "525/525 pass across74files,no skipped cases or real network",
+      "actual_stack_router_and_camera_component": "Installed StackRouter and actual CameraScreen logic pass;native camera substituted",
+      "typescript": "PASS on final consolidated source",
+      "hermes_export": "PASS on frozen237-file candidate with official API and policy scope",
+      "actual_local_photo_multipart": "PASS;one fictional complaint,validated JPEG,owner/admin access,replay,corrupt rejection,notification",
+      "three_document_forms": "20 actual TypeScript/Axios/CSRF/PHP/MariaDB/admin checks pass under fictional policies;expiry failure preserved before renewal",
+      "calendar_api": "Actual authenticated monthly API status contract PASS;no new booking",
+      "admin_compiled_browser": "PASS at1440 and390px;development warning fully below header;no overflow/render exceptions/writes",
+      "production_appointment": "PASS for existing APT-00000011:phone,database,audit,notification,owner-confirmed admin display"
+    },
+    "unresolved": [
+      "Physical v14 camera/gallery/file-URI upload and final UI acceptance",
+      "Native responsive layout acceptance at narrow widths and increased font scale",
+      "One separately authorized free v14 build,signature/package verification and physical acceptance",
+      "Approved real document requirements/fees/policy references and applicable authorized staff configuration",
+      "Institutional registration/KYC activation and remaining genuine facial/manual review/evidence lifecycle testing",
+      "Consolidated administrator/backend release acceptance and authorized deployment",
+      "TextBee integration deferred until physical v14 acceptance"
+    ],
+    "required_external_policy_input": {
+      "documents": "For each of Business Clearance,Barangay Certification,Certificate of Indigency:approved requirements,eligibility rules,policy reference/version,current fee or explicit approved free policy,authorized staff/cashier scope,pickup/payment instructions. Synthetic policies are not production approval.",
+      "registration_kyc": "Approved registration/identity scope,accepted document profiles,consent/evidence access/retention/key custody,authorized reviewers and activation criteria. Ordinary complaint photos confer no KYC authorization."
+    },
+    "candidate": {
+      "path": "releases/android-v14-20261210-r1",
+      "review_sha256": "36cc8ea7961b74e335ebafbaa3039e9f6331e6964966ebff633d2ee8b6affa97",
+      "source_files": 237,
+      "preflight_checks": 647,
+      "operator_guard_tests": 15,
+      "build_submitted": false,
+      "physical_tested": false
+    },
+    "website_backend_packet": {
+      "path": "releases/consolidated-web-backend-v14-20261210-r1",
+      "status": "CONSOLIDATED_OFFICIAL_WEB_BACKEND_PACKET_HELD_FOR_FINAL_ACCEPTANCE",
+      "deployment_authorized": false
+    }
+  },
+  "updated_at": "2026-12-10T10:27:45.405285+00:00",
+  "current_android_version": 14,
+  "current_android_apk_sha256": "35d5d4841ee65192fcf94f302b0fdda664c539faaba1ebcc6fef93b13f600c67",
+  "current_android_owner_physical_core": "PASS",
+  "current_basic_manual_local": "PASS",
+  "current_release_status": "docs/ANDROID-V14-RELEASE-STATUS.json",
+  "official_website_download_changed": false,
+  "production_r11_changed": false,
+  "new_eas_builds_this_approval": 1,
+  "basic_followup_review": "releases/basic-manual-local-review-20261210-r2",
+  "basic_actual_browser_approval_and_fresh_login": "PASS",
+  "basic_mobile_affected_tests": 48,
+  "basic_mobile_typescript": "PASS",
+  "textbee_offline_contract": "PASS_NOT_WIRED_NO_LIVE_ACCEPTANCE"
+}

@@ -1,0 +1,38 @@
+--- preserved-reviewed-R4/worker.py
++++ new-R5-namespace/worker.py
+@@ -7,7 +7,7 @@
+ import getpass,hashlib,hmac,json,os,re,signal,socket,stat,subprocess,sys,threading,time,warnings
+ 
+ GIB=1024**3
+-ROOT=Path('/root/oroconnect-backups/official-upgrade-20261208-r4')
++ROOT=Path('/root/oroconnect-backups/official-upgrade-20261208-r5')
+ DATABASE='oro_live_v2'
+ HOST='srv2145834'
+ GENERATIONS={'apache2.service':'a7a00f0da0a447f0a5d4ed5f02bc6663','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+@@ -86,7 +86,7 @@
+     return services()
+ 
+ def resource_sample(mode):
+-    unit='oroconnect-official-recovery-'+mode+'-20261208-r4.service'
++    unit='oroconnect-official-recovery-'+mode+'-20261208-r5.service'
+     rel=next(x.split(':',2)[2]for x in Path('/proc/self/cgroup').read_text().splitlines()if x.startswith('0::'))
+     if rel!='/system.slice/'+unit:raise Stop('EXACT_RECOVERY_UNIT_REQUIRED')
+     cg=Path('/sys/fs/cgroup')/rel.lstrip('/')
+@@ -143,7 +143,7 @@
+     if not sys.stdin.isatty():raise Stop('HIDDEN_TERMINAL_INPUT_REQUIRED')
+     with warnings.catch_warnings():
+         warnings.simplefilter('error',getpass.GetPassWarning)
+-        prompt='Create NEW backup recovery passphrase (20-256 UTF-8 bytes; SAVE OFFLINE; hidden): 'if confirm else'Reuse the SAME R4 backup recovery passphrase saved offline (20-256 UTF-8 bytes; hidden): '
++        prompt='Create NEW backup recovery passphrase (20-256 UTF-8 bytes; SAVE OFFLINE; hidden): 'if confirm else'Reuse the SAME R5 backup recovery passphrase saved offline (20-256 UTF-8 bytes; hidden): '
+         text=getpass.getpass(prompt)
+         if not text.isprintable():raise Stop('BACKUP_PASSPHRASE_CONTROL_CHARACTER')
+         value=text.encode('utf-8')
+@@ -403,7 +403,7 @@
+     for name in(mode.upper()+'-LAUNCH.json',mode.upper()+'-ATTEMPT.json',mode.upper()+'-RESULT.json',mode.upper()+'-CLOSURE.json'):
+         if os.path.lexists(ROOT/name):raise Stop('PREVIOUS_ATTEMPT_PRESENT_NO_RETRY')
+     if mode=='restore':receipt()
+-    unit='oroconnect-official-recovery-'+mode+'-20261208-r4.service'
++    unit='oroconnect-official-recovery-'+mode+'-20261208-r5.service'
+     if unit_state(unit).get('LoadState')!='not-found':raise Stop('EXCLUSIVE_RECOVERY_UNIT_REQUIRED')
+     argv=['/usr/bin/systemd-run','--quiet','--pty','--wait','--collect','--expand-environment=no','--unit='+unit]
+     for prop in properties(mode):argv+=['--property='+prop]

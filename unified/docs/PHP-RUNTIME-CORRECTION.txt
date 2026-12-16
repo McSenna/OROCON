@@ -1,0 +1,51 @@
+ISOLATED PHP RUNTIME CORRECTION -- 2026-12-07
+Local source corrected; no VPS upload/configuration change or new campaign yet.
+
+CONFIRMED
+Owner's exact R3 PHP -n probe: ctype false, ctype_digit false, ctype.so present.
+integration/router.php integrationBody() calls ctype_digit() before handling the
+first POST. Undefined function is caught by the generic Throwable -> 503 boundary.
+This is a confirmed isolated runtime dependency defect. The old scenario did not
+retain actual HTTP status/body, so do not invent that historical response value.
+R3 MariaDB initialization, schema/seed setup, GET CSRF/policy and custody passed.
+R3 automatic graceful database shutdown exited 0, tracked processes absent,
+unit closed and production generations unchanged in the retained receipts.
+No need to repeat successful custody/model benchmarks or completed cleanup.
+
+CORRECTION
+tools/php_runtime_requirements.py is the shared, pure dependency contract.
+tools/vps-native-preflight.py and tools/native_linux_plan.py now share its ordered
+module allowlist. Existing ctype is explicitly loaded when not built into PHP.
+No php.ini changes, package installation, PHP restart or application bypass.
+Preflight validates 238 required functions, 15 native classes, 15 extensions,
+actual PDO mysql driver, AES-256-GCM and GD PNG/JPEG/FreeType support together.
+Missing existing module files/capabilities are reported as one set BEFORE a lab
+attempt/database startup. Built-in extensions are not loaded twice. Same -n and
+disabled mail/socket transports are used in the admission and campaign arguments.
+The source audit also identified XMLWriter as mandatory for MasterlistExportService.
+iconv/zlib/PDF capabilities are checked; optional TCPDF SVG/extended-barcode tools
+(dom/SimpleXML/xml/bcmath) and developer tokenizer are separately identified.
+No optional capability or unsupported feature is silently called supported.
+Dynamic calls, real PHP/SQL behavior, model services and device performance still
+require actual acceptance; static source/reflection audit is not end-to-end proof.
+Image-decoder child command already uses its own private PHP -n GD-only context;
+SMTP uses an independently authorized runtime, not this no-network campaign.
+
+ACTUAL LOCAL RESULTS
+13 capability tests +9 preflight regressions +9 plan regressions =31 PASS.
+Real XAMPP PHP -n full capability probe PASS, no DB/network calls.
+Exact Python -I -S -B negative-host admission PASS; PHP audit syntax PASS.
+R3 manifest and all1211 sealed members reverified unchanged.
+Original R3 source, failed receipts, consumed attempt, APK, app source, main XAMPP
+database and production PHP configuration untouched. No new campaign authorized.
+
+NEXT ACTION
+Run the pinned readable PHP-RUNTIME-CAPABILITIES.READONLY.COMMAND.txt from
+docs/verification/php-runtime-dependencies-20261207-r1 once in authorized VPS root
+Bash. It loads only installed trusted modules into a temporary PHP process,
+checks the complete capability contract, reports absent modules together and exits.
+It reads no private configuration/credential/data files, starts no service, makes
+no DB/network request, installs nothing and consumes no campaign attempt.
+After actual capability PASS, package the changed harness/source manifest for
+one fresh separately approved campaign. Do not mutate/reuse consumed R3 state.
+No new source upload, Expo build or demonstration deployment performed here.

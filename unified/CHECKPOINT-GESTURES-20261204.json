@@ -1,0 +1,9 @@
+{
+  "status": "SOURCE_CHECKPOINT_NOT_RELEASE_APPROVAL",
+  "manifest_entries": 2249,
+  "manifest_sha256": "1205937dea1fd25c086b3f37b862bcd4383b39dff92e9be7d88e60444c523ccc",
+  "previous_manifest_sha256": "99ab2278f82a53dca7e1d70dcffa7f52f37575a9287b480930618afaafe45a57",
+  "source_changes": 34,
+  "report": "docs/GESTURE-IMPLEMENTATION-RESULTS.txt",
+  "production": "NO-GO"
+}

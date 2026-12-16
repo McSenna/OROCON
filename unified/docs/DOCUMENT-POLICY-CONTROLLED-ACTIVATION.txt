@@ -1,0 +1,44 @@
+DOCUMENT POLICY MANAGEMENT -- CONTROLLED ACTIVATION HANDOFF
+Status: prepared; no institutional approval, fee, requirement or staff grant supplied.
+
+Deploy other admitted modules without activating document submissions, decisions,
+generation or financial actions that require missing policy. Preserve the three
+existing document IDs/names and all historical requests. Unknown fee means unknown,
+never free. The version11 app already consumes policy/fee data from the backend;
+legitimate later settings do not require another APK build.
+
+Existing controls to reuse
+- Document pricing panel: authenticated /services/fees; can_configure controls
+  editing. /admin/services/fees validates verified administrator, fees.configure,
+  an allowlisted approved reference, integer centavos and operation idempotency.
+  Existing requests retain their saved fee versions. Saving a fee records no payment.
+- DocumentServicePolicy: exactly the three services, version/reference/hash/expiry,
+  supporting requirements, resident fields, proof codes, pickup/processing rules,
+  template digest and approved signatory. Missing/expired/invalid policy denies use.
+- UnifiedServerAuthority: explicit staff_capabilities and approved_service_policies.
+  Cashier authority needs its separately approved contract and valid expiry. An
+  existing administrator role alone never grants financial/document capabilities.
+- The catalogue returns configured:false and null fee when policy is unavailable.
+  Mobile submission requires configured policy, real policy digest and saved fee.
+
+Later controlled update, after authorized barangay officials provide real settings
+1. Record actual approval reference, approved version, expiry, each actual amount
+   (explicit approval required for zero), supporting requirements and staff IDs.
+   Confirm each selected account legitimately meets existing authorization rules;
+   do not alter its verification state just to make assignment work.
+2. Prepare a private server policy matching DocumentServicePolicy and specific
+   UnifiedServerAuthority capabilities. Keep automatic approval disabled unless
+   separately requested/approved. Preserve old version and runtime pins for rollback.
+3. Validate policy and account assignments in the isolated environment, including
+   absent/expired policy, unassigned staff, tampered requirements and unknown fee.
+4. Administrator reviews the exact private runtime/policy diff and hashes. Install
+   under the existing private configuration protections and repin the runtime.
+   Do not place private grants or approval artifacts in public assets or the APK.
+5. Authorized fee administrator saves genuine fees with the existing pricing UI.
+   Test catalogue and submission using an authorized test account. Check denied
+   actors remain denied and historical requests retain their captured terms.
+
+Requirements/staff editing currently uses reviewed private server configuration;
+there is no web editor for those two settings in this release. A future web editor
+must retain these same validation/permission/audit controls. This limitation does
+not require another Android build and does not block unrelated release modules.

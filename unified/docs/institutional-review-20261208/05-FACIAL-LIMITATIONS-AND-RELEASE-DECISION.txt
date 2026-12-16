@@ -1,0 +1,37 @@
+DRAFT FOR INSTITUTIONAL REVIEW — NOT APPROVED — DOES NOT ENABLE PROCESSING
+Version: review-draft-20261208-r1
+
+Verified evidence to retain:
+- Genuine YuNet engine negative-image tests, SFace 128-element feature extraction
+  and finite comparison, plus Tesseract synthetic expected-word extraction passed.
+- Genuine Qwen3-0.6B inference executed. Filipino/Bicolano prompts returned English;
+  those language capabilities remain incomplete and public KB fallback is retained.
+- Synthetic unified workflow acceptance passed. This does not establish biometric
+  accuracy, issuer authenticity, real-user registration completion or Android
+  physical-device acceptance.
+
+Limitations: synthetic tensors/features and negative-image tests do not measure
+same-person/different-person error rates. SFace comparison is one-to-one advisory;
+it does not establish legal identity or residency. Lighting, blur, pose, ID print,
+age differences and device capture affect results. No calibrated local population
+accuracy, demographic fairness, validated presentation-attack detection or attack
+resistance is claimed. Blinking/head movement are guided-capture observations;
+photos/video/deepfake/replay attacks may still defeat them. OCR is transcription.
+No fabricated similarity, benchmark-derived identity claim or threshold reduction.
+
+Server obligations: challenge expiry/nonce, draft/email/current revision and owned
+evidence binding; bounded uploads; server-side inference; finite/norm checks;
+transactional single use and audit; pending account and approved staff decision.
+Clients cannot authorize themselves or submit a trusted similarity/liveness score.
+
+Current decision: CORE SERVICES ONLY; KYC POLICY APPROVAL UNAVAILABLE. Preserve all
+KYC/OCR/native capture source and historical evidence. Deny new real ID/biometric
+collection, processing, evidence access and identity approval at the backend, and
+disable corresponding capture UI. Existing core services can proceed through
+their own migration, runtime, recovery and release checks at oroconnect.tech.
+
+Future activation requires legitimate approved policies, actual accepted ID
+profiles, authorized fixtures, measured face comparison/calibration and guided
+capture tests, replay/failure tests, staff workflow and real-device acceptance.
+Do not populate full-release gates with core-only acceptance or claim deployment
+has passed until it actually executes and is read back.

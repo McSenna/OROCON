@@ -1,0 +1,19 @@
+MIGRATION AUTHENTICATION COMPATIBILITY CORRECTION
+
+R1 owner-reported failure: EXISTING_AUTH_VERSION_INVALID_NO_REWRITE, before
+the first DDL statement; unit closed, production unchanged, R5 preserved.
+The erroneous rehearsal predicate rejected zero. Existing production schema is
+unsigned BIGINT NOT NULL; the original password-recovery migration initializes
+auth_version to zero, and CredentialVersion::normalize accepts canonical zero.
+Zero is an epoch, not an unauthenticated or approved-account indicator.
+
+R2 verifies unsigned BIGINT/NOT NULL and the full supported [0,2^64-1] range.
+No auth-version UPDATE, ALTER, reset, password rewrite, role/status change or
+forced session refresh is added. Existing stored proofs must still match the
+exact live version, and password changes/reset continue to increment the epoch.
+Missing/malformed/stale proofs remain rejected; exhausted epochs cannot wrap.
+All34 migration statements/16 new tables remain byte-for-byte unchanged. The
+original-row keyed preservation check includes every auth_version/password field.
+Only a fresh private attempt namespace and this precondition are changed.
+Do not retry or modify consumed R1; R5 artifacts/source/receipts stay read only.
+No production migration or release switch is performed by this package.

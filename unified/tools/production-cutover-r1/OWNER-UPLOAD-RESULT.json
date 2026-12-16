@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "stdout": "EXCLUSIVE_CUTOVER_OPERATOR_UPLOAD_VERIFIED_NOT_EXECUTED\n",
+  "stderr": "",
+  "no_retry": true
+}

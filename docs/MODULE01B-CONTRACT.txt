@@ -1,0 +1,58 @@
+MODULE01B SYNTHETIC FOUNDATION -- INTERNAL CONTRACT, NOT PUBLIC API
+
+RegistrationKycService(?RegistrationKycBoundary,?RegistrationKycStore,TTL=180)
+No adapter supplied ->KYC_INTEGRATION_DISABLED/503 before work. Only test adapters
+exist. assertSyntheticDevelopment must deny real/production use. TTL is a bounded
+engineering challenge lifetime, not a retention period or biometric threshold.
+No migration, account creation/status update, public route, consent notice text,
+image decoder/storage replacement, SDK/provider call or real face processing added.
+
+Server identity scope must come from current session/authentication, not JSON.
+ownedPendingIntake must delegate to A2 owned(['user_id'=>current actor],intake_id)
+under the SAME locked transaction, then check current pending/awaiting_biometrics,
+revision and B2-owned immutable ID-evidence ID/hash/profile. This adapter is not yet
+implemented for SQL. Synthetic National/Driver fixture profiles only; Postal and
+real issuance layouts remain blocked. No OCR text is treated as portrait proof.
+
+begin(actor,{intake_id,request_id,consents}) ->server attempt ID, single-return
+nonce, randomized guidance after front-facing step, expiry, safe pending view.
+Separate facial_capture and facial_processing acknowledgments must exactly match
+server version/hash. Server supplies timestamp. No approved legal notice exists.
+One attempt per intake; replay/duplicates refused. Only nonce HASH is stored.
+
+submitCapture(actor,{attempt_id,request_id,challenge_nonce,capture_evidence_id})
+requires same pending intake/version/profile/evidence/current notice, unexpired
+single-use nonce, new request key, and server-resolved OWNED synthetic capture
+metadata. The future adapter must reuse B2 private byte validation and ownership;
+this service does not accept files, paths, client confidence or liveness flags.
+Capture metadata advances atomically to manual_review_required. This is a pending
+TASK, not completed manual identity verification. No face/PAD engine runs.
+
+recordManualReview(actual reviewer,{attempt_id,expected_version,outcome,reason})
+requires server-side reviewer authorization. Outcomes only in_person_review_pending,
+additional_evidence_required or unable_to_assess; coded reasons and server timestamp.
+No approved/verified/activate outcome. Version-CAS and audit events must persist
+atomically. Current store is TEST MEMORY ONLY; native concurrency/durability and
+admin UI integration remain NOT TESTED/unimplemented. Storage uncertainty fails
+KYC_STORAGE_UNCONFIRMED, not success/retry. No new competing registration database.
+
+Every view: synthetic_only=true,capture_enabled=false,provider_status=not_configured,
+biometric_assessment=not_performed,liveness_score=null,face_match_score=null,
+biometric_verified=false,liveness_assessed=false,face_match_assessed=false,
+registration_status=pending,automatic_activation=false. Gestures are GUIDANCE ONLY.
+
+Android model: separate unchecked consents, version-change reset, strict pending
+view parsing, rejection of legacy/forged assurance, transient nonce, ordered
+acknowledgments that never assert detected gestures, and explicit discard helper.
+No new screen, camera, lifecycle hook or API transport has been wired. discard
+must be connected to real background/logout/account/navigation events later;
+its pure test is not physical-device acceptance. Existing signed APK is unchanged.
+
+REAL BIOMETRICS / AUTOMATION STILL BLOCKED
+A genuine PAD and face-comparison adapter, validated portrait extraction, model
+versions, server-verified result/session bindings, calibrated performance thresholds,
+uncertain-case/manual escalation, approved privacy/retention and eligibility policy
+are required. Do not feed manually acknowledged gestures or similarity heuristics
+into legacy liveness_passed or automatic approval. Thresholds remain UNSET. Future
+SDK installation, real-data evaluation, provider charges and device builds require
+review against current boundaries; none was performed in this stage.

@@ -1,0 +1,55 @@
+ONE CONSOLIDATED INSTITUTIONAL DECISION REQUEST -- 2026-12-08
+Existing definitions preserved: ORIGINAL-PLAN-DECISIONS.csv D02.1-4 / D04.1-5.
+All remain UNAPPROVED or NOT TESTED unless actual signed evidence is supplied.
+Do not send real ID images, biometric samples, passwords or keys in chat.
+
+D02.1 Accepted cards: name the exact physical National ID/Driver's License/Postal
+editions the institution accepts. Recommend accepting only reviewed editions;
+unsupported variants remain pending. Category names alone are not layout approval.
+D02.2 Required images: supply approved sides, fields, upright orientation and
+portrait region per edition. Recommend authoritative blank/annotated references;
+Postal remains blocked until its actual sides/layout are established.
+D02.3 Evidence and authority: name the authorized layout reviewer and provide
+privacy-safe fixture hashes/results plus actual authorized identity/residency and
+duplicate-check source specifications. A face score or OCR name is not issuer or
+residency verification. Recommend existing approved barangay records where valid;
+do not invent a source or require an unnecessary paid service.
+D02.4 Acceptance: authorize the per-profile Android/engine positive and negative
+tests. This item requires actual observed results, not a checkbox approval.
+
+D04.1 Notices: controller/DPO supplies versioned text, languages, lawful basis,
+purposes, contact, refusal/appeal and separate upload/OCR/submission/facial capture/
+processing consent. Recommend explicit unchecked purposes and clear local-processing
+limitations. Synthetic notices must never become the public legal notice.
+D04.2 Access and keys: approve named evidence viewers/operators, purpose-limited
+access, private storage and encryption-key custody/recovery/rotation. Recommend
+least privilege and audited access; no public model/evidence endpoints.
+D04.3 Retention: approve durations AND starting events for drafts, ID originals,
+selfies/portraits, results, submissions/corrections, consent, audit and backups,
+including rejected/withdrawn cases and holds. No period is invented by engineering.
+D04.4 Copies and recovery: name backup custodian and approve copy inventory,
+erasure/holds, independent deletion journal and restore suppression. Recommend
+encrypted restricted backups with restoration tests and preserved tombstones.
+D04.5 Operations: name authorized withdrawal/correction/deletion operators,
+request channel, schedule, escalation and proof of completion. Recommend the
+existing guarded workers only after that scope is approved.
+
+Approval evidence needed together: named authorized institutional/controller
+reviewer, dated version/reference, exact text/configuration/fixture attachments and
+their hashes. D02.4 still requires executed results. These scope decisions do not
+require a new account/subscription; institutional review and actual operating
+costs are not priced or invented here. A student recommendation is not approval.
+
+RELEASE POLICY DISCREPANCY TO RESOLVE IN THE SAME REVIEW
+The current official release receipt requires genuine automatic-approval acceptance.
+The chosen local comparison has no validated PAD and must retain staff review.
+Never claim the local score/gesture path satisfies automatic-approval gates.
+Confirm an explicit institution-authorized staff-review release policy, if that is
+the intended current release, before changing admission or activating any account.
+Preserve the existing automatic-approval implementation and its separate genuine
+acceptance requirements. No acceptance flag or approval is set by this request.
+
+ACTUAL SERVICE SETTINGS
+Use existing authorized service/pricing/cashier/scheduling/complaint policies and
+public OroBot content. Physical cash is paid at the hall; no online payment account
+or external ledger is required. TextBee can remain postponed. AWS stays inactive.

@@ -1,0 +1,35 @@
+{
+  "schema": "oroconnect.core-release-evidence.v1",
+  "r9_synthetic_core_workflows": "PASS",
+  "r5_private_recovery": "PASS",
+  "r3_exact_migration_rehearsal": "PASS",
+  "security_review": "OFFLINE_CONTROLS_REVIEWED_NOT_PRODUCTION_CERTIFICATION",
+  "rollback": "PRE_OPEN_ROUTING_ROLLBACK_TESTED_DATABASE_NOT_RESTORED",
+  "cutover_offline_tests": 16,
+  "appointment_compatibility_checks": 14,
+  "cutover_python_flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "genuine_hosted_authenticated_acceptance": "PENDING",
+  "evidence_provenance": [
+    {
+      "path": "docs/verification/official-local-integration-20261208-r1/RECOVERY-R5-RECONCILED-OWNER-RESULT.json",
+      "sha256": "a4a79080295729613ced2357c07ad9540ef3b28f6e8ef7e3e725368f5898fa57"
+    },
+    {
+      "path": "docs/verification/official-local-integration-20261208-r1/MIGRATION-R3-OWNER-PASS.json",
+      "sha256": "e4698b78c8f13aa90811ff9eb7299a857589de1c83c41279a0b2a9ee5345b08d"
+    },
+    {
+      "path": "docs/verification/linux-native-service-context-20261208-r9/OWNER-SUPPLIED-READBACK-RECONCILIATION.json",
+      "sha256": "759407fb765c8c9edf6e577e678147e58d5d608ba29e662e7cdc961e5a71333c"
+    }
+  ],
+  "real_biometric_processing_authorized": false,
+  "document_institutional_policy_approved": false,
+  "source_staging_owner_reported_pass": true,
+  "owner_must_review_exact_limited_scope_before_execution": true,
+  "admin_verification_status_not_changed": true
+}

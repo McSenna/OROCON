@@ -1,0 +1,51 @@
+SUPPLEMENTAL PRIVATE RESTORE ONLY -- NOT YET AUTHORIZED OR EXECUTED
+
+Purpose: verify the existing successful R3 encrypted backup. The original R3
+restore stopped at hidden input before decryption (passphrase length validation).
+Its single attempt is consumed. No helper defect or damaged backup is established.
+This is one separately reviewed private verification with fresh receipts, not a
+rerun of R3, a new backup, a password reset, or a production database restoration.
+
+Original backup: /root/oroconnect-backups/official-upgrade-20261208-r3
+New private work: /root/oroconnect-backups/official-upgrade-20261208-r3-restore-s1
+See PRIOR-BACKUP-PINS.json for the exact successful ciphertext sizes and SHA-256s.
+Original source, artifacts and receipts are read-only; no originals are rewritten.
+
+Administrator sequence AFTER approval of this package manifest:
+1. Execute 00-STAGE.READABLE.COMMAND.txt once. It verifies the embedded source,
+   original ciphertexts, original receipts, production config pins, resources and
+   closed original units, then exclusively creates the new root, source, empty
+   gnupg/restore-runtime directories and STAGED.json. No secret input or DB starts.
+2. After stage exit 0, run 01-CHECK-ONLY.COMMAND.txt once. No attempt is consumed.
+3. After preflight exit 0, run 02-RESTORE-VERIFY.COMMAND.txt once in the original
+   interactive root console. Keep it open. Enter the SAME passphrase retained
+   offline for the successful R3 backup. It must be 20-256 UTF-8 bytes; the value
+   is not trimmed, normalized, printed or stored. Do not create a new passphrase.
+   An unavailable original passphrase cannot decrypt the existing backup.
+4. Require SUPPLEMENTAL_RESTORE_CLOSED_ORIGINAL_BACKUP_AND_PRODUCTION_PRESERVED
+   and SUPPLEMENTAL_RESTORE_VERIFY_EXIT_CODE=0. Return sanitized output only.
+5. Run 03-READBACK.COMMAND.txt once to reconcile the saved receipts.
+
+Any failure/interruption: preserve all partial state and return the output. Do not
+repeat the attempt, change permissions, delete evidence or kill searched PIDs.
+
+Execution isolation: one CPU, 2 GiB RAM, zero unit swap; 4 GiB available RAM before
+execution; preserve 2 GiB RAM and 4 GiB disk reserves. Start requires 12 GiB disk.
+Same 900-second worker deadline, 1000-second unit cap, 30-second graceful stop.
+The interactive command uses timeout --foreground to preserve hidden input.
+
+The unit denies network families other than AF_UNIX, hides production MySQL
+datadir/socket and application/private configuration paths, and restores only into
+a 1280 MiB private tmpfs with a socket-only disposable MariaDB. It verifies
+instance identity before import, original schema fingerprint, table integrity,
+row-count metadata, archive readability and graceful shutdown. Counts are not
+compared with the changing live database. No resident rows appear in diagnostics.
+
+It does NOT migrate, deploy, start models, send mail, build/upload an APK, restore
+production, create a permanent database, or pause live writes. Successful private
+restoration does not establish cross-file/database snapshot atomicity. The actual
+release still needs a controlled write window and reviewed final recovery point.
+
+After PASS: use the verified restored-schema evidence to finish migration
+rehearsal and obtain the concrete release-switch approval. Preserve all encrypted
+backup artifacts, source and sanitized receipts. No automatic production action.

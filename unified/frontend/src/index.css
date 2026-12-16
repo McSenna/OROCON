@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Canonical OroConnect light-workspace system */
+    --oc-navy-950: #071120;
+    --oc-navy-900: #0a1628;
+    --oc-navy-800: #0f2040;
+    --oc-gold: #c8922a;
+    --oc-gold-strong: #a97721;
+    --oc-workspace: #f3f4f6;
+    --oc-card: #ffffff;
+    --oc-text: #0f2040;
+    --oc-muted: #64748b;
+    --oc-border: #e5e7eb;
+
+    /* Legacy aliases kept for backward compatibility */
+    --oc-bg: var(--oc-workspace);
+    --oc-accent: var(--oc-gold);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply antialiased;
+    background: var(--oc-workspace);
+    color: var(--oc-text);
+  }
+}
+
+@layer components {
+  /* Apply the existing OroConnect tokens to newer workflow controls. Scoped to
+     these screens so established pages, dark review dialogs and public UI keep
+     their original styling. Utility classes retain their normal precedence. */
+  .oc-workflow {
+    @apply min-w-0 text-sm leading-relaxed;
+  }
+  .oc-workflow :where(h1) {
+    @apply text-2xl font-bold tracking-tight text-navy-900;
+  }
+  .oc-workflow :where(h2) {
+    @apply text-lg font-semibold text-navy-900;
+  }
+  .oc-workflow :where(label) {
+    @apply flex min-w-0 flex-col gap-1.5 text-sm font-medium text-slate-700;
+  }
+  .oc-workflow :where(label:has(> input[type="checkbox"]), label:has(> input[type="radio"])) {
+    @apply flex-row items-center;
+  }
+  .oc-workflow :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    @apply w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-navy-900 outline-none transition;
+  }
+  .oc-workflow :where(input, select, textarea):focus-visible {
+    border-color: var(--oc-gold);
+    box-shadow: 0 0 0 3px rgba(200, 146, 42, 0.18);
+  }
+  .oc-workflow :where(input[type="checkbox"], input[type="radio"]) {
+    @apply h-4 w-4 shrink-0;
+    accent-color: var(--oc-gold);
+  }
+  .oc-workflow :where(button:not([class]), button[class=""]) {
+    @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-navy-900 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .oc-workflow :where(input, select, textarea):disabled {
+    @apply cursor-not-allowed bg-slate-50 text-slate-500;
+  }
+  .oc-workflow :where(table) {
+    @apply w-full text-left text-sm;
+  }
+  .oc-workflow :where(th) {
+    @apply whitespace-nowrap bg-slate-50 px-3 py-3 text-xs font-semibold text-slate-500;
+  }
+  .oc-workflow :where(td) {
+    @apply border-t border-slate-100 px-3 py-3 align-top;
+  }
+  .oc-workflow :where(summary) {
+    @apply cursor-pointer py-2 text-sm font-semibold text-navy-800;
+  }
+  .oc-workflow :where([role="alert"]) {
+    @apply rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800;
+  }
+  .oc-report-filters {
+    @apply rounded-xl border border-slate-200 bg-white p-4 shadow-soft;
+  }
+  .oc-report-page { @apply min-w-0 space-y-5 p-4 md:p-6; }
+  .oc-page-heading { @apply flex flex-wrap items-start justify-between gap-3; }
+  .oc-page-heading > div { @apply min-w-0; }
+  .oc-page-heading h1 { @apply mb-1 text-2xl font-bold tracking-tight md:text-3xl; }
+  .oc-page-heading p:not(.oc-eyebrow) { @apply max-w-3xl text-sm text-slate-500; }
+  .oc-page-heading .oc-eyebrow { @apply mb-1 text-xs font-bold uppercase tracking-wider; color: #99701e; }
+  .oc-period-tag { @apply shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600; }
+  .oc-report-period { @apply text-sm font-medium text-navy-800; }
+  .oc-report-period span { @apply text-xs font-normal text-slate-500; }
+  .oc-summary-grid { @apply grid min-w-0 grid-cols-2 gap-3 xl:grid-cols-4; }
+  .oc-summary-card { @apply min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-soft; }
+  .oc-summary-heading { @apply mb-2 flex items-start justify-between gap-2; }
+  .oc-summary-heading h2 { @apply text-sm font-semibold leading-snug text-slate-600; }
+  .oc-summary-card > strong { @apply block text-3xl font-bold tracking-tight text-navy-900; font-variant-numeric: tabular-nums; }
+  .oc-summary-card > p { @apply mt-1 text-xs leading-relaxed text-slate-500; }
+  .oc-summary-icon { @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-navy-800; }
+  .oc-summary-icon-gold { @apply bg-amber-50 text-amber-700; }
+  .oc-summary-icon-green { @apply bg-emerald-50 text-emerald-700; }
+  .oc-report-toolbar { @apply grid min-w-0 grid-cols-1 items-end gap-3 sm:grid-cols-3 xl:grid-cols-4; }
+  .oc-report-actions { @apply flex flex-wrap gap-2 sm:col-span-3 xl:col-span-1; }
+  .oc-report-actions button { @apply flex-1 whitespace-nowrap; }
+  .oc-report-more-filters { @apply mt-3 border-t border-slate-100 pt-1; }
+  .oc-filter-grid { @apply grid min-w-0 grid-cols-1 gap-3 py-2 sm:grid-cols-2 xl:grid-cols-3; }
+  .oc-report-detail { @apply p-4; }
+  .oc-stat-detail { @apply rounded-lg border border-slate-100 bg-slate-50 p-3; }
+  .oc-stat-detail h2 { @apply text-xs font-medium text-slate-500; }
+  .oc-stat-detail strong { @apply text-xl font-bold text-navy-900; }
+  .oc-chart-grid { @apply grid min-w-0 gap-4 xl:grid-cols-2; }
+  .oc-chart-card { @apply min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-soft; }
+  .oc-chart-card > h3 { @apply mb-4 font-semibold capitalize text-navy-900; }
+  .oc-chart-card > p { @apply rounded-lg bg-slate-50 p-5 text-center text-sm text-slate-500; }
+  .oc-chart-card table { @apply text-xs; }
+  .oc-dashboard-operations > * { @apply m-0 mb-4; }
+  .oc-report-state { @apply rounded-xl border border-dashed border-slate-300 bg-white px-5 py-6 text-sm text-slate-600; }
+  .oc-finance-nav { @apply flex flex-wrap gap-2; }
+  .oc-finance-nav a { @apply rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-navy-800 hover:border-amber-400; }
+  .oc-section-card { @apply min-w-0 space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-soft md:p-5; scroll-margin-top: 20px; }
+  .oc-section-heading { @apply flex flex-wrap items-start justify-between gap-2; }
+  .oc-section-heading p { @apply mt-1 text-xs text-slate-500; }
+  .oc-table-scroll { @apply max-w-full overflow-x-auto rounded-lg border border-slate-100; }
+  .oc-state-badge { @apply inline-flex rounded-full px-2.5 py-1 text-xs font-semibold; }
+  .oc-state-badge-unconfigured { @apply bg-amber-50 text-amber-800; }
+  .oc-state-badge-free { @apply bg-emerald-50 text-emerald-800; }
+  .oc-state-badge-priced { @apply bg-slate-100 text-navy-800; }
+  .oc-finance-controls { @apply grid min-w-0 gap-3 sm:grid-cols-2; }
+  .oc-finance-controls > p, .oc-finance-controls > fieldset { @apply sm:col-span-2; }
+  .oc-workflow :where(fieldset) {
+    @apply rounded-xl border border-slate-200 bg-white p-4;
+  }
+  .oc-workflow :where(legend) {
+    @apply px-1 font-semibold text-navy-900;
+  }
+  .oc-identity-locked :where(input, select, textarea, button):disabled {
+    @apply cursor-not-allowed;
+  }
+  .oc-identity-locked :where(button):disabled {
+    @apply opacity-50;
+  }
+  /* White section card on light workspace */
+  .oc-card {
+    @apply rounded-xl border bg-white shadow-soft;
+    border-color: var(--oc-border);
+  }
+
+  .oc-title {
+    color: var(--oc-text);
+  }
+
+  .oc-subtitle {
+    color: var(--oc-muted);
+  }
+
+  .oc-input {
+    @apply w-full rounded-lg border bg-white px-3 py-2.5 text-sm transition duration-150 focus:outline-none focus:ring-2;
+    color: var(--oc-text);
+    border-color: #d1d5db;
+  }
+
+  .oc-input::placeholder {
+    color: #9ca3af;
+  }
+
+  .oc-input:focus {
+    border-color: var(--oc-gold);
+    box-shadow: 0 0 0 3px rgba(200, 146, 42, 0.18);
+  }
+
+  .oc-btn-primary {
+    @apply rounded-lg px-4 py-2.5 text-sm font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+    background: var(--oc-gold);
+    color: #0a1628;
+  }
+
+  .oc-btn-primary:hover {
+    background: #d9a637;
+  }
+
+  .oc-btn-secondary {
+    @apply rounded-lg border bg-white px-4 py-2.5 text-sm font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+    border-color: #d1d5db;
+    color: var(--oc-text);
+  }
+
+  .oc-btn-secondary:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+  }
+}
+
+@layer utilities {
+  .oc-border {
+    border-color: var(--oc-border);
+  }
+
+  .oc-bg-main {
+    background: var(--oc-workspace);
+  }
+
+  .oc-bg-card {
+    background: var(--oc-card);
+  }
+
+  .oc-text-main {
+    color: var(--oc-text);
+  }
+
+  .oc-text-muted {
+    color: var(--oc-muted);
+  }
+}
+
+@media print {
+  body[data-oc-print-report] [data-oc-print-suppressed] { display: none !important; }
+  body[data-oc-print-report],
+  body[data-oc-print-report] [data-oc-print-ancestor] {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: white !important;
+  }
+  [data-oc-selected-report] { margin: 0 !important; padding: 0 !important; color: black !important; }
+  [data-oc-selected-report] .oc-report-filters,
+  [data-oc-selected-report] .oc-report-interactive { display: none !important; }
+  [data-oc-selected-report] table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  [data-oc-selected-report] th, [data-oc-selected-report] td { border-bottom: 1px solid #aaa; padding: 4px; }
+  [data-oc-selected-report] tr { break-inside: avoid; }
+}

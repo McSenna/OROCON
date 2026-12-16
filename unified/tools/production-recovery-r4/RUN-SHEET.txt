@@ -1,0 +1,66 @@
+R4 FRESH RECOVERABLE BACKUP AND PRIVATE RESTORE -- REVIEW ONLY, NOT EXECUTED
+
+Reason: owner confirms the successful R3 backup passphrase is not recoverable.
+The original encrypted files and all failed-attempt evidence must be preserved.
+Without that original key, those ciphertexts cannot establish usable recovery.
+No original helper defect or ciphertext corruption is inferred.
+
+One requested authorization covers exclusive R4 staging/preflight, one encrypted
+backup of existing oro_live_v2 and deployed application/configuration, one private
+RAM-only restoration verification, and saved-evidence readback. No retries.
+It does not authorize production restoration, migration, release switch, model
+installation/inference, genuine email, APK upload/build, deletion or service restart.
+
+BEFORE EXECUTION -- AUTHORIZED ADMINISTRATOR ONLY
+Create and SAVE OFFLINE a NEW recovery passphrase before entering it anywhere.
+Use at least 20 characters; the unchanged helper accepts 20-256 UTF-8 bytes.
+The administrator should retrieve the saved value for all three hidden inputs:
+new backup phrase, confirmation, then SAME phrase at private restore verification.
+Do not use another account credential or send any phrase, screen recording,
+clipboard history or private backup contents to chat. The helper does not store
+the phrase. Keep the saved recovery value available for any authorized rollback.
+
+SCOPE / EXISTING SAFEGUARDS
+New root: /root/oroconnect-backups/official-upgrade-20261208-r4 (0700).
+Existing live database: oro_live_v2. Live records are read only for backup.
+The archived application, Apache/PHP/MariaDB/private settings and TLS material
+remain encrypted. No plaintext production dump is written to persistent disk.
+R1-R3 and supplemental S1 directories are not overwritten, deleted or reused.
+
+One CPU, 2 GiB RAM maximum, zero unit swap; 4 GiB available before execution;
+preserve 2 GiB RAM and 4 GiB disk operating reserves; 12 GiB free disk before start.
+Same 900-second worker deadline, 1000-second service cap and graceful-stop rules.
+Same native systemd supervision and per-operation closed-unit receipts.
+Apache expected invocation: a7a00f0da0a447f0a5d4ed5f02bc6663.
+MariaDB expected invocation: 7c8c6540be9f48a3a8b59f347c1eceb6.
+Private loader/environment pins and archive source/link restrictions unchanged.
+
+AFTER APPROVAL, EXECUTE ONE NECESSARY ADMINISTRATOR STEP AT A TIME
+1. 00-STAGE.READABLE.COMMAND.txt: exclusive source staging after admission checks.
+   Require OFFICIAL_RECOVERY_STAGE_EXIT_CODE=0. No DB or secret input at staging.
+2. 01-CHECK-ONLY.COMMAND.txt: no attempt consumed; exit 0 required.
+3. 02-BACKUP.COMMAND.txt: mandatory real GPG fictional roundtrip/wrong-key/corrupt
+   rejection checks PASS before private input and before reading production rows.
+   Enter the NEW saved recovery phrase twice. Keep original foreground console
+   open. Require OFFICIAL_BACKUP_CLOSED_PRODUCTION_UNCHANGED_NOT_DEPLOYED and
+   OFFICIAL_BACKUP_EXIT_CODE=0. Ciphertext integrity is checked before PASS.
+4. 03-RESTORE-VERIFY.COMMAND.txt: enter the SAME saved R4 phrase. Decrypt only
+   within isolated processing; verify original schema, table checks/counts and
+   archive readability using socket-only MariaDB in private 1280 MiB tmpfs.
+   Production datadir/socket/application/private configuration are inaccessible.
+   Require OFFICIAL_RESTORE_CLOSED_PRODUCTION_UNCHANGED_NOT_DEPLOYED and
+   OFFICIAL_RESTORE_VERIFY_EXIT_CODE=0. No live restoration or file extraction.
+5. 04-READBACK.COMMAND.txt: fixed sanitized receipts only; no decryption.
+
+Any failure/interruption: preserve partial state, return sanitized output and stop.
+Do not retry, lower the phrase length, change permissions or erase consumed records.
+
+Only changes from successful R3 backup source: fresh R4 namespace/current Apache
+invocation and explicit NEW-versus-SAME hidden prompts. See SOURCE.diff.
+The backup/restore/encryption/isolation implementations are otherwise byte-identical.
+Prior successful engine, Gmail and synthetic R9 results are reused, not rerun.
+
+Successful restoration remains a prerequisite for exact existing-schema migration
+rehearsal. The backup does not pause live writes or establish an atomic combined
+file/database snapshot; an actual final release switch needs a reviewed write
+window and consistent recovery point. No production approval is implied here.

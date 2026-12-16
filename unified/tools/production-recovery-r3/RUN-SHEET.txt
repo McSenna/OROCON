@@ -1,0 +1,159 @@
+OFFICIAL PRODUCTION RECOVERY -- PREPARED FOR ADMINISTRATOR REVIEW -- 2026-12-08
+Execution status: NOT EXECUTED. Separate approval is required for server staging,
+encrypted production backups and the temporary private restoration verification.
+
+CONFIRMED EXISTING TARGET
+Host srv2145834. HTTPS oroconnect.tech -> /var/www/oroconnect/public and
+/var/www/oroconnect/backend-next/index.php. Enabled backend Directory loads
+/etc/oroconnect/load-production.php -> /etc/oroconnect/production.env.
+Recorded binding: oro_live_v2 / 127.0.0.1:3306 / oro_live_svc.
+Owner-provided direct schema inventory: 28 InnoDB tables, utf8mb4_unicode_ci,
+users.auth_version already present. These facts do not authorize a migration.
+
+OWNER/ADMINISTRATOR REVIEW AND APPROVAL
+Approve this package's exact APPROVAL-SHA256SUMS.txt SHA-256 before server writes.
+Scope: one exclusive staging, check-only preflight, one encrypted backup, one
+private RAM-only restore verification, automatic owned-unit closure and readback.
+No production restore, migration, release switch, model operation, email, source
+upload to Expo, signing change or permanent database is included in this scope.
+Administrator must prevent concurrent schema/deployment changes during backup.
+Existing resident writes are not paused by this helper. A final approved write
+window and fresh backup/delta are still required before the actual release switch.
+
+PRIVATE PASSPHRASE
+The authorized administrator chooses an unpredictable new recovery passphrase,
+preferably at least four randomly chosen words (20-256 UTF-8 bytes, printable).
+Retain it offline in approved custody before execution. Do not reuse SMTP/SMS/
+database credentials, put it in commands or files, or send it through chat.
+Two hidden TTY inputs confirm it during backup. Restore requires the same phrase.
+Input errors stop this attempt. No automatic retry or new-password creation.
+
+EXACT EXECUTION ORDER -- ONE COMMAND FILE AT A TIME
+0. 00-STAGE.READABLE.COMMAND.txt: readable source, source SHA-256 verification,
+   root/host/configuration/service-generation/resource preflight BEFORE writes;
+   then exclusive private source staging. Require:
+   OFFICIAL_RECOVERY_STAGED_NO_BACKUP_NO_DATABASE
+   OFFICIAL_RECOVERY_STAGE_EXIT_CODE=0
+1. 01-CHECK-ONLY.COMMAND.txt. Require:
+   PRODUCTION_RECOVERY_PREFLIGHT_PASS_NO_BACKUP_NO_ATTEMPT
+   OFFICIAL_RECOVERY_PREFLIGHT_EXIT_CODE=0
+2. 02-BACKUP.COMMAND.txt: dedicated resource-limited service. FIRST performs real
+   GPG round-trip, wrong-fixture-phrase and corruption checks using fictional
+   bytes. Require RECOVERY_GPG_SYNTHETIC_PREFLIGHT_PASS_BEFORE_PRIVATE_INPUT_OR_DATABASE_DUMP.
+   Only then enter the actual new phrase privately when prompted twice.
+   Require OFFICIAL_BACKUP_CLOSED_PRODUCTION_UNCHANGED_NOT_DEPLOYED and
+   OFFICIAL_BACKUP_EXIT_CODE=0. Keep the administrator console open (up to 20 min).
+3. Review the saved backup outcome. Only after step2 PASS run
+   03-RESTORE-VERIFY.COMMAND.txt. Enter the SAME phrase privately once. Require:
+   OFFICIAL_RESTORE_CLOSED_PRODUCTION_UNCHANGED_NOT_DEPLOYED
+   OFFICIAL_RESTORE_VERIFY_EXIT_CODE=0
+4. 04-READBACK.COMMAND.txt reads fixed sanitized receipts; no decryption.
+   Require OFFICIAL_RECOVERY_SAVED_RECEIPTS_READ_ONLY_NO_DECRYPTION and
+   OFFICIAL_RECOVERY_READBACK_EXIT_CODE=0. Return this metadata, never artifacts,
+   passphrases, raw dumps, private configurations or resident records.
+Any failure/interruption: STOP. Preserve partial state and return the last phase,
+safe reason and exit marker. Do not repeat a consumed phase, delete files, alter
+permissions, run later stages, or stop any existing production service.
+
+EXACT PERSISTENT WRITE SCOPE
+Existing root-only parent /root/oroconnect-backups (0700) is required.
+Creates only /root/oroconnect-backups/official-upgrade-20261208-r3 (0700):
+worker.py (0400); private gnupg/ and initially empty restore-runtime/ (0700);
+staging/launch/attempt/result/closure JSON receipts (0600); fictional encrypted
+crypto-preflight fixtures; database.sql.gz.gpg and application.tar.gz.gpg (0600).
+No existing backup file or directory is overwritten. No files are deleted.
+systemd creates/removes its own transient unit/PTY/private temporary state.
+
+READ/ENCRYPTED BACKUP SCOPE
+All 28 tables and stored database object definitions from oro_live_v2 using the
+existing local socket root authentication, a consistent InnoDB transaction,
+quick streaming, hexadecimal binary values and UTC timestamp preservation.
+No production SQL writes or account/privilege changes are made by the helper.
+Encrypted application/config archive: /var/www/oroconnect, /etc/apache2,
+/etc/php/8.3, /etc/mysql, /etc/oroconnect, /etc/letsencrypt and /etc/systemd/system.
+This includes private credential
+and TLS-key files inside the encrypted archive; none are displayed or uploaded.
+External data/source symlink targets are rejected for review rather than silently
+omitted or followed outside scope. Standard service-enable links to root-owned,
+non-writable distro units under /usr/lib/systemd/system or /lib/systemd/system
+retain their link metadata; those packaged unit files remain OS dependencies.
+The historical /home/oroconnect HTTP alias tree and OS
+packages are not backed up here; they are not modified by this procedure.
+
+RESOURCE AND NETWORK CONTROLS
+One CPU affinity + 100% CPU quota; MemoryMax2GiB; MemorySwapMax0; require4GiB
+available RAM before launch, preserve2GiB RAM during work. Require12GiB free disk
+before launch; preserve4GiB free disk while running. Sustained host CPU/I/O/steal
+pressure, host swap increase, cgroup memory limit/OOM, timeout or any guard failure
+stops work. No file heartbeat or post-exit cgroup polling. Resource samples are
+saved while the worker keeps its own cgroup alive. Kernel runtime bound1000s;
+worker stops after900s; unit allows30s graceful closure, SendSIGKILL=no.
+Production filesystems are read-only. Writes use this private backup root and
+the unit's private temporary space. Only AF_UNIX is allowed;
+IPv4/IPv6 socket creation must be denied before processing. Host /run/user is
+hidden so the dedicated GPG home cannot use another user's normal agent socket.
+
+RESTORE VERIFICATION -- NEVER RESTORE TO PRODUCTION
+One temporary MariaDB instance starts inside the restore unit, using a private
+Unix socket, skip-networking, event_schedulerOFF, local_infileOFF, UTC and64MiB
+InnoDB buffer. Main database data/socket paths, website and private production
+configuration are inaccessible inside this unit. Every restore client specifies
+the exact private socket. Identity verifies datadir/socket/network/event settings.
+Its SAME schema name oro_live_v2 exists only in the private disposable instance.
+Datadir, temporary files and database diagnostics live only in a unit-private
+1280MiB tmpfs charged to the2GiB cgroup; it vanishes on unit closure. No plaintext
+SQL dump is written to disk. Artifact hashes, authenticated decryption, complete
+SQL import, schema/default/index/FK/CHECK/trigger/routine/event fingerprints,
+28 numeric row counts and28 QUICK table checks are verified. Private mysqladmin
+shutdown and owned service closure are checked; no production service is stopped.
+Application archive is integrity-checked without extraction over live files.
+Full operational application/configuration restore and migration rehearsal remain
+separate unexecuted release gates. Counts are from the restored snapshot; they
+are not compared with a concurrently changing live database.
+
+REMAINING RELEASE GATES
+This is a recovery prerequisite, not a deployment or registration acceptance.
+Next: approved additive-migration rehearsal on a disposable clone; genuine local
+KYC runtime/evidence/staff-policy composition; D02/D04 approval; native Gmail OTP
+workflow acceptance; resource-limited application inference services; reviewed
+same-project EAS source upload/build and private artifact access; physical Android
+and hosted acceptance; final write window, release switch and rollback approval.
+Preserve the original APK, R9, Gmail, vision and OroBot evidence. TextBee postponed.
+
+R3 EXACT NULL-LINK ADMISSION CORRECTION
+R1 and R2 are consumed, closed and preserved unchanged. R2 real fictional GPG
+checks and both hidden inputs passed. Archive admission then rejected two
+existing root-owned configuration symlinks before any production DB query/dump:
+/etc/systemd/system/multipathd.service -> /dev/null
+/etc/systemd/system/ModemManager -> /dev/null
+Read-only metadata confirmed these are the ONLY two rejected links among192
+links/1085entries. Neither database.sql.gz.gpg nor application.tar.gz.gpg exists
+in R2. Production service generations were unchanged; no cleanup retry needed.
+
+R3 accepts ONLY these exact link paths, root UID/GID, one link, direct literal
+/dev/null target, canonical root-owned non-writable parent directories, and
+genuine root-owned character device1:3 with0666 permissions at /dev/null.
+Unexpected paths/targets/owners/devices still stop. No link or permission is
+modified; tar archives their link metadata without --dereference/-h or adding
+/dev/null to archive roots. Standard systemd enable links keep existing checks.
+Archive-scope metadata admission now also runs during preflight BEFORE staging
+writes, a backup attempt, passphrase entry or production database access.
+
+R3 uses a fresh private root and distinct backup/restore unit/receipt identities.
+Interactive wrappers RETAIN --foreground,1150s outer time bound, and unchanged
+worker900s/systemd1000s limits,30s graceful closure, SendSIGKILL=no. GNU
+--foreground does not time out descendants; the unit/worker limits still do.
+One CPU/2GiB/zero-swap,4GiB admission/2GiB reserve, encryption and isolation
+remain unchanged. GPG checks must pass again in this fresh private environment
+before genuine phrase entry or production records. Use the same privately
+retained recovery phrase if already chosen; no new phrase is requested here.
+
+50 offline checks (24 baseline,8 foreground/scope,18 link/device/preflight),
+5Bash syntax checks, embedded shell-unquoted Python, exact command generation
+and harmless local source-hash prefix passed. Metadata failure tests use doubles;
+actual R3 staging/backup/restoration and Linux device checks are NOT EXECUTED.
+An initial nested-mock fixture error was corrected and its failing output
+preserved separately; no worker code was altered to bypass that test error.
+Approve this NEW exact manifest before one R3 staging/backup/private restoration.
+No production migration, release switch, Expo upload/build or live restore is
+authorized by this package. Preserve all earlier receipts/artifacts. No retries.

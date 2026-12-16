@@ -1,0 +1,56 @@
+--- approved-r1/worker.py
++++ proposed-r2/worker.py
+@@ -7,7 +7,7 @@
+ import getpass,hashlib,hmac,json,os,re,signal,socket,stat,subprocess,sys,threading,time,warnings
+ 
+ GIB=1024**3
+-ROOT=Path('/root/oroconnect-backups/official-upgrade-20261208-r1')
++ROOT=Path('/root/oroconnect-backups/official-upgrade-20261208-r2')
+ DATABASE='oro_live_v2'
+ HOST='srv2145834'
+ GENERATIONS={'apache2.service':'e87ce5eebe58490480805501aba4456d','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+@@ -83,7 +83,7 @@
+     return services()
+ 
+ def resource_sample(mode):
+-    unit='oroconnect-official-recovery-'+mode+'-20261208-r1.service'
++    unit='oroconnect-official-recovery-'+mode+'-20261208-r2.service'
+     rel=next(x.split(':',2)[2]for x in Path('/proc/self/cgroup').read_text().splitlines()if x.startswith('0::'))
+     if rel!='/system.slice/'+unit:raise Stop('EXACT_RECOVERY_UNIT_REQUIRED')
+     cg=Path('/sys/fs/cgroup')/rel.lstrip('/')
+@@ -384,7 +384,7 @@
+     for name in(mode.upper()+'-LAUNCH.json',mode.upper()+'-ATTEMPT.json',mode.upper()+'-RESULT.json',mode.upper()+'-CLOSURE.json'):
+         if os.path.lexists(ROOT/name):raise Stop('PREVIOUS_ATTEMPT_PRESENT_NO_RETRY')
+     if mode=='restore':receipt()
+-    unit='oroconnect-official-recovery-'+mode+'-20261208-r1.service'
++    unit='oroconnect-official-recovery-'+mode+'-20261208-r2.service'
+     if unit_state(unit).get('LoadState')!='not-found':raise Stop('EXCLUSIVE_RECOVERY_UNIT_REQUIRED')
+     argv=['/usr/bin/systemd-run','--quiet','--pty','--wait','--collect','--expand-environment=no','--unit='+unit]
+     for prop in properties(mode):argv+=['--property='+prop]
+--- approved-r1/prepare_commands.py
++++ proposed-r2/prepare_commands.py
+@@ -7,7 +7,7 @@
+ assert b'\r'not in raw and raw.endswith(b'\n')and not raw.endswith(b'\n\n')
+ source=raw.decode('utf-8');pin=hashlib.sha256(raw).hexdigest()
+ assert 'OROCONNECT_REVIEWED_RECOVERY_SOURCE_END'not in source
+-root='/root/oroconnect-backups/official-upgrade-20261208-r1'
++root='/root/oroconnect-backups/official-upgrade-20261208-r2'
+ stage="""(
+ set +x
+ set +v
+@@ -39,13 +39,14 @@
+ """
+ 
+ def operation(flag,label,deadline):
++    timeout_flags="--foreground " if flag in ("--launch-backup","--launch-restore") else ""
+     return f"""(
+ set +x
+ set +v
+ set -eu
+ test "$(/usr/bin/id -u):$(/usr/bin/hostname -s)" = '0:srv2145834'
+ test "$(/usr/bin/sha256sum {root}/worker.py | /usr/bin/cut -d ' ' -f 1)" = '{pin}'
+-if /usr/bin/timeout {deadline}s /usr/bin/python3 -I -S -B {root}/worker.py {flag}
++if /usr/bin/timeout {timeout_flags}{deadline}s /usr/bin/python3 -I -S -B {root}/worker.py {flag}
+ then oro_recovery_exit=0; else oro_recovery_exit=$?; fi
+ printf '{label}_EXIT_CODE=%s\\n' "$oro_recovery_exit"
+ exit "$oro_recovery_exit"

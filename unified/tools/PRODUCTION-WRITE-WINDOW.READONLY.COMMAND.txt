@@ -1,0 +1,122 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 30s /usr/bin/python3 -I -S -B - <<'ORO_WRITE_WINDOW_INVENTORY'
+from pathlib import Path
+import hashlib,json,os,re,stat,subprocess
+
+phase='HOST_AND_PRODUCTION_GENERATIONS'
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':raise RuntimeError('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+    expected={'apache2.service':'a7a00f0da0a447f0a5d4ed5f02bc6663','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+    def run(args,timeout=5):
+        p=subprocess.run(args,capture_output=True,timeout=timeout)
+        if len(p.stdout)>1048576 or len(p.stderr)>65536:raise RuntimeError('BOUNDED_METADATA_OUTPUT_REQUIRED')
+        if p.returncode:
+            codes=re.findall(rb'ERROR\s+([0-9]{3,5})',p.stderr)
+            raise RuntimeError('METADATA_COMMAND_EXIT_'+str(p.returncode)+('_SQL_'+codes[0].decode()if codes else ''))
+        return p.stdout.decode('utf-8','strict')
+    def generations():
+        values={}
+        for name,pin in expected.items():
+            d=dict(line.split('=',1)for line in run(['/usr/bin/systemctl','show',name,'--property=ActiveState,InvocationID','--no-pager']).splitlines()if '='in line)
+            if d.get('ActiveState')!='active' or d.get('InvocationID')!=pin:raise RuntimeError('PRODUCTION_GENERATION_CHANGED_STOP')
+            values[name]=pin
+        return values
+    before=generations()
+    def unchanged(before,after):
+        # A permitted read may update atime. Compare custody/content generations.
+        return all(getattr(before,k)==getattr(after,k)for k in('st_dev','st_ino','st_uid','st_gid','st_mode','st_nlink','st_size','st_mtime_ns','st_ctime_ns'))
+    phase='VHOST_STRUCTURE_WITHOUT_PRIVATE_ENVIRONMENT_VALUES'
+    vhosts=[]
+    names={'servername','serveralias','documentroot','alias','allowoverride','options','require','rewriteengine','rewritecond','rewriterule','sslcertificatefile','sslcertificatekeyfile','sethandler','acceptpathinfo','directoryindex'}
+    for name in ('/etc/apache2/sites-enabled/oroconnect.conf','/etc/apache2/sites-enabled/oroconnect-ssl.conf','/etc/apache2/conf-enabled/oroconnect-backend-v2.conf'):
+        path=Path(name).resolve(strict=True);s=path.lstat()
+        if not str(path).startswith('/etc/apache2/')or not stat.S_ISREG(s.st_mode)or s.st_uid!=0 or s.st_mode&0o022 or s.st_nlink!=1 or s.st_size>131072:
+            raise RuntimeError('ROOT_OWNED_APACHE_SOURCE_REQUIRED')
+        raw=path.read_bytes();text=raw.decode('utf-8','strict');directives=[]
+        for number,line in enumerate(text.splitlines(),1):
+            line=line.strip()
+            if not line or line.startswith('#'):continue
+            first=line.split()[0].lower()
+            # Explicitly exclude SetEnv and all arbitrary PHP values/credentials.
+            if first in names or re.match(r'^</?(?:virtualhost|directory|location|files|filesmatch|ifmodule)(?:\s|>)',line,re.I):
+                directives.append({'line':number,'directive':line})
+            elif first in ('php_value','php_admin_value')and len(line.split())>=3 and line.split()[1].lower()=='auto_prepend_file':
+                directives.append({'line':number,'prepend_path':line.split()[2]})
+        if not unchanged(s,path.lstat()):raise RuntimeError('APACHE_SOURCE_CHANGED_STOP')
+        vhosts.append({'enabled_path':name,'canonical_path':str(path),'sha256':hashlib.sha256(raw).hexdigest(),'routing_directives':directives})
+    phase='PRESERVED_MAIL_CONFIGURATION_METADATA_ONLY'
+    mail=Path('/var/www/oroconnect/backend-next/config/notifications.local.php')
+    if mail.is_symlink():raise RuntimeError('MAIL_CONFIGURATION_SYMLINK_REVIEW_REQUIRED')
+    if mail.exists():
+        s=mail.lstat()
+        if not stat.S_ISREG(s.st_mode)or s.st_nlink!=1 or s.st_mode&0o022 or s.st_size>65536:raise RuntimeError('MAIL_CONFIGURATION_CUSTODY_REVIEW_REQUIRED')
+        raw=mail.read_bytes();text=raw.decode('utf-8','strict')
+        fields={key:bool(re.search(r"['\"]"+key+r"['\"]\s*=>",text))for key in ('OROCONNECT_SMTP_HOST','OROCONNECT_SMTP_PORT','OROCONNECT_SMTP_USERNAME','OROCONNECT_SMTP_PASSWORD','OROCONNECT_SMTP_FROM_EMAIL','OROCONNECT_SMTP_FROM_NAME')}
+        mail_metadata={'present':True,'sha256':hashlib.sha256(raw).hexdigest(),'uid':s.st_uid,'gid':s.st_gid,'mode':oct(stat.S_IMODE(s.st_mode)),
+            'named_fields_present_not_values':fields,'contains_file_reader':bool(re.search(r'\bfile_get_contents\s*\(',text)),
+            'contains_environment_reader':bool(re.search(r'\bgetenv\s*\(',text)),'php_executed':False,'credentials_printed':False}
+        if not unchanged(s,mail.lstat()):raise RuntimeError('MAIL_CONFIGURATION_CHANGED_STOP')
+        del raw,text
+    else:mail_metadata={'present':False,'credentials_printed':False}
+    phase='APPLICATION_WRITER_SCHEDULE_METADATA'
+    cron=[]
+    sources=[Path('/etc/crontab')]
+    for directory in ('/etc/cron.d','/etc/cron.hourly','/etc/cron.daily','/etc/cron.weekly','/etc/cron.monthly','/var/spool/cron/crontabs'):
+        d=Path(directory)
+        if d.is_dir():sources.extend(p for p in d.iterdir()if p.is_file()and not p.is_symlink())
+    for p in sources:
+        if not p.exists():continue
+        s=p.lstat()
+        if not stat.S_ISREG(s.st_mode)or s.st_size>262144:raise RuntimeError('CRON_METADATA_REVIEW_BOUND')
+        for number,line in enumerate(p.read_text(encoding='utf-8',errors='replace').splitlines(),1):
+            if not line.strip()or line.lstrip().startswith('#'):continue
+            if re.search(r'oroconnect|(?:^|[\s/])php(?:[0-9.]+)?(?:\s|$)',line,re.I):
+                cron.append({'source':str(p),'line':number,'mentions_oroconnect':bool(re.search('oroconnect',line,re.I)),
+                    'contains_php_command':bool(re.search(r'(?:^|[\s/])php(?:[0-9.]+)?(?:\s|$)',line,re.I)),'command_values_printed':False})
+    phase='ACTIVE_SERVICE_AND_CLI_WRITER_METADATA'
+    active=run(['/usr/bin/systemctl','list-units','--type=service','--state=running','--no-pager','--plain','--no-legend'])
+    units=[line.split()[0]for line in active.splitlines()if line.split()and re.fullmatch(r'[A-Za-z0-9_.@:\\-]+\.service',line.split()[0])]
+    services=[]
+    if units:
+        text=run(['/usr/bin/systemctl','show',*units,'--property=Id,ActiveState,ExecStart','--no-pager'])
+        for block in text.strip().split('\n\n'):
+            fields=dict(line.split('=',1)for line in block.splitlines()if '='in line)
+            executable=re.findall(r'\bpath=([^ ;}]+)',fields.get('ExecStart',''))
+            relevant=re.search(r'oroconnect|cron|supervisor|queue|worker|php',fields.get('Id',''),re.I)or any(re.search(r'/(?:php[0-9.]*|python[0-9.]*|node)$',v)for v in executable)
+            if relevant:
+                safe=[v for v in executable if re.fullmatch(r'/[A-Za-z0-9_./+:=-]{1,240}',v)]
+                services.append({'unit':fields.get('Id'),'state':fields.get('ActiveState'),'executable_paths_only':safe,'argument_values_printed':False})
+    processes=[]
+    for p in Path('/proc').iterdir():
+        if not p.name.isdecimal():continue
+        try:
+            exe=(p/'exe').resolve(strict=True)
+            if not re.fullmatch(r'(?:php[0-9.]*|python[0-9.]*|node)',exe.name):continue
+            command=(p/'cmdline').read_bytes()
+            if b'oroconnect' in command.lower():processes.append({'pid':int(p.name),'executable':str(exe),'mentions_oroconnect':True,'arguments_printed':False})
+        except (FileNotFoundError,PermissionError,ProcessLookupError):continue
+    phase='READ_ONLY_DATABASE_ACTIVITY_METADATA'
+    sql="START TRANSACTION READ ONLY; SELECT 'ACTIVE_CONNECTIONS',USER,COALESCE(DB,''),COMMAND,COUNT(*) FROM information_schema.PROCESSLIST WHERE DB='oro_live_v2' OR USER='oro_live_svc' GROUP BY USER,DB,COMMAND ORDER BY USER,DB,COMMAND; SELECT 'SCHEDULED_EVENT',EVENT_NAME,STATUS FROM information_schema.EVENTS WHERE EVENT_SCHEMA='oro_live_v2' ORDER BY EVENT_NAME; ROLLBACK;"
+    db=run(['/usr/bin/mariadb','--no-defaults','--protocol=socket','--host=localhost','--user=root','--skip-password','--batch','--skip-column-names','--connect-timeout=3','--execute='+sql],8)
+    activity=[]
+    for line in db.splitlines():
+        values=line.split('\t')
+        if values[0]not in ('ACTIVE_CONNECTIONS','SCHEDULED_EVENT')or any(not re.fullmatch(r'[A-Za-z0-9_ .:@-]{0,128}',v)for v in values):raise RuntimeError('EXPECTED_ACTIVITY_METADATA_ONLY_REQUIRED')
+        activity.append(values)
+    phase='FINAL_GENERATION_CHECK'
+    if generations()!=before:raise RuntimeError('PRODUCTION_GENERATION_CHANGED_STOP')
+    print(json.dumps({'status':'WRITE_WINDOW_INVENTORY_READ_ONLY','vhosts':vhosts,'mail_configuration_metadata':mail_metadata,
+        'cron_review_candidates':cron,'active_writer_related_services':services,'application_cli_processes':processes,'database_activity_metadata':activity,
+        'database_connection_attempts':1,'resident_rows_read':0,'database_writes':0,'files_changed':0,'services_started':False,
+        'production_generations_unchanged':True,'email_sent':0,'models_started':False,'automatic_retry':False},separators=(',',':')))
+except Exception as e:
+    code=str(e)if type(e)is RuntimeError and re.fullmatch(r'[A-Z0-9_]{1,120}',str(e))else 'WRITE_WINDOW_METADATA_UNAVAILABLE_NO_RAW_OUTPUT'
+    print(json.dumps({'status':'READ_ONLY_STOP','phase':phase,'code':code,'files_changed':0,'services_started':False},separators=(',',':')))
+    raise SystemExit(1)
+ORO_WRITE_WINDOW_INVENTORY
+then oro_window_exit=0; else oro_window_exit=$?; fi
+printf 'PRODUCTION_WRITE_WINDOW_READONLY_EXIT_CODE=%s\n' "$oro_window_exit"
+exit "$oro_window_exit"
+)

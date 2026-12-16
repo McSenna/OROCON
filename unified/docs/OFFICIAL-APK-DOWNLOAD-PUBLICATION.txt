@@ -1,0 +1,55 @@
+OFFICIAL ANDROID DOWNLOAD -- PREPARED; NOT PUBLISHED
+
+Existing public homepage/download card, colors, navigation and CSS are retained.
+The updated buttons use /downloads/OroConnect.apk only after valid server-published
+/downloads/android-release.json is available. No pending/canceled/failed Expo URL
+or guessed version/file size is embedded. Version, bytes and SHA come from the
+actual verified artifact. An Expo account is not part of the official static route.
+
+Until verification and publication pass, leave the live website and its existing
+valid APK link unchanged. Do not publish an empty metadata file or deployment
+placeholder. The agent's external HTTPS inventory was unconfirmed; the prepared
+administrator read-only inventory identifies the current live public asset links.
+
+Verification sequence, for existing build8f00640c-5ee8-406f-9e9c-46201f44b835:
+1. FINISHED from authenticated read-only Expo metadata, correct project/package11.
+2. Download actual APK once, preserve hash/bytes and source URL privately.
+3. Installed Android apksigner must cryptographically validate the original SHA256
+   certificate f5c37a86f8ffcecaea4395f8d5c22bcaa36335e836dad3f7a39562f576bae28b.
+   aapt must report com.oroconnect.mobile,versionCode11,versionName1.0.0.
+4. Inspect standalone bundle, ABI, embedded active Expo runtime configuration and
+   https://oroconnect.tech/api/index.php. A hostname string alone is insufficient.
+   Runtime/device connectivity remains a separate genuine acceptance check.
+5. prepare-verified-apk-publication.py refuses absent/nonmatching results; only a
+   passing artifact generates the three public APK/metadata/checksum files.
+
+Authorized administrator publication, after concrete packet review:
+- Stage root-owned immutable /var/www/oroconnect-downloads/releases/v11-<SHA256>/
+  with exactly those three manifest-verified files. No executable scripts, model,
+  private configuration, credentials, backups or resident data belong there.
+- Preserve the current published release and vhost configuration. Verify the
+  existing current link is root-owned and resolves inside the releases directory;
+  reject unexpected targets or a regular file instead of changing permissions.
+- Atomically select the new complete directory via current symlink. All APK and
+  metadata entries switch together. Keep previous version directories for rollback.
+- Include public-apk-downloads.apache.in in the existing official HTTPS vhost only
+  after the complete directory exists. Confirm /downloads/ bypasses the SPA's
+  index.html fallback. apache2ctl configtest must pass before an authorized reload.
+- The template allows anonymous GET/HEAD of the three fixed files; directory
+  listing and other files are denied. The APK MIME type and attachment filename
+  are explicit. No redirects to an Expo login or third-party account are required.
+- Deploy the already styled website candidate with this runtime metadata wiring.
+  Remove any superseded inline placeholder/external link from the published UI.
+- Verify actual external HTTPS chain, GET/HEAD/MIME/no-login, downloaded SHA256 and
+  file size; verify a real Android browser can download and install/update without
+  removing the original application. Physical access requires the owner/tester.
+
+Rollback: restore only the prior current link and prior website/vhost routing,
+after checking their recorded hashes/targets. Preserve all published APK versions
+and receipts. No database write, downgrade, credential rotation or data restore
+is part of APK publication. Future APKs use the same stable route/layout.
+
+The overall backend upgrade still requires its separate controlled write window,
+consistent encrypted backup including uploads/keys, exact rehearsed34DDL, private
+Gmail/Qwen runtime installation, source/config switch and focused hosted acceptance.
+Do not report this download preparation as a completed production deployment.

@@ -1,0 +1,81 @@
+OROCONNECT ORIGINAL V11 REMOTE CRASH DIAGNOSTIC — REVIEW ONLY
+
+Status: POSTPONED AT USER REQUEST. NOT AUTHORIZED FOR UPLOAD OR EXECUTION.
+No eligible authorized institutional project owner is currently available.
+Do not resume account/project creation, quota checks requiring sign-in, upload
+or execution until the user reopens this diagnostic path with an eligible owner.
+No Firebase account is connected.
+Production R11, the installed APK, the original signing key and EAS are untouched.
+
+Artifact proposed for a future, separately authorized test:
+releases/android-20261209-r6/OroConnect-1.0.0-v11-arm64.apk
+SHA-256 a9dce84d651dea51d81b531f7b4c2ef4ccb1fe49e46faf302e911a8418e98925
+Bytes 76220255; package com.oroconnect.mobile; version code 11; original arm64.
+Do not substitute the development-signed x86 diagnostic APK.
+
+Research checked 2026-12-09:
+1. Published Spark quota: 5 physical and 10 virtual executions per project/day.
+   https://firebase.google.com/docs/test-lab/usage-quotas-pricing
+2. Spark generally does not require payment information. Linking Cloud Billing
+   upgrades a project to Blaze; a budget alert is not a spending cap.
+   https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+   https://firebase.google.com/support/faq
+3. CURRENT CONFLICT: the Android console setup guide requires Blaze billing.
+   Therefore the quota listing does not establish eligibility for a NEW Spark
+   project or prove that a no-billing execution can be admitted today.
+   https://firebase.google.com/docs/test-lab/android/firebase-console
+4. Test Lab is deprecated, with shutdown scheduled for 2027-09-30. Its successor
+   requires billing. Migration is outside the user's no-paid-services boundary.
+   https://firebase.google.com/docs/test-lab/migrate-faq
+5. Test Lab is governed by Google Cloud terms. The account/project owner must
+   have authority to accept them. Google Account eligibility alone does not
+   establish contractual authority. An authorized adult institutional owner
+   must handle any required account/terms acceptance; no age bypass is allowed.
+   https://firebase.google.com/terms
+   https://cloud.google.com/terms
+   https://developers.google.com/terms/
+   https://support.google.com/accounts/answer/1350409
+
+Unverified: actual account eligibility, project existence, billing linkage,
+remaining quota, available physical arm64 model/API and Spark test admission.
+No project, trial, billing account, service account, API key or test was created.
+
+Admission before requesting upload authorization:
+- Eligible authorized owner privately confirms an existing or separately
+  authorized new project is Spark with NO Cloud Billing account linked.
+- Console accepts Test Lab without a Blaze upgrade or payment method.
+- Actual remaining physical-device quota is >= 1. Select exactly ONE arm64
+  physical device, portrait, one Android API, no sharding or automatic repeats.
+- If the interface requires billing, STOP. Do not substitute Blaze's free
+  minutes, a trial, budget alerts, paid streaming or the paid successor.
+- Explicit owner authorization must name this APK digest, destination project,
+  one execution, launch-only scope and private diagnostic artifacts BEFORE
+  uploading the APK. No authorization is inferred from this research request.
+
+Launch-only draft: tools/android-runtime/v11-launch-only.roboscript
+No credentials, typed text, clicks, registration, permissions/camera capture,
+identity evidence, resident records, transaction writes or AI questions.
+Fresh lab installation only; never attach or restore app/device/account data.
+One 20-second wait and termination, with all UI widgets ignored. Maximum test
+timeout must be bounded by the provider's supported minimum, at most 60 seconds.
+No default exploratory Robo crawl is authorized.
+
+IMPORTANT PROVIDER LIMIT: the reference documents postscript termination, but
+the run guide says a failing strict script can resume a regular crawl. The draft
+has no element matching and adds a universal ignore rule; it has NOT been run or
+accepted by Test Lab. Before upload, the operator must confirm the service will
+honor launch-only/ignore/termination controls. If this cannot be established,
+use a separately reviewed deterministic instrumentation/remote-ADB launch test;
+do not silently run default Robo exploration against the production backend.
+https://firebase.google.com/docs/test-lab/android/robo-scripts-reference
+https://firebase.google.com/docs/test-lab/android/run-robo-scripts
+
+Evidence after an authorized run: retain private package-scoped crash/Logcat
+artifacts, native tombstone if present, Android API/ABI, test ID and launch
+outcome. Use the existing local package-scoped sanitizer before returning any
+diagnostic output. Do not paste full device logs, screenshots with user data,
+tokens, credentials or unrelated processes. A no-crash result on one lab device
+does not erase the owner's physical-device failure or establish full acceptance.
+
+No EAS build is permitted from this packet. Correct the demonstrated defect,
+complete available local tests, then request one separately approved v12 build.

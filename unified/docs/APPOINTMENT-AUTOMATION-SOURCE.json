@@ -1,0 +1,260 @@
+[
+  {
+    "path": "backend/controllers/AppointmentController.php",
+    "kind": "modified",
+    "before_sha256": "97d5e03c36f0dd5bb0fb12ec9c6bec2e766aee1501fb8057c54e4bc5116a344c",
+    "after_sha256": "d3b48141a9cb092415d9a2c35b33be8330eeeae666cc142d346faea3a8c0bbe6"
+  },
+  {
+    "path": "backend/migrations/appointments-no-show.sql",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "2e5b9dedbb3c6ccb7d47ce3eb58a29114b605bb5eb22808a82828a48e73acf8c"
+  },
+  {
+    "path": "backend/routes/api.php",
+    "kind": "modified",
+    "before_sha256": "470a4682a89c9ffb9638149e8b536734c36266cf7fb6492c7f10619e2816ddc8",
+    "after_sha256": "0180bf0bb5442ba94557c5103f91c15238389aa4745952c445ff0de288bff87d"
+  },
+  {
+    "path": "backend/schema.sql",
+    "kind": "modified",
+    "before_sha256": "90b77c12e9f874aa4c6485a21759062b63fd85bce81abcdf1eee691e98d2b810",
+    "after_sha256": "87c2e9c67482dbbc9e61967e9919117bbbd85f087bca952b6328d8a866805d80"
+  },
+  {
+    "path": "backend/services/AppointmentConfirmation.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "a6255b9a56a4b4722d75fcca8c0d5dfedfe97a1a057defcc71ecb7366a2988e4"
+  },
+  {
+    "path": "backend/services/AppointmentSchedulePolicy.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "d31f5036f57c736103c7c0efa590e9ad5f27cd8b022bc627a1f50aa42ec4b9bc"
+  },
+  {
+    "path": "backend/services/AppointmentWorkflowService.php",
+    "kind": "modified",
+    "before_sha256": "2b438e4592c38a01cf068b26a42870075b3667a3b3a4a03277de10acf8b03d97",
+    "after_sha256": "c902bb8713791fb11cf86d0d25766c3308e22ca8e6887bf96664debdf9a0be9a"
+  },
+  {
+    "path": "backend/services/SMSService.php",
+    "kind": "modified",
+    "before_sha256": "c73c6fa68e4dabe527a90781a8898aa5e62835c70297e484de94a574d4d31b74",
+    "after_sha256": "dd9a818ab45eccd13f9a142d01d907609a71a8d15ac6572816bf5f5c501799b5"
+  },
+  {
+    "path": "backend/tests/AppointmentAutomationTest.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "5bee706b3b442b19b32083d8b771aa23b6fb73195153ff4ca4795aba80fd7556"
+  },
+  {
+    "path": "backend/tests/AppointmentCancellationAtomicityTest.php",
+    "kind": "modified",
+    "before_sha256": "8a62a492b6e9d395a73bdec75bc80870df3df619ed2a4f63316f7809f049051c",
+    "after_sha256": "1bd7835e22f6f3c71387624e0ee8e4cf26f425651f120d82c608b3d92a56ff95"
+  },
+  {
+    "path": "backend/tests/AppointmentOfficialServiceTest.php",
+    "kind": "modified",
+    "before_sha256": "f4c0c305453a65c4af57c7271740d3611e6a9ed0537c2fd15185877202c270f8",
+    "after_sha256": "bca61c46e706c9c95c5965b590fdac5e03ff6776dfa2edf89632f90593ca6fc3"
+  },
+  {
+    "path": "backend/tests/AppointmentRejectionAtomicityTest.php",
+    "kind": "modified",
+    "before_sha256": "6d5ebba23118ec64a73e46a8c29dc75cbeb635b490a338d6dfef688bad18d9a3",
+    "after_sha256": "32e2e3d129ed77693964b8505e4e8e6223fa01c6c7f1a56845bdf67ec83fb9ee"
+  },
+  {
+    "path": "backend/tests/AppointmentReportingIntegrationTest.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "09fa41b36d18345f8698a746cfa023727fed9829dc80658ecc4d8d6a39416c44"
+  },
+  {
+    "path": "docs/APPOINTMENT-AUTOMATION-ACCEPTANCE.csv",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "cb3bc88f6b1b3a50c0657925037f3b3245664c15c8d99f3bb762591ff07a8e48"
+  },
+  {
+    "path": "docs/APPOINTMENT-AUTOMATION-RESULTS.txt",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "0022409a7b517b1bdc7b9b42ac96e5d8746d695c7798d50260a9caff9e04df34"
+  },
+  {
+    "path": "docs/CONSOLIDATED-ACCEPTANCE.txt",
+    "kind": "modified",
+    "before_sha256": "4cb17790fe32c2e133cfec336ece23ecbc64c61a22b4eab6ffc6084aa1c88a1a",
+    "after_sha256": "a6b9ca38fc10046b3ffcfa452d2eaa23118c9773cca6d1069f1d4bde813c3f27"
+  },
+  {
+    "path": "docs/ENGINEERING-REQUIREMENT-CLOSURE.csv",
+    "kind": "modified",
+    "before_sha256": "3be671c971d9eb938f8a55e0681242fc18d012a2a0e434c0fa3a35d6dc70c3bb",
+    "after_sha256": "f7d0628c6c5ba871034fe7ef10f4dcffe7d7ecddbd9bbba755c63a92eefc3a70"
+  },
+  {
+    "path": "docs/MASTER-COMPLETION.csv",
+    "kind": "modified",
+    "before_sha256": "b1b24f1c1f7098a7d2c311946130d68f1173f19ed249b19cf80e228ce8795a7c",
+    "after_sha256": "1de5359f63223f1da3dc3928fc94d1592c61a394eb3b6d8b2da4b383a58604be"
+  },
+  {
+    "path": "docs/MASTER-COMPLETION.txt",
+    "kind": "modified",
+    "before_sha256": "8ffa84c0a185efbe4ecfd2d22ff3954793dbba0c1f02f55c101d5fcc8c4a5645",
+    "after_sha256": "9a68287cb797b1d29c02b38f67704af4178c5cc81305d37669e662bfde5a4d67"
+  },
+  {
+    "path": "docs/MOBILE-UPLOAD-SCOPE.json",
+    "kind": "modified",
+    "before_sha256": "31968d6eb88b86db8549877939f50b7990d0b58b6d42c9c8bb10c8d0697f307e",
+    "after_sha256": "36cab54c7007ae07751354287296c5f537c3e953a7c837197983a32f7f728893"
+  },
+  {
+    "path": "docs/checkpoints/appointment-automation-before-20261204.zip",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "c0112ba3f7ba548500fec945bf4a5e085e3ad85ba63403e532b067f9a00fae5a"
+  },
+  {
+    "path": "frontend/src/pages/AppointmentAutomation.race.test.jsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "33cb4c6f23160aef2041af7b4c684576e57384ad0184c79ec00eccc330e2d831"
+  },
+  {
+    "path": "frontend/src/pages/AppointmentReschedule.jsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "a965f3b6cb9dbe3b16d50e57a2cfbfb79ac7f459d57d54eb1a310a7ee085c2df"
+  },
+  {
+    "path": "frontend/src/pages/AppointmentScheduleControls.jsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "9a73a659534abdf639f448836abcdda58b73a090913dee8620476e1e8a70e175"
+  },
+  {
+    "path": "frontend/src/pages/AppointmentSettings.jsx",
+    "kind": "modified",
+    "before_sha256": "a0093d46bd53231646c44a87dac9b76e359f5b12cfb96ad9139c6da1501426c7",
+    "after_sha256": "1922428042bc349e26d594408af764d60c2fbdad8e3060af517065ec5bec782c"
+  },
+  {
+    "path": "frontend/src/pages/Appointments.jsx",
+    "kind": "modified",
+    "before_sha256": "574637eb16381576e1636d320cbf317b9d5d4c50e0291e4d6ad85310624edbec",
+    "after_sha256": "3b68467c70686d1ecafea68863e386550c3253524fd0b563d01accd322328a52"
+  },
+  {
+    "path": "frontend/src/pages/ServiceAnalytics.jsx",
+    "kind": "modified",
+    "before_sha256": "5596f86db2027ea45657e03a8341db2dfc2ddcf67b6a799975b8a845b6843569",
+    "after_sha256": "6686ff820dd2b0adede47a13847745f19d2db4be2db2d786b635471103405eef"
+  },
+  {
+    "path": "frontend/src/pages/appointmentPolicy.js",
+    "kind": "modified",
+    "before_sha256": "cb75297fb8a7291a54451a8ed787934c459b7702b7d034bd7cf17f62d875b6ac",
+    "after_sha256": "676f5167b707872b996f0fe5729d05308124e5f84f731f3e839e029415c7e6dc"
+  },
+  {
+    "path": "frontend/src/utils/appointmentWorkflow.js",
+    "kind": "modified",
+    "before_sha256": "e082378ff4fa1879f8356c5feff85d20ee31c89c3913870d93f0630075e3966b",
+    "after_sha256": "90eee50edf45c91ca3f6825ff65ba040cb4c4f920421857bf36edc2501bf3dfd"
+  },
+  {
+    "path": "mobile/src/components/services/AppointmentReschedule.tsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "30fd07b2e54bd6e1b395b5b21d91e6420eef4233623a048dd6e58e631523d08f"
+  },
+  {
+    "path": "mobile/src/components/services/DatePickerModal.tsx",
+    "kind": "modified",
+    "before_sha256": "6dcecc38d6be4e4d059eb7753695f40d4da8768d5e9a4d074be562a1d9f91262",
+    "after_sha256": "75660023253150e01ac4bd3fe5c2409d58f1f753a5726518a2944bd1648f0fde"
+  },
+  {
+    "path": "mobile/src/screens/AppointmentScreen.tsx",
+    "kind": "modified",
+    "before_sha256": "03ced5556bbe098043e41b7116d0ab19ee19c3c5bab2eca6e8290df77c026bb3",
+    "after_sha256": "0748d47d2bc4f72a35a01309dd2bbe77e1bf9eb1f818e950130e10f4b5f63a90"
+  },
+  {
+    "path": "mobile/src/screens/MyAppointmentsScreen.tsx",
+    "kind": "modified",
+    "before_sha256": "08fb1670ab13c460811c88b7bc725a956cd8db9c81de6f45c464ad2a19c97fda",
+    "after_sha256": "dba1e78f49501765a8733260f77e0d4a87eec1610f67cd15e80a16617d690f12"
+  },
+  {
+    "path": "mobile/src/types/appointment.ts",
+    "kind": "modified",
+    "before_sha256": "9ae2589097a039f590691aa0407fb436e7905d21d4689112a37205e669009b08",
+    "after_sha256": "863a8688f9865e421794511fa4e4653c2320e81cf3ab579bdfcad412b0eb39e2"
+  },
+  {
+    "path": "mobile/src/utils/appointmentWorkflow.ts",
+    "kind": "modified",
+    "before_sha256": "c8faeb73726026a279fcdd4d678b0763307f71830ef7932b0624acf252d8d028",
+    "after_sha256": "deaa4429e0e652dddfbe1a571138d148feef633ecb297028719117e3f88e6443"
+  },
+  {
+    "path": "mobile/tests/appointmentAutomation.test.cjs",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "48784c56f8dade5784efe67043e7186ac0d773162730ebe5c2ac8b5413ea03f4"
+  },
+  {
+    "path": "mobile/tests/appointmentCancellationScreen.test.cjs",
+    "kind": "modified",
+    "before_sha256": "72b8721d182534312877e7e342af8dd91269c76739effb8aa085f66446a18372",
+    "after_sha256": "a21c11a11dadadc05a15f72c4deb3e6d4fc02f672379fee5e56ba6d4e143601c"
+  },
+  {
+    "path": "mobile/tests/appointmentWorkflow.test.cjs",
+    "kind": "modified",
+    "before_sha256": "ca179f30ad6c34901f3616e9130f84dbedd33abca8e6432e2b5b65ce4f7af446",
+    "after_sha256": "d30a35cb7b88c1c717f58ef931c82f908e0454f4d1de79a60663095eaaba3c1c"
+  },
+  {
+    "path": "mobile/tests/formsPhase4.test.cjs",
+    "kind": "modified",
+    "before_sha256": "81e0cb904ef414fedcb067dff953016f46c77f250c5514eaa0f8ed7853f782b6",
+    "after_sha256": "07e3b34464a3c8632f88b4ce76a48ee17054ab7f998f50a5191c0fb0fb3b9849"
+  },
+  {
+    "path": "tools/appointment-automation-checkpoint.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "d0e4500fe64c49ab49d9c69307608dede8b0e62c3eeeec2b1dcd2f68f8e9fede"
+  },
+  {
+    "path": "tools/appointment-automation-checks.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "e2ad4f0ffb90aac60f78a6678997853935789ed6410ab6f77f54b4618c63d658"
+  },
+  {
+    "path": "tools/appointment-automation-custody.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "6770ece015080f9cefd91d5498649c632d22fb5e83b4ff6b3aefb267637cc001"
+  },
+  {
+    "path": "tools/appointment-automation-finalize.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "518e660f19e3f8962010a20807440cae970d5903c5ac78fe24a112ecc8fc98cb"
+  }
+]

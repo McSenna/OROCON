@@ -1,0 +1,991 @@
+{
+  "baseline_files": 972,
+  "changes": [
+    {
+      "path": "backend/config/UnifiedDevelopment.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "4fadb9546163d200f75f10cba7829481ccbf3e1db78b303335145640a50e1d0f"
+    },
+    {
+      "path": "backend/config/UnifiedKycComposition.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "0591c67c34d09fe92f5ea8997a6dffaf7ce6ce29b43722396fcd92e6abe4491d"
+    },
+    {
+      "path": "backend/config/database.php",
+      "change": "modified",
+      "before_sha256": "b24c6c25547ae76e4765ce766060f7e26a963cbc191b04d045a375a17a78285c",
+      "sha256": "726e1e642b8732f24a858d045a7e2715a59388bfec6e9bc5a6f50b88e15acd8a"
+    },
+    {
+      "path": "backend/controllers/DocumentController.php",
+      "change": "modified",
+      "before_sha256": "1a9f02c31a514d55ec06f53acb8b8210a5dadcbcf86e26862e1622d37241ca40",
+      "sha256": "501523997408973005369b97c5b535299d71094300c8ef7f7b6dbb06ed375be6"
+    },
+    {
+      "path": "backend/controllers/UnifiedServicesController.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "ad651e2401b95dd2e1b8f1d709e7bd84edfee0cd975e7770134c5bb74a9cb7e9"
+    },
+    {
+      "path": "backend/helpers/paths.php",
+      "change": "modified",
+      "before_sha256": "09aa65c63a4d4f8e2c94438b21e9efd9b991fd98828488c373055140ed14c8d1",
+      "sha256": "f1d431424acbe18de41dd735d498d28d6636d72740fad54d15989529a7b9364d"
+    },
+    {
+      "path": "backend/helpers/security.php",
+      "change": "modified",
+      "before_sha256": "808da079ed3ceff956373d2b36e893fe40f423d9a5ffa7e4f63b91e8898321fb",
+      "sha256": "2c0952d1fc11df98ca7d349bcde20a186749a9389bca929870c0bd44b2e4456e"
+    },
+    {
+      "path": "backend/helpers/session.php",
+      "change": "modified",
+      "before_sha256": "d6e51763d9375351fc8b91730abf81d90ae532ccae0408f4f434c387db1c4bcd",
+      "sha256": "1cbbeace5246b97235e0e8f58f0e691f8b45f4c16896f5a917a724bc2be50eab"
+    },
+    {
+      "path": "backend/helpers/unified_cors.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "06b77f65098c3888eab528c4ba2ee4d91ed89d13a43c7d069dfd0c1c87a8c292"
+    },
+    {
+      "path": "backend/index.php",
+      "change": "modified",
+      "before_sha256": "afaeae77a5a133392e81e7f9f37aad85847f2cccebc088c6b06ff60c0b6bec9a",
+      "sha256": "1aa61c693475348ba717b1b603c6f4e88cae1273fa3c76644af1097697def21f"
+    },
+    {
+      "path": "backend/integration/Profile.php",
+      "change": "modified",
+      "before_sha256": "4892301aef5da968ff8c703c76b37761d1cec5e75fcf822fa06244d76f53b466",
+      "sha256": "06acb2fefd1196570f5c8e18913d82c03c006d32e8de7dc9e8698972ef4e1345"
+    },
+    {
+      "path": "backend/integration/router.php",
+      "change": "modified",
+      "before_sha256": "b5c306d307573e6e9f10f07e03df65176af7196242d1fff7459375c326f176b3",
+      "sha256": "d63ad38551f990e91e0b219edfd6e7bdb896eeec7714e1bcd971190719b7bd03"
+    },
+    {
+      "path": "backend/migrations/20261202_unified_documents.sql",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "02172071e6b78604b57ac3b504e7b73c058d93c8c4f7956e35056a66a0e1d5bc"
+    },
+    {
+      "path": "backend/migrations/UnifiedDocumentSchema.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4"
+    },
+    {
+      "path": "backend/routes/api.php",
+      "change": "modified",
+      "before_sha256": "c6932e38a88d8ccf605d13896528116ae7b5eed34d12d3f8342567c8765fdfaa",
+      "sha256": "365cfd4cde7d6d4c2ad72cd3bcb46edf57670cd7a951938edf471081237dbdef"
+    },
+    {
+      "path": "backend/services/DocumentFinanceService.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "5afc0a9dda2e584b7cc7501e2c60700b1613b8eed5e0899d73c6fd3ef3a057d1"
+    },
+    {
+      "path": "backend/services/DocumentWorkflowService.php",
+      "change": "modified",
+      "before_sha256": "64d396292dbbc0eeb6534979b6ce5996f38cdf184d06039954d2ba6126c102bc",
+      "sha256": "26c19956d2e33a69c192c616608def95aa6e23d3f65c8c2b505833c3c5f7918e"
+    },
+    {
+      "path": "backend/services/IdentityEvidenceCipher.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "8c51d242bbcbb8ce8633e964b5b5b3d7ccdee563d1643bf3d88a79e92f3ec811"
+    },
+    {
+      "path": "backend/services/IdentityUploadService.php",
+      "change": "modified",
+      "before_sha256": "5c480e5588d30e27cde550519b54ea3d4e6b9efaf27c6f316b20d27c9c5387ab",
+      "sha256": "0c4f5aea43f8bb54c745c6e53c8696bf7ade82c3f4e2c1fb8e9821c745ce04dc"
+    },
+    {
+      "path": "backend/services/MailService.php",
+      "change": "modified",
+      "before_sha256": "a402c094e0ec0bba52b0f5285c4ffe88a71f81c2747d5b6b5f87de57ac7bb513",
+      "sha256": "4894c6fb52f359286bbb23de48281d165490694472d0d3c52979308ee43d514f"
+    },
+    {
+      "path": "backend/services/RegistrationIntakeActivationGuard.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "c9a44ee51c368d7334313d173a816eb4f3c0fa4a629192c93ca6652908b1dac2"
+    },
+    {
+      "path": "backend/services/RegistrationIntakeEvidenceService.php",
+      "change": "modified",
+      "before_sha256": "9084db42d33122247e9839630e97351bb30512588c1d1738028fd09432207355",
+      "sha256": "5316e463b84bc2b7f9e0e0b2cb02086d8dd53e1050e61d1e4b9eea7362a93eaa"
+    },
+    {
+      "path": "backend/services/RegistrationIntakeJson.php",
+      "change": "modified",
+      "before_sha256": "eb9c70324f3e1ddbce06397da5e15cd6ff6bf220400b192824624a6027160e17",
+      "sha256": "8d4f56495f85fefabe5ca4089049712c161ccb4fafbc2f29c685acc1e456c448"
+    },
+    {
+      "path": "backend/services/RegistrationIntakeOcr.php",
+      "change": "modified",
+      "before_sha256": "7a2b415b00b93431929a25fd820dd55084233dd92623f2912ab60ce52c0774e7",
+      "sha256": "8ffd4227fc75434998fac95293892ec1bf02171b289b877b3cb4cceea0f3546e"
+    },
+    {
+      "path": "backend/services/SMSService.php",
+      "change": "modified",
+      "before_sha256": "a8ea9cfd1f339d7fb6091b8daa7a9e25dde2189826a64623bf1dea74361fa779",
+      "sha256": "d9955e3722c58959a83b9818284991a92004e715c0be851b8e5060ceb5434881"
+    },
+    {
+      "path": "backend/services/ServiceAssistant.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "73f19e3057382c06316727723bb607ee99b34d6ed21cc101cacefe9ec95a6620"
+    },
+    {
+      "path": "backend/services/UnifiedAnalytics.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "c35996737acfc2a07a87bca18e08066fb22c8a0808ccf4947da49dde2ade701f"
+    },
+    {
+      "path": "backend/services/UnifiedServerAuthority.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "348278cd027691e609568234a1077f493c4e750acb1bc4ed642b6c67a8485531"
+    },
+    {
+      "path": "backend/services/VerificationService.php",
+      "change": "modified",
+      "before_sha256": "9072bf7e81172fd407c917d70179f7155e2727ab1333b540bab93d2110680780",
+      "sha256": "6e2b9c08ca4b28507b94b1f07bdb7aad20fbaa77e7e1526967c6c85a92d7a4c1"
+    },
+    {
+      "path": "backend/services/kyc/ApprovalAssessmentAdapter.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "7f57b33e5b3e2d70ac419572eb10b8f28eeedf2ac53a6430792016ef3481f83c"
+    },
+    {
+      "path": "backend/services/kyc/ApprovalPolicy.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "58deab6a12f145fe80ccb21b169558aa317d4ee0e4c72064fa1c58c314f1227d"
+    },
+    {
+      "path": "backend/services/kyc/AutomaticApproval.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "66632a10139135ae919b9ede640de03ccdbdb1ecf28a0fefab00edb8f8b8457a"
+    },
+    {
+      "path": "backend/services/kyc/DevelopmentBindings.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "91551148ee612cb5a3df0a120673fea7534b9d8a2cbf59d98f7bbf739d5b6bd6"
+    },
+    {
+      "path": "backend/services/kyc/DevelopmentOtpAuthorization.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "e7f71b195d5d60ffbf16115178a1842355d8a7c6c718e550b35fd7e32d26c5b5"
+    },
+    {
+      "path": "backend/services/kyc/TrustedApprovalAuthority.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "1809d4043e593c437fdfe367dfe534c0c0d6078455bac7d081ba61cf9078920b"
+    },
+    {
+      "path": "backend/tests/DocumentCreateLockingTest.php",
+      "change": "modified",
+      "before_sha256": "2e8751cd7a6f75d7a8e64f284789b10989da4b7a9acab5feb4dc729db2b7f02c",
+      "sha256": "c9068e4eeffc6ac26bd388c58d303aaf6891982e060dda20e9d740fe04d571cf"
+    },
+    {
+      "path": "backend/tests/activation-guard.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "5c65083b3fd0e2d24bff7f23171046cdc50ecd5f3a76601b1c95f55eb160e8e9"
+    },
+    {
+      "path": "backend/tests/analytics-assistant.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "27b35dd5071159a0a2b1d5bb4c12d568c2ada70f2d96fa987a2cb02fc49e744c"
+    },
+    {
+      "path": "backend/tests/approval/PolicyFixture.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "bb507fa1648f4f41cd832b0884acb7c0cb2eb7b76edf5396ed5eaed5f1d5b634"
+    },
+    {
+      "path": "backend/tests/approval/PolicyTest.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "eb91bda011de3b34d85d0f9c816b12dae6883b444bbeee273c10d5cdf699c9ea"
+    },
+    {
+      "path": "backend/tests/approval/configuration-fixtures-7dcba3195ff5/policy.json",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "0cab468d929c5520e48f7c683a6641ec9a0805db5f00b01f56e44cfbe446e2d1"
+    },
+    {
+      "path": "backend/tests/approval/registration-adapters.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "846b51d4542b24ef6ca00c93538a705fda34ac57145749f535bd971f6c89a4cc"
+    },
+    {
+      "path": "backend/tests/encrypted-image-storage.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "4aeeff11fc53cae1896033dd7d5a9e4cf9ede8e907c56773fec8d450671563b0"
+    },
+    {
+      "path": "backend/tests/finance-transaction-guards.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "b4546cb1fb7554e86afc1154ea92863221c707d31f199b6d1025d61105818555"
+    },
+    {
+      "path": "backend/tests/identity-encryption.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "263c42f14b9b59c022d55fb404ce80b8ce1b2bf3981451caa6ff8101215af80a"
+    },
+    {
+      "path": "backend/tests/native-document-suite.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "6b11a26e47ff11e2d35ddbbac1adf122529e7f51b96dbc7963355af3c588b522"
+    },
+    {
+      "path": "backend/tests/sqlite-probe.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "f5007a11649083e409d9734070ca58114face626f7aea93072afdb0770aa7a31"
+    },
+    {
+      "path": "backend/tests/unified-cors.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "17b82be9e8f260c9eba1f7040c99f0293b04954a04fd6842375e0b4171b1c92e"
+    },
+    {
+      "path": "backend/tests/unified-workflows.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "730fcfe6d8f32244170f38849e0bb647eb8aac97730ff3525317caf2b26ac9da"
+    },
+    {
+      "path": "backend/unified-router.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "a3145dd9721c6183f337b72e74dd27d017dc5853cf4873683a04259086167f3b"
+    },
+    {
+      "path": "frontend/src/api/axios.js",
+      "change": "modified",
+      "before_sha256": "7d7252559efe7d1351c805c9a0e2af847783a3d2e23980a145680019fcae4956",
+      "sha256": "b613870ada4b42add87eeb85d61ed6d95fc8d8ccf82b9130112d58ec87507579"
+    },
+    {
+      "path": "frontend/src/api/unifiedEndpoint.js",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "02d0f0f9c3b801a0af5d7d694314e8ed19b7b87039e2b3dbf49dd1892f8e4da7"
+    },
+    {
+      "path": "frontend/src/api/unifiedEndpoint.test.js",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "0cf00302d7b865d4335b57a03f923a04002c55596ec904b6139e07b839885fed"
+    },
+    {
+      "path": "frontend/src/constants/sidebarSections.js",
+      "change": "modified",
+      "before_sha256": "79b1a4c1a251c4a538d7439b14c634925319905ca7c318eca627b8a8af36bb73",
+      "sha256": "9729d8acb9451bdf9399e894200e7be138b31411368685911cd7e7abfd1520a1"
+    },
+    {
+      "path": "frontend/src/pages/DocumentFinance.jsx",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "2d2fc9b3f8d6748e62d65bf30b4c6dcf9bd6290f3f9cc0d22190cd131aa29d25"
+    },
+    {
+      "path": "frontend/src/pages/DocumentFinance.race.test.jsx",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "3c4b2b1af17a3dd9013c38ff4527e24965e04a2eac89c2d7b8dbfae74777286a"
+    },
+    {
+      "path": "frontend/src/pages/ServiceAnalytics.jsx",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "026fe430a1bbf1f52f407c4aa090e11e74ad0abccdda8f314619c6d1d87eace4"
+    },
+    {
+      "path": "frontend/src/router/Router.jsx",
+      "change": "modified",
+      "before_sha256": "18f403e2c8bda66cea6834000865d40742c4ac92c457b07a8a38765642036689",
+      "sha256": "9ddd1bcb7cf9f9153c060586e4bbef698d253fdba8ccda4b9c58452b730a7d95"
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "change": "modified",
+      "before_sha256": "e25cae1f08a2079d32c191db619d485f3ff224cbaf2b3d23d8d3d7cc31d3cb8b",
+      "sha256": "527126904cfdaeab02e2f37260112db3b537171aecc279e241437f87f7fe871b"
+    },
+    {
+      "path": "frontend/vitest.config.js",
+      "change": "modified",
+      "before_sha256": "b91ee07833d84c156f31913e75bb200bcd7ee0301081a6bc3e466a2d0dc7763a",
+      "sha256": "addc374589b1555551e085c95b9feda09b4cc5aea8708c26c0ffd6e25de054d0"
+    },
+    {
+      "path": "mobile/.easignore",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "34dd22ad54a614f8de4c202533472637b6c66d8cebfec31f716162c3e639e39e"
+    },
+    {
+      "path": "mobile/App.tsx",
+      "change": "modified",
+      "before_sha256": "df9e99d0cdcb7634c578f57fb6de95e247bbdbf58df725ccb0e3bf2e29fb65c1",
+      "sha256": "45bc9498ecaa90f8cd718d9c5088d733c139a83787ba72ac08605bb780125309"
+    },
+    {
+      "path": "mobile/android/.gitignore",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "03263c9a1436e264a87c6e0547007488dc980efb2326724b5a85c0835bac34a7"
+    },
+    {
+      "path": "mobile/android/app/build.gradle",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "3a564a90cb5aef16eae3223a530dffe4c59816ae3deaec93f8aef33de6b8aa13"
+    },
+    {
+      "path": "mobile/android/app/proguard-rules.pro",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "8bd4d7b69a1d78e8322b459b5e8d48234adce7481df04da34c0140d52ffb367a"
+    },
+    {
+      "path": "mobile/android/app/src/debug/AndroidManifest.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "fb1795032c764d975376e1612ab7022058eca2268a45efbe731a47a5d3ac0f60"
+    },
+    {
+      "path": "mobile/android/app/src/debugOptimized/AndroidManifest.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "fb1795032c764d975376e1612ab7022058eca2268a45efbe731a47a5d3ac0f60"
+    },
+    {
+      "path": "mobile/android/app/src/main/AndroidManifest.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "c098b1aa30373f2d193cd37906ca7735ebafcae7afd96950596add7263f1c694"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/oroconnect/mobile/kycdev/MainActivity.kt",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "9ef65baa2cf491a1686b25df7777910f23da4f9179c57cc19245ab7d5db6acac"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/oroconnect/mobile/kycdev/MainApplication.kt",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "067e6d68dd5c0ad46bb0ea2cc1acd36df09f6fddc8f215d92a45d64baf53d486"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-hdpi/splashscreen_logo.png",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "b2c3153e42ea8f6ae7529a384e1088f2df50ee9859332d6b762030edeed83ee2"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-mdpi/splashscreen_logo.png",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "c3a0342cee28c7a4c97581f3212edadc9dbb58f4beaed64657173a34580654b8"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-xhdpi/splashscreen_logo.png",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "faf951f5e5bbd26b83f7c9da09ebaecb3202f7bc5debd9e42888025a888a9fff"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-xxhdpi/splashscreen_logo.png",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "d847b5c0b2c41f5c1de1852a77326179c42040d4bdc6d2b898397912c332e6a3"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-xxxhdpi/splashscreen_logo.png",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "18a20cfa7ef7a547c2a899dcb2801ebf4ab0d4d48bf521adc4f139986d9304e4"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/ic_launcher_background.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "51fca95679d075ddbe2b9fe7ad2efb5ef545c5770a9ad6cafe8bf610c18c67be"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/rn_edit_text_material.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "738e3aaad53180caba1419a6d5db8465a0742662fe59a4bbaf05f1061cbc3390"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "03d70962a0beea2bb6ab1a838b015d90da6c33adb045ff85f7b198aca70df08d"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "03d70962a0beea2bb6ab1a838b015d90da6c33adb045ff85f7b198aca70df08d"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "a421b0e7ed9d1c646be25b4b2766daa9ba61036a22c5fbbed194cab045577d69"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "7ea91aa42329e5bfe0ad4276da6bdc15ada0730a3031f3aab631ea13c7286854"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "d98430a5336a22563340028a99e4125a7bb94341bd20e4829cb10e0aa393ade7"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "5c610a8890a6a7b65a191b344c34b165a0e7c69ddf074d49acf8ea93dc827fc4"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "c8c39522d3766be41d44d0a76a472cad2ca995fb8a97943139588be917cfaa68"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "76d9871f48c866799dd9fd13ebdd3ef578a2e20760eeef96d0dfc36507b2d678"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "af5d3f6e88172ab27e77c89c8970c710e6ca8a82ed2f38a17c827721ff79b2e0"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "18d2c22ea8f5dcc39647afaf4892825529ac61648a9d39bc63b5845142941e07"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "cd6473d2e15b1d260b5ffbbd7234f9f4bab00c97634286431501c8be947ee02e"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "adcf7a96c6d15b79805768937f77b22793ba6832528b25426d753afca4a63a91"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "6ef9fa13270f798ac6cda57f5a2832a9ca19688bf78aaf46d930c30c64236f95"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "3a7b5690133e412d3ccb2029dac504efa99308dc3cf5f5f70b38567759067ca6"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "8fe11399ec16add2df73146b7e0b60ac04e1c8a4da7052b73b70b3c76799915a"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "6e09446169f737a1fdbc09fc6886cde22b949d65e1d62c13a9ec8245c5eafc37"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "4bb275be2ee8f33fe0beac77105851660fa0c7a47e4834bc49c266f3ab93e245"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-night/colors.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "c30a9f37e6b34372e1db8c812d64a18719acf7c52c11ff2f7e5e5ed5e05c2072"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/colors.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "083fe96c835efc2da2a356f8ed416379d8a126eea8f8d00b05c2f4b7be0b0600"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/strings.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "89469bb30794ff428efa3f3cddfcac71b983cc500168018374084c8445c0e5d7"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/styles.xml",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "d184e1c2e25a2d44a48358fcc4e7ccc007da9bb384f8ac3344a09f0fb5fc7e1f"
+    },
+    {
+      "path": "mobile/android/build.gradle",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "b94953ae779cfcf34f553c6e14f6f080dac55595f3ba55475dea758d9592f469"
+    },
+    {
+      "path": "mobile/android/gradle.properties",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "5dd93a494ce8602217455dcb843febddb7940ba8efc05e1d395ad90f89ea371d"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.jar",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "7f29910c7bc1c118fbd0806504e0e5e160b3333ef154d9cda7ff23aae61e8b2d"
+    },
+    {
+      "path": "mobile/android/gradlew",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "ee038d6f6b21501d34c5eac442aad930fd6b82191f9bb00f1780cc101ca14a68"
+    },
+    {
+      "path": "mobile/android/gradlew.bat",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    {
+      "path": "mobile/android/settings.gradle",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "116660dcdfea99422746751ba6f781612e42f49d1f0e2df413911c41a0c7d0ac"
+    },
+    {
+      "path": "mobile/app.config.js",
+      "change": "modified",
+      "before_sha256": "4f0978cca6f9c31a7d3887685721e569a1066054a67eb5a7310d53710c2b7483",
+      "sha256": "d3073249afac39116cc74759ae76aa3d005916b116e8bfb6d0e770ae012e77f0"
+    },
+    {
+      "path": "mobile/app.json",
+      "change": "modified",
+      "before_sha256": "0c5e4abf09554b81841c286487a4d6ec3cd794456043908a3133dc0ec8015e8e",
+      "sha256": "7b2d0ef7aa0377be6b1732d59fd75a914afdda24c5c412424bc31746ba868c8a"
+    },
+    {
+      "path": "mobile/eas.json",
+      "change": "modified",
+      "before_sha256": "6f67c1a67adb1a10834d7549e83f05db619c02946858b8cf290b3874d052981d",
+      "sha256": "9d6e659f7edd48582228c13a2547c8f91fd44e679c4bca8b07b47842bb867eea"
+    },
+    {
+      "path": "mobile/eslint.config.js",
+      "change": "modified",
+      "before_sha256": "3b0c823fd936f964905db962e66e92e24773b7085c0c82750a4d4f0b1808c41c",
+      "sha256": "5b05785d11b6ec5215f38722d8d318acbdf5c842f1c7ea61d79370d16b1c1ff1"
+    },
+    {
+      "path": "mobile/metro.config.js",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "932b5eeefc25f0b25cb18843c687a4df31b7ff134b239887a5adf672fcd45375"
+    },
+    {
+      "path": "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt",
+      "change": "modified",
+      "before_sha256": "f6753b1c5ed8238147d322031d622c7ec6678209b921f38f971a084d5293290c",
+      "sha256": "24935ca6b583f26cb7756c7116aa284e17a460090c6c469beba2e96fb91b3c82"
+    },
+    {
+      "path": "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/PaymentPdfPrint.kt",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "4cb4ceec234ef74ca675e84ef1509f16a785da250d7bdd2683f0a5128f434e10"
+    },
+    {
+      "path": "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/SensitiveWindow.kt",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "207174370b6ae247266a044f9ccf3816c376ac6677c7308b5055fa5ef7a32060"
+    },
+    {
+      "path": "mobile/src/UnifiedApplication.tsx",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "df5d76293372ed7ac7fc2d71f7c61badd0e6cc52ff8f5184ef60dc27c9c1e0fb"
+    },
+    {
+      "path": "mobile/src/config/api.ts",
+      "change": "modified",
+      "before_sha256": "3b1f449d14f9887d10193663e9d537700ab98b3150daedaabe25a1b1deda562b",
+      "sha256": "3429cdb91a80ae43a97e817ee0040317f80a3d897e7a3f1355d3c1658a97fa10"
+    },
+    {
+      "path": "mobile/src/config/unifiedApi.ts",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "131176e64d43e82bd545f54c0dce6c8713b60aa5ecb76b2bd1a76a6eca78b4f0"
+    },
+    {
+      "path": "mobile/src/features/kycFoundation/KycScreen.tsx",
+      "change": "modified",
+      "before_sha256": "5e89be6ae7333210c5e797cc5308a2eee4f865ac65a3bc75441e577307f7516a",
+      "sha256": "afb0b0357a511e98c9819a3a8170740f2c42377c01fae9911cb4217f5100d56b"
+    },
+    {
+      "path": "mobile/src/features/kycFoundation/client.ts",
+      "change": "modified",
+      "before_sha256": "0b6f96562d11785cf856bdcef59d94740d5ba320535edc00656467f5ad846e46",
+      "sha256": "ae1913b5efc2481349171518565a3fd971b7c1eb4522909f7eb9cf7a6221cb2c"
+    },
+    {
+      "path": "mobile/src/features/kycFoundation/nativeProvider.ts",
+      "change": "modified",
+      "before_sha256": "89123dd7e2b14e0b626627e3280d1479f866b707d05fc44d115a4827c9a6704b",
+      "sha256": "cf261ee89eecb4dd463fd2eb8b62d5a47f1b65f4d830adb6ea70b46811a2ad10"
+    },
+    {
+      "path": "mobile/src/features/module01aIntegration/CapturedRegistrationScreen.tsx",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "150eb45e8575203d6e90adc4bf131fc29d1dd7f9a32ad81fdef53ba64f1ae044"
+    },
+    {
+      "path": "mobile/src/features/module01aIntegration/IntegrationScreen.tsx",
+      "change": "modified",
+      "before_sha256": "1ea05f425d266c95c530e39cb84570ee3261eabae0a17c7a426e7ac589d7d9f1",
+      "sha256": "e5b268241bba94f50e6a000676d421df2faa09d94c56d845defc64313f7b53b1"
+    },
+    {
+      "path": "mobile/src/features/module01aIntegration/client.ts",
+      "change": "modified",
+      "before_sha256": "df51bd96cfae55439c468b3cb8523d13ee91402ee23740296820a63924cd9626",
+      "sha256": "1ca9fffefb5579dcfe1a830922b8f163d8d1b8e8221e4ed9488179a5e15f7635"
+    },
+    {
+      "path": "mobile/src/features/payments/paymentPdf.ts",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "953b778e816da49ae219a1430c058a9ef2e8612e8cb64c24e7f4ac2803e2bf06"
+    },
+    {
+      "path": "mobile/src/features/registrationIntake/CaptureDraftProvider.tsx",
+      "change": "modified",
+      "before_sha256": "ac405277a4fae1a9006429b5cbde1175bd637d71d8751779e37167c63f485fd6",
+      "sha256": "3e209f3765811df83788277137857be82dd11dfd00e55b35c6b7db3bddf3299c"
+    },
+    {
+      "path": "mobile/src/features/registrationIntake/captureFiles.ts",
+      "change": "modified",
+      "before_sha256": "c6942c35f377c46f30d3049de5df0ce46742723c66b3bdae61e9f44ed670dd30",
+      "sha256": "23742c7f2f1c74ddf8f3e8d65228fda2df1420af1d0514c8278eba7be022851c"
+    },
+    {
+      "path": "mobile/src/features/security/SensitiveScreen.tsx",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "b0bef360aba8ddcdb85098f05f424f6ec40e2757ebf86660b9de6cafaf7903b1"
+    },
+    {
+      "path": "mobile/src/features/security/screenProtection.ts",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "d33fec653686f834815248685fd42100c7d623f6402d34687123ce2494b5dc93"
+    },
+    {
+      "path": "mobile/src/navigation/AppNavigator.tsx",
+      "change": "modified",
+      "before_sha256": "15b8595762a03730bcef5bb388a5b9d79a144873863a629abf14749e3970f1bb",
+      "sha256": "347f515b4f4028de1cbfc63f6e7c418eaa5c99ccfcc3c4ae35ad62e4a6c8c6ff"
+    },
+    {
+      "path": "mobile/src/navigation/types.ts",
+      "change": "modified",
+      "before_sha256": "0d1486b164ee73b5cdcf6dbef61218426bae23fa8a07f7bf9a6f76e67b8ff90e",
+      "sha256": "709a29316b614cf8a6de3c723f81ad80d6e8059b2896119e098358cb7109f7ba"
+    },
+    {
+      "path": "mobile/src/screens/LoginScreen.tsx",
+      "change": "modified",
+      "before_sha256": "bc26621be357d6acbe8a8cfcab508d3246e50d47259974c4723a832cbf4e7694",
+      "sha256": "17852ca324381eeeb4a6eb8923419f33134183df1d69315674d669ebdd4e8b46"
+    },
+    {
+      "path": "mobile/src/screens/RequestDocumentScreen.tsx",
+      "change": "modified",
+      "before_sha256": "e775f43bdd17a08ea93a674fd45f864788a78b7008476ef4d285b840b9e556a5",
+      "sha256": "d86eaca060fe4701952b44004085956bec8e87ae1e64492e936720e398ec6eab"
+    },
+    {
+      "path": "mobile/src/screens/ServicesScreen.tsx",
+      "change": "modified",
+      "before_sha256": "23739514b306e6104153e829226b69095b8752103443f82e246d9dfb41667e26",
+      "sha256": "d02548114fe3f0a21d7a808185b5e3e574613dd5e77f6d3e96e51479a5b84eb5"
+    },
+    {
+      "path": "mobile/src/screens/UnifiedServiceScreens.tsx",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "378ae4cc212014e4f8881e697bcf1ff08be5de1f9cb9fc11abd45f84d59a24c3"
+    },
+    {
+      "path": "mobile/src/screens/WelcomeScreen.tsx",
+      "change": "modified",
+      "before_sha256": "5df53001b01fa4bb9dd944f33253f34b861a472bdbddb676144a5223d18353bb",
+      "sha256": "b60328ca4931cb641dd1176548c995ed9169a4bcd8cb31554b7b4b282fcf2844"
+    },
+    {
+      "path": "mobile/src/services/api.ts",
+      "change": "modified",
+      "before_sha256": "1f9d46e1d92b32d4bd106e807204bc6801df43d17996656506911c3d990f05de",
+      "sha256": "e1d33fe2e5146b89be799c359099ac024896424e869bedd0c28a8cda33ddb08d"
+    },
+    {
+      "path": "mobile/src/types/document.ts",
+      "change": "modified",
+      "before_sha256": "b5e9a1452b2875d7e94c00a22bd06e1640ad2bda0189053286a1cd48a8dae518",
+      "sha256": "6c57fc1b188004d14f169258c5a0b65a0044b27cdf3e380d49d89e447c75f635"
+    },
+    {
+      "path": "mobile/tests/apiTransportPolicy.test.cjs",
+      "change": "modified",
+      "before_sha256": "8b5907e92ec43e690fc6e8cf335d05cb1f6996536522575c619689b9ef037d21",
+      "sha256": "d2a4c2c58fbe4261a36e6b7a1369412fb7c11399e2b2076422bfd777a6055c85"
+    },
+    {
+      "path": "mobile/tests/cloudStagingConfig.test.cjs",
+      "change": "modified",
+      "before_sha256": "be4b6b7081920dcdb7d2058f68206bc09638aec164c03e1badb65b2649601621",
+      "sha256": "336dc99ca616819ffa94b95d1a850a45aa6b0866da4c8368cf46998040e53c53"
+    },
+    {
+      "path": "mobile/tests/kycCaptureScreen.test.cjs",
+      "change": "modified",
+      "before_sha256": "8f1b9cf2bf7dcf35360fddc0791ec98cca984d68fe6a5f27e1207b7411df24f0",
+      "sha256": "6bd77430934391bb1c7c16f0b72536f0726abad404019577024249d1ef2f45d9"
+    },
+    {
+      "path": "mobile/tests/kycDevelopmentIdentity.test.cjs",
+      "change": "modified",
+      "before_sha256": "31efdde05317fb2c9adb04089011f63cc7ea4c8cdc015bcd8723e9585dfd7542",
+      "sha256": "3f673e4e5aee94e46ce3504d27e8e5748b70f813b80d746defe75d16135fb46c"
+    },
+    {
+      "path": "mobile/tests/kycIntegratedScreen.test.cjs",
+      "change": "modified",
+      "before_sha256": "355161c8ad583a7fbc0db764bbcff3c0fdc913f0cda45e47a0827bfbf11b8c3c",
+      "sha256": "2080c9dc071f730ce4db8effb2109f313ffa93764adc12d30d544fbaee3523a1"
+    },
+    {
+      "path": "mobile/tests/kycNativeFlow.test.cjs",
+      "change": "modified",
+      "before_sha256": "bd421658a184b7c9667cee44e3e3290c7e59add615a2d943847f9fe05fd31f97",
+      "sha256": "513c58520d43537a9fbb92ab105ede0fdbf8648419b6c0d7c39d8cc855bfa219"
+    },
+    {
+      "path": "mobile/tests/kycRegistrationHandoff.test.cjs",
+      "change": "modified",
+      "before_sha256": "48e40c0803cd315a9a45f16144f702be39f2825516a3185325a8cf12294d80cf",
+      "sha256": "a7761c4b1e94c17b7d8d0eb1eab91767c60a469d851a9867ef7b312c95f0ca05"
+    },
+    {
+      "path": "mobile/tests/kycTransport.test.cjs",
+      "change": "modified",
+      "before_sha256": "180a38e87b0b6b1a8f8b5faef2987f96c563a3cf9328558272e8c83302df5566",
+      "sha256": "c7224499fabf6da1069cb08c3f3566f7b55c7aee8f6d618a7e6e38ea7ca30b98"
+    },
+    {
+      "path": "mobile/tests/module01aFetchReceiver.test.cjs",
+      "change": "modified",
+      "before_sha256": "e6dfa30cd54441a2332c1df62eb22dc0a92b75022214e9a87435c17e7e7ba5db",
+      "sha256": "167fad11a1edc5b0e7554a117ec1cd69f9a23f1bf2eb8a6e931f274a5dc18417"
+    },
+    {
+      "path": "mobile/tests/module01aIntegration.test.cjs",
+      "change": "modified",
+      "before_sha256": "e367f923328f3b9a1728cffb79edb56de79aa81368a2a27aae6e8dcb6301a54a",
+      "sha256": "b018332b3a6bb97d854eaab7a9b20c7f2e68515dcbe9dae6046698a494b5baee"
+    },
+    {
+      "path": "mobile/tests/paymentPdf.test.cjs",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "21304bafb554c5e8fad1cd35bee4cdd49a8248a08adaac8747e915069faa769a"
+    },
+    {
+      "path": "mobile/tests/paymentScreen.test.cjs",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "eb08cf1bf9832e5785d0b69be20cdc448efcb24ef6e4953c0c086f3e958affd3"
+    },
+    {
+      "path": "mobile/tests/releaseBuildConfig.test.cjs",
+      "change": "modified",
+      "before_sha256": "5c25aba42af3adc12f077771477ac5876b82a2ee52be623e0a2a9a16a7e05465",
+      "sha256": "e99bf5c80789604948d312b8a2831f3a20bb8249ab2b5b060b44654f5bf2635c"
+    },
+    {
+      "path": "mobile/tests/residentNotifications.test.cjs",
+      "change": "modified",
+      "before_sha256": "dfd27433051f58fc68ebb6b4b864f7673cfa9227daa4e2942792027034b8c1d9",
+      "sha256": "9d6e6ab73d1ad7b2dd7840457c2d2120d76e4ac312d4bdf4b3378e0460671691"
+    },
+    {
+      "path": "mobile/tests/stagingApiResolution.test.cjs",
+      "change": "modified",
+      "before_sha256": "4b9b46b74a91c205dff9ec1e47ae45d87aeb1d2516580aeb7222f10a39cd6e5e",
+      "sha256": "0a489c42565c2f5f20dbf0a7ec2714d96bc761e2549e21d40b565da2795a6428"
+    },
+    {
+      "path": "mobile/tests/unifiedMetroCache.test.cjs",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "fa11860b38ffb0007626c347be555fe125838023faaa4861110914d35598301a"
+    },
+    {
+      "path": "mobile/tests/unifiedSecurity.test.cjs",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "caaeae50c3c6dec39ca30ec0a1fd7127b171fc9c28ac57e6e1e25601c2ca4d71"
+    },
+    {
+      "path": "mobile/tsconfig.json",
+      "change": "modified",
+      "before_sha256": "ee72360a1b83a9b99fe3825dcabca29afc0c60a19f7ba94774fd2db5cc2ad6eb",
+      "sha256": "14fe57fd6611f260aecc343bc17856c3ddc7bf4cca12328a256644c4a89e84f1"
+    },
+    {
+      "path": "tools/align-unified-tests.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "2c08fca7fe44722d7ab2c493963491e601b050cd2098f8c6c4f6fe1221750d10"
+    },
+    {
+      "path": "tools/capture-export-source.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "8486ac9f0362310f8cd30a82b8b3494dc4faafdde76fdbcc5d6299164f0f72fb"
+    },
+    {
+      "path": "tools/check-upload.cjs",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "16e665c925d38e7e6e6f5accc0cc3b26963d143fa8f393ff71a80a2efeb51d63"
+    },
+    {
+      "path": "tools/compose-profile.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "d3700078ed7e0a25710c4a4dbaccadfb3392675d36ebc2e0d61c5cb070f04805"
+    },
+    {
+      "path": "tools/native-database-check.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "584143ab5c44663cf159967a8ab107dce753918e2ef68dd5883178b37b2f860a"
+    },
+    {
+      "path": "tools/prepare-build-scope.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "804c8c393274921f16ce90ccc51c7c2c139b4f939d8379b94a369ef1a214ecf0"
+    },
+    {
+      "path": "tools/prepare-local.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "97f946da337db6c35ba0fdd31b3b9cdba71fa91c8bdb3bbd301470b7bdea1a89"
+    },
+    {
+      "path": "tools/render-migration.php",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "f84208d9df526dd1fae649f429afad7db0207a8b525141b1dfad6fddea0e86d7"
+    },
+    {
+      "path": "tools/verify-local.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "91c01ac4446596e5623647f4289a38baf9cec713ad6c4df36a548f318d62d82b"
+    },
+    {
+      "path": "tools/verify-protected.py",
+      "change": "added",
+      "before_sha256": null,
+      "sha256": "78c9690fdf01361bd11e48af705190d30159e7c093d93fb6cf999a3c1f281bcf"
+    }
+  ],
+  "baseline_paths_not_in_final_inventory": [],
+  "note": "Preserved original workbench is used for before-text only when its hash exactly matches the captured baseline. Protected overlays and added native host files are additions. Source pins include files whose textual diff is unavailable."
+}

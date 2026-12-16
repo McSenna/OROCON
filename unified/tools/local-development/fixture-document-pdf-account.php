@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli')exit(78);
+require_once __DIR__.'/../../backend/services/BasicRegistrationLocalRuntime.php';
+try{$c=Module01AProfile::config();$db=Module01AProfile::db();(new BasicRegistrationLocalRuntime($c))->assertBoundary($db);$root=Module01AProfile::root();$file=$root.'/document-pdf-acceptance-r1/ACCOUNT.PRIVATE.json';if(file_exists($file)||!isset($c['document_pdf_review']))throw new RuntimeException();
+ $email='document-screen-'.bin2hex(random_bytes(8)).'@fixture.invalid';$password=bin2hex(random_bytes(24));$db->beginTransaction();$db->prepare("INSERT INTO users(name,email,password,phone_number,role,verification_status) VALUES('FICTIONAL DOCUMENT PDF TEST',?,?,'09000000000','resident','verified')")->execute([$email,password_hash($password,PASSWORD_BCRYPT,['cost'=>12])]);$id=(int)$db->lastInsertId();
+ $db->prepare("INSERT INTO residents(user_id,first_name,last_name,birthdate,house_no,purok,address,civil_status,gender,place_of_birth,nationality,contact_number,masterlist_status,verification_status,record_source) VALUES(?,'ANA','PDF FIXTURE','1990-01-23','12','2','FICTIONAL LOCAL STREET','Single','Female','FICTIONAL LOCAL PLACE','Filipino','09000000000','active','verified','synthetic_test')")->execute([$id]);
+ $f=fopen($file,'xb');if(!$f)throw new RuntimeException();try{$raw=json_encode(['id'=>$id,'email'=>$email,'password'=>$password,'fictional_only'=>true,'synthetic_verified_transaction_fixture_not_kyc_acceptance'=>true],JSON_THROW_ON_ERROR);if(fwrite($f,$raw)!==strlen($raw)||!fflush($f))throw new RuntimeException();}finally{fclose($f);}$db->commit();echo json_encode(['status'=>'FICTIONAL_PDF_SERVICE_ACCOUNT_PREPARED','production_changed'=>false,'real_registration_or_kyc_acceptance'=>false]),PHP_EOL;
+}catch(Throwable){if(isset($db)&&$db->inTransaction())$db->rollBack();echo json_encode(['status'=>'PDF_FIXTURE_ACCOUNT_STOP_PRESERVE']),PHP_EOL;exit(1);}

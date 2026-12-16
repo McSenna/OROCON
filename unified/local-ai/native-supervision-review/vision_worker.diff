@@ -1,0 +1,57 @@
+--- preserved-r3-worker
++++ unified-local-worker
+@@ -151,6 +151,37 @@
+     return r, decode_image(r['document_b64'], r['document_sha256']), decode_image(r['selfie_b64'], r['selfie_sha256'])
+ 
+ 
++def stable_cosine(left, right, raw_score):
++    """Genuine float64 cosine of SFace embeddings, not an approval/confidence.
++
++    OpenCV's float32 matcher is cross-checked, never clamped or substituted with
++    a manufactured score. The tolerance is numerical error only, not a KYC
++    decision threshold. Missing/zero/nonfinite/inconsistent features fail closed.
++    """
++    raw = float(raw_score)
++    if not math.isfinite(raw) or abs(raw) > 1 + 1e-5:
++        raise Refusal('LOCAL_SCORE_INVALID')
++    normalized = []
++    for values in (left, right):
++        if len(values) != 128:
++            raise Refusal('LOCAL_FEATURE_DIMENSION')
++        vector = [float(v) for v in values]
++        if not all(math.isfinite(v) for v in vector):
++            raise Refusal('LOCAL_FEATURE_NONFINITE')
++        scale = max(abs(v) for v in vector)
++        if scale == 0:
++            raise Refusal('LOCAL_FEATURE_ZERO_NORM')
++        scaled = [v / scale for v in vector]
++        norm = math.sqrt(math.fsum(v * v for v in scaled))
++        if not math.isfinite(scale * norm) or norm == 0:
++            raise Refusal('LOCAL_FEATURE_NORM_INVALID')
++        normalized.append([v / norm for v in scaled])
++    score = math.fsum(a * b for a, b in zip(*normalized))
++    if not math.isfinite(score) or not -1 <= score <= 1 or abs(raw - score) > 1e-5:
++        raise Refusal('LOCAL_SCORE_REFERENCE_INVALID')
++    return score
++
++
+ def compare(c, r, doc_raw, selfie_raw, cv, np):
+     """Real OpenCV APIs. Tests may inject doubles; CLI never does."""
+     cv.setNumThreads(1)
+@@ -174,10 +205,12 @@
+         _, faces = detector.detect(im)
+         if faces is None or len(faces) != 1:
+             raise Refusal('LOCAL_SINGLE_FACE_REQUIRED')
+-        features.append(recognizer.feature(recognizer.alignCrop(im, faces[0])))
+-    score = float(recognizer.match(features[0], features[1], cv.FaceRecognizerSF_FR_COSINE))
+-    if not math.isfinite(score) or not -1 <= score <= 1:
+-        raise Refusal('LOCAL_SCORE_INVALID')
++        features.append(recognizer.feature(recognizer.alignCrop(im, faces[0])).copy())
++    # OpenCV may normalize its Mat arguments in place. Preserve original vectors
++    # before matching and compute the declared metric from those actual vectors.
++    vectors = [feature.reshape(-1).tolist() for feature in features]
++    raw = float(recognizer.match(features[0].copy(), features[1].copy(), cv.FaceRecognizerSF_FR_COSINE))
++    score = stable_cosine(vectors[0], vectors[1], raw)
+     return {'schema': 'oroconnect.local-assessment.v1', 'job_id': r['job_id'],
+             'context_sha256': r['context_sha256'], 'document_sha256': r['document_sha256'],
+             'selfie_sha256': r['selfie_sha256'], 'engine': 'opencv-yunet-sface',

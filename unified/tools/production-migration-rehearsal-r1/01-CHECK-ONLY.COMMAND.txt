@@ -1,0 +1,12 @@
+(
+set +x
+set +v
+set -eu
+test "$(/usr/bin/id -u):$(/usr/bin/hostname -s)" = '0:srv2145834'
+test "$(/usr/bin/sha256sum /root/oroconnect-backups/official-migration-rehearsal-20261208-r1/worker.py | /usr/bin/cut -d ' ' -f 1)" = '5d626aece4314d9c7e828aceddff1b548f1f312a2190849dc8e6835cf827a22d'
+test "$(/usr/bin/sha256sum /root/oroconnect-backups/official-migration-rehearsal-20261208-r1/MIGRATIONS.json | /usr/bin/cut -d ' ' -f 1)" = '1dc2957768132ea33b58074805ff0e5ba006f4462e9bfa4997dac7ceb4806aeb'
+if /usr/bin/timeout --foreground 30s /usr/bin/python3 -I -S -B /root/oroconnect-backups/official-migration-rehearsal-20261208-r1/worker.py --check-only
+then oro_migration_exit=0; else oro_migration_exit=$?; fi
+printf 'MIGRATION_REHEARSAL_PREFLIGHT_EXIT_CODE=%s\n' "$oro_migration_exit"
+exit "$oro_migration_exit"
+)

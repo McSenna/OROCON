@@ -1,0 +1,11 @@
+(
+set +x
+set +v
+set -eu
+test "$(/usr/bin/id -u):$(/usr/bin/hostname -s)" = '0:srv2145834'
+test "$(/usr/bin/sha256sum /root/oroconnect-backups/official-upgrade-20261208-r4/worker.py | /usr/bin/cut -d ' ' -f 1)" = '00d35f80e312e41c5962fe0131d965fa7252dc8b88420f516975110f66f7c49b'
+if /usr/bin/timeout --foreground 1150s /usr/bin/python3 -I -S -B /root/oroconnect-backups/official-upgrade-20261208-r4/worker.py --launch-backup
+then oro_recovery_exit=0; else oro_recovery_exit=$?; fi
+printf 'OFFICIAL_BACKUP_EXIT_CODE=%s\n' "$oro_recovery_exit"
+exit "$oro_recovery_exit"
+)

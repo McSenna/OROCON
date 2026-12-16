@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'||PDO::getAvailableDrivers()!==['sqlite'])exit(2);
+require __DIR__.'/AdministrativeRecordsTest.php';
+require_once __DIR__.'/../services/ComplaintWorkflowService.php';
+require_once __DIR__.'/../migrations/ComplaintLifecycleSchema.php';
+$start=$checks;
+$db->exec('CREATE TABLE complaints(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER,resident_id INTEGER,request_source TEXT,created_by INTEGER,category TEXT,complaint_text TEXT,image TEXT,status TEXT,response TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,updated_at TEXT DEFAULT CURRENT_TIMESTAMP)');
+foreach(ComplaintLifecycleSchema::statements('sqlite')as $sql)$db->exec($sql);
+$db->exec('CREATE TABLE IF NOT EXISTS user_notifications(id INTEGER PRIMARY KEY,user_id INTEGER,title TEXT,message TEXT)');addColumn($db,'users','phone_number','TEXT');
+$db->exec("UPDATE users SET verification_status='verified' WHERE id=2");
+$r=ComplaintWorkflowService::create($db,2,['category'=>'Noise','complaint_text'=>'CONFIDENTIAL FICTIONAL COMPLAINT','request_key'=>'synthetic-report-complaint-001'],null)['complaint'];
+$id=(int)$r['id'];$db->exec("UPDATE complaints SET created_at='2026-12-03 16:30:00' WHERE id=$id;UPDATE admin_action_audit_logs SET created_at='2026-12-03 16:31:00' WHERE action_type LIKE 'complaint_%'");
+$report=fn()=>(new UnifiedAnalytics($db))->dashboard(1,'2026-12-04','2026-12-04',[]);
+check($report()['details']['services']['complaints']['received']===1,'real automatic receipt included in same SQL aggregate');
+$r=ComplaintWorkflowService::update($db,1,['id'=>$id,'expected_revision'=>$r['revision'],'status'=>'under_review','reason'=>'FICTIONAL staff review'],false)['complaint'];
+check(($report()['details']['services']['complaints']['under_review']??0)===1&&!isset($report()['details']['services']['complaints']['received']),'current-status cohort moves without fabricating historical receipt count');
+$r=ComplaintWorkflowService::update($db,1,['id'=>$id,'expected_revision'=>$r['revision'],'response'=>'CONFIDENTIAL FICTIONAL RESPONSE'],true)['complaint'];
+$db->exec("UPDATE admin_action_audit_logs SET created_at='2026-12-03 16:31:00' WHERE action_type LIKE 'complaint_%'");
+$activity=(new AdministrativeRecordService($db))->resident(1,1,'2026-12-04','2026-12-04',['per_page'=>100])['activity'];
+foreach(['complaint_created','complaint_status_changed','complaint_response_changed']as $event)check(count(array_filter($activity,fn($e)=>$e['source']===$event))===1,'actual resident activity event: '.$event);
+check(!str_contains(json_encode($activity),'CONFIDENTIAL')&&!str_contains(json_encode($report()),'CONFIDENTIAL'),'aggregate and activity exclude complaint/response contents');
+check(count($report()['details']['trends']['complaints'])===1,'actual selected-period submission trend');
+echo json_encode(['status'=>'PASS','new_reporting_checks'=>$checks-$start,'including_inherited'=>$checks,'database'=>'sqlite::memory:','native_HTTP'=>'NOT TESTED']),PHP_EOL;

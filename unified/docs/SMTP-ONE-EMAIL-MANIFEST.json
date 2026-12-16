@@ -1,0 +1,103 @@
+{
+  "scope": "one-owner-operated-smtp-diagnostic-no-registration-proof",
+  "sender": "oroconnect.services@gmail.com",
+  "recipient": "oroconnect.services@gmail.com",
+  "host": "smtp.gmail.com",
+  "port": 587,
+  "encryption": "starttls",
+  "max_messages": 1,
+  "max_child_seconds": 90,
+  "automatic_retry": false,
+  "credential_path": "C:/Users/USER/AppData/Local/oroconnect-unified-registration-mail/smtp-app-password.txt",
+  "private_attempt_path": "C:/Users/USER/AppData/Local/oroconnect-unified-registration-mail/one-email-test-20261206",
+  "files": [
+    {
+      "path": "SHA256SUMS.txt",
+      "sha256": "acd6b5f3f5a40bbfb38530a62159473b4e2c48d32dd9486e06b3ee11f6d3a37f"
+    },
+    {
+      "path": "backend/services/DemoAccountPolicy.php",
+      "sha256": "ae9560a103a68f9cef9a8adf564c4d42adc23b8ce609ed97c729f174a3df8651"
+    },
+    {
+      "path": "backend/services/RegistrationIntakeFieldPolicy.php",
+      "sha256": "e3f8f10c78c8a23549445d9a4358c15a4294e978a1f844049d8b8827e50d71a4"
+    },
+    {
+      "path": "backend/services/RegistrationIntakeJson.php",
+      "sha256": "c0414bb8bba04d5d493a2e0dff3aaa8407141b556d095fb18381c1390ad8ce8a"
+    },
+    {
+      "path": "backend/services/RegistrationIntakePersistenceData.php",
+      "sha256": "f0ad6521c8d1bcbe9a75101e6cc86418c03f42f637207928e3e5feecbbbe852e"
+    },
+    {
+      "path": "backend/services/RegistrationNameInput.php",
+      "sha256": "8e6405af963c89b2ca915602f6a45a685d7e70ef381be889ac782dcc33042ea0"
+    },
+    {
+      "path": "backend/services/RegistrationSmtpTransport.php",
+      "sha256": "394c4634e1a6cb4291fa2d9c2f29a1dd9b1bd86fa064e1cbdeb05b0b9720d0e4"
+    },
+    {
+      "path": "backend/services/kyc/DevelopmentBindings.php",
+      "sha256": "91551148ee612cb5a3df0a120673fea7534b9d8a2cbf59d98f7bbf739d5b6bd6"
+    },
+    {
+      "path": "backend/services/kyc/RegistrationKycBoundary.php",
+      "sha256": "eaeee9547ebdf1d636cd8ff0f842d4cbcbf4a43400c59d99836badd88faaba2f"
+    },
+    {
+      "path": "backend/services/kyc/RegistrationKycService.php",
+      "sha256": "d778c6d2855055c5a3f6afdc105dc2d02a86668fa1b3a42c6fc02e7326c6c744"
+    },
+    {
+      "path": "backend/services/kyc/RegistrationKycStore.php",
+      "sha256": "910797a72fac44ffd724f4babd5885d4e4a9261a4b36512e37c94d3329f5e229"
+    },
+    {
+      "path": "backend/services/kyc/RegistrationReleaseAdmission.php",
+      "sha256": "934d5768157071d14891507f45979106ec50440deb9479d28a80591481e9ee51"
+    },
+    {
+      "path": "backend/services/kyc/RegistrationRuntimeConfiguration.php",
+      "sha256": "1724201d4c79d87ab406e013d60bdf35f14ddca381e720af5ceb904849616e4d"
+    },
+    {
+      "path": "backend/vendor/phpmailer/phpmailer/src/Exception.php",
+      "sha256": "eeee4055f266e8370208f8cb6102f5fbf9085a1655ac2b89762ba6123289d580"
+    },
+    {
+      "path": "backend/vendor/phpmailer/phpmailer/src/PHPMailer.php",
+      "sha256": "ce1ae6877f6f6b1c3dc01f0d21a5062c2c4dda198c95e1eabea1b49259029416"
+    },
+    {
+      "path": "backend/vendor/phpmailer/phpmailer/src/SMTP.php",
+      "sha256": "21f59bfcbb6e026cff346a973d640e1763d4a78096e6ca9cf04619d7c0c89c13"
+    },
+    {
+      "path": "docs/SMTP-DEVELOPMENT.disabled.json",
+      "sha256": "56f405e7cb9cf3f9b3db5d8665c53a6f0cfdd7a53c27f2f8ab1d2231a051024c"
+    },
+    {
+      "path": "tools/smtp-one-email-test.php",
+      "sha256": "87ba8ed7c54f5b17585594548ada7da8f5b33eb66d2d378e66c5ede2d09b4d58"
+    },
+    {
+      "path": "tools/smtp-one-email-test.ps1",
+      "sha256": "aa4426dbcc086f10b131593ec8efb2266873913be8a5744fa058209197e12b48"
+    },
+    {
+      "path": "tools/store-smtp-secret-recovery.ps1",
+      "sha256": "8160732fd8eb3098179b844c3a8e23531bd210b2f6e91c50e152fa20a550fc39"
+    },
+    {
+      "path": "tools/tests/smtp-one-email-test.tests.php",
+      "sha256": "9f763c13e563fe414f270d2bbb499c39a2fb0f1e64b68db2eaf161cd3d46b302"
+    }
+  ],
+  "external_sha256": {
+    "php": "4043721b2d6a3d0e68d13b3daeab0a2c842b9e054ec4098b80e1aeab6a8456f3",
+    "ca": "08df40e8f528ed283b0e480ba4bcdbfdd2fdcf695a7ada1668243072d80f8b6f"
+  }
+}

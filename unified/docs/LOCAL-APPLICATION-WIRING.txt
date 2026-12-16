@@ -1,0 +1,123 @@
+LOCAL APPLICATION INTEGRATION -- 2026-12-07 -- SAME UNIFIED CANDIDATE
+Defense:2026-12-08. No deployment, model benchmark repeat, live email/SMS or build.
+
+COMPLETED SOURCE WIRING (NOT LIVE ACCEPTANCE)
+The existing authenticated/rate-limited assistant route now selects the existing
+LocalLlamaQwenProvider through an explicit reviewed private server factory. Failed
+local admission returns the existing approved guide, never paid AWS fallback.
+Only existing server-derived public topics/intent/facts reach inference; no raw
+questions/history, private records or tools. Existing mobile OroBot route reused.
+
+The existing authenticated KYC dispatcher now admits local-session and multipart
+local-capture only when its trusted composition supplies LocalKycHttpOperations.
+Principal/credential epochs/current intake, CSRF/origin and purpose consent stay.
+Local mode rejects AWS/mock session/assess requests. Closed multipart fields carry
+attempt/request/nonce/version and one selfie; no owner/evidence ID/score/status.
+Actual default IdentityUploadService MIME/content inspection and bounded GD quality
+decoder reused. A trusted server content authorizer must whitelist synthetic
+fixtures. Real or unapproved content remains denied while D02/D04 are unresolved.
+
+LocalKycAssessment now reserves nonce/request/version BEFORE an exclusive private
+write. Server generates evidence ID; existing AES-GCM KYC envelope binds owner,
+intake/revision/attempt/evidence/purpose. Existing LocalOwnedEvidence/worker ports
+read authenticated private bytes and compare genuine embeddings. Persistence and
+processing uncertainty ends pending/manual review, no fabricated score or retry.
+No new schema/storage service, account activation or parallel registration system.
+The private derivative writer/reader and OS-constrained application model admission
+must still be concretely supplied/accepted by the trusted runtime factory; they
+are NOT inferred from a successful, already-closed benchmark service.
+
+Mounted PendingKyc screen selects server local_advisory policy only with an
+explicit approved development-build flag. Uses the SAME private FLAG_SECURE native
+Activity/CameraX/MLKit left/right/blink sequence, then a real private front-camera
+ImageCapture JPEG. No AWS call or gallery fallback in this local path. Owner-scoped
+native cache URI is prepared through existing CaptureFiles, uploaded with cookies/
+CSRF, then deleted through exact native ownership. Background/cancel/expiry and
+consumed nonce remain terminal. Unknown native crash leftovers STOP capture rather
+than silently erasing evidence. Actual permission/lifecycle/CameraX/cleanup behavior
+and compilation remain physical-device/build gates, not automated PASS.
+
+LOCAL CONFIGURATION CONTRACT -- NOT AN APPROVAL
+UnifiedDevelopment configuration remains private, production_enabled=false.
+local_application requires enabled=true,production_enabled=false, unexpired
+expires_at, actual approval_reference/approval_sha256, orobot_factory and/or
+kyc_factory references {path,sha256}; server environment switch
+OROCONNECT_LOCAL_APPLICATION_ENABLED=1. Factories must be reviewed private files
+outside htdocs. A pin identifies code; it is not privacy/institutional authority.
+orobot_factory(actor) returns the existing LocalAiJobGuard and a real native-runtime
+admission Closure; actual fixed loopback llama.cpp transport is constructed by
+server code, not returned as a fake provider response. kyc_factory(PDO,config)
+returns the existing RegistrationKycHttp and actual database boundary with
+synthetic_only=true. The same intake/KYC/account tables and authentication apply.
+No factory, configuration or runtime has been installed/enabled by this work.
+
+Development build uses OROCONNECT_LOCAL_CAPTURE_BUILD=1 plus an explicitly reviewed
+OROCONNECT_LOCAL_CAPTURE_APPROVAL_SHA256. Does not enable genuine AWS capture,
+change package/signing, grant server authority or turn this into production KYC.
+Source whitelist now229 leaves; previous226-leaf inventory/easignore saved intact
+in verification/local-app-wiring-20261207-r1. No dependency/version/lock changes,
+source upload, EAS resource, OTA, Gradle, APK installation or signing performed.
+
+ACTUAL TEST RESULTS
+49new focused PHP checks PASS, including real AES-GCM over fictional bytes,
+existing authenticated dispatcher on SQLite memory, CSRF/principal/version/nonce/
+replay/consent/ownership/content denial, reserved storage-fault pending behavior and
+safe unavailable-runtime fallback. Image inspector/model/network adapters are
+explicit doubles in these tests, NOT proof of native multipart/model integration.
+Related PHP suites PASS:LocalAlternatives127,LocalOwnedEvidence12,LocalVisionProcess4,
+LocalLlama103,OroBotReplyFormat42,OroBotConversation94,KycHttpBoundary35,KycFoundation84.
+A1 JSON155 and field-policy406 PASS without any database driver. Initial A1 JSON
+invocation correctly refused SQLite-enabled CLI(exit2); final invocation used the
+required database-free flags. Original failed invocation output is retained.
+Core memory-only suites PASS:UnifiedWorkflow324(inherited assertions included),
+UnifiedServices161(inherited),Appointment78,Complaint145,Analytics114(inherited).
+These overlap; do NOT add them as independent coverage or native acceptance.
+Full mobile suite493PASS; final focused wiring8PASS, including two added mounted/
+build-admission checks after full run. Six of the eight overlap with full run.
+TypeScript PASS. Lint final0errors,1pre-existing navigation interface warning.
+Initial new test lint error(undefined __dirname) corrected and retained in logs.
+8PHP syntax,3Python syntax and5source-admission tests PASS. Native compilation,
+physical Android, private live HTTP/model wiring, MariaDB and genuine registration
+OTP600s expiry/single-use/fresh login acceptance remain separate/unverified gates.
+
+GENUINE ENGINE EVIDENCE -- OWNER-REPORTED, NO REPEAT
+Vision:guard/worker0,negative YuNet images and finite128D SFace tensor comparison,
+real Tesseract synthetic words;5.2577s,153251840byte peak,swap0/OOM0,closed.
+OroBot:three accepted actual generations,provider_used=true;English6.9286s,
+Filipino7.2166s,Bicolano7.5262s;648527872byte peak,OOM0,closed,production unchanged.
+Filipino/Bicolano requests produced ENGLISH answers: multilingual fluency is
+INCOMPLETE. Genuine generation/format acceptance is not language-quality acceptance.
+Vision fixtures were non-identity tensors/negative images: positive applicant-ID
+accuracy/calibration remain NOT TESTED. Gestures are genuine interaction detection,
+NOT validated presentation-attack detection or proof of identity/continuity.
+Staff review retained; never automatically activate unverified accounts.
+
+NEXT NATIVE STEP -- EXISTING GUARDED CAMPAIGN, NOT A NEW LAB GENERATION
+Original3155-entry SHA256SUMS.txt remains byte-identical with accepted pin
+acd6b5f3f5a40bbfb38530a62159473b4e2c48d32dd9486e06b3ee11f6d3a37f.
+Old source hashes cannot admit intentionally updated source. Existing native
+launcher now accepts explicit --review-manifest PATH --review-manifest-sha256 PIN
+for the one named CURRENT-SOURCE-SHA256SUMS.txt artifact in this verification folder.
+Requires exact path/hash, all baseline leaves retained, all current leaf hashes,
+required harness/helper files, no private/local/env/traversal/duplicate entries.
+It neither overwrites nor bypasses the original accepted manifest. Default stale
+source remains rejected. No512MiB/database/process/port/cleanup guard lowered.
+Use the generated owner next command only; --check-only starts no services and
+consumes no attempt. --execute-owner-console still requires owner interactive
+Windows console and the same exact reviewed manifest before private DB creation.
+
+REMAINING OPERATIONAL GATES
+1. Current native DB/HTTP admission/execution and graceful closure; full genuine
+   registration OTP test needs its separately authorized recipient/email boundary.
+   SMTP authentication/acceptance/inbox reconciliation already complete; no resend.
+2. Reviewed private application factories, actual confined model runner and owned
+   derivative storage/custody. Benchmark processes are CLOSED and not app services.
+3. Approved actual D02 layouts/portrait regions and D04 notices/access/retention;
+   authorized participant/fixture scope before real-face application processing.
+   No actual issued ID layout, policy or authority record is fabricated.
+4. Existing Expo account/free allowance/internal-download privacy, reviewed source
+   archive and explicit cloud-build approval; native compile then physical Android.
+5. Separate exact Hostinger demonstration deployment/database backup/migration/
+   rollback approval and end-to-end HTTPS/device acceptance. Production NO-GO.
+TextBee remains postponed; existing device/credentials/config/receipts preserved.
+AWS implementation/evidence preserved without account activation or costs.

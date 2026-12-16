@@ -1,0 +1,176 @@
+[
+  {
+    "path": "backend/controllers/MasterlistExportController.php",
+    "kind": "modified",
+    "before_sha256": "0ed27e6b4a338ab28f1ee867eaa815910af7775df6a85dc0670a22b00a1d0591",
+    "after_sha256": "eec0a76d1cfdf4adceff7fe9a20a6aedbaa591a636fdb84cae4eaac7296a3015"
+  },
+  {
+    "path": "backend/controllers/ResidentController.php",
+    "kind": "modified",
+    "before_sha256": "f043a4943e5657e9585fb40df7e3e4a9c424119b18c951fc8d08d0c82bcfbf52",
+    "after_sha256": "8a73ea1773fa89c104e0df5b7fe9e1a388b4d546f2a0f90d385e395382618076"
+  },
+  {
+    "path": "backend/controllers/UnifiedServicesController.php",
+    "kind": "modified",
+    "before_sha256": "c8681edd67d0c8b42815d9fd15bfb732bc1f68cab07ad8551a68ee292cb59967",
+    "after_sha256": "2306b2f09458aff1335430c837f6dbe42d71156e90350e37c3d311d33015faa3"
+  },
+  {
+    "path": "backend/routes/api.php",
+    "kind": "modified",
+    "before_sha256": "1cee8cbe3dafa908ec7640e30e1c3ad8ee2efe25fe0d19885b8d08cc7ff78fb1",
+    "after_sha256": "470a4682a89c9ffb9638149e8b536734c36266cf7fb6492c7f10619e2816ddc8"
+  },
+  {
+    "path": "backend/services/AdministrativeAnalytics.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "642040c6a3d4788f9b6a8cb8c4bcf81adaa87f9abbbcc13c72189662e1ce2695"
+  },
+  {
+    "path": "backend/services/AdministrativeRecordService.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "40066de75de785e79551eb5fa6e5cf8c0640fbf271487927fc683f199a880728"
+  },
+  {
+    "path": "backend/services/MasterlistExportService.php",
+    "kind": "modified",
+    "before_sha256": "38189d9e1cf209dd6651f5632608e9f69816384d9f30b50514dac5519a36c190",
+    "after_sha256": "50a0f9bb68492e97f27ec9ffe98ff04d9c9a057c3947eaffa939ca79a6c968a4"
+  },
+  {
+    "path": "backend/services/UnifiedAnalytics.php",
+    "kind": "modified",
+    "before_sha256": "2e97426ffc65f184a0c10facd144cb45015fbd87507254d60a50af1b109b1fa9",
+    "after_sha256": "cd30c07d779b58e8516fddd968c6b00bf4ef562341fe11d731528a80db675966"
+  },
+  {
+    "path": "backend/tests/AdministrativeRecordsTest.php",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "353ab8f298c75419074edb1c63812e2e1e8c62fe73beeb90fcf45bb9022b4099"
+  },
+  {
+    "path": "docs/ACTIVITY-RECORDS-DEFINITIONS.csv",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "5702a7659a2276f0e7600dee0e3a7e7e544e96ef42be6aac551d602420d2ce19"
+  },
+  {
+    "path": "docs/ACTIVITY-RECORDS-RESULTS.txt",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "037c71d953782ef4aedfc7d1ac67c31a267ed7328089d7b8363a27f097716915"
+  },
+  {
+    "path": "docs/CONSOLIDATED-ACCEPTANCE.txt",
+    "kind": "modified",
+    "before_sha256": "68e273f361060203e77c75899ea398082c3e0e89d832949be432c7d4397034f3",
+    "after_sha256": "4cb17790fe32c2e133cfec336ece23ecbc64c61a22b4eab6ffc6084aa1c88a1a"
+  },
+  {
+    "path": "docs/ENGINEERING-REQUIREMENT-CLOSURE.csv",
+    "kind": "modified",
+    "before_sha256": "48676ad6b12dad0f11e92a7e9d6d54422e1db21b1355d5c0c8f5173f69f66858",
+    "after_sha256": "3be671c971d9eb938f8a55e0681242fc18d012a2a0e434c0fa3a35d6dc70c3bb"
+  },
+  {
+    "path": "docs/MASTER-COMPLETION.csv",
+    "kind": "modified",
+    "before_sha256": "c179af9c4bc42a003c16f1897831386d630c3f0b9cd854159ed45936b090f3b5",
+    "after_sha256": "b1b24f1c1f7098a7d2c311946130d68f1173f19ed249b19cf80e228ce8795a7c"
+  },
+  {
+    "path": "docs/checkpoints/activity-records-before-20261204.zip",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "3e53db2ed12c56af4af0cca8dd5fc599a09209de539dfdf23a7e8c3f3078931f"
+  },
+  {
+    "path": "frontend/src/admin/residents/ResidentRecords.jsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "18ab3bd68138526b2097ccd7727c700ef36733ce87db7597f2d2cc394c053604"
+  },
+  {
+    "path": "frontend/src/admin/residents/ResidentRecords.race.test.jsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "7b70c95b3efc659d628a4419451e1134226827a56a202a487e2243719505457a"
+  },
+  {
+    "path": "frontend/src/pages/Dashboard.jsx",
+    "kind": "modified",
+    "before_sha256": "6ab9a1c60225435c0ce76a0bceff6739ba1ac3a9646884f952e933fa38138f63",
+    "after_sha256": "ea2243ff0716208a64249ee6be12b8c425097f2d5c53563905665abc3f9063ca"
+  },
+  {
+    "path": "frontend/src/pages/DashboardNotices.jsx",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "8b684adbd3b6b369ddf26520c32c1173a1d1db6464741087ca6c39c9aca15106"
+  },
+  {
+    "path": "frontend/src/pages/DefenseDashboard.race.test.jsx",
+    "kind": "modified",
+    "before_sha256": "6a3dd40c00fafedb3ef8deb7046e00d63f1cd15e7c30da8dccc0d7ebc7ff9eb9",
+    "after_sha256": "b7eb7729f4eb88c0d8eecddddc73aaa8afe1a4f7135b3e73acf4dc9bc2c0bf4b"
+  },
+  {
+    "path": "frontend/src/pages/Residents.jsx",
+    "kind": "modified",
+    "before_sha256": "b0066f581958fea59dc348298f39b88f00019d1ba244ad72b4befdd05cdef21e",
+    "after_sha256": "6bd0cb5d3fa1c9db70204ba508c0b8d44cbdc74de699974d9148be3c3c66119e"
+  },
+  {
+    "path": "frontend/src/pages/ServiceAnalytics.jsx",
+    "kind": "modified",
+    "before_sha256": "9cc02484573515fcfd2229e250cb9a0faaed304fead5718f8a564576009cba31",
+    "after_sha256": "5596f86db2027ea45657e03a8341db2dfc2ddcf67b6a799975b8a845b6843569"
+  },
+  {
+    "path": "frontend/src/pages/ServiceAnalytics.race.test.jsx",
+    "kind": "modified",
+    "before_sha256": "f0428c4a71ddb4901e96a874da651460e51d0a5a66b69ec41883d10a38eb6b5c",
+    "after_sha256": "6912e25643c9512475a41f60bf43415ee557829fd6840e1a033cc2a3adfa20e1"
+  },
+  {
+    "path": "frontend/src/pages/reportingPeriod.js",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "a67c336f465ca7086c18003731c4daa7bc4920afbf1554ee08251019cbcf1499"
+  },
+  {
+    "path": "frontend/src/test/analyticsFixture.js",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "10a182a1f1062487b86279e7043f0fb114eb010568251d4f0fc3cfe3ecd9e65e"
+  },
+  {
+    "path": "tools/activity-records-checkpoint.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "857593abe8592e59be6d9215d2c2e23174c0ef78a48a49def18094ec7380f44d"
+  },
+  {
+    "path": "tools/activity-records-checks.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "7a7979596d2b3cc4721074c3429191b9d65ff8cd0e8aed9ff3c46990cd3afb52"
+  },
+  {
+    "path": "tools/activity-records-custody.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "a7529366cf33e84995be890565cc468c9b17151695bcc68b6ac5b080b23efb09"
+  },
+  {
+    "path": "tools/activity-records-finalize.py",
+    "kind": "created",
+    "before_sha256": null,
+    "after_sha256": "52dc7ec2bb38fde15e10f8d6a4cc6afe35cd933dd4035af1c6e7ddab25e0b756"
+  }
+]

@@ -1,0 +1,36 @@
+& {
+    $ErrorActionPreference='Stop'
+    $p='C:\xampp\htdocs\oroconnect\development\defense2\unified\tools\store-smtp-secret-recovery.ps1'
+    if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '8160732fd8eb3098179b844c3a8e23531bd210b2f6e91c50e152fa20a550fc39') { throw 'STOP: helper hash mismatch' }
+    $base='C:\Users\USER\AppData\Local'
+    $me=[Security.Principal.WindowsIdentity]::GetCurrent()
+    $principal=[Security.Principal.WindowsPrincipal]::new($me)
+    $profileSid=(Get-Acl -LiteralPath $base).GetOwner([Security.Principal.SecurityIdentifier]).Value
+    if ($profileSid -ne 'S-1-5-21-525161491-3375695521-667585846-1001' -or $me.User.Value -ne $profileSid -or $me.Owner.Value -ne $me.User.Value -or $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'STOP: open normal non-administrator Windows PowerShell as USER' }
+    $d=Join-Path $base 'oroconnect-unified-registration-mail'
+    $saved=$d+'.empty-owner-mismatch-20261206'
+    if ([IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($d)) -ine $base -or [IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($saved)) -ine $base) { throw 'STOP: preservation path mismatch' }
+    $cursor=[IO.DirectoryInfo]::new($d)
+    while ($null -ne $cursor) { if ($cursor.Exists -and (($cursor.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)) { throw 'STOP: reparse path refused' }; $cursor=$cursor.Parent }
+    $i=Get-Item -LiteralPath $d -Force
+    $a=Get-Acl -LiteralPath $d
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try { $aclPin=([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($a.Sddl)))).Replace('-','').ToLowerInvariant() } finally { $sha.Dispose() }
+    if (-not $i.PSIsContainer -or (($i.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) -or $i.CreationTimeUtc.Ticks -ne [long]'639321297851996125' -or $a.GetOwner([Security.Principal.SecurityIdentifier]).Value -ne 'S-1-5-32-544' -or $aclPin -ne '609c68fa33911d16cd98e4602ebb52f18239c0f43aeb1f0e2576f1290948e7f5' -or @(Get-ChildItem -LiteralPath $d -Force).Count -ne 0 -or (Test-Path -LiteralPath $saved)) { throw 'STOP: reviewed empty-directory state changed' }
+    Write-Output 'SMTP_OWNER_CONTEXT_VERIFIED_NON_ELEVATED_USER'
+    [IO.Directory]::Move($d,$saved)
+    $retained=Get-Item -LiteralPath $saved -Force
+    $retainedAcl=Get-Acl -LiteralPath $saved
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try { $retainedPin=([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($retainedAcl.Sddl)))).Replace('-','').ToLowerInvariant() } finally { $sha.Dispose() }
+    if ((Test-Path -LiteralPath $d) -or $retained.CreationTimeUtc.Ticks -ne [long]'639321297851996125' -or (($retained.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) -or @(Get-ChildItem -LiteralPath $saved -Force).Count -ne 0 -or $retainedPin -ne $aclPin) { throw 'STOP: preserved directory requires review; do not retry' }
+    Write-Output 'SMTP_EMPTY_DIRECTORY_PRESERVED_NO_CONTENT_CHANGED'
+    & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File $p -CheckOnly
+    $r=$LASTEXITCODE
+    Write-Output ('SMTP_STORAGE_PREFLIGHT_EXIT_CODE='+$r)
+    if ($r -ne 0) { throw 'STOP: preserve state; do not retry' }
+    & powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p
+    $r=$LASTEXITCODE
+    Write-Output ('SMTP_STORAGE_EXIT_CODE='+$r)
+    if ($r -ne 0) { throw 'STOP: preserve state; do not retry' }
+}

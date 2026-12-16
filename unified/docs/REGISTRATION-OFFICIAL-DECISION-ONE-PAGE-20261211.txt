@@ -1,0 +1,64 @@
+OROCONNECT - BASIC RESIDENT REGISTRATION: ONE CONSOLIDATED OFFICIAL DECISION
+DRAFT FOR REVIEW. NOT APPROVED. No passwords, OTPs or identity images on this page.
+
+Decision: [ ] Approve attached final policies [ ] Amend [ ] Decline
+Responsible controller/approver: _____________________________________________
+Role and authority: _________________________________________________________
+Reference/version: __________________ Effective/expiry dates: _______________
+Signature/approved record location: _________________________________________
+
+Approve or amend each group; use the attached recommendations as a starting
+point. A reference to a completed approved attachment is sufficient here.
+
+1 [ ] ELIGIBILITY / MASTERLIST - controller + Masterlist custodian
+  Eligible residents/age/representatives; authoritative Masterlist/version;
+  matching fields, one-account/duplicate rules; ambiguous/no-match correction.
+  Approved rule/attachment and custodian: ___________________________________
+
+2 [ ] ID AND ORDINARY FACE PHOTO / OCR - controller + identity reviewers
+  Exact accepted ID edition, sides and required fields; Camera/Gallery and
+  Tesseract permission; reviewed OCR profile/quality; staff authenticity checks.
+  Approve a camera face photo solely for staff visual comparison with the ID.
+  No facial recognition, embeddings, automated comparison, liveness or scoring.
+  Approved document/profile reference: _____________________________________
+
+3 [ ] NOTICES / PURPOSE / RIGHTS - controller + privacy lead
+  Final upload/OCR and submission notices, actual processing basis, purpose,
+  permitted recipients, applicant rights and real contact/help route.
+  Approved notice version/contact/attachment: ______________________________
+
+4 [ ] EVIDENCE / RETENTION / KEYS - evidence, key and backup custodians
+  Private encrypted storage/access; category-specific periods/triggers; holds,
+  deletion authority, backup/recovery and external tombstone journal custody.
+  Approved schedule/custodians/attachment: __________________________________
+
+5 [ ] REVIEWERS / MANUAL DECISIONS - controller + assigned staff
+  Named existing reviewer accounts privately; approval/rejection/correction/
+  appeal rules; verified Masterlist link and explicit staff decision to activate.
+  Approved assignment/procedure reference: _________________________________
+
+6 [ ] GMAIL OTP / OPERATIONS - existing sender operator + controller
+  Existing sender/secret custody; approved operating caps; Review-step OTP bound
+  to reviewed evidence/details; expiry/attempt/resend and mail-failure handling.
+  Approved sender-custody/limits/attachment: ________________________________
+
+Automated facial/biometric processing is excluded from this registration scope.
+The ordinary face photograph requires explicit notice, access and retention
+approval in groups2-4; a capstone software request is not institutional approval.
+OCR/email do not approve identity. Automatic identity activation remains off.
+TextBee is postponed; SMS does not block basic Gmail/manual-review registration.
+
+Recommendations: REGISTRATION-POLICY-RECOMMENDATIONS-20261211.txt. Final approved
+attachments must replace its placeholders; this page does not silently adopt
+proposed periods, fees, notices or ID profiles. Engineering must validate actual
+source/runtime bindings and acceptance separately. No release/deployment or
+public registration activation is authorized by an incomplete or unsigned form.
+
+WHO SIGNS / WHAT TO RETURN
+The barangay's authorized personal-information controller or its formally
+delegated official signs ONE completed decision above. The Masterlist custodian,
+privacy lead, evidence/key custodian and designated reviewers supply the details
+in their respective groups; they need not produce eleven separate approvals.
+Return the signed decision/reference and completed approved attachments, actual
+reviewer-account assignments privately, and effective/expiry dates. No passwords,
+OTP, mailbox secret or resident evidence belongs in the approval packet.

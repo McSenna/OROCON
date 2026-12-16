@@ -1,0 +1,53 @@
+OROCONNECT -- AUTHORIZED FICTIONAL ACCEPTANCE, 9 DECEMBER 2026
+Scope: existing website/mobile components and official API contracts. This is a
+testing procedure, not permission to create production residents or enable DEMO logins.
+
+CURRENT BOUNDARY
+The owner reports that no authorized fictional resident account is available.
+Live resident appointment/complaint write acceptance therefore remains unverified.
+Existing real residents, accounts, attachments, schedules and financial records
+must not be changed merely to produce a successful test. Do not enable existing
+restricted DEMO accounts, change verification states or grant financial permissions.
+
+SAFE EXECUTION
+1. Use the existing local/isolated ephemeral test schema and reviewed fixtures.
+   Use a clean synthetic schema, never a copied production resident dataset.
+   Keep fixture IDs, logins, attachments and notification destinations explicitly
+   fictional and confined to that test process. Do not expose a second public site.
+2. Exercise the actual existing appointment/complaint workflows with transaction
+   rollback or disposable fixture storage. Verify booking capacity, duplicate/replay
+   guards, date/timezone validation, cancellation, status revisions, complaint
+   reasons/history and authorization failures. Confirm notification outbox contents
+   using a test transport; do not send messages to residents or real staff.
+3. Verify registration/intake and manual-review interfaces with clearly labelled
+   fixtures. Test OTP expiry/rate-limit/correction/state contracts in the existing
+   isolated test harness; never record a fixture OTP as genuine Gmail delivery.
+4. Reuse saved genuine Tesseract/YuNet/SFace fixture results. UI fixtures may test
+   layouts but must not be described as actual recognition results. New evidence
+   processing requires authorized source fixtures, custody and consent decisions.
+   Preserve encrypted storage, role/evidence gates and manual staff review.
+5. Confirm synthetic records cannot enter live resident lists, analytics, reports,
+   financial tables or operational notifications. After R8 is applied, confirm the
+   production DEMO sidebar and direct UI route are absent; private maintenance
+   source remains available. R8 routing has passed; signed-in navigation acceptance
+   is still pending.
+6. Preserve sanitized test outcomes and erase disposable fixture storage using its
+   existing lifecycle. Report fixture, HTTP/API contract, actual engine and physical
+   device results separately. An HTTP200 or mocked response is not full acceptance.
+
+LATER OFFICIAL END-TO-END ACCEPTANCE
+A production resident write test needs an explicitly designated fictional account,
+authorized destination, permitted actions, controlled time window, tested exclusion
+from all operational lists/aggregates/reports, cleanup/retention and audit handling.
+The current production schema has not established that complete exclusion path.
+Do not invent an exclusion flag or silently filter genuine residents to make it pass.
+Until that path is reviewed, perform write checks only in the isolated harness and
+leave official production write acceptance marked pending.
+
+ANDROID
+After the actual signed APK passes cryptographic and runtime-binding checks, use
+the existing official backend for public connectivity and authorized login tests.
+Physical camera capture, permission denial, retake/orientation and resident service
+actions still need a real Android device and authorized fixtures. Keep real biometric
+processing disabled until institutional activation. No paid service or new Expo
+project/signing key is part of this procedure.

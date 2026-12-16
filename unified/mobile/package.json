@@ -1,0 +1,58 @@
+{
+  "name": "oroconnect-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "lint": "eslint .",
+    "start": "node node_modules/expo/bin/cli start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "doctor": "npx expo-doctor",
+    "fix-deps": "npx expo install --fix",
+    "eas-build-post-install": "node eas-ensure-android-sdk.cjs"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-navigation/bottom-tabs": "7.4.0",
+    "@react-navigation/native": "7.1.18",
+    "@react-navigation/native-stack": "7.3.28",
+    "axios": "^1.16.1",
+    "expo": "~54.0.37",
+    "expo-camera": "~17.0.10",
+    "expo-constants": "~18.0.14",
+    "expo-dev-client": "~6.0.21",
+    "expo-image-manipulator": "~14.0.8",
+    "expo-image-picker": "~17.0.11",
+    "expo-status-bar": "~3.0.9",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-gesture-handler": "~2.28.0",
+    "react-native-reanimated": "~4.1.1",
+    "react-native-safe-area-context": "5.6.2",
+    "react-native-screens": "4.16.0",
+    "react-native-worklets": "0.5.1",
+    "expo-file-system": "19.0.24"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@types/react": "~19.1.0",
+    "babel-plugin-module-resolver": "^5.0.3",
+    "babel-preset-expo": "~54.0.10",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~10.0.0",
+    "react-test-renderer": "^19.1.0",
+    "typescript": "~5.9.2"
+  },
+  "overrides": {
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "@react-navigation/elements": "2.6.5",
+    "@react-navigation/core": "7.12.4",
+    "@react-navigation/routers": "7.5.1",
+    "react-native-screens": "4.16.0",
+    "react-native-safe-area-context": "5.6.2"
+  }
+}

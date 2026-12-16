@@ -1,0 +1,93 @@
+SMTP PRIVATE STORAGE -- REVIEWED RECOVERY -- 2026-12-06
+
+CONFIRMED EVIDENCE
+Owner reported PRIVATE_SMTP_STORAGE_STOP_PRESERVE_STATE phase=HIDDEN_INPUT
+error_class=RuntimeException; SMTP_STORAGE_EXIT_CODE=1. Original helper SHA256
+6222287af4410bce29cc210bf3c3989b7accc393d563afb063201132b9a0716f still matches.
+Read-only Get-Item/Test-Path plus a successful listing of AppData/Local confirm
+no oroconnect-unified-registration-mail directory and no smtp-app-password.txt.
+No password file contents were read, removed, overwritten or reconstructed.
+The old code enters PRIVATE_DIRECTORY only after both hidden inputs normalize
+and match. HIDDEN_INPUT failure is consistent with no filesystem creation.
+
+CAUSE -- CONFIRMED LIMITATIONS VERSUS UNVERIFIED ACTUAL INPUT
+The original normalization accepts only ASCII U+0020 grouping spaces. Synthetic
+input with the same16fictional letters/digits but U+00A0, U+2009 or U+202F grouping
+spaces reproduces SMTP_INPUT_INVALID. The original catch suppresses the static
+reason and puts both prompts/conversions/comparison in one HIDDEN_INPUT phase.
+Consequently its receipt cannot distinguish rejected length/character, mismatch
+or Read-Host/host failure. These are confirmed normalization/diagnostic defects;
+they do not prove which input or host condition caused the owner's failed attempt.
+Do not request/reconstruct the real input or infer an invalid Gmail password.
+
+MINIMAL CORRECTION -- ORIGINAL RETAINED UNCHANGED
+New helper: tools/store-smtp-secret-recovery.ps1
+SHA256 8160732fd8eb3098179b844c3a8e23531bd210b2f6e91c50e152fa20a550fc39
+Exact source delta: docs/SMTP-STORAGE-RECOVERY.diff.
+- Normalize only ASCII space plus NBSP U+00A0, thin space U+2009 and narrow NBSP
+  U+202F. Keep letters/digits, case,16-byte requirement and raw64character bound.
+  Reject newline/tab, punctuation, zero-width and other unsupported characters.
+- Validate each SecureString immediately after its own hidden prompt. Confirmation
+  compares the16normalized bytes, without case folding or echoing values.
+- Separate FIRST/SECOND_HIDDEN_PROMPT, FIRST/SECOND_INPUT_VALIDATION and
+  CONFIRMATION_MATCH phases. Output only whitelisted static reason codes;
+  arbitrary exception messages/contents/lengths/digests never enter output.
+- Preserve all profile/path/reparse checks, owner/private ACL validation, exclusive
+  directory/file creation, no-overwrite policy, flush/clearing and no SMTP/runtime
+  or existing-configuration mutation. No loop, retry or automatic cleanup added.
+
+VERIFICATION
+tools/tests/store-smtp-secret-recovery.tests.ps1: PASS51, exit0.
+Includes four grouping types, invalid length/characters/controls, unchanged
+normalized bytes, complete synthetic script runs for first invalid entry, second
+invalid entry, mismatch, prompt failure, Unicode-grouping success and preexisting
+destination refusal. Reject paths produce no directory. Existing synthetic sentinel
+is unchanged. Success produces exactly16synthetic bytes with user-only private
+directory/file ACLs. Output contains neither fictional passwords nor fake private
+exception text. Full-script fixtures are retargeted EXCLUSIVELY to disposable
+workspace paths; the actual AppData destination is never written by these tests.
+Actual interactive Windows PowerShell5.1 terminal probe with FICTIONAL input:
+PASS2 assertions, exit0, both Read-Host prompts display only masking characters,
+marker SYNTHETIC_REAL_HIDDEN_HOST_PASS_NO_STORAGE. No storage main is called.
+Recovery -CheckOnly: PRIVATE_SMTP_STORAGE_PREFLIGHT_PASS_NOT_STORED, exit0.
+These tests establish helper behavior, NOT Gmail credential validity/delivery.
+Real owner input is NOT TESTED. No genuine password, SMTP/provider/DB/network call.
+
+OWNER-OPERATED RECOVERY -- WINDOWS POWERSHELL, NOT VPS BASH
+The original failed helper must not be rerun. Destination is confirmed absent;
+the NEW helper checks absence again. No deletion or overwrite is necessary.
+Run this single line in a normal interactive Windows PowerShell window. The
+child-only RemoteSigned policy changes no persistent policy and bypasses no
+machine policy. Never substitute -NonInteractive for real hidden entry.
+
+& { $p='C:\xampp\htdocs\oroconnect\development\defense2\unified\tools\store-smtp-secret-recovery.ps1'; if ((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash -ne '8160732fd8eb3098179b844c3a8e23531bd210b2f6e91c50e152fa20a550fc39') { throw 'STOP: recovery helper hash mismatch' }; & powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $p; $r=$LASTEXITCODE; Write-Output ('SMTP_STORAGE_EXIT_CODE='+$r); if ($r -ne 0) { throw 'STOP: preserve state; do not rerun' } }
+
+At the first hidden prompt enter only the existing NEW replacement app password,
+not its app label, creation time, Gmail main password, PowerShell command or old
+exposed password. Enter it again only if the second hidden prompt appears.
+Google grouping spaces listed above are accepted; password letters are never
+changed. Do not paste multiple lines. Clear clipboard afterward if used.
+Do not open/display/screenshot the password file, print secrets to diagnose input,
+generate another password unnecessarily or revoke/change any existing credential.
+
+Require:
+PRIVATE_SMTP_PASSWORD_STORED_ACL_VERIFIED_NO_EMAIL
+SMTP_AUTHENTICATION_NOT_TESTED
+SMTP_STORAGE_EXIT_CODE=0
+Report ONLY markers/phase/code/exit status. If input validation or any later phase
+fails, stop and preserve state without rerunning/deleting anything. New safe codes:
+SMTP_INPUT_LENGTH_INVALID -- normalized input is not16allowed characters (or raw
+input exceeds64); SMTP_INPUT_INVALID_CHARACTER -- unsupported character;
+SMTP_INPUT_MISMATCH -- normalized entries differ; SMTP_HIDDEN_PROMPT_FAILED --
+interactive prompt unavailable/interrupted; SMTP_HIDDEN_INPUT_TYPE_INVALID -- host
+did not return SecureString. These codes never require disclosure of the input.
+
+Destination (created only by successful owner operation):
+C:/Users/USER/AppData/Local/oroconnect-unified-registration-mail/smtp-app-password.txt
+Private plaintext for the existing PHP adapter, restricted to the current Windows
+user; not protection against same-user malware or privileged administrators.
+Storage does not bind/enable SMTP or authorize a test email. Original local SMTP,
+production, existing accounts, APK and3155-entry accepted manifest remain unchanged.
+After successful storage verify metadata, then review the exact one-recipient
+test and current genuine-runtime prerequisites BEFORE separately authorizing any
+email. No fake policy approval or transport workaround is introduced here.

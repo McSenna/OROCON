@@ -1,0 +1,129 @@
+LOCAL KYC JAVASCRIPT ALTERNATIVES -- EVIDENCE REVIEW -- 2026-12-07
+Evaluation only: no npm install, model download, application/dependency change,
+VPS connection, resident data, APK build or genuine biometric processing.
+
+RECOMMENDATION
+Retain native server Tesseract and the existing server YuNet/SFace strategy.
+Complete numerical diagnostics and server/mobile integration rather than replacing
+the stack before December8. MediaPipe is a viable alternative gesture/landmark
+component if existing native CameraX/MLKit guidance proves unusable. face-api.js is
+a genuine recognition candidate, not a drop-in React Native/PHP or PAD replacement.
+This recommendation keeps facial KYC mandatory; it is not final KYC acceptance.
+
+ACTUAL CANDIDATE
+backend/services/RegistrationIntakeOcrEngine.php reuses TesseractProcess: fixed
+resolved executable, no-shell process,25s bound, bounded private output, existing
+orientation/parser/provenance and ownership. Replacing it with browser OCR would
+not reuse the trusted result path without implementing and testing another port.
+mobile SDK54.0.37 / React19.1.0 / RN0.81.5 remains unchanged. Lock SHA256
+3a3a5800492c12fd13926b99e6575c77e1b63ca321ce66299e030b04f4aad15c.
+No direct tesseract.js, face-api.js, @mediapipe/tasks-vision or react-native-webview
+dependency is declared. A lockfile optional-peer mention is not installation.
+Installed Expo54 bundledNativeModules.json recommends react-native-webview13.15.0;
+Expo's currently redirected latest web docs are NOT an SDK54 version authority.
+mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/
+GestureCamera.kt already implements CameraX/MLKit face count, eye-open probabilities,
+head rotations, tracking and bounded left/right/blink guidance. It hands off to AWS
+and does not record a local challenge clip. Its gestures are not PAD, and local
+strategy integration is still required. Physical behavior remains NOT TESTED.
+
+TESSERACT.JS
+Upstream package source reports7.0.0 / Apache2; browser WebAssembly and Node worker
+implementation, not a face engine. Its FAQ does not support ordinary React Native
+execution. A WebView can host its browser engine subject to runtime testing, but
+adds WASM, language assets, worker setup and browser caching. Upstream cautions that
+workers consume substantial memory. No genuine OCR benefit or speed advantage has
+been demonstrated over our existing CLI. Keep server OCR; no additional dependency.
+
+FACE-API.JS
+Upstream package source0.22.2 pins @tensorflow/tfjs-core1.7.0. Its Node example stack
+uses tfjs-node1.7.0/canvas2.6.1, requiring an isolated compatibility/security review
+with current Node/native binaries; do not install that legacy stack blindly.
+It computes128-dimensional face descriptors and genuine pairwise distance. Tiny
+detector weights are about190KB, tiny landmarks80KB, recognition6.2MB upstream;
+weights sizes are not runtime RAM requirements or our ID/phone accuracy.
+Library code MIT. The separate models repository README does not supply a complete
+per-artifact rights/training-data review; pin exact shards/manifests and review
+their distribution/provenance before shipping. No LFW benchmark claim establishes
+accuracy on Philippine IDs, altered documents, demographics or our phone.
+Browser-only similarity can be forged. A secure alternative requires the server
+to recompute descriptors from owned captured images under current consent/intake/
+nonce/expiry/replay controls. PHP would call an isolated Node worker, not execute
+the JS model natively. This adds a second inference dependency stack and separate
+threshold calibration. It does not provide presentation-attack detection.
+
+MEDIAPIPE
+Face Landmarker produces478 landmarks,52 blendshape coefficients including eye
+blinks, and pose transformation matrices. Useful for guidance, pose and temporal
+sequence checks; those outputs are not identity descriptors or validated PAD.
+Web @mediapipe/tasks-vision uses browser WASM; it is not a verified Hermes module.
+Android native Tasks is an alternative but needs a compatible native bridge,
+pinned Gradle/model assets, EAS build and real-device testing. Existing MLKit
+guidance may be reused without adding this parallel detector.
+Framework/package Apache2. The model card linked by the official guide labels
+the FaceLandmarker bundle Apache2 and3,758,596bytes. A selected artifact still needs
+immutable revision/hash/notices retained; no model is installed by this review.
+Video detectForVideo is synchronous; pace frames and use a worker where supported,
+close bitmaps and release tracks. Avoid running OCR and two face stacks together.
+Mirrored images reverse subject-left/right semantics; test that explicitly.
+
+WEBVIEW VERSUS SERVER
+Fastest supported architecture here: existing native Android capture/guidance ->
+authenticated HTTPS PHP -> owned encrypted evidence -> private Python YuNet/SFace
+worker -> server assessment -> pending or authorized staff decision. Retain Gmail
+OTP600s/single-use/draft/email binding, CSRF, nonce, revision and replay controls.
+The current local capture helper is not mounted or included in EAS scope; this is
+a real integration task regardless of which recognition library is chosen.
+
+A WebView proof of concept may simplify browser demonstrations, not necessarily
+the Android release: add SDK54-compatible webview13.15.0, rebuild native APK, test
+Android11 System WebView, camera runtime permission, HTTPS secure-origin capture,
+WASM/WebGL/worker support, foreground/background and process interruption. A locked
+HTTPS origin, denied external navigation, strict CSP and self-hosted pinned scripts/
+models are required. Never load arbitrary remote pages with a privileged bridge,
+put passwords or tokens in injected JS/URLs, bypass TLS or use CDN @latest in KYC.
+WebView postMessage results are untrusted. Bridge passes limited status/opaque IDs;
+PHP validates authorization and recomputes evidence assessment itself.
+Server Node face-api could reuse PHP/MariaDB APIs but still adds a worker runtime,
+deployment/sandbox and another recognition calibration. Neither WebView nor Node
+removes required biometric policy, valid ID layout, PAD or acceptance work.
+
+MEMORY / PERFORMANCE -- OBSERVATIONS VERSUS UNKNOWN
+Owner saved vision evidence:139.19921875MiB unit peak,OOM0/oom_kill0; reached the
+synthetic SFace numeric check. Not a full OCR/PAD/person-matching benchmark.
+face-api/MediaPipe/Tesseract.js installed runtime peaks and physical Android FPS/
+latency/thermal behavior: NOT TESTED. Download sizes are not RAM measurements.
+Do not claim a swap or RAM saving from the JavaScript alternative without tests.
+If later authorized, benchmark each component separately, one job and bounded
+resolution/frame rate, recording process/cgroup RSS,CPU,p50/p95 wall time, cold/
+warm start, Android native+WebView process memory, frame drops, camera lifecycle
+and cleanup. Retain the existing VPS1CPU/2GiB/no-swap/4GiB-admission/2GiB-reserve
+limits. No laptop RAM polling or VPS trial is performed here.
+
+ACCEPTANCE / HONEST LIMITS
+Synthetic data can test invalid images, no-face/multiple-face refusal, bounded
+numeric behavior, permissions, protocol, replay, ownership, consent and cleanup.
+It cannot validate same/different genuine people or spoof resistance. Authorized
+participants and approved ID/biometric notices are needed for real matching,
+printed-photo/screen-replay/video/injection attacks, false acceptance/rejection,
+camera/lighting/skin-tone/accessibility evaluation and threshold calibration.
+No free library in this comparison establishes validated liveness by detecting a
+blink/head turn. Separate PAD model rights, preprocessing parity, held-out attacks
+and approved APCER/BPCER targets remain required. No client score or gesture flag
+may activate an account. Keep failed/uncertain cases pending; staff authorization
+does not retroactively turn an untested PAD result into a biometric PASS.
+Genuine final KYC and physical Android acceptance remain incomplete.
+
+PRIMARY SOURCES REVIEWED 2026-12-07
+https://github.com/naptha/tesseract.js/blob/master/docs/faq.md
+https://github.com/naptha/tesseract.js/blob/master/docs/performance.md
+https://github.com/naptha/tesseract.js/blob/master/package.json
+https://github.com/justadudewhohacks/face-api.js
+https://github.com/justadudewhohacks/face-api.js/blob/master/package.json
+https://github.com/justadudewhohacks/face-api.js/blob/master/LICENSE
+https://github.com/justadudewhohacks/face-api.js-models/blob/master/README.md
+https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker?tab=Web
+https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE
+https://huggingface.co/litert-community/MediaPipe-FaceLandmarker
+https://github.com/expo/expo/blob/sdk-54/packages/expo/bundledNativeModules.json
+https://github.com/react-native-webview/react-native-webview/blob/v13.15.0/android/src/main/java/com/reactnativecommunity/webview/RNCWebChromeClient.java

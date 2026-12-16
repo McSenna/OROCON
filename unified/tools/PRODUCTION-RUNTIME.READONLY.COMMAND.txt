@@ -1,0 +1,114 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 30s /usr/bin/python3 -I -S -B - <<'ORO_PRODUCTION_RUNTIME_METADATA'
+from pathlib import Path
+import hashlib,json,os,re,stat,subprocess
+
+phase='ADMINISTRATOR_AND_GENERATION'
+try:
+    if os.geteuid()!=0 or os.uname().nodename.split('.')[0]!='srv2145834':
+        raise RuntimeError('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+    expected={'apache2.service':'a7a00f0da0a447f0a5d4ed5f02bc6663','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+    def generations():
+        values={}
+        for name in expected:
+            r=subprocess.run(['/usr/bin/systemctl','show',name,'--property=ActiveState,InvocationID','--no-pager'],capture_output=True,text=True,timeout=3,check=True)
+            d=dict(line.split('=',1)for line in r.stdout.splitlines()if '='in line)
+            if d.get('ActiveState')!='active' or d.get('InvocationID')!=expected[name]:
+                raise RuntimeError('PRODUCTION_GENERATION_CHANGED_STOP')
+            values[name]=d['InvocationID']
+        return values
+    before=generations()
+    phase='PINNED_CONFIGURATION_CUSTODY'
+    def pinned(name,pin):
+        p=Path(name);s=p.lstat()
+        if p.resolve()!=p or not stat.S_ISREG(s.st_mode)or s.st_uid!=0 or s.st_nlink!=1 or s.st_mode&0o022 or not 0<s.st_size<=131072:
+            raise RuntimeError('PRODUCTION_CONFIGURATION_CUSTODY_STOP')
+        raw=p.read_bytes();a=p.lstat()
+        if any(getattr(s,k)!=getattr(a,k)for k in('st_dev','st_ino','st_uid','st_gid','st_mode','st_nlink','st_size','st_mtime_ns','st_ctime_ns')):
+            raise RuntimeError('PRODUCTION_CONFIGURATION_CHANGED_STOP')
+        if hashlib.sha256(raw).hexdigest()!=pin:raise RuntimeError('PRODUCTION_CONFIGURATION_PIN_STOP')
+    pins={'/etc/oroconnect/load-production.php':'c9636bcbf7b70c29927ab7cfc38a1b6a999d02a2840e5eb120ad807495899efc',
+          '/etc/oroconnect/production.env':'b6608293f280ef8cad235fe49b900aad32e7021ab6dd8194fb2fc7c2b11906bd'}
+    for name,pin in pins.items():pinned(name,pin)
+    phase='EXISTING_APPLICATION_ACCOUNT_READ_ONLY'
+    php=r'''
+declare(strict_types=1);
+ini_set('display_errors','0');
+ini_set('log_errors','0');
+set_error_handler(static function(){throw new RuntimeException('PHP_OPERATION_UNAVAILABLE');});
+$phase='PRIVATE_ENV_PARSE';$pdo=null;$attempts=0;
+try {
+    $path='/etc/oroconnect/production.env';
+    $raw=file_get_contents($path);
+    if(!is_string($raw)||!hash_equals('b6608293f280ef8cad235fe49b900aad32e7021ab6dd8194fb2fc7c2b11906bd',hash('sha256',$raw)))throw new RuntimeException('PRIVATE_ENV_PIN_STOP');
+    unset($raw);
+    $c=parse_ini_file($path,false,INI_SCANNER_RAW);
+    if(!is_array($c))throw new RuntimeException('PRIVATE_ENV_PARSE_STOP');
+    foreach(['OROCONNECT_DB_HOST'=>'127.0.0.1','OROCONNECT_DB_PORT'=>'3306','OROCONNECT_DB_NAME'=>'oro_live_v2','OROCONNECT_DB_USER'=>'oro_live_svc']as $key=>$value)
+        if(($c[$key]??null)!==$value)throw new RuntimeException('EXISTING_TARGET_BINDING_STOP');
+    $password=$c['OROCONNECT_DB_PASSWORD']??null;
+    if(!is_string($password)||$password==='')throw new RuntimeException('EXISTING_PASSWORD_BINDING_REQUIRED');
+    $lengthAccepted=strlen($password)>=24;
+    $phase='TCP_APPLICATION_ACCOUNT_CONNECTION';$attempts=1;
+    $pdo=new PDO('mysql:host=127.0.0.1;port=3306;dbname=oro_live_v2;charset=utf8mb4','oro_live_svc',$password,
+        [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_TIMEOUT=>3]);
+    unset($password,$c);
+    $phase='READ_ONLY_INSTANCE_AND_GRANTS';
+    $pdo->exec('START TRANSACTION READ ONLY');
+    $v=$pdo->query('SELECT DATABASE() AS db,@@hostname AS host,@@port AS port,@@datadir AS datadir,CURRENT_USER() AS account,@@SESSION.sql_mode AS session_sql_mode,@@GLOBAL.sql_mode AS global_sql_mode,@@foreign_key_checks AS foreign_key_checks,@@check_constraint_checks AS check_constraint_checks')->fetch(PDO::FETCH_ASSOC);
+    if(!is_array($v)||$v['db']!=='oro_live_v2'||(int)$v['port']!==3306||$v['host']!=='srv2145834'||!str_starts_with($v['account'],'oro_live_svc@'))throw new RuntimeException('ACTUAL_APPLICATION_DATABASE_IDENTITY_STOP');
+    $parts=explode('@',$v['account']);
+    if(count($parts)!==2)throw new RuntimeException('ACCOUNT_METADATA_FORMAT_STOP');
+    $grantee="'".$parts[0]."'@'".$parts[1]."'";
+    $privileges=[];
+    foreach(['global'=>"SELECT PRIVILEGE_TYPE FROM information_schema.USER_PRIVILEGES WHERE GRANTEE=? ORDER BY PRIVILEGE_TYPE",
+        'schema'=>"SELECT PRIVILEGE_TYPE FROM information_schema.SCHEMA_PRIVILEGES WHERE GRANTEE=? AND TABLE_SCHEMA='oro_live_v2' ORDER BY PRIVILEGE_TYPE"]as $scope=>$sql){
+        $q=$pdo->prepare($sql);$q->execute([$grantee]);$privileges[$scope]=$q->fetchAll(PDO::FETCH_COLUMN);
+    }
+    $count=(int)$pdo->query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='oro_live_v2' AND TABLE_TYPE='BASE TABLE'")->fetchColumn();
+    $pdo->rollBack();$pdo=null;
+    echo json_encode(['status'=>'EXISTING_APPLICATION_ACCOUNT_METADATA_READ_ONLY','binding'=>$v,'schema_base_tables'=>$count,
+        'account_privileges'=>$privileges,'password_meets_candidate_minimum'=>$lengthAccepted,'database_connection_attempts'=>$attempts,
+        'resident_rows_read'=>0,'database_writes'=>0,'password_printed'=>false],JSON_THROW_ON_ERROR);
+}catch(Throwable $e){
+    if($pdo instanceof PDO&&$pdo->inTransaction())$pdo->rollBack();
+    $code=$e instanceof PDOException?'PDO_OPERATION_STOP':(preg_match('/^[A-Z0-9_]{1,90}$/D',$e->getMessage())?$e->getMessage():'PHP_RUNTIME_METADATA_STOP');
+    $r=['status'=>'READ_ONLY_STOP','phase'=>$phase,'code'=>$code,'database_connection_attempts'=>$attempts,'password_printed'=>false];
+    if($e instanceof PDOException&&isset($e->errorInfo[0],$e->errorInfo[1])){
+        if(preg_match('/^[A-Z0-9]{5}$/D',(string)$e->errorInfo[0]))$r['sqlstate']=$e->errorInfo[0];
+        if(is_int($e->errorInfo[1]))$r['server_error_code']=$e->errorInfo[1];
+    }
+    echo json_encode($r,JSON_THROW_ON_ERROR);exit(1);
+}
+'''
+    result=subprocess.run(['/usr/bin/php','-n','-d','extension=mysqlnd','-d','extension=pdo','-d','extension=pdo_mysql','-r',php],capture_output=True,text=True,timeout=12)
+    if len(result.stdout)>16384 or len(result.stderr)>16384:raise RuntimeError('BOUNDED_RUNTIME_OUTPUT_REQUIRED')
+    try:account=json.loads(result.stdout)
+    except (ValueError,TypeError):raise RuntimeError('PHP_METADATA_RESULT_UNAVAILABLE_NO_RAW_OUTPUT')from None
+    if not isinstance(account,dict):raise RuntimeError('PHP_METADATA_OBJECT_REQUIRED')
+    if result.returncode!=0:
+        print(json.dumps({'status':'READ_ONLY_STOP','phase':phase,'account_diagnostic':account,'files_changed':0,'services_started':False},separators=(',',':')))
+        raise SystemExit(1)
+    phase='PUBLIC_CERTIFICATE_METADATA'
+    cert='/etc/letsencrypt/live/oroconnect.tech/fullchain.pem'
+    meta=subprocess.run(['/usr/bin/openssl','x509','-in',cert,'-noout','-dates','-fingerprint','-sha256'],capture_output=True,text=True,timeout=3,check=True)
+    valid=subprocess.run(['/usr/bin/openssl','x509','-in',cert,'-noout','-checkend','0'],capture_output=True,timeout=3)
+    hostname=subprocess.run(['/usr/bin/openssl','x509','-in',cert,'-noout','-checkhost','oroconnect.tech'],capture_output=True,timeout=3)
+    phase='UNCHANGED_CONFIGURATION_AND_GENERATIONS'
+    for name,pin in pins.items():pinned(name,pin)
+    if before!=generations():raise RuntimeError('PRODUCTION_GENERATION_CHANGED_STOP')
+    print(json.dumps({'status':'PRODUCTION_RUNTIME_METADATA_READ_ONLY','application_account':account,
+        'certificate':{'public_metadata':meta.stdout.splitlines(),'not_expired':valid.returncode==0,'hostname_matches':hostname.returncode==0,'chain_validation':'NOT_PERFORMED_BY_OFFLINE_CERTIFICATE_METADATA'},
+        'production_generations_unchanged':True,'files_changed':0,'services_started':False,'resident_rows_read':0,'database_writes':0,
+        'email_sent':0,'models_started':False,'automatic_retry':False},separators=(',',':')))
+except Exception as e:
+    code=str(e)if type(e)is RuntimeError and re.fullmatch('[A-Z0-9_]{1,100}',str(e))else 'RUNTIME_METADATA_UNAVAILABLE_NO_RAW_OUTPUT'
+    print(json.dumps({'status':'READ_ONLY_STOP','phase':phase,'code':code,'files_changed':0,'services_started':False},separators=(',',':')))
+    raise SystemExit(1)
+ORO_PRODUCTION_RUNTIME_METADATA
+then oro_runtime_exit=0; else oro_runtime_exit=$?; fi
+printf 'PRODUCTION_RUNTIME_READONLY_EXIT_CODE=%s\n' "$oro_runtime_exit"
+exit "$oro_runtime_exit"
+)

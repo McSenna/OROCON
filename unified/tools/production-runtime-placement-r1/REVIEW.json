@@ -1,0 +1,23 @@
+{
+    "status":  "CORRECTED_RUNTIME_PLACEMENT_OFFLINE_REVIEW_PASS_NOT_EXECUTED",
+    "original_owner_approved_manifest":  "3dd3b687e9a3d6c9f4d80051f3bd9ab992fe76a2fcdef771b59cab49f669054e",
+    "actual_blocker":  "/var/lib/oroconnect UID33 GID33 mode0750 fails root-owned credential-parent guard",
+    "correction":  "Store private configuration under /etc/oroconnect/release-20261209-r1, root-owned parent; retain fixed AI job-lock path without storing credentials there",
+    "private_directory_mode":  "root:33 0750",
+    "private_configuration_file_mode":  "33:33 0400",
+    "existing_storage_ownership_or_permissions_changed":  false,
+    "immutable_application_source_changed":  false,
+    "sealed_cutover_operator_changed":  false,
+    "completed_migration_repeated":  false,
+    "backup_repeated":  false,
+    "original_switch_entrypoint_retried":  false,
+    "existing_kyc_and_document_restrictions_preserved":  true,
+    "existing_ai_inaccessible_paths_cover_new_credentials":  true,
+    "pure_php_configuration_checks_passed":  39,
+    "isolated_python_checks_passed":  8,
+    "command_sha256":  "27fd85d44b451e8db43642ffb6b5c65cad90fcabd2cf788951957df5e8c4178e",
+    "continuation_source_sha256":  "55afa7659678a60ed783a1841cf0aa94fa6d0f2b1ae7c788ef4025071ce3de56",
+    "relocated_renderer_sha256":  "98bb8cb72b0dbeb19e3498b03808f5d2125437b98c59c1fd3d35b78bbe5b88bd",
+    "native_execution":  "PENDING_AUTHORIZED_ADMINISTRATOR",
+    "live_checks":  "EXECUTED_BY_APPROVED_TAIL_AFTER_RUNTIME_INSTALL_NOT_CLAIMED_PASS"
+}

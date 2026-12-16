@@ -1,0 +1,358 @@
+/* Public-site styles are scoped to .oc-public; the administrator UI is unchanged. */
+html:has(.oc-public) { scroll-behavior: smooth; scroll-padding-top: 100px; }
+.oc-public { --public-navy: #042044; --public-gold: #ffbd2e; --public-card-radius: 20px; --public-card-shadow: 0 6px 22px #1535560b; color: #0b2444; background: #f6f8fc; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.5; min-width: 0; overflow-x: clip; }
+.oc-public *, .oc-public *::before, .oc-public *::after { box-sizing: border-box; }
+.oc-public svg { flex-shrink: 0; }
+.oc-public a { text-decoration: none; }
+.oc-public button, .oc-public a { -webkit-tap-highlight-color: transparent; }
+.oc-public :is(a, button):focus-visible { outline: 3px solid #e9a91b; outline-offset: 5px; }
+.oc-public h1, .oc-public h2, .oc-public h3, .oc-public p { margin: 0; }
+.oc-public section, .oc-public footer { scroll-margin-top: 100px; }
+.oc-public .public-container { width: min(1440px, calc(100% - 96px)); margin-inline: auto; }
+.oc-public .public-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.oc-public .public-skip { position: fixed; left: 16px; top: -100px; padding: 12px 20px; border-radius: 8px; background: white; color: #042044; z-index: 100; }
+.oc-public .public-skip:focus { top: 10px; }
+.oc-public .public-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid #ffffff24; background: #041d3c; color: #fff; }
+.oc-public .public-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 86px; }
+.oc-public .public-brand { display: flex; align-items: center; gap: 16px; color: white; flex-shrink: 0; }
+.oc-public .public-brand > img { width: 60px; height: 68px; object-fit: contain; }
+.oc-public .public-brand__copy { border-left: 1px solid #ffffff70; padding-left: 19px; display: flex; flex-direction: column; }
+.oc-public .public-brand__name { color: white; font-size: 29px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.2; }
+.oc-public .public-brand__name > span { color: var(--public-gold); }
+.oc-public .public-brand__place { font-size: 9px; letter-spacing: .45px; margin-top: 5px; text-transform: uppercase; color: #e3eaf5; }
+.oc-public .public-desktop-nav { display: flex; align-items: center; gap: 25px; }
+.oc-public .public-desktop-nav a { position: relative; color: #edf3fc; font-size: 13px; font-weight: 600; padding-block: 31px; white-space: nowrap; transition: color .15s; }
+.oc-public .public-desktop-nav a:hover { color: #ffce62; }
+.oc-public .public-desktop-nav a[aria-current]::after { content: ''; position: absolute; bottom: 19px; left: 0; right: 0; height: 3px; background: var(--public-gold); }
+.oc-public .public-header__actions { display: flex; align-items: center; gap: 12px; }
+.oc-public .public-button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 45px; border: 1.5px solid transparent; border-radius: 999px; padding: 10px 19px; font-size: 13px; line-height: 1.4; font-weight: 700; text-align: center; transition: background .18s, transform .18s, box-shadow .18s; }
+.oc-public .public-button svg { width: 18px; height: 18px; }
+.oc-public .public-button:hover { transform: translateY(-2px); }
+.oc-public .public-button--gold { background: var(--public-gold); color: #061d39; box-shadow: 0 4px 14px #0000000c; }
+.oc-public .public-button--gold:hover { background: #ffd064; box-shadow: 0 6px 24px #0000001a; }
+.oc-public .public-button--outline { color: #fff; border-color: #e7edf8; background: #051e4033; }
+.oc-public .public-button--outline:hover { background: #ffffff14; }
+.oc-public .public-button--large { font-size: 16px; padding: 16px 25px; min-height: 57px; }
+.oc-public .public-button--large svg { width: 22px; height: 22px; }
+.oc-public .public-menu-toggle { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid #ffffff66; border-radius: 10px; color: #fff; background: transparent; font-size: 22px; }
+.oc-public .public-mobile-nav { display: none; }
+.oc-public .public-hero { position: relative; isolation: isolate; background: #06244a; color: white; }
+.oc-public .public-hero__background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; z-index: -3; }
+.oc-public .public-hero__overlay { position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, #011b39ed 0%, #03234cd6 34%, #04275b75 66%, #001d411a 100%), linear-gradient(0deg, #001a36b3, transparent 70%); }
+.oc-public .public-hero__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding-block: 34px 100px; min-height: 744px; }
+.oc-public .public-hero__copy { padding-bottom: 8px; animation: public-enter .65s ease both; }
+.oc-public .public-place-badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; border-radius: 50px; padding: 9px 17px; background: var(--public-gold); color: #062448; font-size: 12px; font-weight: 800; letter-spacing: .2px; }
+.oc-public .public-place-badge svg { width: 16px; height: 16px; margin-right: 2px; }
+.oc-public .public-hero h1 { font-size: clamp(65px, 7.2vw, 108px); line-height: 1.06; letter-spacing: -4.5px; font-weight: 800; margin: 19px 0 10px; color: #fff; }
+.oc-public .public-hero h1 > span { color: var(--public-gold); }
+.oc-public .public-hero h2 { font-size: clamp(23px, 2.45vw, 36px); font-weight: 650; line-height: 1.25; letter-spacing: -.65px; }
+.oc-public .public-hero__line-break { display: none; }
+.oc-public .public-hero__description { max-width: 615px; margin-top: 20px; font-size: 18px; line-height: 1.75; color: #f1f5fd; }
+.oc-public .public-hero__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 29px; }
+.oc-public .public-hero__availability { color: #d4dfed; font-size: 11px; line-height: 1.7; margin-top: 12px; }
+.oc-public .public-hero__availability a { color: #ffe0a0; text-decoration: underline; text-underline-offset: 3px; }
+.oc-public .public-benefits { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 620px; margin-top: 34px; }
+.oc-public .public-benefits > div { display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; padding: 0 12px; font-size: 13px; font-weight: 600; line-height: 1.4; position: relative; }
+.oc-public .public-benefits > div + div::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 0; width: 1px; background: #d9e4f04d; }
+.oc-public .public-benefits svg { width: 29px; height: 29px; color: #edf4ff; stroke-width: 1.8; }
+.oc-public .public-hero__wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 107px; z-index: -1; }
+.oc-public .public-app-preview { margin: 0 26px 0 0; justify-self: end; display: flex; align-items: center; flex-direction: column; width: 350px; max-width: 100%; animation: public-enter .8s .08s ease both; }
+.oc-public .public-app-preview figcaption { font-size: 10px; color: #e1e7f2; text-align: center; margin-top: 12px; max-width: 320px; }
+.oc-public .public-phone { width: 310px; max-width: 100%; padding: 9px; border: 2px solid #8b9196; border-radius: 43px; background: linear-gradient(105deg, #a7aeb6, #222c37 6%, #090d12 90%, #afb6bf); box-shadow: 0 3px 0 1px #c6c5c3, 0 0 0 3px #10151c, 10px 19px 34px #00152cd9; position: relative; }
+.oc-public .public-phone::before, .oc-public .public-phone::after { content: ''; position: absolute; height: 49px; width: 3px; background: #777f88; border-radius: 3px; top: 104px; left: -5px; }
+.oc-public .public-phone::after { top: 172px; height: 33px; }
+.oc-public .public-phone__screen { overflow: hidden; background: #f1f4f9; border: 1px solid #07121c; border-radius: 32px; position: relative; }
+.oc-public .public-phone__camera { position: absolute; top: 11px; left: calc(50% - 4px); width: 8px; height: 8px; background: #000; border: 1px solid #243650; border-radius: 100%; z-index: 2; }
+.oc-public .public-phone__status { display: flex; justify-content: space-between; align-items: center; background: #042044; padding: 13px 18px 9px; color: white; font-size: 9px; font-weight: 600; }
+.oc-public .public-phone__status > span:last-child { display: flex; align-items: center; gap: 7px; }
+.oc-public .public-phone__battery { display: inline-block; width: 16px; height: 8px; border: 1px solid #ffffffa3; border-radius: 2px; background: #ffffffc9; }
+.oc-public .public-phone__top { background: linear-gradient(130deg, #042044, #0e3766); padding: 19px 16px 42px; }
+.oc-public .public-phone__brand { display: flex; align-items: center; gap: 9px; }
+.oc-public .public-phone__brand img { width: 43px; height: 47px; object-fit: contain; }
+.oc-public .public-phone__brand strong { display: block; font-size: 22px; font-weight: 750; letter-spacing: -.7px; line-height: 1.2; }
+.oc-public .public-phone__brand em { color: var(--public-gold); font-style: normal; }
+.oc-public .public-phone__brand small { font-size: 10px; color: #f2f5fb; }
+.oc-public .public-phone__greeting { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+.oc-public .public-phone__greeting h2 { font-size: 20px; line-height: 1.3; letter-spacing: -.35px; }
+.oc-public .public-phone__greeting p { color: #dbe5f4; font-size: 11px; margin-top: 3px; }
+.oc-public .public-phone__greeting > svg { width: 32px; height: 32px; border-radius: 100%; background: #ffffff1f; padding: 7px; }
+.oc-public .public-phone__body { padding: 0 11px 18px; color: #0b2444; }
+.oc-public .public-phone__services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: -26px; position: relative; }
+.oc-public .public-phone__services > span { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 13px 3px 10px; background: #fff; border: 1px solid #e9edf4; border-radius: 12px; box-shadow: 0 4px 8px #001b3720; font-size: 9px; text-align: center; line-height: 1.3; }
+.oc-public .public-phone__services svg { width: 25px; height: 25px; color: #1262e8; }
+.oc-public .public-phone__services > span:nth-child(2) svg { color: #d28b00; }
+.oc-public .public-phone__services > span:nth-child(3) svg { color: #d34b45; }
+.oc-public .public-phone__section-title { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin: 23px 3px 11px; }
+.oc-public .public-phone__section-title svg { color: #77879d; }
+.oc-public .public-phone__row { display: flex; gap: 8px; align-items: center; padding: 12px 8px; border-radius: 9px; background: #fff; margin-top: 7px; box-shadow: 0 2px 8px #1225440b; }
+.oc-public .public-phone__row > span:nth-child(2) { min-width: 0; flex: 1; }
+.oc-public .public-phone__row strong { display: block; font-size: 10px; line-height: 1.4; }
+.oc-public .public-phone__row small { display: block; font-size: 8px; margin-top: 3px; color: #65758d; }
+.oc-public .public-phone__row > svg { width: 12px; color: #65758d; }
+.oc-public .public-phone__row-icon { display: flex; align-items: center; justify-content: center; width: 30px; height: 32px; color: #1562da; background: #edf4ff; border-radius: 7px; }
+.oc-public .public-phone__row-icon svg { width: 18px; height: 18px; }
+.oc-public .public-phone__row-icon--gold { color: #ba7f0b; background: #fff6df; }
+.oc-public .public-phone__row-icon--red { color: #bd4a40; background: #fff0ee; }
+.oc-public .public-phone__assurance { display: flex; gap: 8px; align-items: center; padding: 13px 8px 0; }
+.oc-public .public-phone__assurance svg { color: #5b7eac; width: 19px; height: 19px; }
+.oc-public .public-phone__assurance strong { display: block; font-size: 9px; }
+.oc-public .public-phone__assurance small { display: block; margin-top: 2px; color: #66768d; font-size: 8px; }
+.oc-public .public-phone__nav { background: #042044; display: flex; justify-content: space-around; padding: 11px 4px 9px; }
+.oc-public .public-phone__nav > span { display: flex; align-items: center; flex-direction: column; gap: 5px; font-size: 8px; color: #e6eefb; }
+.oc-public .public-phone__nav > span:first-child { color: var(--public-gold); }
+.oc-public .public-phone__nav svg { width: 18px; height: 18px; }
+.oc-public .public-phone__gesture { padding: 4px; background: #042044; }
+.oc-public .public-phone__gesture::after { display: block; content: ''; width: 82px; height: 3px; background: #8c9cb2; margin: auto; border-radius: 3px; }
+.oc-public .public-services { position: relative; margin-top: -37px; padding-bottom: 29px; z-index: 1; }
+.oc-public .public-services__tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 18px; border: 1px solid #fff; background: #ffffffd9; border-radius: 30px; box-shadow: 0 10px 40px #1535560d; }
+.oc-public .public-service-card { display: flex; align-items: center; gap: 16px; padding: 24px 18px; min-width: 0; background: white; border-radius: var(--public-card-radius); border: 1px solid #e4eaf2; box-shadow: var(--public-card-shadow); transition: transform .2s, box-shadow .2s; }
+.oc-public .public-service-card:hover { transform: translateY(-4px); box-shadow: 0 7px 22px #15355615; }
+.oc-public .public-service-card__icon { width: 65px; height: 68px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 19px; background: #fff5df; color: #cd8b05; }
+.oc-public .public-service-card__icon svg { width: 35px; height: 35px; stroke-width: 1.7; }
+.oc-public .public-service-card--blue .public-service-card__icon { background: #eaf2ff; color: #1460e2; }
+.oc-public .public-service-card--red .public-service-card__icon { background: #ffeded; color: #c9453d; }
+.oc-public .public-service-card__copy { min-width: 0; flex: 1; }
+.oc-public .public-service-card h3 { color: #0b2444; font-size: 18px; line-height: 1.2; letter-spacing: -.45px; font-weight: 750; }
+.oc-public .public-service-card p { font-size: 13px; line-height: 1.7; color: #58708b; margin-top: 8px; }
+.oc-public .public-service-card__arrow { display: flex; justify-content: center; align-items: center; width: 28px; height: 28px; flex-shrink: 0; border: 2px solid #e8ecf2; border-radius: 100%; color: #28425f; }
+.oc-public .public-services__note { font-size: 11px; text-align: center; color: #67798e; margin-top: 18px; }
+.oc-public .public-section { padding-block: 83px; }
+.oc-public .public-eyebrow { color: #93610c; font-weight: 750; letter-spacing: 2px; font-size: 11px; display: block; margin-bottom: 14px; }
+.oc-public .public-section h2, .oc-public .public-download-strip h2 { font-size: clamp(30px, 3.2vw, 43px); font-weight: 750; line-height: 1.2; letter-spacing: -1.4px; color: #092344; }
+.oc-public .public-section-heading > p, .oc-public .public-section-heading > div > p { color: #65758a; margin-top: 15px; font-size: 15px; }
+.oc-public .public-section-heading--center { text-align: center; max-width: 730px; margin: 0 auto; }
+.oc-public .public-section-heading--split { display: flex; justify-content: space-between; gap: 25px; align-items: flex-end; }
+.oc-public .public-how { padding-top: 56px; }
+.oc-public .public-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 25px; margin: 50px 0 0; list-style: none; padding: 0; }
+.oc-public .public-steps li { min-width: 0; border-top: 1px solid #dce3ef; padding-top: 22px; position: relative; }
+.oc-public .public-step-number { background: #fff1ce; border: 5px solid #f6f8fc; color: #96630e; border-radius: 100%; font-size: 13px; font-weight: 750; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; margin-top: -44px; margin-left: -5px; }
+.oc-public .public-steps h3 { font-size: 16px; font-weight: 700; margin: 20px 0 9px; }
+.oc-public .public-steps p { color: #66788d; font-size: 13px; line-height: 1.8; }
+.oc-public .public-review-note { display: flex; gap: 12px; align-items: center; border-radius: 12px; border: 1px solid #dce6f1; background: #edf3f9; padding: 16px 20px; margin-top: 34px; color: #49617f; font-size: 12px; line-height: 1.7; }
+.oc-public .public-review-note > svg { width: 22px; height: 22px; color: #365d87; }
+.oc-public .public-announcements { background: #fff; border-block: 1px solid #e9edf4; }
+.oc-public .public-text-link { display: inline-flex; align-items: center; gap: 8px; color: #174f90; font-size: 13px; font-weight: 700; }
+.oc-public .public-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.oc-public .public-feed-state { display: flex; gap: 16px; align-items: center; padding: 24px; border: 1px solid #e4eaf2; border-radius: var(--public-card-radius); background: #f8fafd; margin-top: 30px; font-size: 14px; color: #3b526c; }
+.oc-public .public-feed-state > svg { width: 27px; height: 27px; color: #a9761d; }
+.oc-public .public-feed-state p { font-size: 13px; color: #6b7b8f; margin-top: 5px; }
+.oc-public .public-announcement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; }
+.oc-public .public-announcement { padding: 24px; border: 1px solid #e4eaf2; border-radius: var(--public-card-radius); box-shadow: var(--public-card-shadow); background: #fff; overflow-wrap: anywhere; display: flex; flex-direction: column; align-items: flex-start; }
+.oc-public .public-announcement__label { display: flex; align-items: center; gap: 7px; color: #8b631e; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.oc-public .public-announcement h3 { font-weight: 700; font-size: 19px; line-height: 1.4; margin: 18px 0 12px; }
+.oc-public .public-announcement > p { color: #65758a; font-size: 13px; line-height: 1.8; flex: 1; white-space: pre-line; }
+.oc-public .public-announcement__date { display: flex; align-items: center; gap: 7px; color: #75849a; font-size: 11px; margin-top: 24px; }
+.oc-public .public-about__grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 90px; max-width: 1160px; }
+.oc-public .public-about__art { display: flex; position: relative; align-items: center; justify-content: center; min-height: 340px; flex-direction: column; border-radius: 30px; background: radial-gradient(circle at center, #fff5d9 0%, #f9edce60 45%, transparent 70%); }
+.oc-public .public-about__orbit { position: absolute; width: 300px; height: 300px; border: 1px dashed #d8ba7a; border-radius: 100%; }
+.oc-public .public-about__art > img { position: relative; width: 220px; height: 220px; object-fit: contain; }
+.oc-public .public-about__location { position: relative; display: flex; align-items: center; gap: 7px; background: white; color: #49617d; box-shadow: 0 4px 20px #122a4512; border: 1px solid #eef0f4; border-radius: 30px; padding: 10px 15px; font-size: 11px; margin-top: 15px; }
+.oc-public .public-about__grid > div > p { color: #62738a; font-size: 14px; line-height: 1.9; margin-top: 18px; }
+.oc-public .public-about__points { display: flex; flex-direction: column; gap: 11px; margin-top: 23px; font-size: 13px; color: #233f5f; }
+.oc-public .public-about__points > span { display: flex; align-items: center; gap: 9px; }
+.oc-public .public-about__points svg { color: #a97721; }
+.oc-public .public-download-strip { background: #062448; color: #fff; padding-block: 65px; position: relative; }
+.oc-public .public-download-strip__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.oc-public .public-download-strip .public-eyebrow { color: #ffd373; }
+.oc-public .public-download-strip h2 { color: #fff; }
+.oc-public .public-download-strip p { color: #cad7e8; margin: 17px 0 24px; font-size: 14px; }
+.oc-public .public-release-status { display: flex; align-items: flex-start; gap: 24px; padding: 24px; border: 1px solid #ffffff28; border-radius: var(--public-card-radius); background: #ffffff06; }
+.oc-public .public-release-status__icon { display: flex; align-items: center; justify-content: center; width: 55px; height: 63px; background: #ffffff0d; border: 1px solid #ffffff24; color: #ffd377; border-radius: 13px; flex-shrink: 0; font-size: 32px; }
+.oc-public .public-status-pill { display: inline-block; border-radius: 30px; background: #fff2ce; color: #795008; padding: 6px 10px; font-size: 9px; letter-spacing: .7px; line-height: 1.5; font-weight: 750; }
+.oc-public .public-release-status h3 { font-size: 23px; margin-top: 15px; font-weight: 650; letter-spacing: -.4px; }
+.oc-public .public-release-status p { font-size: 13px; line-height: 1.8; margin-bottom: 0; }
+.oc-public .public-privacy { padding-block: 34px; background: #eef3fa; }
+.oc-public .public-privacy__inner { display: flex; gap: 20px; align-items: flex-start; }
+.oc-public .public-privacy__inner > svg { color: #486991; width: 26px; height: 26px; margin-top: 3px; }
+.oc-public .public-privacy h2 { font-size: 15px; font-weight: 700; }
+.oc-public .public-privacy p { font-size: 12px; line-height: 1.8; color: #5b708b; margin-top: 6px; max-width: 1060px; }
+.oc-public .public-privacy .public-privacy__notice { font-size: 11px; color: #60718a; }
+.oc-public .public-footer { padding-top: 54px; background: #031a35; color: #c4d1e2; }
+.oc-public .public-footer__grid { display: grid; grid-template-columns: 1.4fr .7fr 1fr; gap: 80px; padding-bottom: 46px; }
+.oc-public .public-brand--compact .public-brand__name { font-size: 25px; }
+.oc-public .public-brand--compact > img { width: 48px; height: 55px; }
+.oc-public .public-brand--compact .public-brand__copy { border-left: 0; padding-left: 0; }
+.oc-public .public-footer__description { font-size: 13px; line-height: 1.9; max-width: 340px; margin-top: 18px; }
+.oc-public .public-location { display: flex; align-items: center; gap: 7px; font-size: 11px; margin-top: 17px; color: #b5c7dd; }
+.oc-public .public-footer h2 { font-size: 14px; font-weight: 700; color: #fff; margin: 9px 0 21px; }
+.oc-public .public-footer__grid > div > a:not(.public-brand) { display: flex; align-items: center; gap: 8px; color: #c6d4e7; margin-top: 12px; font-size: 12px; }
+.oc-public .public-footer a:hover { color: #ffcd65; }
+.oc-public .public-footer__grid > div > p { font-size: 12px; line-height: 1.9; }
+.oc-public .public-footer__grid .public-footer__muted { font-size: 10px; color: #8fa5c1; margin-top: 11px; }
+.oc-public .public-footer .public-footer__admin { color: #ffcb66 !important; }
+.oc-public .public-footer__bottom { padding-block: 21px; border-top: 1px solid #ffffff1c; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 13px; font-size: 10px; color: #9fb0c6; }
+.oc-public .public-footer__bottom a { color: #b6c7de; }
+.oc-public .public-download-page { padding-block: 32px 48px; background: linear-gradient(120deg, #f4f8ff, #fffaf0); }
+.oc-public .public-download-page > .public-container { max-width: 1200px; }
+.oc-public .public-back-link { display: inline-flex; gap: 7px; align-items: center; color: #526c8a; font-size: 12px; margin-bottom: 28px; }
+.oc-public .public-download-page__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; max-width: 1200px; margin-inline: auto; }
+.oc-public .public-download-page h1 { font-size: clamp(37px, 4vw, 62px); letter-spacing: -2px; font-weight: 750; line-height: 1.15; }
+.oc-public .public-download-page__grid > div > p { font-size: 16px; color: #62738a; line-height: 1.8; margin-top: 25px; max-width: 470px; }
+.oc-public .public-download-page__brand { display: flex; align-items: center; gap: 18px; margin: 30px 0; }
+.oc-public .public-download-page__brand img { object-fit: contain; width: 80px; height: 80px; }
+.oc-public .public-download-page__brand strong { display: block; font-weight: 750; font-size: 24px; }
+.oc-public .public-download-page__brand span { display: block; color: #6a7d93; font-size: 11px; margin-top: 5px; }
+.oc-public .public-download-card { border-radius: var(--public-card-radius); background: white; padding: 32px; border: 1px solid #e4eaf2; box-shadow: var(--public-card-shadow); }
+.oc-public .public-download-card__icon { display: flex; align-items: center; justify-content: center; width: 62px; height: 67px; background: #fff4d9; color: #ac7313; border-radius: 17px; font-size: 34px; margin-bottom: 20px; }
+.oc-public .public-download-card h2 { font-size: 25px; line-height: 1.3; font-weight: 750; margin: 18px 0 0; letter-spacing: -.5px; }
+.oc-public .public-download-page__grid .public-download-card > p { font-size: 13px; line-height: 1.9; margin-top: 13px; }
+.oc-public .public-download-card__notice { display: flex; align-items: flex-start; gap: 10px; color: #526a88; font-size: 12px; line-height: 1.8; border-radius: 12px; padding: 17px; background: #f3f6fb; margin-top: 22px; }
+.oc-public .public-download-card__notice svg { margin-top: 4px; }
+.oc-public .public-download-checks { display: flex; flex-direction: column; gap: 11px; color: #4c6380; font-size: 12px; margin-top: 25px; }
+.oc-public .public-download-checks span { display: flex; align-items: center; gap: 8px; }
+.oc-public .public-download-checks svg { color: #9c751f; }
+.oc-public .public-download-page__grid .public-download-card .public-download-card__caption { font-size: 10px; color: #6c7c90; }
+.oc-public .public-installation h2 { margin: 12px 0 28px; }
+.oc-public .public-installation ol { padding-left: 23px; color: #526b87; line-height: 2; font-size: 14px; }
+.oc-public .public-installation li + li { margin-top: 13px; }
+.oc-public .public-installation { padding-block: 48px; }
+@keyframes public-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1300px) {
+  .oc-public .public-container { width: calc(100% - 64px); }
+  .oc-public .public-header__inner { gap: 18px; }
+  .oc-public .public-desktop-nav { gap: 15px; }
+  .oc-public .public-desktop-nav a { font-size: 11px; }
+  .oc-public .public-brand__name { font-size: 25px; }
+  .oc-public .public-brand__place { font-size: 8px; }
+  .oc-public .public-header-download { display: none; }
+  .oc-public .public-hero__grid { grid-template-columns: 1.25fr 1fr; gap: 25px; }
+  .oc-public .public-app-preview { margin-right: 10px; }
+  .oc-public .public-hero__buttons { gap: 11px; }
+  .oc-public .public-button--large { font-size: 14px; padding: 14px 19px; }
+  .oc-public .public-service-card { gap: 12px; padding: 21px 14px; }
+  .oc-public .public-service-card__icon { width: 48px; height: 55px; border-radius: 14px; }
+  .oc-public .public-service-card__icon svg { width: 28px; height: 28px; }
+  .oc-public .public-service-card h3 { font-size: 16px; }
+  .oc-public .public-service-card__arrow { display: none; }
+  .oc-public .public-footer__grid { gap: 40px; }
+}
+@media (max-width: 1000px) {
+  .oc-public .public-desktop-nav { display: none; }
+  .oc-public .public-menu-toggle { display: flex; }
+  .oc-public .public-mobile-nav { display: flex; flex-direction: column; padding: 14px 32px 24px; border-top: 1px solid #ffffff1c; max-height: calc(100dvh - 86px); overflow-y: auto; }
+  .oc-public .public-mobile-nav a { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #fff; padding: 11px 4px; font-size: 14px; border-bottom: 1px solid #ffffff14; }
+  .oc-public .public-header-download { display: flex; }
+  .oc-public .public-hero__grid { grid-template-columns: 1.2fr 1fr; padding-top: 45px; min-height: 700px; }
+  .oc-public .public-hero h1 { font-size: 65px; letter-spacing: -3px; }
+  .oc-public .public-hero h2 { font-size: 26px; }
+  .oc-public .public-hero__description { font-size: 15px; }
+  .oc-public .public-place-badge { font-size: 10px; padding: 8px 12px; }
+  .oc-public .public-place-badge > span { display: none; }
+  .oc-public .public-hero__buttons { flex-direction: column; align-items: flex-start; }
+  .oc-public .public-hero__buttons .public-button { min-width: 235px; }
+  .oc-public .public-benefits { margin-top: 27px; }
+  .oc-public .public-benefits > div { font-size: 10px; padding-inline: 6px; }
+  .oc-public .public-app-preview { margin-right: 0; width: 290px; }
+  .oc-public .public-services__tray { gap: 12px; padding: 12px; border-radius: 22px; }
+  .oc-public .public-service-card { flex-direction: column; align-items: flex-start; padding: 20px; }
+  .oc-public .public-steps { gap: 18px; }
+  .oc-public .public-steps h3 { font-size: 14px; }
+  .oc-public .public-steps p { font-size: 12px; }
+  .oc-public .public-about__grid { gap: 35px; }
+  .oc-public .public-about__orbit { width: 240px; height: 240px; }
+  .oc-public .public-download-strip__inner { gap: 40px; }
+  .oc-public .public-release-status { padding: 24px; gap: 16px; }
+  .oc-public .public-release-status__icon { display: none; }
+  .oc-public .public-download-page__grid { gap: 35px; }
+  .oc-public .public-download-card { padding: 24px; }
+}
+@media (max-width: 700px) {
+  .oc-public .public-container { width: calc(100% - 40px); }
+  .oc-public .public-header__inner { min-height: 73px; gap: 10px; }
+  .oc-public .public-brand { gap: 9px; }
+  .oc-public .public-brand > img { width: 42px; height: 51px; }
+  .oc-public .public-brand__copy { padding-left: 10px; }
+  .oc-public .public-brand__name { font-size: 21px; }
+  .oc-public .public-brand__place { font-size: 6px; letter-spacing: .2px; max-width: 155px; }
+  .oc-public .public-header-download { display: none; }
+  .oc-public .public-admin-link { padding: 9px 8px; min-height: 38px; border-radius: 10px; font-size: 11px; gap: 5px; white-space: nowrap; }
+  .oc-public .public-admin-link > span { display: inline; }
+  .oc-public .public-admin-link > svg { display: none; }
+  .oc-public .public-header__actions { gap: 6px; }
+  .oc-public .public-menu-toggle { width: 38px; height: 38px; }
+  .oc-public .public-mobile-nav { padding-inline: 24px; }
+  .oc-public .public-hero__grid { grid-template-columns: 1fr; padding-top: 42px; padding-bottom: 88px; gap: 40px; min-height: auto; }
+  .oc-public .public-hero__overlay { background: linear-gradient(120deg, #021c3df0, #05234ac7 50%, #07265070), linear-gradient(0deg, #001a36c9, transparent 80%); }
+  .oc-public .public-hero__background { object-position: 54% center; }
+  .oc-public .public-hero h1 { font-size: clamp(50px, 12.8vw, 76px); letter-spacing: -2.8px; margin-top: 22px; }
+  .oc-public .public-hero h2 { font-size: 26px; letter-spacing: -.6px; margin-top: 15px; }
+  .oc-public .public-hero__line-break { display: block; }
+  .oc-public .public-hero__description { font-size: 15px; max-width: 520px; margin-top: 18px; line-height: 1.8; }
+  .oc-public .public-hero__buttons { flex-direction: row; flex-wrap: wrap; margin-top: 25px; gap: 12px; }
+  .oc-public .public-hero__buttons .public-button { min-width: 0; font-size: 12px; gap: 7px; padding: 13px 16px; min-height: 49px; }
+  .oc-public .public-hero__buttons .public-button svg { width: 18px; height: 18px; }
+  .oc-public .public-hero__availability { font-size: 10px; }
+  .oc-public .public-benefits { margin-top: 29px; max-width: 470px; }
+  .oc-public .public-benefits > div { font-size: 10px; padding-inline: 6px; gap: 9px; }
+  .oc-public .public-benefits svg { width: 25px; height: 25px; }
+  .oc-public .public-app-preview { justify-self: center; width: 302px; }
+  .oc-public .public-app-preview figcaption { font-size: 9px; }
+  .oc-public .public-hero__wave { height: 66px; }
+  .oc-public .public-services { margin-top: -12px; padding-bottom: 10px; }
+  .oc-public .public-services__tray { grid-template-columns: 1fr; border-radius: 22px; padding: 11px; gap: 9px; }
+  .oc-public .public-service-card { flex-direction: row; align-items: center; padding: 20px 16px; gap: 16px; }
+  .oc-public .public-service-card__icon { width: 51px; height: 57px; }
+  .oc-public .public-service-card h3 { font-size: 16px; }
+  .oc-public .public-service-card p { font-size: 12px; margin-top: 5px; line-height: 1.7; }
+  .oc-public .public-service-card__arrow { display: flex; width: 24px; height: 24px; }
+  .oc-public .public-services__note { font-size: 10px; line-height: 1.8; padding-inline: 12px; }
+  .oc-public .public-section { padding-block: 58px; }
+  .oc-public .public-eyebrow { font-size: 10px; letter-spacing: 1.5px; }
+  .oc-public .public-section h2 { font-size: 31px; letter-spacing: -.9px; }
+  .oc-public .public-section-heading > p, .oc-public .public-section-heading > div > p { font-size: 13px; line-height: 1.8; }
+  .oc-public .public-section-heading--split { flex-direction: column; align-items: flex-start; gap: 19px; }
+  .oc-public .public-how { padding-block: 44px 48px; }
+  .oc-public .public-steps { grid-template-columns: 1fr; gap: 20px; margin-top: 28px; }
+  .oc-public .public-steps li { border-top: 0; padding-top: 0; padding-left: 58px; }
+  .oc-public .public-step-number { position: absolute; left: 0; top: 0; margin: 0; border: 0; width: 38px; height: 38px; }
+  .oc-public .public-steps h3 { margin-top: 0; font-size: 16px; }
+  .oc-public .public-steps p { font-size: 14px; line-height: 1.65; color: #4c6078; }
+  .oc-public .public-how .public-review-note { margin-top: 24px; }
+  .oc-public .public-review-note { align-items: flex-start; font-size: 11px; padding: 16px; }
+  .oc-public .public-announcement-grid { grid-template-columns: 1fr; }
+  .oc-public .public-feed-state { align-items: flex-start; padding: 24px; font-size: 13px; }
+  .oc-public .public-about__grid { grid-template-columns: 1fr; gap: 24px; }
+  .oc-public .public-about__art { min-height: 260px; }
+  .oc-public .public-about__art > img { width: 175px; height: 175px; }
+  .oc-public .public-about__grid > div > p { font-size: 13px; }
+  .oc-public .public-download-strip { padding-block: 49px; }
+  .oc-public .public-download-strip__inner { grid-template-columns: 1fr; gap: 34px; }
+  .oc-public .public-download-strip h2 { font-size: 36px; }
+  .oc-public .public-download-strip p { font-size: 13px; }
+  .oc-public .public-release-status__icon { display: flex; width: 45px; height: 51px; font-size: 25px; }
+  .oc-public .public-release-status h3 { font-size: 20px; }
+  .oc-public .public-privacy__inner { gap: 13px; }
+  .oc-public .public-privacy h2 { font-size: 13px; }
+  .oc-public .public-privacy p { font-size: 11px; }
+  .oc-public .public-footer { padding-top: 37px; }
+  .oc-public .public-footer__grid { grid-template-columns: 1fr; gap: 25px; padding-bottom: 34px; }
+  .oc-public .public-brand--compact .public-brand__place { font-size: 8px; max-width: none; }
+  .oc-public .public-footer__bottom { flex-direction: column; gap: 9px; }
+  .oc-public .public-download-page { padding-block: 26px 45px; }
+  .oc-public .public-back-link { margin-bottom: 32px; }
+  .oc-public .public-download-page__grid { grid-template-columns: 1fr; gap: 38px; }
+  .oc-public .public-download-page h1 { font-size: 40px; }
+  .oc-public .public-download-page__grid > div > p { font-size: 14px; }
+  .oc-public .public-download-card { padding: 24px; }
+  .oc-public .public-download-card h2 { font-size: 24px; }
+  .oc-public .public-installation ol { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .oc-public .public-container { width: calc(100% - 32px); }
+  .oc-public .public-brand__place { max-width: 115px; font-size: 5px; }
+  .oc-public .public-header__inner { gap: 6px; }
+  .oc-public .public-header .public-brand { gap: 6px; }
+  .oc-public .public-header .public-brand__copy { padding-left: 7px; }
+  .oc-public .public-header .public-brand__name { font-size: 18px; }
+  .oc-public .public-header .public-brand > img { width: 28px; }
+  .oc-public .public-menu-toggle { width: 34px; }
+  .oc-public .public-hero h1 { font-size: 47px; }
+  .oc-public .public-hero__buttons { flex-direction: column; align-items: stretch; }
+  .oc-public .public-service-card__arrow { display: none; }
+  .oc-public .public-app-preview { width: 280px; }
+  .oc-public .public-phone__services strong { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.oc-public) { scroll-behavior: auto; }
+  .oc-public *, .oc-public *::before, .oc-public *::after { animation: none !important; transition: none !important; }
+}

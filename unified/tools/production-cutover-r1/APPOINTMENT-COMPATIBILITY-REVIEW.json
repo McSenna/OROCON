@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "checks": 14,
+  "database": "fictional SQLite memory",
+  "production_connections": 0,
+  "account_status_rewrites": 0,
+  "financial_or_kyc_authority_granted": false
+}

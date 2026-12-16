@@ -1,0 +1,53 @@
+--- consumed-r2/worker.py
++++ fresh-r3/worker.py
+@@ -6,7 +6,7 @@
+ from pathlib import Path
+ import hashlib,hmac,json,os,re,selectors,stat,subprocess,sys,time
+ 
+-ROOT=Path('/root/oroconnect-backups/official-migration-rehearsal-20261208-r2')
++ROOT=Path('/root/oroconnect-backups/official-migration-rehearsal-20261208-r3')
+ BACKUP=Path('/root/oroconnect-backups/official-upgrade-20261208-r5')
+ LIBRARY_PIN='e91d0ade4df16ff632c5556fe7b8f272316854f40d75f2b8760c55249399ac36'
+ SCHEMA_PIN='45f7c1c2e8693bff5607a797f477b4feca5e4f538bd91d3b690acb6c7a888a58'
+@@ -32,7 +32,7 @@
+     # Two fixed unit-name locations: worker's cgroup identity and parent launcher.
+     if text.count('oroconnect-official-recovery-')!=2 or text.count('-20261208-r5.service')!=2:
+         raise RuntimeError('NATIVE_SUPERVISOR_SOURCE_CONTRACT_CHANGED')
+-    text=text.replace('oroconnect-official-recovery-','oroconnect-official-migration-').replace('-20261208-r5.service','-20261208-r2.service')
++    text=text.replace('oroconnect-official-recovery-','oroconnect-official-migration-').replace('-20261208-r5.service','-20261208-r3.service')
+     hook="        if schema(socket)!=record['details']['schema_sha256']:raise Stop('RESTORED_SCHEMA_FINGERPRINT_MISMATCH')\n"
+     if text.count(hook)!=1:raise RuntimeError('MIGRATION_HOOK_CONTRACT_REQUIRED')
+     text=text.replace(hook,hook+'        migration_details=migration(socket)\n')
+@@ -114,6 +114,17 @@
+     auth_column=query("SELECT COLUMN_TYPE,IS_NULLABLE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='oro_live_v2' AND TABLE_NAME='users' AND COLUMN_NAME='auth_version'")
+     if len(auth_column)!=1 or not re.fullmatch(r'bigint(?:\(20\))? unsigned\tNO',auth_column[0]):raise Stop('EXISTING_AUTH_VERSION_SCHEMA_INCOMPATIBLE_NO_REWRITE')
+     if query('SELECT COUNT(*) FROM users WHERE auth_version IS NULL OR auth_version<0 OR auth_version>18446744073709551615')!=['0']:raise Stop('EXISTING_AUTH_VERSION_INVALID_NO_REWRITE')
++
++def statement_input(step):
++    # MariaDB 10.11 client/mysql.cc stores delimiter in char[16], including NUL.
++    # Do not let the client truncate our terminator into executable suffix text.
++    delimiter='ORO_'+step['sha256'][:8]
++    if not 1<=len(delimiter.encode('ascii'))<=15:
++        raise RuntimeError('MIGRATION_CLIENT_DELIMITER_LENGTH_REQUIRED')
++    if delimiter in step['sql']:
++        raise RuntimeError('MIGRATION_DELIMITER_COLLISION')
++    setup="SET SESSION sql_mode='STRICT_ALL_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'; SET SESSION foreign_key_checks=1; SET SESSION check_constraint_checks=1;\n"
++    return (setup+'DELIMITER '+delimiter+'\n'+step['sql']+'\n'+delimiter+'\n').encode('utf-8')
+ 
+ def migrate(lib,socket):
+     p=packet();Stop=lib['Stop'];tables=lib['TABLES']
+@@ -144,11 +155,9 @@
+     try:
+         for t in tables:baseline[t]=row_seal(lib,socket,t,columns[t],primary[t],key)
+         for step in p['statements']:
+-            delimiter='ORO_DDL_'+step['sha256'][:24]
+-            if delimiter in step['sql']:raise Stop('MIGRATION_DELIMITER_COLLISION')
+-            # Preserve each complete trigger body. No semicolon splitting and no --force.
+-            sql="SET SESSION sql_mode='STRICT_ALL_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'; SET SESSION foreign_key_checks=1; SET SESSION check_constraint_checks=1;\nDELIMITER "+delimiter+'\n'+step['sql']+'\n'+delimiter+'\n'
+-            try:lib['pipeline']([lib['client'](socket)+['--database=oro_live_v2']],input_bytes=sql.encode(),deadline=45)
++            # Submit the unchanged complete body, including internal semicolons.
++            payload=statement_input(step)
++            try:lib['pipeline']([lib['client'](socket)+['--database=oro_live_v2']],input_bytes=payload,deadline=45)
+             except Stop as e:raise Stop('MIGRATION_STEP_'+str(step['ordinal'])+'_'+str(e))from None
+         actual=query("SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA='oro_live_v2' AND TABLE_TYPE='BASE TABLE' ORDER BY TABLE_NAME")
+         if set(actual)!=set(tables)|set(p['new_tables']):raise Stop('EXACT_44_TABLES_REQUIRED')

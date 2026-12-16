@@ -1,0 +1,29 @@
+(
+set -eu
+test "$(/usr/bin/id -u):$(/usr/bin/hostname -s)" = '0:srv2145834'
+test "$(/usr/bin/systemctl show apache2.service --property=InvocationID --value)" = 'e87ce5eebe58490480805501aba4456d'
+test "$(/usr/bin/systemctl show mariadb.service --property=InvocationID --value)" = '7c8c6540be9f48a3a8b59f347c1eceb6'
+/usr/bin/timeout 5s /usr/bin/python3 -I -S -B - <<'OROCONNECT_SCHEMA_FILE_CUSTODY'
+import os,stat
+from pathlib import Path
+for name in ('/etc/oroconnect/load-production.php','/etc/oroconnect/production.env','/etc/apache2/conf-available/oroconnect-backend-v2.conf'):
+    p=Path(name);s=p.lstat()
+    if p.resolve()!=p or not stat.S_ISREG(s.st_mode) or s.st_uid!=0 or s.st_nlink!=1 or s.st_mode&0o022 or not 0<s.st_size<=131072:
+        raise SystemExit('STOP: CONFIG_CUSTODY_REQUIRED_NO_DATABASE')
+print('OFFICIAL_SCHEMA_FILE_CUSTODY_PASS_NO_CONTENT_OUTPUT')
+OROCONNECT_SCHEMA_FILE_CUSTODY
+test "$(/usr/bin/sha256sum /etc/oroconnect/load-production.php | /usr/bin/cut -d ' ' -f 1)" = 'c9636bcbf7b70c29927ab7cfc38a1b6a999d02a2840e5eb120ad807495899efc'
+test "$(/usr/bin/sha256sum /etc/oroconnect/production.env | /usr/bin/cut -d ' ' -f 1)" = 'b6608293f280ef8cad235fe49b900aad32e7021ab6dd8194fb2fc7c2b11906bd'
+test "$(/usr/bin/readlink -e /etc/apache2/conf-enabled/oroconnect-backend-v2.conf)" = '/etc/apache2/conf-available/oroconnect-backend-v2.conf'
+printf '%s\n' 'OFFICIAL_SCHEMA_DIRECT_IDENTITY_PINS_PASS'
+/usr/bin/timeout 5s /usr/bin/awk 'tolower($1)=="<directory" {print "DIRECTORY_SCOPE", $2} tolower($1)=="php_value" && tolower($2)=="auto_prepend_file" {print "PREPEND_PATH", $3}' /etc/apache2/conf-available/oroconnect-backend-v2.conf
+printf '%s\n' 'OFFICIAL_SCHEMA_DIRECT_METADATA_QUERY_STARTING'
+if /usr/bin/timeout 15s /usr/bin/mariadb --no-defaults --protocol=socket --host=localhost --user=root --skip-password --batch --skip-column-names --connect-timeout=3 --execute="START TRANSACTION READ ONLY; SELECT 'INSTANCE',@@hostname,@@port,VERSION(); SELECT 'SCHEMA',SCHEMA_NAME,DEFAULT_CHARACTER_SET_NAME,DEFAULT_COLLATION_NAME FROM information_schema.SCHEMATA WHERE SCHEMA_NAME='oro_live_v2'; SELECT 'TABLE',TABLE_NAME,TABLE_TYPE,COALESCE(ENGINE,'NULL'),COALESCE(TABLE_COLLATION,'NULL') FROM information_schema.TABLES WHERE TABLE_SCHEMA='oro_live_v2' ORDER BY TABLE_NAME; SELECT 'COLUMN',TABLE_NAME,ORDINAL_POSITION,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,EXTRA FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='oro_live_v2' AND TABLE_NAME IN ('users','residents','appointments','document_requests','complaints','registration_intakes','registration_intake_revisions','registration_intake_evidence','registration_intake_operations','registration_kyc_attempts','registration_kyc_audit','registration_kyc_deletions','document_fee_versions','document_request_fees','document_requester_checks','document_receipts','document_receipt_events','document_finance_audit','document_request_policy_snapshots','document_requester_contexts','document_eligibility_decisions') ORDER BY TABLE_NAME,ORDINAL_POSITION; SELECT 'INDEX',TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME,COALESCE(SUB_PART,0) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA='oro_live_v2' AND TABLE_NAME IN ('users','residents','appointments','document_requests','complaints','registration_intakes','registration_intake_revisions','registration_intake_evidence','registration_intake_operations','registration_kyc_attempts','registration_kyc_audit','registration_kyc_deletions','document_fee_versions','document_request_fees','document_requester_checks','document_receipts','document_receipt_events','document_finance_audit','document_request_policy_snapshots','document_requester_contexts','document_eligibility_decisions') ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX; SELECT 'TRIGGER',TRIGGER_NAME,EVENT_OBJECT_TABLE,EVENT_MANIPULATION,ACTION_TIMING,SHA2(ACTION_STATEMENT,256) FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA='oro_live_v2' ORDER BY TRIGGER_NAME; ROLLBACK;"
+then oro_schema_direct_exit=0; else oro_schema_direct_exit=$?; fi
+printf 'OFFICIAL_SCHEMA_DIRECT_QUERY_EXIT_CODE=%s\n' "$oro_schema_direct_exit"
+if [ "$oro_schema_direct_exit" -ne 0 ]; then exit "$oro_schema_direct_exit"; fi
+test "$(/usr/bin/systemctl show apache2.service --property=InvocationID --value)" = 'e87ce5eebe58490480805501aba4456d'
+test "$(/usr/bin/systemctl show mariadb.service --property=InvocationID --value)" = '7c8c6540be9f48a3a8b59f347c1eceb6'
+printf '%s\n' 'OFFICIAL_SCHEMA_DIRECT_READ_ONLY_NO_RESIDENT_ROWS_NO_CHANGES'
+printf '%s\n' 'OFFICIAL_SCHEMA_DIRECT_EXIT_CODE=0'
+)

@@ -1,0 +1,63 @@
+OROCONNECT — SINGLE CONSOLIDATED CONFIGURATION INVENTORY — 2026-12-10
+Production R11 unchanged. Existing data, original signer and v14 baseline preserved.
+
+DOCUMENTS — APPROVED VALUES STILL REQUIRED FOR EACH OF THE THREE TYPES
+Barangay Business Clearance / Barangay Certification / Certificate of Indigency:
+- Active service and approved information/requirements/supporting proof codes.
+- Residency/eligibility and purpose rules; manual exceptions and duplicate rules.
+- Policy reference, version, approval digest and validity window.
+- Approved fee/version, or an explicitly approved free zero-peso policy.
+- Authorized automatic processing criteria and staff/cashier permissions.
+- Approved template/version/signatory and issuance/payment/pickup instructions.
+- Representative/business details where required by the actual approved policy.
+Physical payment upon pickup remains; internal records are not official tax receipts.
+Local fictional policies and all-three-document integration passes do not approve
+production prices. Catalogue descriptions do not approve requirements/signatories.
+Use the existing authorized price-version editor for fees; requirements/automation
+remain reviewed private policy artifacts. No production financial permission grant.
+
+REGISTRATION — ONE APPROVAL CHECKLIST
+See BASIC-REGISTRATION-ACTIVATION-CHECKLIST.txt. Basic OCR/manual review is the
+primary design; facial comparison is optional. No real registration activation.
+
+APPOINTMENTS — ACCEPTED, PRESERVE
+APT-00000011 mobile/database/admin/notification evidence accepted. Current
+scheduling and automatic approval remain. No new duplicate booking or backend
+rewrite is needed. V14 calendar accepted physically by the owner.
+
+TEXTBEE — OFFLINE PREPARATION, NO LIVE SEND OR ACTIVATION
+Preserve TEXTBEE-PREPARATION.txt and existing consumed 404 device-not-found evidence.
+That evidence alone cannot distinguish a removed device from account/key mismatch.
+Before a provider call, an authorized operator must privately verify the same
+account/email, registered Android gateway, online status, key/device binding,
+SIM capability and currently available free quota. Do not create an account,
+purchase a plan, guess IDs or retry the failed send.
+The preserved preparation flags an exposed historical key and no reviewed private
+unified binding. Reconcile actual current consumers and protected deployment
+configuration before deciding any same-account key rotation. Never print secrets.
+Existing appointment/document/complaint guarded outboxes and duplicate/quota rules
+are retained. Do not enable generic retry paths for uncertain deliveries. Gmail
+remains authentication; SMS is a separately authorized notification channel.
+One authorized test recipient and live-send approval remain required. Report
+provider acceptance separately from confirmed handset delivery.
+
+CURRENT ACCEPTANCE AND DOCUMENT TEMPLATE DECISIONS
+Owner-confirmed v14 Camera/Gallery upload and administrator viewing PASS. Genuine
+registration Gmail/Tesseract/manual activation/login PASS locally. Those checks
+are not repeated. The frozen v15 candidate and its653 checks remain unchanged.
+The three document types passed actual local mobile forms/PHP/MariaDB/compiled
+admin PDF review/manual approval/output/status/owned pickup notifications.
+Physical Android document submission and paper printing remain NOT TESTED.
+All scans contain fixed2026 text. Certification prints Control No.2026-0420 and
+Indigency2026-1030. Confirm form-code versus unique issuance-number semantics;
+internal unique DOC references are not printed into these scans. The mission
+panel contains footwear-business wording: supply/confirm the authorized corrected
+template,real signatory/seal,year/paper and any approved unique-number field map.
+Barangay Clearance template assets are missing;no separate Certificate of
+Residency template/catalogue is implemented. No aliases or wording are invented.
+Approve PDF retention/storage/operator authority and the additive reviewed
+migration/rollback before production admission. See the detailed per-type report:
+DOCUMENT-PDF-INTEGRATION-ACCEPTANCE-REPORT.txt.
+Public registration,real-data institutional authority,final production cutover,
+physical v15 registration and APK publication remain held. TextBee is postponed
+by the owner and is not a blocker for the other accepted local features.

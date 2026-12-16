@@ -1,0 +1,76 @@
+R7 ACTUAL ACCEPTANCE FINDINGS -- 2026-12-08
+PARTIAL acceptance. Campaign FAIL, consumed. Do not retry or repeat cleanup.
+
+EVIDENCE
+Owner terminal attachment SHA256:
+6af7da845075f381e32b4c0a67273c0c2df84686b54a561dd8654343dc37ca2a
+Parsed JSON was preserved exclusively in the R7 review directory as
+OWNER-SUPPLIED-READBACK.json and OWNER-SUPPLIED-READBACK-RECONCILIATION.json.
+Garbled command echoes were not executed or treated as receipts.
+Lab 7bb855f7f5c6b61a; unit invocation 8d233d2b169f4e81bfda4cc9382b1aeb.
+Source pin 23e8d1751fa44bb6e0bbb4483bdfeb4d080448a52c771112962ddb5c160a2b6e.
+
+ACTUAL RESULTS
+78 recorded HTTP/workflow assertions PASS, none FAIL. They include owned national
+and driver synthetic uploads, real Tesseract OCR, fake OTP, immutable pending
+submission, synthetic approval race with one account/activation receipt, fresh
+resident login, restricted applicant authorization, same-account correction and
+resubmission, old OTP/attempt denial, lost-response reconciliation, no duplicate
+user/resident, and concurrent correction/approval terminal consistency.
+These are server/API assertions, not human UI/device or genuine KYC acceptance.
+No live email/model call was performed. Standalone Gmail and model evidence reused.
+Failed command php-66f6368ae0fd: schema-constraints, PDOException SQLSTATE45000.
+safe_phase RUNTIME_ADMISSION is the unchanged generic CLI phase; it does not prove
+a runtime-admission failure. The command reached its actual constraint mutation.
+The earlier OTP422 INTAKE_OTP_DRAFT_MISMATCH is an expected passing negative check,
+not the failure. Last HTTP response was successful resubmit200.
+Retention, rollback and remaining native core-service tests were NOT REACHED.
+There is no final full database-count snapshot; do not invent one.
+
+ROOT CAUSE -- HARNESS EXPECTATION, NOT AN APPLICATION CHANGE
+tools/registration-native.php schema-constraints first updates user_id on an
+already-associated intake and expects SQLSTATE class23 (foreign key).
+The actual ri_case_association BEFORE UPDATE trigger rejects changing that owner
+first, using SQLSTATE45000 / MariaDB1644 INTAKE_ACCOUNT_ASSOCIATION_IMMUTABLE.
+The harness rethrows that legitimate rejection because it expected a different
+constraint. This is the only first-mutation path in that branch. Source and
+observed SQLSTATE establish the mismatch; private error-message text was not saved.
+Do not disable the trigger, accept arbitrary errors or change the database schema.
+
+MINIMAL CORRECTION -- UNIFIED HARNESS ONLY
+The account-relinking probe now expects exact45000/1644 and is labeled ownership
+immutability. A separate new-operation INSERT with an absent parent tests the
+real FK with exact23000/1452, bypassing no constraints. A sentinel-parent existence
+check stops fixture collision. Sealed revision expects45000/1644; duplicate
+submission key expects23000/1062. Each probe rolls back even on unexpected errors
+or unexpected success. Backend/services/schema/mobile/provider behavior unchanged.
+R8 uses a fresh unit/runtime/evidence identity; no old database or request reused.
+
+OFFLINE VERIFICATION
+72 focused PHP assertions PASS with PDO/transaction doubles and no DB driver.
+Actual current native branch executes; sealed R7 branch reproduces first45000.
+Wrong SQLSTATE/error numbers, missing enforcement, unexpected exceptions, rollback
+and stop-on-failure are tested. Initial added baseline-reproduction test had a
+local eval-scope counter collision; corrected by isolated closure. Final failures0.
+8 Python packaging/preservation/admission tests PASS; one invokes the same72 PHP
+checks, so totals overlap and must not be added. Bash syntax and exact-I-S-B
+negative staging admission run locally with a nonroot UID double (Windows).
+Actual corrected MariaDB constraint enforcement remains NOT TESTED.
+
+CLOSURE / RESOURCE EVIDENCE
+Saved mysqladmin0, all owned processes absent, both ports closed with TIME_WAIT
+only, cleanup_errors empty, unit closed and root custody handoff verified.
+Production service generations unchanged. No additional cleanup is indicated.
+36 pressure samples, all cold; minimum available6907719680bytes, swap0/OOM0,
+peak286220288bytes. R7 was not cancelled for pressure. UNIT.json is the startup
+snapshot; the later closure result takes precedence. No current live process
+query or production database connection was made during local reconciliation.
+
+NEXT / DEMONSTRATION
+Review the small R8 harness correction before a fresh upload/execution; R7's
+bounded approval cannot authorize another attempt. Preserve all78 passing checks.
+Private application model factories, demo HTTPS/database/runtime configuration,
+registration genuine OTP lifecycle, standalone demo APK configuration and Android
+acceptance remain open. D02/D04 and authorized real-face scope remain unresolved.
+Staff approval retained; gestures are not validated PAD, synthetic automatic
+activation is not genuine identity verification. Production remains NO-GO.

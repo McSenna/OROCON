@@ -1,0 +1,300 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "database": "oro_live_v2",
+  "old_tables": 28,
+  "new_tables": [
+    "registration_intakes",
+    "registration_intake_revisions",
+    "registration_intake_evidence",
+    "registration_intake_operations",
+    "registration_kyc_attempts",
+    "registration_kyc_audit",
+    "registration_kyc_deletions",
+    "document_fee_versions",
+    "document_request_fees",
+    "document_requester_checks",
+    "document_receipts",
+    "document_receipt_events",
+    "document_finance_audit",
+    "document_request_policy_snapshots",
+    "document_requester_contexts",
+    "document_eligibility_decisions"
+  ],
+  "ddl_implicitly_commits": true,
+  "seed_operations": 0,
+  "historical_row_rewrites": 0,
+  "statements": [
+    {
+      "ordinal": 1,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 1,
+      "sha256": "b2970827f9bce80ef1468f5c1dc3761bca2e16fe3c5d46311322dc0e4c1cdf91",
+      "sql": "CREATE TABLE registration_intakes (\n id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,\n public_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n owner_session_hash BINARY(32) NULL,\n user_id INT UNSIGNED NULL,\n verification_log_id INT UNSIGNED NULL,\n workflow_state VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'draft',\n current_revision INT UNSIGNED NOT NULL,\n created_at DATETIME(6) NOT NULL,\n updated_at DATETIME(6) NOT NULL,\n initial_draft_expires_at DATETIME(6) NOT NULL,\n field_policy_version VARCHAR(64) NOT NULL,\n profile_policy_version VARCHAR(64) NOT NULL,\n create_request_key_hash BINARY(32) NOT NULL,\n create_payload_hash BINARY(32) NOT NULL,\n open_correction_json TEXT NULL,\n correction_event_id INT UNSIGNED NULL,\n PRIMARY KEY (id),\n UNIQUE KEY uq_ri_public (public_id),\n UNIQUE KEY uq_ri_user (user_id),\n UNIQUE KEY uq_ri_log (verification_log_id),\n UNIQUE KEY uq_ri_create (owner_session_hash,create_request_key_hash),\n KEY ix_ri_owner (owner_session_hash,workflow_state,initial_draft_expires_at),\n KEY ix_ri_state (workflow_state,updated_at),\n KEY fk_ri_event (correction_event_id),\n CONSTRAINT fk_ri_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT ON UPDATE RESTRICT,\n CONSTRAINT fk_ri_log FOREIGN KEY (verification_log_id) REFERENCES face_verification_logs(id) ON DELETE RESTRICT ON UPDATE RESTRICT,\n CONSTRAINT fk_ri_event FOREIGN KEY (correction_event_id) REFERENCES verification_review_logs(id) ON DELETE RESTRICT ON UPDATE RESTRICT,\n CONSTRAINT ck_ri_state CHECK (workflow_state IN ('draft','needs_input','awaiting_biometrics','admin_review','correction_requested','rejected','expired')),\n CONSTRAINT ck_ri_revision CHECK (current_revision BETWEEN 1 AND 2147483647),\n CONSTRAINT ck_ri_owner CHECK ((user_id IS NULL AND verification_log_id IS NULL AND owner_session_hash IS NOT NULL) OR (user_id IS NOT NULL AND verification_log_id IS NOT NULL AND owner_session_hash IS NULL)),\n CONSTRAINT ck_ri_public CHECK (public_id REGEXP '^[a-f0-9]{32}$'),\n CONSTRAINT ck_ri_correction CHECK (open_correction_json IS NULL OR JSON_VALID(open_correction_json))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+    },
+    {
+      "ordinal": 2,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 2,
+      "sha256": "7afaca09170dcfde18a263bae63cc3ca5df6fa4414a909d89ac2c70379f507aa",
+      "sql": "CREATE TABLE registration_intake_revisions (\n id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,\n intake_id BIGINT UNSIGNED NOT NULL,\n revision INT UNSIGNED NOT NULL,\n parent_revision INT UNSIGNED NULL,\n profile_id VARCHAR(64) NOT NULL,\n id_type VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n draft_expires_at DATETIME(6) NOT NULL,\n created_at DATETIME(6) NOT NULL,\n sealed_at DATETIME(6) NULL,\n evidence_set_sha256 BINARY(32) NULL,\n extraction_result_sha256 BINARY(32) NULL,\n parser_version VARCHAR(64) NOT NULL,\n field_policy_version VARCHAR(64) NOT NULL,\n submitted_details_json TEXT NULL,\n extraction_summary_json TEXT NULL,\n corrections_json TEXT NULL,\n upload_consent_json TEXT NOT NULL,\n submission_consent_json TEXT NULL,\n information_confirmed_at DATETIME(6) NULL,\n correction_request_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NULL,\n correction_scope_json TEXT NULL,\n submitted_at DATETIME(6) NULL,\n PRIMARY KEY (id),\n UNIQUE KEY uq_rir_revision (intake_id,revision),\n KEY fk_rir_parent (intake_id,parent_revision),\n CONSTRAINT fk_rir_intake FOREIGN KEY (intake_id) REFERENCES registration_intakes(id) ON DELETE RESTRICT ON UPDATE RESTRICT,\n CONSTRAINT fk_rir_parent FOREIGN KEY (intake_id,parent_revision) REFERENCES registration_intake_revisions(intake_id,revision) ON DELETE RESTRICT ON UPDATE RESTRICT,\n CONSTRAINT ck_rir_revision CHECK (revision BETWEEN 1 AND 2147483647 AND ((revision=1 AND parent_revision IS NULL) OR (revision>1 AND parent_revision=revision-1))),\n CONSTRAINT ck_rir_type CHECK (id_type IN ('national_id','postal_id','drivers_license')),\n CONSTRAINT ck_rir_json CHECK (JSON_VALID(upload_consent_json) AND (submission_consent_json IS NULL OR JSON_VALID(submission_consent_json)) AND (submitted_details_json IS NULL OR JSON_VALID(submitted_details_json)) AND (extraction_summary_json IS NULL OR JSON_VALID(extraction_summary_json)) AND (corrections_json IS NULL OR JSON_VALID(corrections_json)) AND (correction_scope_json IS NULL OR JSON_VALID(correction_scope_json))),\n CONSTRAINT ck_rir_sealed CHECK (sealed_at IS NULL OR (submitted_at IS NOT NULL AND information_confirmed_at IS NOT NULL AND submitted_details_json IS NOT NULL AND submission_consent_json IS NOT NULL AND extraction_summary_json IS NOT NULL AND corrections_json IS NOT NULL AND evidence_set_sha256 IS NOT NULL AND extraction_result_sha256 IS NOT NULL))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+    },
+    {
+      "ordinal": 3,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 3,
+      "sha256": "387b77ed1bc554a92e36869685187c6d3f58d4d7db0c1f9d9f57ba2a3b00eca0",
+      "sql": "CREATE TABLE registration_intake_evidence (\n id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,\n public_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n revision_id BIGINT UNSIGNED NOT NULL,\n side VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n storage_reference VARCHAR(255) NOT NULL,\n mime VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n byte_count INT UNSIGNED NOT NULL,\n content_sha256 BINARY(32) NOT NULL,\n declared_capture_source VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n created_at DATETIME(6) NOT NULL,\n extraction_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NULL,\n extraction_outcome VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NULL,\n observed_fields_json TEXT NULL,\n recognized_type VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NULL,\n issues_json TEXT NULL,\n parser_version VARCHAR(64) NULL,\n completeness_label VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NULL,\n processing_ms INT UNSIGNED NULL,\n processed_at DATETIME(6) NULL,\n retention_state VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'retained',\n purge_after DATETIME(6) NULL,\n purged_at DATETIME(6) NULL,\n PRIMARY KEY (id),\n UNIQUE KEY uq_rie_public (public_id),\n UNIQUE KEY uq_rie_side (revision_id,side),\n UNIQUE KEY uq_rie_extraction (extraction_id),\n CONSTRAINT fk_rie_revision FOREIGN KEY (revision_id) REFERENCES registration_intake_revisions(id) ON DELETE RESTRICT ON UPDATE RESTRICT,\n CONSTRAINT ck_rie_public CHECK (public_id REGEXP '^[a-f0-9]{32}$'),\n CONSTRAINT ck_rie_envelope CHECK (side IN ('front','back') AND mime IN ('image/jpeg','image/png') AND byte_count BETWEEN 1 AND 4000000 AND declared_capture_source IN ('camera','gallery','unverified')),\n CONSTRAINT ck_rie_retention CHECK (retention_state IN ('retained','held','purged')),\n CONSTRAINT ck_rie_result CHECK ((processed_at IS NULL AND extraction_id IS NULL AND extraction_outcome IS NULL AND observed_fields_json IS NULL AND recognized_type IS NULL AND issues_json IS NULL AND parser_version IS NULL AND completeness_label IS NULL AND processing_ms IS NULL) OR (processed_at IS NOT NULL AND extraction_id IS NOT NULL AND extraction_outcome IS NOT NULL AND completeness_label IS NOT NULL AND extraction_id REGEXP '^[a-f0-9]{32}$' AND extraction_outcome IN ('content_recognized','review_required') AND observed_fields_json IS NOT NULL AND issues_json IS NOT NULL AND parser_version IS NOT NULL AND completeness_label IN ('high','medium','low') AND processing_ms IS NOT NULL AND (recognized_type IS NULL OR recognized_type IN ('national_id','postal_id','drivers_license')))),\n CONSTRAINT ck_rie_json CHECK ((observed_fields_json IS NULL OR JSON_VALID(observed_fields_json)) AND (issues_json IS NULL OR JSON_VALID(issues_json)))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+    },
+    {
+      "ordinal": 4,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 4,
+      "sha256": "f19fa21d746cd4d620880c4ddcf0df0c339697e30c22a91b8f6494c3123560ba",
+      "sql": "CREATE TABLE registration_intake_operations (\n id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,\n intake_id BIGINT UNSIGNED NOT NULL,\n revision INT UNSIGNED NULL,\n action VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n request_key_hash BINARY(32) NOT NULL,\n payload_hash BINARY(32) NOT NULL,\n status VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n started_at DATETIME(6) NULL,\n completed_at DATETIME(6) NULL,\n reservation_token_hash BINARY(32) NULL,\n lease_expires_at DATETIME(6) NULL,\n result_code VARCHAR(64) NULL,\n response_schema_json TEXT NULL,\n PRIMARY KEY (id),\n UNIQUE KEY uq_rio_request (intake_id,action,request_key_hash),\n KEY fk_rio_revision (intake_id,revision),\n CONSTRAINT fk_rio_intake FOREIGN KEY (intake_id) REFERENCES registration_intakes(id) ON DELETE RESTRICT ON UPDATE RESTRICT,\n CONSTRAINT fk_rio_revision FOREIGN KEY (intake_id,revision) REFERENCES registration_intake_revisions(intake_id,revision) ON DELETE RESTRICT ON UPDATE RESTRICT,\n CONSTRAINT ck_rio_state CHECK (status IN ('reserved','running','succeeded','failed','uncertain')),\n CONSTRAINT ck_rio_json CHECK (response_schema_json IS NULL OR JSON_VALID(response_schema_json))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+    },
+    {
+      "ordinal": 5,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 5,
+      "sha256": "e7bcd66c18ab042d147b415abdb736281c7cc22cc496daa8920183e1059b8465",
+      "sql": "CREATE TRIGGER ri_revision_immutable BEFORE UPDATE ON registration_intake_revisions FOR EACH ROW\nmetadata_guard: BEGIN\n IF (OLD.id <=> NEW.id) AND (OLD.intake_id <=> NEW.intake_id) AND (OLD.revision <=> NEW.revision) AND (OLD.parent_revision <=> NEW.parent_revision) AND (OLD.profile_id <=> NEW.profile_id) AND (OLD.id_type <=> NEW.id_type) AND (OLD.draft_expires_at <=> NEW.draft_expires_at) AND (OLD.created_at <=> NEW.created_at) AND (OLD.sealed_at <=> NEW.sealed_at) AND (OLD.evidence_set_sha256 <=> NEW.evidence_set_sha256) AND (OLD.extraction_result_sha256 <=> NEW.extraction_result_sha256) AND (OLD.parser_version <=> NEW.parser_version) AND (OLD.field_policy_version <=> NEW.field_policy_version) AND (OLD.upload_consent_json <=> NEW.upload_consent_json) AND (OLD.submission_consent_json <=> NEW.submission_consent_json) AND (OLD.information_confirmed_at <=> NEW.information_confirmed_at) AND (OLD.correction_request_id <=> NEW.correction_request_id) AND (OLD.correction_scope_json <=> NEW.correction_scope_json) AND (OLD.submitted_at <=> NEW.submitted_at) AND NEW.submitted_details_json=NEW.extraction_summary_json AND NEW.submitted_details_json=NEW.corrections_json AND JSON_UNQUOTE(JSON_EXTRACT(NEW.submitted_details_json,'$.retained'))='false' AND EXISTS(SELECT 1 FROM registration_intake_operations permission_row WHERE permission_row.intake_id=OLD.intake_id AND permission_row.revision=OLD.revision AND permission_row.action='retention_reserved' AND permission_row.status='succeeded' AND JSON_UNQUOTE(JSON_EXTRACT(permission_row.response_schema_json,'$.category'))='intake_metadata' AND JSON_UNQUOTE(JSON_EXTRACT(permission_row.response_schema_json,'$.asset.revision_id'))=CAST(OLD.id AS CHAR) AND JSON_UNQUOTE(JSON_EXTRACT(permission_row.response_schema_json,'$.asset.privacy_nonce'))=JSON_UNQUOTE(JSON_EXTRACT(NEW.submitted_details_json,'$.privacy_nonce'))) THEN\n  LEAVE metadata_guard;\n END IF;\n\n IF NOT (OLD.id <=> NEW.id) OR OLD.sealed_at IS NOT NULL OR NOT (OLD.intake_id <=> NEW.intake_id) OR NOT (OLD.revision <=> NEW.revision) OR NOT (OLD.parent_revision <=> NEW.parent_revision) OR NOT (OLD.profile_id <=> NEW.profile_id) OR NOT (OLD.id_type <=> NEW.id_type) OR NOT (OLD.created_at <=> NEW.created_at) OR NOT (OLD.draft_expires_at <=> NEW.draft_expires_at) OR NOT (OLD.upload_consent_json <=> NEW.upload_consent_json) OR NOT (OLD.correction_request_id <=> NEW.correction_request_id) OR NOT (OLD.correction_scope_json <=> NEW.correction_scope_json) THEN\n  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_REVISION_IMMUTABLE';\n END IF;\nEND;"
+    },
+    {
+      "ordinal": 6,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 6,
+      "sha256": "d88b507000d1bd56162fbd1036fde8ee03d00834798e76aaaa0b4ad42dd89553",
+      "sql": "CREATE TRIGGER ri_revision_preserve BEFORE DELETE ON registration_intake_revisions FOR EACH ROW\n SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_HISTORY_PRESERVED';"
+    },
+    {
+      "ordinal": 7,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 7,
+      "sha256": "502ed630e8394c054dbf1e2d99fb936e5afab5016de4ea61b4fe026f8cde3553",
+      "sql": "CREATE TRIGGER ri_evidence_immutable BEFORE UPDATE ON registration_intake_evidence FOR EACH ROW\nretention_guard: BEGIN\n DECLARE sealed DATETIME(6);\n IF (OLD.id <=> NEW.id) AND (OLD.public_id <=> NEW.public_id) AND (OLD.revision_id <=> NEW.revision_id) AND (OLD.side <=> NEW.side) AND (OLD.storage_reference <=> NEW.storage_reference) AND (OLD.mime <=> NEW.mime) AND (OLD.byte_count <=> NEW.byte_count) AND (OLD.content_sha256 <=> NEW.content_sha256) AND (OLD.declared_capture_source <=> NEW.declared_capture_source) AND (OLD.created_at <=> NEW.created_at) AND (OLD.extraction_id <=> NEW.extraction_id) AND (OLD.extraction_outcome <=> NEW.extraction_outcome) AND (OLD.recognized_type <=> NEW.recognized_type) AND (OLD.parser_version <=> NEW.parser_version) AND (OLD.completeness_label <=> NEW.completeness_label) AND (OLD.processing_ms <=> NEW.processing_ms) AND (OLD.processed_at <=> NEW.processed_at) AND (OLD.retention_state <=> NEW.retention_state) AND (OLD.purge_after <=> NEW.purge_after) AND (OLD.purged_at <=> NEW.purged_at) AND OLD.processed_at IS NOT NULL AND NEW.issues_json='[]' AND JSON_UNQUOTE(JSON_EXTRACT(NEW.observed_fields_json,'$.retained'))='false' AND EXISTS(SELECT 1 FROM registration_intake_operations permission_row WHERE permission_row.intake_id=(SELECT intake_id FROM registration_intake_revisions WHERE id=OLD.revision_id) AND permission_row.revision=(SELECT revision FROM registration_intake_revisions WHERE id=OLD.revision_id) AND permission_row.action='retention_reserved' AND permission_row.status='succeeded' AND JSON_UNQUOTE(JSON_EXTRACT(permission_row.response_schema_json,'$.category'))='intake_metadata' AND JSON_UNQUOTE(JSON_EXTRACT(permission_row.response_schema_json,'$.asset.revision_id'))=CAST(OLD.revision_id AS CHAR) AND JSON_UNQUOTE(JSON_EXTRACT(permission_row.response_schema_json,'$.asset.privacy_nonce'))=JSON_UNQUOTE(JSON_EXTRACT(NEW.observed_fields_json,'$.privacy_nonce'))) THEN\n  LEAVE retention_guard;\n END IF;\n\n IF NOT (OLD.retention_state <=> NEW.retention_state) OR NOT (OLD.purged_at <=> NEW.purged_at) THEN\n  IF OLD.retention_state='retained' AND NEW.retention_state='purged' AND OLD.purged_at IS NULL AND NEW.purged_at IS NOT NULL\n   AND (OLD.id <=> NEW.id) AND (OLD.public_id <=> NEW.public_id) AND (OLD.revision_id <=> NEW.revision_id) AND (OLD.side <=> NEW.side) AND (OLD.storage_reference <=> NEW.storage_reference) AND (OLD.mime <=> NEW.mime) AND (OLD.byte_count <=> NEW.byte_count) AND (OLD.content_sha256 <=> NEW.content_sha256) AND (OLD.declared_capture_source <=> NEW.declared_capture_source) AND (OLD.created_at <=> NEW.created_at) AND (OLD.extraction_id <=> NEW.extraction_id) AND (OLD.extraction_outcome <=> NEW.extraction_outcome) AND (OLD.observed_fields_json <=> NEW.observed_fields_json) AND (OLD.recognized_type <=> NEW.recognized_type) AND (OLD.issues_json <=> NEW.issues_json) AND (OLD.parser_version <=> NEW.parser_version) AND (OLD.completeness_label <=> NEW.completeness_label) AND (OLD.processing_ms <=> NEW.processing_ms) AND (OLD.processed_at <=> NEW.processed_at) AND (OLD.purge_after <=> NEW.purge_after)\n   AND EXISTS(SELECT 1 FROM registration_intake_operations o WHERE o.revision=(SELECT r.revision FROM registration_intake_revisions r WHERE r.id=OLD.revision_id)\n    AND o.intake_id=(SELECT r.intake_id FROM registration_intake_revisions r WHERE r.id=OLD.revision_id) AND o.action='retention_deleted' AND o.status='succeeded' AND JSON_UNQUOTE(JSON_EXTRACT(o.response_schema_json,'$.category'))='source_images'\n    AND JSON_UNQUOTE(JSON_EXTRACT(o.response_schema_json,'$.evidence_id'))=OLD.public_id) THEN\n   LEAVE retention_guard;\n  END IF;\n  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_RETENTION_AUTHORIZATION_REQUIRED';\n END IF;\n SELECT sealed_at INTO sealed FROM registration_intake_revisions WHERE id=OLD.revision_id;\nIF NOT (OLD.id <=> NEW.id) OR sealed IS NOT NULL OR OLD.processed_at IS NOT NULL OR NOT (OLD.public_id <=> NEW.public_id) OR NOT (OLD.revision_id <=> NEW.revision_id) OR NOT (OLD.side <=> NEW.side) OR NOT (OLD.storage_reference <=> NEW.storage_reference) OR NOT (OLD.mime <=> NEW.mime) OR NOT (OLD.byte_count <=> NEW.byte_count) OR NOT (OLD.content_sha256 <=> NEW.content_sha256) OR NOT (OLD.declared_capture_source <=> NEW.declared_capture_source) OR NOT (OLD.created_at <=> NEW.created_at) THEN\n  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_EVIDENCE_IMMUTABLE';\n END IF;\nEND;"
+    },
+    {
+      "ordinal": 8,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 8,
+      "sha256": "4062312d9192b4e51d45269eee447a95654941e7ee7fce737ebfacbb07ec8ca8",
+      "sql": "CREATE TRIGGER ri_evidence_insert BEFORE INSERT ON registration_intake_evidence FOR EACH ROW\nBEGIN\n DECLARE sealed DATETIME(6);\n SELECT sealed_at INTO sealed FROM registration_intake_revisions WHERE id=NEW.revision_id;\n IF sealed IS NOT NULL THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_REVISION_IMMUTABLE'; END IF;\nEND;"
+    },
+    {
+      "ordinal": 9,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 9,
+      "sha256": "cf04eae631e547586847bce264c18ced4866f6c9fd9d410879255b39dcb7f2dd",
+      "sql": "CREATE TRIGGER ri_evidence_preserve BEFORE DELETE ON registration_intake_evidence FOR EACH ROW\n SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_HISTORY_PRESERVED';"
+    },
+    {
+      "ordinal": 10,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 10,
+      "sha256": "63842a24a801eccab6b0eeed74e45a96ae85fe5ecf80b8ecc0a36459ac789716",
+      "sql": "CREATE TRIGGER ri_operation_immutable BEFORE UPDATE ON registration_intake_operations FOR EACH ROW\nmetadata_guard: BEGIN\n IF (OLD.id <=> NEW.id) AND (OLD.intake_id <=> NEW.intake_id) AND (OLD.revision <=> NEW.revision) AND (OLD.action <=> NEW.action) AND (OLD.request_key_hash <=> NEW.request_key_hash) AND (OLD.payload_hash <=> NEW.payload_hash) AND (OLD.status <=> NEW.status) AND (OLD.started_at <=> NEW.started_at) AND (OLD.completed_at <=> NEW.completed_at) AND (OLD.reservation_token_hash <=> NEW.reservation_token_hash) AND (OLD.lease_expires_at <=> NEW.lease_expires_at) AND (OLD.result_code <=> NEW.result_code) AND OLD.action='review' AND JSON_UNQUOTE(JSON_EXTRACT(NEW.response_schema_json,'$.retained'))='false' AND EXISTS(SELECT 1 FROM registration_intake_operations permission_row WHERE permission_row.intake_id=OLD.intake_id AND permission_row.revision=OLD.revision AND permission_row.action='retention_reserved' AND permission_row.status='succeeded' AND JSON_UNQUOTE(JSON_EXTRACT(permission_row.response_schema_json,'$.category'))='intake_metadata' AND JSON_UNQUOTE(JSON_EXTRACT(permission_row.response_schema_json,'$.asset.revision_id'))=CAST((SELECT id FROM registration_intake_revisions WHERE intake_id=OLD.intake_id AND revision=OLD.revision) AS CHAR) AND JSON_UNQUOTE(JSON_EXTRACT(permission_row.response_schema_json,'$.asset.privacy_nonce'))=JSON_UNQUOTE(JSON_EXTRACT(NEW.response_schema_json,'$.privacy_nonce'))) THEN\n  LEAVE metadata_guard;\n END IF;\n\n IF NOT (OLD.id <=> NEW.id) OR OLD.status IN ('succeeded','failed','uncertain') OR NOT (OLD.intake_id <=> NEW.intake_id) OR NOT (OLD.action <=> NEW.action) OR NOT (OLD.revision <=> NEW.revision) OR NOT (OLD.request_key_hash <=> NEW.request_key_hash) OR NOT (OLD.payload_hash <=> NEW.payload_hash) THEN\n  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_OPERATION_IMMUTABLE';\n END IF;\nEND;"
+    },
+    {
+      "ordinal": 11,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 11,
+      "sha256": "856410250caf27f43dc8c79fedc04afa89a3ad7ebe503177e4d0a80baaaab08a",
+      "sql": "CREATE TRIGGER ri_operation_preserve BEFORE DELETE ON registration_intake_operations FOR EACH ROW\n SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_HISTORY_PRESERVED';"
+    },
+    {
+      "ordinal": 12,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 12,
+      "sha256": "cebad29cf9359f3b018a3d0a292f07d8032602fabdace007b78b7e4525207edf",
+      "sql": "CREATE TRIGGER ri_case_association BEFORE UPDATE ON registration_intakes FOR EACH ROW\nBEGIN\n DECLARE matched INT;\n IF NOT (OLD.id <=> NEW.id) OR NOT (OLD.public_id <=> NEW.public_id) OR (OLD.user_id IS NOT NULL AND (NOT (OLD.user_id <=> NEW.user_id) OR NOT (OLD.verification_log_id <=> NEW.verification_log_id) OR NEW.owner_session_hash IS NOT NULL)) THEN\n  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_ACCOUNT_ASSOCIATION_IMMUTABLE';\n END IF;\n IF OLD.user_id IS NULL AND NEW.user_id IS NOT NULL THEN\n  SELECT COUNT(*) INTO matched FROM users u JOIN face_verification_logs l ON l.user_id=u.id WHERE u.id=NEW.user_id AND l.id=NEW.verification_log_id AND u.role='resident' AND u.verification_status='pending' AND l.verification_status IN ('pending','under_review');\n  IF matched<>1 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_PENDING_ASSOCIATION_REQUIRED'; END IF;\n END IF;\nEND;"
+    },
+    {
+      "ordinal": 13,
+      "source": "backend/migrations/20261129_registration_intake_a2.sql",
+      "source_sha256": "31964b13b90900460970f5584324156afee7cab69fb674f6cb3930d95bec4831",
+      "source_block": 13,
+      "sha256": "bed33c6d73e256d12ffedf8468f1c3d52e5f60756c1c3ab794891d4cf5ff795a",
+      "sql": "CREATE TRIGGER ri_case_insert BEFORE INSERT ON registration_intakes FOR EACH ROW\nBEGIN\n DECLARE matched INT;\n IF NEW.user_id IS NOT NULL THEN\n  SELECT COUNT(*) INTO matched FROM users u JOIN face_verification_logs l ON l.user_id=u.id WHERE u.id=NEW.user_id AND l.id=NEW.verification_log_id AND u.role='resident' AND u.verification_status='pending' AND l.verification_status IN ('pending','under_review');\n  IF matched<>1 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_PENDING_ASSOCIATION_REQUIRED'; END IF;\n END IF;\nEND;"
+    },
+    {
+      "ordinal": 14,
+      "source": "backend/migrations/20261130_registration_kyc_development.sql",
+      "source_sha256": "3aaac8816d3396f49eb3ae9306fbc31140d9ccd69d2758375c364e065ff45164",
+      "source_block": 1,
+      "sha256": "22ddda64424edb958011f6176b132f95286f4c8175533cf746885349e632660b",
+      "sql": "CREATE TABLE registration_kyc_attempts (\r\n attempt_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\r\n intake_id BIGINT UNSIGNED NOT NULL,\r\n user_id INT UNSIGNED NOT NULL,\r\n revision INT UNSIGNED NOT NULL,\r\n evidence_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\r\n version INT UNSIGNED NOT NULL,\r\n state VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\r\n expires_at BIGINT UNSIGNED NOT NULL,\r\n provider_session_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,\r\n payload_envelope MEDIUMTEXT NOT NULL,\r\n PRIMARY KEY(attempt_id),\r\n UNIQUE KEY uq_rka_intake_revision(intake_id,revision),\r\n UNIQUE KEY uq_rka_provider(provider_session_id),\r\n KEY fk_rka_owner(user_id),\r\n KEY fk_rka_revision(intake_id,revision),\r\n KEY fk_rka_evidence(evidence_id),\r\n CONSTRAINT fk_rka_intake FOREIGN KEY (intake_id) REFERENCES registration_intakes(id) ON DELETE RESTRICT ON UPDATE RESTRICT,\r\n CONSTRAINT fk_rka_owner FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT ON UPDATE RESTRICT,\r\n CONSTRAINT fk_rka_revision FOREIGN KEY (intake_id,revision) REFERENCES registration_intake_revisions(intake_id,revision) ON DELETE RESTRICT ON UPDATE RESTRICT,\r\n CONSTRAINT fk_rka_evidence FOREIGN KEY (evidence_id) REFERENCES registration_intake_evidence(public_id) ON DELETE RESTRICT ON UPDATE RESTRICT,\r\n CONSTRAINT ck_rka_id CHECK(attempt_id REGEXP '^[a-f0-9]{32}$' AND evidence_id REGEXP '^[a-f0-9]{32}$'),\r\n CONSTRAINT ck_rka_version CHECK(version>0 AND expires_at>0),\r\n CONSTRAINT ck_rka_state CHECK(state IN('capture_pending','provider_creating','provider_capture_pending','provider_processing','manual_review_required','manual_review_pending','expired','cancelled','assessment_complete')),\r\n CONSTRAINT ck_rka_payload CHECK(JSON_VALID(payload_envelope))\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+    },
+    {
+      "ordinal": 15,
+      "source": "backend/migrations/20261130_registration_kyc_development.sql",
+      "source_sha256": "3aaac8816d3396f49eb3ae9306fbc31140d9ccd69d2758375c364e065ff45164",
+      "source_block": 2,
+      "sha256": "0b8ebb0f7618754108e282ef7e4bd19f0388d53839127387ae10ecfaadbe6ea6",
+      "sql": "CREATE TABLE registration_kyc_audit (\r\n attempt_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\r\n sequence_number INT UNSIGNED NOT NULL,\r\n event_code VARCHAR(80) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\r\n actor_id INT UNSIGNED NOT NULL,\r\n recorded_at BIGINT UNSIGNED NOT NULL,\r\n PRIMARY KEY(attempt_id,sequence_number),\r\n CONSTRAINT fk_rkaudit_attempt FOREIGN KEY (attempt_id) REFERENCES registration_kyc_attempts(attempt_id) ON DELETE RESTRICT ON UPDATE RESTRICT,\r\n CONSTRAINT ck_rkaudit_event CHECK(sequence_number>0 AND event_code REGEXP '^[a-z][a-z0-9_]{0,79}$' AND actor_id>0 AND recorded_at>0)\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+    },
+    {
+      "ordinal": 16,
+      "source": "backend/migrations/20261130_registration_kyc_development.sql",
+      "source_sha256": "3aaac8816d3396f49eb3ae9306fbc31140d9ccd69d2758375c364e065ff45164",
+      "source_block": 3,
+      "sha256": "ee54e8cab0024676e3146cf172e5a1e9baef5e61acc4c5e1c6ea33bc91064a78",
+      "sql": "CREATE TABLE registration_kyc_deletions (\r\n request_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\r\n attempt_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\r\n evidence_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\r\n actor_id INT UNSIGNED NOT NULL,\r\n policy_version VARCHAR(64) NOT NULL,\r\n reason_code VARCHAR(32) NOT NULL,\r\n state VARCHAR(16) NOT NULL,\r\n requested_at BIGINT UNSIGNED NOT NULL,\r\n completed_at BIGINT UNSIGNED NULL,\r\n PRIMARY KEY(request_id),\r\n UNIQUE KEY uq_rkd_evidence(attempt_id,evidence_id),\r\n CONSTRAINT fk_rkd_attempt FOREIGN KEY (attempt_id) REFERENCES registration_kyc_attempts(attempt_id) ON DELETE RESTRICT ON UPDATE RESTRICT,\r\n CONSTRAINT ck_rkd_id CHECK(request_id REGEXP '^[a-f0-9]{32}$' AND evidence_id REGEXP '^[a-f0-9]{32}$'),\r\n CONSTRAINT ck_rkd_state CHECK(state IN('requested','deleting','deleted','uncertain','held')),\r\n CONSTRAINT ck_rkd_completion CHECK((state='deleted' AND completed_at IS NOT NULL) OR (state<>'deleted' AND completed_at IS NULL))\r\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+    },
+    {
+      "ordinal": 17,
+      "source": "backend/migrations/20261130_registration_kyc_development.sql",
+      "source_sha256": "3aaac8816d3396f49eb3ae9306fbc31140d9ccd69d2758375c364e065ff45164",
+      "source_block": 4,
+      "sha256": "26a2fe94dea1911bb4eb91b88dff47b2d69f52b2ed00a7d8426cdd6cd3fc2289",
+      "sql": "CREATE TRIGGER rkyc_audit_no_update BEFORE UPDATE ON registration_kyc_audit FOR EACH ROW\r\n SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='KYC_AUDIT_IMMUTABLE';"
+    },
+    {
+      "ordinal": 18,
+      "source": "backend/migrations/20261130_registration_kyc_development.sql",
+      "source_sha256": "3aaac8816d3396f49eb3ae9306fbc31140d9ccd69d2758375c364e065ff45164",
+      "source_block": 5,
+      "sha256": "982cfa0a10f7494dd54193fa487bc721db957928d7d76a622c87437dcd9dd537",
+      "sql": "CREATE TRIGGER rkyc_audit_no_delete BEFORE DELETE ON registration_kyc_audit FOR EACH ROW\r\n SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='KYC_AUDIT_PRESERVED';"
+    },
+    {
+      "ordinal": 19,
+      "source": "backend/migrations/20261130_registration_kyc_development.sql",
+      "source_sha256": "3aaac8816d3396f49eb3ae9306fbc31140d9ccd69d2758375c364e065ff45164",
+      "source_block": 6,
+      "sha256": "606e86573044fc2f9eb4b29e5e3067c4d4504bfa81867be61d67de98e0b59d36",
+      "sql": "CREATE TRIGGER rkyc_attempt_no_delete BEFORE DELETE ON registration_kyc_attempts FOR EACH ROW\r\n SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='KYC_ATTEMPT_PRESERVED';"
+    },
+    {
+      "ordinal": 20,
+      "source": "backend/migrations/UnifiedDocumentSchema.php",
+      "source_sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "source_block": 1,
+      "sha256": "ed2a6c51b2cf93b10f02283c92255b6a8e71af308f7181d023401888dca8f548",
+      "sql": "CREATE TABLE document_fee_versions (sequence_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,id CHAR(32) NOT NULL UNIQUE,\n                document_type VARCHAR(255) NOT NULL,amount_centavos INTEGER NOT NULL CHECK(amount_centavos BETWEEN 0 AND 2147483647),\n                currency CHAR(3) NOT NULL CHECK(currency='PHP'),policy_ref VARCHAR(120) NOT NULL,actor_id INT UNSIGNED NOT NULL,\n                operation_key CHAR(64) NOT NULL UNIQUE,payload_sha256 CHAR(64) NOT NULL,created_at DATETIME NOT NULL,\n                FOREIGN KEY(actor_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+    },
+    {
+      "ordinal": 21,
+      "source": "backend/migrations/UnifiedDocumentSchema.php",
+      "source_sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "source_block": 2,
+      "sha256": "28d17210ff8f5ea4a1eb3e34a6def7eb525c99de251d372dda399b24c5c33f53",
+      "sql": "CREATE TABLE document_request_fees (request_id INT UNSIGNED PRIMARY KEY,fee_version_id CHAR(32) NULL,\n                amount_centavos INTEGER NULL CHECK(amount_centavos IS NULL OR amount_centavos BETWEEN 0 AND 2147483647),\n                currency CHAR(3) NOT NULL CHECK(currency='PHP'),created_at DATETIME NOT NULL,\n                CHECK((fee_version_id IS NULL AND amount_centavos IS NULL) OR (fee_version_id IS NOT NULL AND amount_centavos IS NOT NULL)),\n                FOREIGN KEY(request_id) REFERENCES document_requests(id),FOREIGN KEY(fee_version_id) REFERENCES document_fee_versions(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+    },
+    {
+      "ordinal": 22,
+      "source": "backend/migrations/UnifiedDocumentSchema.php",
+      "source_sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "source_block": 3,
+      "sha256": "5efc5cfe83abea34676448e2a012c781e7cab30576b5608afe3fd37fc937721d",
+      "sql": "CREATE TABLE document_requester_checks (sequence_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,id CHAR(32) NOT NULL UNIQUE,request_id INT UNSIGNED NOT NULL,\n                owner_user_id INT UNSIGNED NULL,resident_id INT UNSIGNED NULL,actor_id INT UNSIGNED NOT NULL,\n                outcome VARCHAR(20) NOT NULL CHECK(outcome IN ('verified','mismatch','manual_review')),\n                reason_code VARCHAR(40) NOT NULL,policy_ref VARCHAR(120) NOT NULL,\n                operation_key CHAR(64) NOT NULL UNIQUE,payload_sha256 CHAR(64) NOT NULL,created_at DATETIME NOT NULL,\n                FOREIGN KEY(request_id) REFERENCES document_requests(id),FOREIGN KEY(owner_user_id) REFERENCES users(id),\n                FOREIGN KEY(resident_id) REFERENCES residents(id),FOREIGN KEY(actor_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+    },
+    {
+      "ordinal": 23,
+      "source": "backend/migrations/UnifiedDocumentSchema.php",
+      "source_sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "source_block": 4,
+      "sha256": "f1ebf8258cb4c92de3fa94900fe0139c15ecc3d34ec4aab4b9f9999ec10a788a",
+      "sql": "CREATE TABLE document_receipts (id CHAR(32) PRIMARY KEY,receipt_number VARCHAR(48) NOT NULL UNIQUE,\n                request_id INT UNSIGNED NOT NULL UNIQUE,owner_user_id INT UNSIGNED NULL,resident_id INT UNSIGNED NULL,\n                amount_centavos INTEGER NOT NULL CHECK(amount_centavos BETWEEN 0 AND 2147483647),currency CHAR(3) NOT NULL CHECK(currency='PHP'),\n                payment_ref VARCHAR(120) NOT NULL UNIQUE,evidence_sha256 CHAR(64) NOT NULL,actor_id INT UNSIGNED NOT NULL,\n                operation_key CHAR(64) NOT NULL UNIQUE,payload_sha256 CHAR(64) NOT NULL,created_at DATETIME NOT NULL,\n                FOREIGN KEY(request_id) REFERENCES document_requests(id),FOREIGN KEY(owner_user_id) REFERENCES users(id),\n                FOREIGN KEY(resident_id) REFERENCES residents(id),FOREIGN KEY(actor_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+    },
+    {
+      "ordinal": 24,
+      "source": "backend/migrations/UnifiedDocumentSchema.php",
+      "source_sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "source_block": 5,
+      "sha256": "89a3d27706c6fb28a67fc8cc8c9a743abb5ef45596b417f1735a9425c014aff9",
+      "sql": "CREATE TABLE document_receipt_events (id CHAR(32) PRIMARY KEY,receipt_id CHAR(32) NOT NULL UNIQUE,\n                kind VARCHAR(12) NOT NULL CHECK(kind IN ('refund','void')),ledger_ref VARCHAR(120) NOT NULL UNIQUE,\n                evidence_sha256 CHAR(64) NOT NULL,actor_id INT UNSIGNED NOT NULL,reason_code VARCHAR(40) NOT NULL,\n                operation_key CHAR(64) NOT NULL UNIQUE,payload_sha256 CHAR(64) NOT NULL,created_at DATETIME NOT NULL,\n                FOREIGN KEY(receipt_id) REFERENCES document_receipts(id),FOREIGN KEY(actor_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+    },
+    {
+      "ordinal": 25,
+      "source": "backend/migrations/UnifiedDocumentSchema.php",
+      "source_sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "source_block": 6,
+      "sha256": "a9f5f4a04d4f12e741dafe1bb83d893f7b3feef2ba71654cfff31955be2697c8",
+      "sql": "CREATE TABLE document_finance_audit (id CHAR(32) PRIMARY KEY,actor_id INT UNSIGNED NOT NULL,request_id INT UNSIGNED NOT NULL,\n                event_type VARCHAR(48) NOT NULL,metadata_json TEXT NOT NULL,created_at DATETIME NOT NULL,\n                FOREIGN KEY(actor_id) REFERENCES users(id),FOREIGN KEY(request_id) REFERENCES document_requests(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+    },
+    {
+      "ordinal": 26,
+      "source": "backend/migrations/UnifiedDocumentSchema.php",
+      "source_sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "source_block": 7,
+      "sha256": "8b43553507d6d84d2b012d4d12f61990af7c3cc860bdf500f14729b52951e3f9",
+      "sql": "CREATE INDEX idx_requester_current ON document_requester_checks(request_id,sequence_id)"
+    },
+    {
+      "ordinal": 27,
+      "source": "backend/migrations/UnifiedDocumentSchema.php",
+      "source_sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "source_block": 8,
+      "sha256": "8daba6ccd94532d05a4b45c1bc9300d7173e8cbf5bff24d901408337a973e211",
+      "sql": "CREATE INDEX idx_fee_current ON document_fee_versions(document_type,sequence_id)"
+    },
+    {
+      "ordinal": 28,
+      "source": "backend/migrations/UnifiedDocumentSchema.php",
+      "source_sha256": "fe0be8e17aaa5947418e4dd37d83d385e168f4ba8f62677872241eadf74f8ed4",
+      "source_block": 9,
+      "sha256": "7b2c0e5e3e89d63adfd1b9c07e3edecbe3d5305cc50000ec7a11f48edaf53bac",
+      "sql": "CREATE INDEX idx_receipt_created ON document_receipts(created_at)"
+    },
+    {
+      "ordinal": 29,
+      "source": "backend/migrations/UnifiedServicePolicySchema.php",
+      "source_sha256": "7e5cbf09323e71121cfabb728ce31caa33aed6df06beea07184cfcfdd36f9862",
+      "source_block": 1,
+      "sha256": "636739d424c010c85d8d30322dfddb8403a6cfea8bbfc8f55b4725a356441cf8",
+      "sql": "CREATE TABLE document_request_policy_snapshots(request_id INT UNSIGNED PRIMARY KEY,policy_version VARCHAR(80) NOT NULL,policy_sha256 CHAR(64) NOT NULL,schema_json TEXT NOT NULL,created_at DATETIME NOT NULL,FOREIGN KEY(request_id) REFERENCES document_requests(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+    },
+    {
+      "ordinal": 30,
+      "source": "backend/migrations/UnifiedServicePolicySchema.php",
+      "source_sha256": "7e5cbf09323e71121cfabb728ce31caa33aed6df06beea07184cfcfdd36f9862",
+      "source_block": 2,
+      "sha256": "bbcf116735abf9ae97a50e26e9d846f5a211c5d8e2f2de7ff6f7f5247e0d38d1",
+      "sql": "CREATE TABLE document_requester_contexts(check_id CHAR(32) PRIMARY KEY,stage VARCHAR(20) NOT NULL CHECK(stage IN ('processing','pickup')),attendee_type VARCHAR(20) NOT NULL CHECK(attendee_type IN ('resident','representative')),proof_codes_json TEXT NOT NULL,requirements_json TEXT NOT NULL,request_context_sha256 CHAR(64) NOT NULL,policy_sha256 CHAR(64) NOT NULL,review_payload_sha256 CHAR(64) NOT NULL,previous_check_id CHAR(32) NULL,FOREIGN KEY(check_id) REFERENCES document_requester_checks(id),FOREIGN KEY(previous_check_id) REFERENCES document_requester_checks(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+    },
+    {
+      "ordinal": 31,
+      "source": "backend/migrations/UnifiedServicePolicySchema.php",
+      "source_sha256": "7e5cbf09323e71121cfabb728ce31caa33aed6df06beea07184cfcfdd36f9862",
+      "source_block": 3,
+      "sha256": "45da99dcde3556035a3e16e0a83ccff6b6354ced0f15c7371481191375c9d9af",
+      "sql": "CREATE TABLE document_eligibility_decisions(sequence_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,id CHAR(32) NOT NULL UNIQUE,request_id INT UNSIGNED NOT NULL,actor_id INT UNSIGNED NOT NULL,request_context_sha256 CHAR(64) NOT NULL,policy_sha256 CHAR(64) NOT NULL,outcome VARCHAR(20) NOT NULL CHECK(outcome IN ('eligible','ineligible','manual_review')),reason_code VARCHAR(60) NOT NULL,source_evidence_sha256 CHAR(64) NOT NULL,operation_key CHAR(64) NOT NULL UNIQUE,payload_sha256 CHAR(64) NOT NULL,created_at DATETIME NOT NULL,FOREIGN KEY(request_id) REFERENCES document_requests(id),FOREIGN KEY(actor_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+    },
+    {
+      "ordinal": 32,
+      "source": "backend/migrations/UnifiedServicePolicySchema.php",
+      "source_sha256": "7e5cbf09323e71121cfabb728ce31caa33aed6df06beea07184cfcfdd36f9862",
+      "source_block": 4,
+      "sha256": "30efac844efafc2bb35fe47c39a06473b42cb9d8def526a5d86ebb1aaa55bb15",
+      "sql": "CREATE INDEX idx_document_eligibility_current ON document_eligibility_decisions(request_id,sequence_id)"
+    },
+    {
+      "ordinal": 33,
+      "source": "backend/migrations/appointments-no-show.sql",
+      "source_sha256": "2e5b9dedbb3c6ccb7d47ce3eb58a29114b605bb5eb22808a82828a48e73acf8c",
+      "source_block": 1,
+      "sha256": "377969899732d39954633f2cc14320544c89c5ad32620d3112d229d5966877d2",
+      "sql": "ALTER TABLE appointments MODIFY status ENUM('pending','approved','completed','cancelled','rejected','no_show') NOT NULL DEFAULT 'pending';"
+    },
+    {
+      "ordinal": 34,
+      "source": "backend/migrations/ComplaintLifecycleSchema.php",
+      "source_sha256": "ab1f5bbb1fcc6be0cacca57b14fa64164f494a8283693c5ac554212a277ba6e3",
+      "source_block": 1,
+      "sha256": "3234bdf64a9c36b853f957f6f9bc473fcd0aab2cb913e516ed40ec597b54ca1d",
+      "sql": "ALTER TABLE complaints ADD COLUMN subject VARCHAR(180) NULL, ADD COLUMN resolution TEXT NULL, ADD COLUMN closure_reason VARCHAR(32) NULL, MODIFY COLUMN status ENUM('received','under_review','in_progress','resolved','closed','pending','rejected') NOT NULL DEFAULT 'received'"
+    }
+  ]
+}

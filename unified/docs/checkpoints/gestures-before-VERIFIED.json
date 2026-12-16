@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "entries_verified": 2138,
+  "manifest_sha256": "99ab2278f82a53dca7e1d70dcffa7f52f37575a9287b480930618afaafe45a57",
+  "archive_sha256": "f0dcead458400ad37e2fba9f33a1fc3d797a9a6e3dc83c473fa49426b281eba2",
+  "note": "Existing ZIPs retained unchanged in place, with hashes in preserved manifest.",
+  "production_operations": 0
+}

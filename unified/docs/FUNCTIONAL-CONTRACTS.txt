@@ -1,0 +1,149 @@
+FUNCTIONAL CLOSURE CONTRACTS -- SOURCE ONLY, 2026-12-04
+Production NO-GO. No real operation authorized by this document.
+
+1. QUALITY
+DocumentImageQuality.v3 retains existing MIME/GD/dimension/blur/exposure checks.
+New bounded border-contrast connected silhouette, convex hull, quadrilateral
+simplification and per-edge contrast support measure four CORNER CANDIDATES,
+clipped edges, opposing-edge ratios, minimum angle, skew and card aspect.
+Perspective boundary candidates feed the existing area/margin checks. EXIF axes
+are accounted for in card aspect; reported corners remain in encoded-image axes.
+No perspective warp/autocrop, authenticity or government-card accuracy claim.
+Clutter, low contrast, nonquadrilateral shapes, insufficient edges abstain.
+Clipped highlights/connected regions and edge density are measured; glare versus
+white paper cannot be declared reliable without approved representative fixtures.
+Tesseract psm0/osd uses the existing bounded no-shell runner. A per-side approved
+ocr_sides[side].text_orientation policy can require a correction angle and minimum
+OSD confidence. Missing model, insufficient text, ambiguous output or low score
+never becomes orientation PASS. No silent image rotation. The same25s extraction
+budget includes the <=5s OSD step. Fixed safe applicant retake codes are provided.
+Actual Tesseract executed on two generated fictional-text pages: upright accepted,
+90-degree page required rotation. This is NOT issued-ID calibration/accuracy.
+https://github.com/tesseract-ocr/tesseract/blob/main/doc/tesseract.1.asc
+https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html
+image_quality.frame_rules existing6 keys remain; new perspective_rules keys:
+require_four_corners, reject_clipped_edges, max_perspective_ratio,
+min_corner_angle, max_skew_degrees.
+Genuine-runtime preflight now REQUIRES boundary, four-corner and clipped-edge
+checks; numeric/profile parameters must be institution-approved/calibrated.
+Tesseract per-side text_orientation keys: min_confidence,required_rotate_degrees.
+No test numeric values are recommended as genuine thresholds. v1/v2 attestation
+bytes stay historical; new v3 measurement/approval requires an authorized retake.
+
+2. RECOVERY WORKFLOW
+Actual CLI: tools/registration-evidence-recovery.php. Disabled unless explicit
+OROCONNECT_RECOVERY_EXECUTE_APPROVED=1 and reviewed private genuine-development
+configuration, approved retention artifacts, verified DB isolation and live
+verified admin/capability pass. No public route/schedule or production admission.
+Runtime uses the ORIGINAL registration evidence rows, cipher and operation ledger;
+no competing account/evidence DB or schema migration. Existing DB advisory guard
+serializes application mutations; current ownership/policy/expiry checked again.
+Actions: initialize,backup,restore,reconcile. Generic guarded command form ONLY:
+php tools/registration-evidence-recovery.php --execute-reviewed-development-recovery ACTION OP32 INTAKE32 EVIDENCE32 BACKUP32
+Do not set the execution environment or run this until separately approved.
+Initialize only a genuinely NEW approved journal, never a lost/old one. It creates
+exclusive LOCK and HEAD.json, no overwritten journal. Initial zero checkpoint is
+NOT acceptable evidence that an old restored system has no prior deletions.
+
+registration_recovery configuration:
+execution_authorized, journal, backup_directory, manifest_key_file.
+journal keys in canonical order:
+execution_authorized,dataset_id,directory,key_file,minimum_sequence,
+checkpoint_sha256,expires_at,approval_reference.
+The journal directory MUST survive database/backup restore and must not be in
+the DB datadir or encrypted-copy backup directory. Independent checkpoint/custody
+must detect rollback; restoring both journal AND its approved external checkpoint
+to an old version is not cryptographically detectable by this application.
+Custodian must enforce that exclusion/freshness and provide current checkpoint.
+HMAC event chain includes actual operator, operation, evidence, immutable binding,
+hold/object hash and server time. Private files checked for canonical path,
+generation/hardlink/mode and bounded size; Windows DACL acceptance still required.
+10,000-event DEVELOPMENT safety bound stops for approved archive/rotation design;
+no silent truncation/compaction/reset or claim of unlimited production scale.
+
+Backup writes encrypted bytes exclusively and verifies AEAD/plaintext hash/MIME
+against the OWNED immutable row. Signed manifest binds evidence/revision/side/
+storage reference via digest, encrypted object hash/size, current retention-policy
+hash, purge metadata and external journal checkpoint. No plaintext backup images.
+Current policy is evaluated before backup/restore; due/unknown/held/deleted cannot
+be restored or backed up as if current. Cross-owner/mismatched policy/key/hash,
+unknown IDs and duplicate operation reuse fail closed.
+Restore requires current authoritative journal, current owned catalog, approved
+manifest and AEAD proof. Source tombstones win even if an older DB says retained.
+Existing destination is NEVER overwritten; exact full bytes may be verified.
+Restoration intent is durable before copy; incomplete intent blocks central
+evidence reads. Reconcile is a separately authorized action: verify a complete
+copy, close an intent with no file, or preserve an owned partial copy exclusively
+in quarantine before removing only its generation/hash-checked partial destination.
+New copying then requires a NEW operation. Old receipts/manifests/journal remain.
+Journal partial-write/orphan/checkpoint failures STOP; no automatic journal repair.
+DB operation audit is appended after file/journal success; an uncertain DB audit
+is not a full success. Explicit authorized reconciliation can verify the exact
+signed completion and current AEAD/hash, then append a NEW reconciliation audit
+with original actor/journal proof. It never reconstructs or rewrites the missing
+original receipt. Read-only review precedes that action; no blind copying retry.
+
+Existing source-image retention worker now publishes an external tombstone
+BEFORE deleting its owned object. Legal holds are journaled before DB commitment;
+release reaches the journal only after confirmed DB commit. Conservative failed
+holds/deletions remain blocked, never silently rolled back in the journal.
+Central verifiedEvidence reads consult this journal in genuine/official admitted
+runtime, independently of restored DB flags. Existing synthetic mode has no
+genuine processing authority and retains its test-only boundary.
+Genuine KYC dispatcher checks current journal before SDK preparation and every
+paid dispatch; missing retention infrastructure cannot silently charge/process.
+
+3. REGISTRY IMPORT / USE
+CLI tools/registration-registry-import.php, disabled unless explicit
+OROCONNECT_REGISTRY_IMPORT_APPROVED=1 plus reviewed genuine-development config,
+current artifacts, isolated DB and verified authorized operator.
+Command form ONLY: php tools/registration-registry-import.php --execute-reviewed-development-import OP32
+Configuration registration_registry_import keys:
+execution_authorized,incoming_file,target_directory,receipt_key_file.
+Imports canonical, bounded, owner-approved private source bytes matching the
+approved snapshot pin. The SAME RegistryProducer validates full collection scope,
+expiry, ownership, duplicates and negative/uncertain facts. It does not create
+issuer determinations. Target is exact SHA.snapshot.json matching the approved
+local_registry.snapshot_file; exclusive signed sanitized import receipt includes
+actor, operation, source/policy pins, counts and expiry. No automatic config edit.
+Uncertain/existing target import STOP, never overwrite/reimport to renew expiry.
+Existing AuthorityExchange binds nonce, policy, owner, revision and evidence;
+new immutable .use.json audit is required after signed result validation.
+Expired, different request/revision/nonce or audit conflict cannot confer approval.
+The final approved runtime still requires AWS, comparison, OTP, consent, eligibility
+and final DB locking; snapshot import is not independent proof of all KYC gates.
+Minimum actual source schema remains GESTURES-AND-SOURCES-CONTRACT.txt: actual
+issuer-evidence determination, stable identity, jurisdiction/residency dates,
+complete account/duplicate scope, fraud status, explicit eligibility rule/decision,
+freshness and signed/private custody. Existing names/purok are insufficient.
+
+4. FINANCE / OTHER REQUIREMENTS
+Reviewed configureFee, fee snapshot, issueReceipt, changeReceipt, ownership/PDF,
+assertRelease, cashier export and analytics code. Existing integer fees, unique
+OC numbering, exactly-once transactions, full trusted refund/void, historical
+receipt visibility, current-settlement release and analytics remain implemented.
+No real fee/settlement/fiscal authority supplied. OC payment record is NONFISCAL.
+If institution requires official fiscal series, reissue/gap allocation, partial
+refund or another accounting protocol, source-specific coding remains conditional
+on its ACTUAL specification; these are not called tested or implemented by an
+arbitrary general number generator. Complete SERVICE-FISCAL-CONFIGURATION.csv.
+All93 original rows are preserved and classified separately. Original assistant
+requirements cover approved-source retrieval/fees/citations/bounded conversation/
+adapter/security/honest fallback; these source-independent mechanisms exist.
+Broader free-form generation is not quietly substituted or claimed; that scope
+decision can create additional work once approved.
+
+5. PROVIDER STORAGE
+Current adapter: inline bytes, AuditImagesLimit0, no OutputConfig, no collections.
+AWS exposes no DeleteFaceLivenessSession operation. Session data becoming
+unavailable after3min is not certified erasure, underlying provider retention or
+training opt-out. No nonexistent delete API/S3 object workflow invented.
+Provider terms/region/Organizations opt-out decisions and current external data
+processing/retention authorization remain D04 inputs. S3/versioned/cloud backup
+adapters only become required if the approved architecture actually uses them.
+https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateFaceLivenessSession.html
+https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness-faq.html
+
+No MariaDB/HTTP services, Gradle, APK, source upload, genuine biometric/provider
+calls, memory polling or production operations were performed by this work.
+Future integrated build stays in ianjames123/oroconnect-mobile, one official app.

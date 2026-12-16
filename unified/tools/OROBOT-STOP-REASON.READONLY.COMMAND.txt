@@ -1,0 +1,28 @@
+(
+set +x
+set +v
+if /usr/bin/timeout 15s /usr/bin/python3 -I -S -B - <<'ORO_PRIVATE_SERVICE_STOP_REASON'
+import json,os,re,subprocess
+assert os.geteuid()==0 and os.uname().nodename.split('.')[0]=='srv2145834'
+allowed={'RESOURCE_SAMPLE_INVALID','BENCHMARK_MEMORY_LIMIT_STOP','HOST_SWAP_USE_INCREASED','SUSTAINED_HOST_PRESSURE','OWNED_OROBOT_SERVER_EXITED','OWNED_SERVER_CLOSURE_REQUIRES_NATIVE_UNIT_STOP','FOUR_GIB_REQUIRED','TWO_GIB_RESERVE_LOST','HOST_CPU_COUNTER_RESET','CPU_CAP_NOT_ENFORCED','MEMORY_CAP_NOT_ENFORCED','DYNAMIC_USER_LINUX_REQUIRED','OWN_UNIT_CGROUP_REQUIRED'}
+p=subprocess.run(['/usr/bin/journalctl','-u','oroconnect-orobot.service','-n','200','--no-pager','-o','json'],capture_output=True,text=True,timeout=8,check=True)
+codes=[];records=0;states=[]
+for line in p.stdout.splitlines():
+ try:r=json.loads(line)
+ except ValueError:continue
+ if not isinstance(r,dict):continue
+ records+=1;message=str(r.get('MESSAGE',''))
+ try:d=json.loads(message)
+ except ValueError:continue
+ if not isinstance(d,dict):continue
+ if d.get('status')in ('HOSTED_OROBOT_GUARD_STOPPED','HOSTED_OROBOT_STOP_NO_RETRY'):
+  value=d.get('safe_reason');codes.append(value if value in allowed or value is None else 'OTHER_FIXED_CODE_REQUIRES_SOURCE_REVIEW')
+  states.append(d['status'])
+q=subprocess.run(['/usr/bin/systemctl','show','oroconnect-orobot.service','--property=Id,ActiveState,SubState,InvocationID,ExecMainCode,ExecMainStatus,Result,MemoryPeak,MemoryMax,MemorySwapMax,CPUQuotaPerSecUSec,TasksMax','--no-pager'],capture_output=True,text=True,timeout=3,check=True)
+service=dict(x.split('=',1)for x in q.stdout.splitlines()if '='in x)
+print(json.dumps({'status':'ROOT_QWEN_STOP_REASON_READ_ONLY','journal_entries_inspected':records,'guard_states':states,'safe_reasons':codes,'service':service,'raw_messages_printed':False,'new_model_requests':0,'files_changed':0,'services_started':False,'database_connections':0},separators=(',',':')))
+ORO_PRIVATE_SERVICE_STOP_REASON
+then oro_diag_exit=0; else oro_diag_exit=$?; fi
+printf 'OROBOT_STOP_REASON_READONLY_EXIT_CODE=%s\n' "$oro_diag_exit"
+exit "$oro_diag_exit"
+)

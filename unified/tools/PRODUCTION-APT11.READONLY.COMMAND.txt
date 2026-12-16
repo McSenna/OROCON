@@ -1,0 +1,58 @@
+(
+set +x
+set +v
+set -eu
+if /usr/bin/timeout --foreground 25s /usr/bin/python3 -I -S -B - <<'ORO_EXISTING_APT11_READ_ONLY'
+import json,os,subprocess
+from pathlib import Path
+assert os.geteuid()==0 and os.uname().nodename.split('.')[0]=='srv2145834','EXPECTED_ROOT_HOST_REQUIRED'
+def services():
+ result={}
+ for name in ('apache2.service','mariadb.service'):
+  p=subprocess.run(['/usr/bin/systemctl','show',name,'--property=ActiveState,InvocationID','--no-pager'],capture_output=True,text=True,timeout=3,check=True)
+  v=dict(line.split('=',1)for line in p.stdout.splitlines()if '='in line)
+  assert v.get('ActiveState')=='active'and len(v.get('InvocationID',''))==32,'ACTIVE_CORE_SERVICE_REQUIRED'
+  result[name]=v['InvocationID']
+ return result
+before=services()
+for name in ('oroconnect.conf','oroconnect-ssl.conf'):
+ raw=(Path('/etc/apache2/sites-available')/name).read_text()
+ assert '/opt/oroconnect-official-release-20261209-r11/'in raw,'EXPECTED_R11_ROUTING_REQUIRED'
+php=r'''<?php
+declare(strict_types=1);
+$db=null;
+try {
+ $db=new PDO('mysql:unix_socket=/run/mysqld/mysqld.sock;dbname=oro_live_v2;charset=utf8mb4','root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::MYSQL_ATTR_MULTI_STATEMENTS=>false]);
+ $db->exec('SET SESSION max_statement_time=2');
+ $db->exec('SET SESSION TRANSACTION READ ONLY');
+ $db->exec('START TRANSACTION WITH CONSISTENT SNAPSHOT');
+ $q=$db->query("SELECT
+  a.appointment_date='2026-12-11' AS date_matches,
+  TIME_FORMAT(a.start_time,'%H:%i')='08:00' AS start_matches,
+  TIME_FORMAT(a.end_time,'%H:%i')='08:30' AS end_matches,
+  a.status='approved' AS approved,
+  a.request_source='online' AS online_submission,
+  EXISTS(SELECT 1 FROM users u WHERE u.id=a.user_id AND u.role='resident') AS resident_account_exists,
+  EXISTS(SELECT 1 FROM residents r WHERE r.id=a.resident_id AND r.user_id=a.user_id) AS linked_resident_owner_matches,
+  a.official_id IS NOT NULL AND LENGTH(TRIM(COALESCE(a.official_name_snapshot,'')))>0 AND LENGTH(TRIM(COALESCE(a.official_position_snapshot,'')))>0 AS assigned_official_snapshot_present,
+  EXISTS(SELECT 1 FROM barangay_officials b WHERE b.id=a.official_id) AS assigned_official_exists,
+  EXISTS(SELECT 1 FROM admin_action_audit_logs l WHERE l.action_type='appointment_created' AND l.target_user_id=a.user_id AND JSON_EXTRACT(l.metadata_json,'$.appointment_id')=11 AND JSON_UNQUOTE(JSON_EXTRACT(l.metadata_json,'$.decision'))='automatic_scheduled_approved') AS automatic_approval_audit_present,
+  EXISTS(SELECT 1 FROM admin_action_audit_logs l WHERE l.action_type='appointment_notice_queued' AND l.target_user_id=a.user_id AND JSON_EXTRACT(l.metadata_json,'$.appointment_id')=11) AS notification_audit_present,
+  EXISTS(SELECT 1 FROM user_notifications n WHERE n.user_id=a.user_id AND n.message LIKE '%APT-00000011:%') AS owned_in_app_notification_present
+ FROM appointments a WHERE a.id=11 LIMIT 1");
+ $row=$q->fetch(PDO::FETCH_ASSOC);$checks=[];
+ if($row)foreach($row as $key=>$value)$checks[$key]=(int)$value===1;
+ $db->commit();
+ echo json_encode(['status'=>'EXISTING_APT11_READ_ONLY_ACCEPTANCE','reference'=>'APT-00000011','record_found'=>$row!==false,'checks'=>$checks,'snapshot_consistent'=>true,'private_resident_or_official_values_printed'=>false,'database_connections'=>1,'database_writes'=>0,'database_repairs'=>0,'new_bookings'=>0,'admin_visual_acceptance'=>'PENDING','official_name_owner_comparison'=>'PENDING_PRIVATE_VISUAL_COMPARISON'],JSON_THROW_ON_ERROR);
+}catch(Throwable $e){if($db&&$db->inTransaction())$db->rollBack();echo json_encode(['status'=>'APT11_READ_ONLY_STOP_PRESERVE','response_or_exception_details_printed'=>false,'database_writes'=>0]);exit(1);}
+'''
+p=subprocess.run(['/usr/bin/php8.3','-d','auto_prepend_file=','-d','auto_append_file=','-d','display_errors=0','-d','log_errors=0'],input=php,capture_output=True,text=True,timeout=12)
+assert p.returncode==0 and len(p.stdout)<8192,'BOUNDED_PRIVATE_APT11_QUERY_STOP'
+report=json.loads(p.stdout)
+assert services()==before,'CORE_SERVICE_GENERATION_CHANGED'
+print(json.dumps(report,separators=(',',':')))
+ORO_EXISTING_APT11_READ_ONLY
+then oro_apt_exit=0; else oro_apt_exit=$?; fi
+printf 'PRODUCTION_APT11_READONLY_EXIT_CODE=%s\n' "$oro_apt_exit"
+exit "$oro_apt_exit"
+)

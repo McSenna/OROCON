@@ -1,0 +1,319 @@
+CURRENT FEATURE13 INTEGRATION -- 2026-12-06
+FINAL-INTEGRATION-RESULTS.txt / FINAL-ORIGINAL-13-CLOSURE.csv are the current scoped
+integration results. FINAL-CONFIGURATION-CHECKLIST.txt consolidates remaining inputs;
+FINAL-INTEGRATION-MIGRATIONS.txt and FINAL-MIGRATION-ORDER.json supersede historical
+ledger/fresh-versus-old-schema notes. Original nine D02/D04 decisions unchanged.
+Physical cash uses existing internal cashier; no external ledger/gateway required.
+OroBot grounded generation is now source implemented; historical extractive-only
+descriptions are superseded. Native/HTTP/build/device/genuine acceptance remains
+NOT TESTED. No RAM polling, service, production or upload operation authorized.
+See FINAL-EAS-READINESS.txt; one existing project, no implicit setting/build approval.
+Production NO-GO; genuine automatic registration remains mandatory and unaccepted.
+
+HISTORICAL CONTEXT FOLLOWS (use current files above for current instructions):
+
+CURRENT COMPLAINT AUTOMATION -- 2026-12-05
+Read COMPLAINT-AUTOMATION-RESULTS.txt, COMPLAINT-AUTOMATION-POLICY.txt and acceptance
+CSV. Valid complaints are automatically received; staff handle/review/resolve and
+close with reasons. Receipt does not verify allegations. Existing stores/roles,
+private history/evidence, in-app events, aggregates and OroBot reused. Native
+schema/concurrency/HTTP/human browser/Android/SMS NOT TESTED; production NO-GO.
+Complaint engineering completed locally; next is separately scoped Feature13
+consolidated integration/acceptance, not an automatic build/lab/deployment.
+Original13 features/93 requirement identities and all other gates retained.
+
+CURRENT ORIGINAL FEATURE10 OROBOT -- 2026-12-05
+Read OROBOT-RESULTS.txt, OROBOT-ACCEPTANCE.csv and OROBOT-PROVIDER-AND-ACCEPTANCE.txt.
+Custom mascot/mobile chat and real Converse-generation adapter are implemented;
+offline tests pass. Current runtime defaults to a clearly labeled non-AI guide.
+Genuine provider configuration/approval, native HTTP/rate storage and physical
+Android acceptance are NOT TESTED. No genuine AI or production acceptance claimed.
+Other original13 features/93 requirements and external dependencies are retained.
+One candidate, existing Expo project and coordinated official application remain.
+
+CURRENT ORIGINAL FEATURE11 -- 2026-12-05
+See APPOINTMENT-AUTOMATION-RESULTS.txt and APPOINTMENT-AUTOMATION-ACCEPTANCE.csv.
+Same-date automatic scheduling/approval and configuration/records integration are
+offline verified. Unconfigured schedules cannot book. Actual operational policy,
+additive no_show migration and consolidated native/HTTP/browser/Android/provider
+acceptance remain outstanding. No execution/build/deployment is authorized here.
+Original13-feature/93-requirement identities and other feature evidence retained.
+
+CURRENT PHYSICAL-PAYMENT SCOPE -- 2026-12-04
+Document Management pricing, saved request fees, physical cash at Barangay Hall,
+authorized internal collection/receipts, free-document handling and release/analytics
+are implemented in the SAME candidate. No external ledger export/gateway required.
+See PHYSICAL-PAYMENT-CLARIFICATION.txt, PHYSICAL-PAYMENT-RESULTS.txt and current CSV.
+Actual staff/price/policy configuration and consolidated acceptance remain open.
+Historical narratives below do not impose online payment or an external ledger.
+
+CURRENT GAP-CLOSURE CHECKPOINT, 2026-12-04
+Read GAP-CLOSURE-RESULTS.txt, OWNER-EXTERNAL-ACTIONS.txt and current93-row closure table.
+The following prior engineering report is HISTORICAL; its R07 unimplemented statement
+and old test counts are superseded by the measured detector/current reports. Genuine
+registration, corner recognition and consolidated acceptance are NOT declared complete.
+
+--- PRESERVED PRIOR REPORT ---
+CURRENT ENGINEERING-FIRST CHECKPOINT -- 2026-12-04
+Follow MASTER-COMPLETION.csv (nine columns) and ENGINEERING-REQUIREMENT-CLOSURE.csv.
+ENGINEERING-FIRST-RESULTS.txt and verification/ENGINEERING-FIRST-SUMMARY.json are
+current. Accepted1851-entry checkpoint was verified and preserved before editing.
+All work stayed in this unified candidate. Resource polling, native MariaDB/HTTP,
+web/APK builds, comprehensive browser/device and genuine provider/OTP acceptance
+are deliberately DEFERRED; no512MiB threshold or generation guard was lowered.
+Registration is NOT complete. Genuine automatic approval remains MANDATORY.
+R07 automatic blur/glare/corner detection is NOT implemented; manual preview is
+not automatic detection. Actual source/quality/retention/provider decisions remain.
+Production NO-GO. No service, database connection, APK, upload or deployment action.
+
+HISTORICAL NARRATIVE BELOW; superseded wherever it describes current priorities:
+LATEST NATIVE VERIFICATION -- 2026-12-03
+Official checks: 366/393 MiB, then 468 after owner closed unused windows, then
+427 in a lighter shell; all below unchanged 512 MiB, exit78 BLOCKED_NOT_STARTED.
+Native campaign NOT RUN; no lab attempt consumed or temporary service started.
+Before edits all1845 source hashes PASS; protected originals PASS; same main
+XAMPP process generation observed, no connection or write to its database.
+Verification coverage gap corrected only in tests: 160 SQLite checks PASS,
+6 resource/console guards PASS,3 PHP syntax PASS. Prepared native refund/void,
+five-receipt HTTP and exact reversal analytics checks remain NOT RUN.
+See verification/NATIVE-RESOURCE-SESSION-20261203-2305.json. No genuine approval,
+production release, APK/native build, provider call or deployment is implied.
+
+CURRENT UNIFIED CONTINUATION -- 2026-12-03
+The latest owner instruction resumes independent Modules02-08 engineering.
+MODULES-02-08-ENGINEERING.txt and verification/MODULES-COMPLETION-SUMMARY.json
+supersede older statements that all module work is deferred or that no
+ledger adapter exists. Registration is NOT complete; genuine automatic
+approval remains mandatory. Production NO-GO. One unified candidate/app/Expo.
+Exact institutional source request: REGISTRATION-AUTHORITY-SOURCE-REQUEST.txt.
+Current source changes: MODULES-SOURCE-CHANGES.json and MODULES.diff.
+
+HISTORICAL CHECKPOINT NARRATIVE BELOW (preserved, not current gate status):
+DEFINITIVE REGISTRATION DIRECTIVE -- 2026-12-03
+The current verdict and gate table supersede older registration blocker descriptions
+below. See REGISTRATION-COMPLETION.txt and verification/REGISTRATION-GATES.csv.
+Modules02-08 remain preserved/deferred; no unrelated feature work was performed.
+
+OROCONNECT UNIFIED DEVELOPMENT -- 2026-12-02
+ACTIVE SOURCE: development/defense2/unified
+STATUS: PARTIAL ENGINEERING / NOT A RELEASE / PRODUCTION NO-GO
+CURRENT REGISTRATION CHECKPOINT (2026-12-03): see REGISTRATION-COMPLETION.txt,
+REGISTRATION-CAPABILITIES.csv, REGISTRATION-OWNER-DECISIONS.csv and verification/
+REGISTRATION-SUMMARY.json. Active root manifest is refreshed by the registration
+finalizer; historical pins/counts below apply ONLY to the preserved old checkpoint.
+Original1170 manifest/archive retained; never use its pin to authorize new source.
+Registration remains engineering PARTIAL; Modules02-08 work is preserved/deferred.
+
+OWNER STRATEGY APPLIED
+The latest attached unified strategy supersedes the earlier deferral of Modules
+02-08. Independent local development proceeds without waiting for AWS or a phone.
+One continuing source contains backend, admin and mobile. Historical candidates,
+original working trees and checksum-pinned artifacts are retained as evidence.
+No separate Expo account/project was created. The separate-project proposal is
+cancelled. Only ianjames123/oroconnect-mobile, project ID
+611892ec-c705-455a-99dd-8983f07c95ae, is bound in the development build config.
+Expo project settings remain unchanged. No upload, APK assembly, OTA, release,
+genuine biometric call, production connection or public reopening was performed.
+
+ORIGINAL SCOPE, CURRENT IMPLEMENTATION AND GATES
+Repository-relative sources: development/defense2/docs/IMPLEMENTATION-GAPS.csv;
+development/defense2/docs/IMPLEMENTATION-STRATEGY.txt;
+docs/audits/defense2-phase0-20261129/AUDIT.txt; original implementation-first
+owner attachment 273d8dd5-8b1b-4bba-bbec-93ee23cdedf6 (preserved).
+
+01B -- genuine facial KYC and mandatory server-owned automatic activation.
+Concrete genuine-development factory/AWS/SMTP composition now implemented beside
+accepted intake/approval services. Owned encrypted evidence, multi-side provenance,
+approved parser infrastructure, private policy/quota/participant gates, pending KYC
+recovery, fresh-login outcome and scoped admin review are connected in source.
+No genuine policy, provider dispatch or production activation is enabled. D06
+lock-order/resubmission, authoritative-source producer, retention execution and
+official release admission remain engineering blockers; new unified native DB/
+HTTP, provider/calibration/browser/device and genuine auto-approval NOT accepted.
+Details/results in current registration report; older test totals are historical.
+
+02 -- three canonical document services, approved configurable fees, review/
+approval/status workflow, PDF/pickup/notifications/audit and authority rules.
+Canonical services unchanged: Barangay Business Clearance, Barangay Certification,
+Certificate of Indigency. Existing business data, PDF templates and notifications
+are reused. New fee versions require designated admin AND trusted policy reference;
+request creation records an immutable integer-centavo snapshot in the existing
+transaction. Missing schedule is NOT a zero fee and prevents a new request.
+The updated Android client binds its reviewed fee version; a changed quote is
+rejected before a NEW request, while a genuine retry retains its original snapshot.
+Historical records remain readable; new issuance with no historical fee binding
+requires approved cutover review. No old fee is reconstructed. New admin fee UI
+and resident fee review are connected to the existing session/CSRF API.
+Gates: actual fee/waiver schedule, historical fee cutover, signatory/eligibility/
+authority policy and accepted delivery behavior; no official values invented.
+
+03 -- financial receipts/payment status, owned reads, print/download,
+refund/cancellation/reconciliation, unique IDs and request linkage.
+New prepared-SQL service, immutable payment records and append-only full refund/
+void events; strong operation/payload keys, ownership and exact payment bindings;
+atomic audit; PDF/download and admin/mobile read views. Android print/save fetches
+only its owned server PDF through existing auth transport; the native bridge
+requests the SYSTEM dialog, never claims a completed print/save. Physical/native
+compilation remains NOT TESTED. System-spooler/user-export retention requires
+policy review; the bridge does not store a temporary file or send credentials.
+A client paid Boolean or
+arbitrary reference cannot settle payment. Trusted payment/waiver/reversal source
+is REQUIRED. Original payment is retained after reversal; release after refund
+is blocked. Payment records explicitly do not claim to be official tax receipts.
+Gates: institution-approved collection/receipt/waiver/refund policy and trusted
+ledger adapter. The HTTP composition intentionally has NO live ledger adapter.
+Official receipt format/authority and historical migration require approval.
+
+04 -- requester-to-request verification, designated staff, outcome/reason,
+escalation/audit, separate from registration identity verification.
+New append-only owner/resident-bound checks: verified, mismatch, manual_review;
+closed reason codes, trusted policy, designated existing admin capability.
+Latest adverse review supersedes prior approval; changed ownership invalidates
+the review/payment binding. Existing status transaction checks requester and
+unreversed payment/waiver before pickup readiness/release. No new role enum.
+Gates: actual staff/policy designation and operational/device acceptance.
+
+05 -- real DB analytics for registration, requests/issuance, appointments,
+complaints, payment/receipt state and activity; consistent dates/definitions.
+New server aggregate queries, admin-only endpoint and view. Manila inclusive
+dates map to half-open UTC boundaries. Cohorts are created in range/current
+status; receipt reversals are current lifetime state of issued-in-range receipts,
+NOT reversal-date cash flow. Unknown fees are separate from zero. No PII joined
+into model inputs or fabricated counts. Definitions are displayed for review.
+Gates: approve reporting definitions; actual MariaDB and browser acceptance.
+
+06 -- scoped Android screenshot/recording protection.
+New lease-managed FLAG_SECURE in EXISTING native KYC module; retain pre-existing
+secure state, reference-count own leases, reattach on activity replacement.
+Sensitive login/recovery/intake/KYC/resident realm withholds content until native
+protection is ready; focus/unmount releases own lease; task background preserves
+protection. Missing native module fails closed. Existing KYC Activity stays secure.
+Gates: native APK compilation and physical screenshot/recording/task-switcher/
+rotation/lifecycle testing. Unit tests are NOT native protection proof. No claim
+of universal capture prevention or control of an external camera is made.
+
+07 -- grounded OroConnect assistant, approved content/live fees, uncertainty/
+provider-unavailable handling, bounded role-safe retrieval, no invented policy.
+New approved-content/hash/version gate, source references and configured fees;
+bounded Unicode question; no question/PII forwarded to a provider. Optional trusted
+provider may select approved source indexes only; cannot supply arbitrary policy
+text. Safe guide fallback is truthfully labelled, not represented as live AI.
+New resident service-guide screen. No approved production corpus/provider loaded.
+Gates: approved corpus, provider selection/configuration and genuine provider
+acceptance if a generative AI capability is required. Guide is implemented; live
+generative AI is NOT claimed or enabled.
+
+08 -- complete cross-module registration/documents/appointments/complaints/admin
+integration while preserving scheduling, owned records and existing workflows.
+Full resident app navigation is restored in unified (not a registration-only root).
+Payment/service-guide routes share the existing transport, auth epoch and CSRF.
+Unified router reuses intake/OTP/admin and ordinary API dispatchers; common CORS,
+distinct development cookie, no production/LAN/main-XAMPP/retired-lab DB fallback.
+Original appointment/complaint code retained; focused policy/mobile regressions
+reused/run. Account approval does not grant a normal session: fresh login required.
+Gates: one disposable full-system integration session, actual browser/mobile
+acceptance, real providers under approved policies, historical migration review.
+
+DEPENDENCY ORDER AND WORK THAT DID NOT NEED AWS/PHONE
+02 + 04 -> 03 -> 05; 06 and 07 independent; 08 integrates these with 01B.
+The new domain services, additive migration plan, guarded routes, admin/mobile
+views, analytics, privacy bridge, guide and offline tests were implemented locally.
+No per-module APK build or physical acceptance was claimed. Continue in this SAME
+unified source; do not create duplicate module applications or a new Expo project.
+
+DATA / AUTH / TRANSPORT SAFETY
+backend/config/UnifiedDevelopment.php denies without a private explicit config.
+Only a fresh loopback schema oroconnect_defense2_unified_<16hex>, dedicated user,
+non-main/non-retired port, private external datadir/root and live DB identity are
+admissible. Server rejects before bootstrap on absent config/host mismatch.
+New finance tests inject SQLite :memory:; legacy regressions run without MySQL
+drivers. No attempt connects to main XAMPP. Mail/SMS provider delivery is disabled
+in unified HTTP; intake fake inbox accepts only fixture.invalid destinations.
+Mobile and admin default transports are disabled; explicit isolated endpoints only.
+No original passwords, accounts, APK, signing material or deployed files changed.
+
+DATABASE PLAN -- NOT DEPLOYED
+backend/migrations/UnifiedDocumentSchema.php: six additive tables plus indexes:
+document_fee_versions, document_request_fees, document_requester_checks,
+document_receipts, document_receipt_events, document_finance_audit.
+Existing A2 four tables, user/resident records and status enums are not replaced.
+No seed fees or data backfill. Schema generation does not execute a migration.
+See MIGRATION-AND-RELEASE-GATES.txt for constraints and rollback prerequisites.
+
+VERIFICATION / FAILURES
+Use verification/FINAL-SUMMARY.json and actual logs, not this prose, for final counts.
+Current full mobile run: 420 PASS, 0 FAIL, 0 skipped. Eight later targeted cache/
+payment tests PASS. TypeScript PASS; full lint PASS with one existing empty-interface
+warning. New mounted admin/endpoint tests: 5 PASS. Final post-integration checks
+and exact source bindings are recorded in verification/FINAL-SUMMARY.json.
+Earlier mobile failures and PHP harness failures remain retained; corrected test
+contracts reflect unified navigation/existing-project profile, not omitted cases.
+New functional PHP checks cover actual in-memory transactions/FKs, trusted money,
+ownership/replay/audit rollback; real encrypted synthetic PNG decoding; independent
+password/JSON/provenance/consent/KYC policy regressions. Native concurrency is NOT
+inferred from inert PDO or SQLite tests. See logs for exact suite/check counts.
+The native MariaDB check stopped at its memory preflight, before initializing or
+starting a database. Do not classify native migration/concurrency as PASS.
+Initial Android export timed out. Final export r3 PASS is bound to the captured
+213-file upload-source inventory; r2 preceded the final payment/fee changes.
+JS/Hermes export is NOT an assembled or installable APK. The native print and
+secure-window additions are source implementations with unverified compilation.
+
+REMAINING ENGINEERING, DISTINCT FROM OWNER APPROVAL
+Trusted genuine-development KYC composition must be supplied and reviewed using
+the accepted provider/approval interfaces after provider/policy inputs exist.
+The current private synthetic composition hook is not that genuine deployment.
+The real financial ledger adapter and approved official-receipt format remain
+unimplemented; HTTP intentionally denies payment posting without the adapter.
+Approved assistant corpus/provider composition and official release-mode/native
+admission remain work. They cannot be enabled by a mobile Boolean or a lab flag.
+Native MariaDB execution/concurrency, complete HTTP/session/browser integration,
+physical Android and genuine calibration can still reveal implementation defects.
+No independent implementation approval is claimed from the author's tests.
+Prior Module01A human/browser/database evidence mismatch remains preserved; the
+new offline tests do not resolve or supersede that failed acceptance session.
+
+CHECKPOINT CONTENTS
+MASTER-COMPLETION.csv is the single module tracker; FINAL-SUMMARY.json indexes
+actual test logs and source bindings; SOURCE-CHANGES.json lists exact changes
+against the 972-file captured baseline; IMPLEMENTATION.diff supplies text diffs
+where the unchanged before-source hash matches. SHA256SUMS.txt pins this local
+checkpoint, excluding dependencies, generated builds/caches and private fixtures.
+This is one continuing source candidate, not a second competing implementation.
+
+OWNER / INSTITUTION REQUIREMENTS (NO DECISION AUTO-APPROVED)
+Exact nine D02/D04 decisions remain in the preserved
+development/defense2/registration-completion-20261202-r1/OWNER-DECISIONS.txt:
+D02.1 exact card variants; D02.2 sides/fields/portrait maps; D02.3 approved safe
+fixtures + document-authenticity/eligibility/fraud sources; D02.4 actual profile/
+device acceptance. D04.1 lawful notices/purposes; D04.2 access/encryption/key custody;
+D04.3 category retention; D04.4 backup/holds/restores; D04.5 rights/deletion proof.
+Controller/DPO/records/security/legal authority approvals cannot be replaced by a
+student selecting a checkbox. D02.4 needs actual tests, not an approval statement.
+Genuine AWS account/IAM/region/budget/participants, approved backend/OTP transport,
+threshold calibration and genuine positive/negative auto-approval demonstration
+remain required. Existing synthetic policy approval is only intermediate evidence.
+Service fee/staff/payment/signatory/content policy approvals are additional gates.
+
+EXPO / ONE OFFICIAL APK
+No separate project. Current local internal-development profile uses a separate
+package com.oroconnect.mobile.kycdev so it cannot overwrite protected installed
+com.oroconnect.mobile. The eventual official release retains original package and
+signing compatibility; no production credential is copied into this candidate.
+The accepted native host fixes are reused; source changes require a REVISED build
+handoff/source pin. Existing EAS internal-link unauthenticated access is still ON.
+Do not upload/build while unfinished biometrics could be publicly downloadable.
+A project-wide access-setting change needs separate owner approval: existing
+internal download links would require authorized Expo login; installed APKs and
+their backend are not changed by that setting. No setting was changed here.
+Current quotas must be checked again immediately before a separately approved
+free build; earlier quota evidence is historical, not a guarantee of allowance.
+MOBILE-UPLOAD-SCOPE.json and mobile/.easignore enumerate exact allowed leaves;
+source/scope review is not upload approval. No native Gradle build ran locally.
+
+FINAL ACCEPTANCE AND RELEASE
+Follow CONSOLIDATED-ACCEPTANCE.txt after prerequisites/explicit session approval.
+One accepted coordinated release must cover backend/admin/migrations/official APK,
+backup/rollback, old-account compatibility and fresh external end-to-end checks.
+Do not deploy, open ports, change DNS, release writers or enable production
+automatic approval based on offline tests or a synthetic/mock approval.

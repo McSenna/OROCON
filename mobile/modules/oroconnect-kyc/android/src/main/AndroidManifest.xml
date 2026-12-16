@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.CAMERA" />
+  <application>
+    <activity android:name="expo.modules.oroconnectkyc.KycCaptureActivity"
+      android:exported="false" android:excludeFromRecents="true"
+      android:screenOrientation="portrait" android:allowTaskReparenting="false" />
+  </application>
+</manifest>

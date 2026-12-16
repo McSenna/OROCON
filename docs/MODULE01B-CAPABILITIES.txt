@@ -1,0 +1,124 @@
+MODULE 01B -- CONTINUING DEVELOPMENT, SYNTHETIC ONLY
+2026-11-30. This update takes precedence over the older strategy's recommendation
+to move to Modules02/04. Owner now prioritizes completing01B as far as safely possible.
+No registration acceptance session, production operation or physical test launched.
+
+IMPLEMENTED AND BOUNDED
+1. RegistrationKycPortrait: actual GD crop of server-owned, digest-bound synthetic
+   800x500 images. Fictional national/driver canvases have separate crop regions.
+   Ownership, revision, content authorization, MIME, dimensions and digest required.
+   Bytes remain in memory; source is unchanged. The output includes parent evidence
+   digest, profile and crop geometry. This is NOT face detection or validation of
+   a genuine issued-card layout. Postal and real physical layouts remain denied.
+
+2. SyntheticKycCaptureScreen/captureSession: standalone opt-in front-camera screen,
+   permission handling, preview, confirmation, cancellation, guidance for left/right/
+   blink and front pose. Only a fictional mannequin/cartoon may be photographed.
+   Acknowledgment buttons DO NOT detect gestures or prove liveness/identity.
+   No gallery substitution, uploads, API calls or verification booleans. The separate
+   entry does not mount the01A integration screen or production AuthProvider.
+   EXPO_PUBLIC_MODULE01B_SYNTHETIC_CAPTURE=1 AND __DEV__ are required. With neither
+   development entry enabled, the existing integration screen remains disabled.
+   This is a local rehearsal, not a server-authorized biometric capture session.
+
+3. Reuses B1 CaptureFiles/image preparation in a separate fixed KYC cache. Deletes
+   only owned normalized copies and the exact returned Camera/filename.jpg output,
+   never gallery originals or a directory sweep. Installed expo-camera17.0.10 source
+   confirms its Android Camera directory/UUID filenames. Background, cancel, expiry
+   and unmount invalidate state; late captures cannot restore it. An in-flight native
+   operation blocks another start until resolved. 180s fixed rehearsal limit;
+   backwards clock and cleanup errors stop the flow. Startup reconciles only known
+   owned copies. Unknown files stop cleanup. Process-death Camera originals and OS
+   task-switcher snapshots are NOT proven safe; real biometric use remains disabled.
+
+4. RegistrationKycAssessment: unwired server coordinator over the existing KYC
+   boundary/store, not a parallel registration schema. Default deny. Requires actual
+   server ownership, pending intake, unchanged revision/evidence and both current
+   facial notice receipts, plus an independent server processing authorization.
+   Reserves one operation using transaction/CAS before provider dispatch, releases
+   the transaction during network work, then revalidates before committing results.
+   Does not accept a client session, image path, score or liveness flag. Session ID
+   comes only from CreateFaceLivenessSession and is stored on that exact attempt.
+   Results come only from GetFaceLivenessSessionResults for the stored session.
+   Requires completed status, exact returned session, bounded decoded reference,
+   one detected face in EACH image, one comparison and no unmatched face. Scores
+   must be finite numeric0..100. Private test memory retains server result metadata;
+   public views exclude scores, bytes, provider errors and private paths.
+   Provider timeout/error, uncertainty, expiry or context changes => terminal manual
+   review, never retry or approval. Ambiguous persistence => safe storage error.
+   Do not interpret a successful network dispatch or an incomplete response as PASS.
+
+5. AwsRekognitionKycProvider: real SDK operation adapter source, not a fake detector.
+   No SDK is installed, no credentials configured, no external call executed.
+   Uses AWS default regional HTTPS endpoints, TLS verification, no SDK request retries,
+   3s connection/10s per-call HTTP limits, no requested audit images or S3 destination.
+   Create + results + two DetectFaces + CompareFaces. Comparison threshold0 merely
+   requests all similarities; it is NOT an acceptance threshold. Actual acceptance
+   thresholds remain UNSET. Failure messages are sanitized. The adapter factory is
+   not wired to any route and fails if the SDK is missing.
+
+6. RegistrationKycEvidenceEnvelope: actual OpenSSL AES-256-GCM byte codec with random
+   nonce and authenticated owner/intake/revision/attempt/evidence/purpose bindings.
+   Wrong context, key, nonce, tag or ciphertext denies access. Explicit server key;
+   no embedded/environment/client keys, filesystem writes or new storage service.
+   Not integrated with durable B2 storage; no legal retention/deletion/backup policy
+   is invented. Real storage requires key custody/rotation, access audit and approved
+   retention/deletion across backups. PHP string zeroization is not guaranteed.
+
+REAL TECHNOLOGY CHOICE AND GATES
+Use a genuine PAD provider, with AWS Rekognition Face Liveness as the evaluated
+candidate, and separate CompareFaces against the provider-generated reference.
+AWS requires its supported Amplify native Android/React/Swift liveness component.
+For SDK54 Android, a custom native module/development build is required; this has
+NOT been built or compatibility-certified. Expo Camera alone is not that SDK.
+Native Android docs require API24+; Android11 clears that minimum but is NOT device
+acceptance. No Expo upgrade is justified. Current local versions remain54.0.37 /
+React19.1.0 / RN0.81.5, Camera17.0.10, FileSystem19.0.24.
+ML Kit detects orientation/expressions but does not recognize people and is not a
+standalone PAD engine. No OpenCV/ONNX/InsightFace/face_recognition/PyTorch/MediaPipe
+package is available in the inspected Python runtime. No unvalidated model was
+downloaded or substituted. Simple blink/head-button success is never evidence.
+
+Before real verification:
+- Approve provider/region, data-processing arrangement, cost and D04 notices,
+  retention, access, backup deletion and real-data evaluation scope.
+- Install a reviewed, pinned AWS PHP SDK into development tooling. No dependency
+  was changed here. Current AWS main branch and some older requirement pages differ
+  on PHP minimum versions; pin against the accepted PHP8.3 deployment, SimpleXML
+  and TLS/cURL extensions, not an unbounded latest install.
+- Implement/build/test native Amplify adapter, short-lived Start-only credential
+  broker tied to authenticated pending intake, server-owned session and expiry.
+  PHP session authentication stays in place; do not migrate existing user accounts.
+  Never give Android long-lived keys or GetResults/Compare permissions.
+- Integrate actual A2/B2 ownership, durable transaction/CAS/audit and protected
+  evidence references. Only memory adapters exist for new KYC attempts currently.
+- Validate genuine ID variants and portrait localization, multiple/watermark faces,
+  image quality, actual PAD attacks and face-comparison error rates. D02 remains
+  unresolved, especially Postal ID. Fictional fixtures prove code, NOT accuracy.
+- Calibrate thresholds with authorized representative data and a documented policy
+  version; handle demographic/device/accessibility limitations with human fallback.
+- Add verified eligibility, document authenticity and all owner-approved approval
+  conditions. A face similarity/PAD result alone does not establish eligibility.
+
+AUTOMATIC APPROVAL IS DISABLED UNCONDITIONALLY IN THIS DEVELOPMENT STAGE.
+Even a successful mocked high-score response is manual_review_required, synthetic,
+biometric_verified=false, registration_status=pending, automatic_activation=false.
+No account UPDATE or activation branch exists in the new components. The existing
+legacy registration/authentication and new01A activation guards are untouched.
+
+PHYSICAL AND INTEGRATION ACCEPTANCE -- NOT TESTED
+Later use a compatible SDK54 development runtime without replacing com.oroconnect.mobile.
+The camera-only rehearsal can use compatible Expo Go; genuine Amplify PAD cannot be
+claimed from that runtime. Any native provider development build must have a separately
+reviewed development identity and preserve existing production signing/APK.
+Do not invoke inherited lab launchers. A standalone offline Metro session must be
+prepared separately; set capture entry on and old01A integration off before bundling.
+Test only a fictional mannequin/cartoon; no genuine resident IDs or faces.
+Check front-camera selection, deny/grant, rotation, preview orientation, guidance,
+confirmation, recapture, background during native capture and normalization, expiry,
+unmount, permission revocation, process death, exact output cleanup and task-switcher
+snapshots. Automated lifecycle mocks are not physical evidence. Do not weaken path
+guards if the device reports an unexpected URI; preserve a sanitized failure.
+Provider capture, replay/PAD attacks, matching accuracy, actual network limits,
+durable concurrency, administrator review UI and conditional approval remain NOT TESTED.
+No go for real biometric registration, deployment or automatic approval.

@@ -1,0 +1,133 @@
+
+# ==========================================
+# DEPENDENCIES
+# ==========================================
+node_modules/
+vendor/
+.pnp/
+.pnp.js
+
+# ==========================================
+# ENVIRONMENT VARIABLES / SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# ==========================================
+# BUILD OUTPUTS
+# ==========================================
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+coverage/
+
+# ==========================================
+# LOG FILES
+# ==========================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# PHP
+# ==========================================
+*.phar
+.phpunit.cache/
+.phpunit.result.cache
+composer.phar
+
+# ==========================================
+# DATABASE BACKUPS / DUMPS
+# ==========================================
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.backup
+
+# Keep database migrations
+!database/migrations/
+!database/migrations/**/*.sql
+!backend/migrations/
+!backend/migrations/**/*.sql
+
+# ==========================================
+# UPLOADS / USER GENERATED FILES
+# ==========================================
+uploads/*
+storage/uploads/*
+public/uploads/*
+backend/uploads/*
+!uploads/.gitkeep
+!storage/uploads/.gitkeep
+
+# ==========================================
+# SENSITIVE BACKEND CONFIGURATION
+# ==========================================
+config.local.php
+database.local.php
+db.local.php
+credentials.php
+secrets.php
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# ==========================================
+# IDE / EDITORS
+# ==========================================
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.sublime-workspace
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+tmp/
+temp/
+*.tmp
+*.temp
+*.old
+*.orig
+*.rej
+
+# ==========================================
+# TESTING
+# ==========================================
+.nyc_output/
+playwright-report/
+test-results/
+
+# ==========================================
+# HOSTING / DEPLOYMENT
+# ==========================================
+.vercel/
+.netlify/
+.serverless/
+
+# ==========================================
+# CERTIFICATES / PRIVATE KEYS
+# ==========================================
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer

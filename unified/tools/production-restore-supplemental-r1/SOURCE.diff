@@ -1,0 +1,157 @@
+--- preserved-r3/worker.py
++++ supplemental-restore-only/worker.py
+@@ -7,7 +7,11 @@
+ import getpass,hashlib,hmac,json,os,re,signal,socket,stat,subprocess,sys,threading,time,warnings
+ 
+ GIB=1024**3
+-ROOT=Path('/root/oroconnect-backups/official-upgrade-20261208-r3')
++ROOT=Path('/root/oroconnect-backups/official-upgrade-20261208-r3-restore-s1')
++BACKUP_ROOT=Path('/root/oroconnect-backups/official-upgrade-20261208-r3')
++BACKUP_SOURCE_PIN='344d15ba078b8f1fb534549dc09cd5ac2d84dfb98e36077cc48ae9a2cab3f8b7'
++BACKUP_SCHEMA_PIN='45f7c1c2e8693bff5607a797f477b4feca5e4f538bd91d3b690acb6c7a888a58'
++BACKUP_ARTIFACT_PINS={'database.sql.gz.gpg':('e6ee1e9dd7a6a1f653a4041b1b83f71830e0636b9aac71af75f75a4b6eca2ae4',97985),'application.tar.gz.gpg':('eab1b09b6a2cac0b0052939ba7acacdd2dd5b7d922fb2787d101c3054370e3c8',34213860)}
+ DATABASE='oro_live_v2'
+ HOST='srv2145834'
+ GENERATIONS={'apache2.service':'e87ce5eebe58490480805501aba4456d','mariadb.service':'7c8c6540be9f48a3a8b59f347c1eceb6'}
+@@ -81,12 +85,15 @@
+         if not Path(name).is_file() or not os.access(name,os.X_OK):raise Stop('REQUIRED_EXECUTABLE_UNAVAILABLE_'+Path(name).name)
+     if memory()[0]<4*GIB:raise Stop('FOUR_GIB_AVAILABLE_REQUIRED')
+     if os.statvfs(ROOT.parent).f_bavail*os.statvfs(ROOT.parent).f_frsize<12*GIB:raise Stop('TWELVE_GIB_FREE_DISK_REQUIRED')
+-    # Metadata-only archive admission before any hidden input or database access.
+-    archive_scope()
++    # Existing ciphertext/closure only; no new production backup or archive walk.
++    receipt()
++    for old_mode in ('backup','restore'):
++        old_unit=unit_state('oroconnect-official-recovery-'+old_mode+'-20261208-r3.service')
++        if old_unit.get('LoadState')!='not-found' and old_unit.get('ActiveState')not in('inactive','failed'):raise Stop('ORIGINAL_SOURCE_UNIT_NOT_CLOSED')
+     return services()
+ 
+ def resource_sample(mode):
+-    unit='oroconnect-official-recovery-'+mode+'-20261208-r3.service'
++    unit='oroconnect-official-recovery-'+mode+'-20261208-r3-restore-s1.service'
+     rel=next(x.split(':',2)[2]for x in Path('/proc/self/cgroup').read_text().splitlines()if x.startswith('0::'))
+     if rel!='/system.slice/'+unit:raise Stop('EXACT_RECOVERY_UNIT_REQUIRED')
+     cg=Path('/sys/fs/cgroup')/rel.lstrip('/')
+@@ -143,7 +150,7 @@
+     if not sys.stdin.isatty():raise Stop('HIDDEN_TERMINAL_INPUT_REQUIRED')
+     with warnings.catch_warnings():
+         warnings.simplefilter('error',getpass.GetPassWarning)
+-        text=getpass.getpass('Backup passphrase (hidden; retain offline): ')
++        text=getpass.getpass('SAME original backup passphrase (20-256 UTF-8 bytes; hidden): ')
+         if not text.isprintable():raise Stop('BACKUP_PASSPHRASE_CONTROL_CHARACTER')
+         value=text.encode('utf-8')
+         if not 20<=len(value)<=256 or b'\n'in value or b'\r'in value:raise Stop('BACKUP_PASSPHRASE_LENGTH_REQUIRED')
+@@ -308,19 +315,29 @@
+         'cross_database_file_snapshot_atomicity':'NOT_ESTABLISHED; FINAL_SWITCH_REQUIRES_WRITE_WINDOW_AND_FINAL_BACKUP'}
+ 
+ def receipt():
+-    p=custody(ROOT/'BACKUP-RESULT.json',private=True);v=json.loads(p.read_text())
+-    if v.get('status')!='PASS' or v.get('mode')!='backup' or v.get('database')!=DATABASE:raise Stop('SUCCESSFUL_BACKUP_RECEIPT_REQUIRED')
+-    closure=json.loads(custody(ROOT/'BACKUP-CLOSURE.json',private=True).read_text())
+-    if closure.get('status')!='PASS' or closure.get('unit_closed')is not True or closure.get('production_generations_unchanged')is not True:raise Stop('BACKUP_CLOSURE_REQUIRED')
+-    for name in ('database.sql.gz.gpg','application.tar.gz.gpg'):
+-        p=custody(ROOT/name,private=True)
+-        if sha(p)!=v['details']['artifacts'][name]['sha256']:raise Stop('ENCRYPTED_BACKUP_HASH_MISMATCH')
++    custody(BACKUP_ROOT,True,True)
++    original=custody(BACKUP_ROOT/'worker.py')
++    if stat.S_IMODE(original.stat().st_mode)!=0o400 or sha(original)!=BACKUP_SOURCE_PIN:raise Stop('ORIGINAL_BACKUP_SOURCE_PIN_REQUIRED')
++    p=custody(BACKUP_ROOT/'BACKUP-RESULT.json',private=True);v=json.loads(p.read_text())
++    if v.get('status')!='PASS' or v.get('mode')!='backup' or v.get('database')!=DATABASE or v.get('details',{}).get('schema_sha256')!=BACKUP_SCHEMA_PIN:raise Stop('SUCCESSFUL_PINNED_BACKUP_RECEIPT_REQUIRED')
++    closure=json.loads(custody(BACKUP_ROOT/'BACKUP-CLOSURE.json',private=True).read_text())
++    if closure.get('status')!='PASS' or closure.get('mode')!='backup' or closure.get('unit_closed')is not True or closure.get('production_generations_unchanged')is not True:raise Stop('BACKUP_CLOSURE_REQUIRED')
++    failed=json.loads(custody(BACKUP_ROOT/'RESTORE-RESULT.json',private=True).read_text())
++    closed=json.loads(custody(BACKUP_ROOT/'RESTORE-CLOSURE.json',private=True).read_text())
++    if failed.get('database')!=DATABASE or failed.get('mode')!='restore' or failed.get('status')!='FAIL_PRESERVE_NO_RETRY' or failed.get('phase')!='HIDDEN_INPUT' or failed.get('safe_reason')!='BACKUP_PASSPHRASE_LENGTH_REQUIRED':raise Stop('ORIGINAL_PRE_DECRYPTION_FAILURE_REQUIRED')
++    if closed.get('status')!='FAIL_PRESERVE_NO_RETRY' or closed.get('mode')!='restore' or closed.get('unit_closed')is not True or closed.get('production_generations_unchanged')is not True or closed.get('private_restore_runtime_empty_after_unit')is not True:raise Stop('ORIGINAL_RESTORE_CLOSURE_REQUIRED')
++    runtime=custody(BACKUP_ROOT/'restore-runtime',True,True)
++    if any(runtime.iterdir()):raise Stop('ORIGINAL_PRIVATE_RUNTIME_NOT_EMPTY')
++    for name,(pin,size)in BACKUP_ARTIFACT_PINS.items():
++        p=custody(BACKUP_ROOT/name,private=True)
++        recorded=v['details']['artifacts'].get(name,{})
++        if recorded.get('sha256')!=pin or recorded.get('bytes')!=size or p.stat().st_size!=size or sha(p)!=pin:raise Stop('PINNED_ENCRYPTED_BACKUP_MISMATCH')
+     return v
+ 
+ def restore(password):
+     record=receipt()
+     # Confirm this privately entered phrase before starting the disposable DB.
+-    pipeline([gpg(password,True,ROOT/'database.sql.gz.gpg'),['/usr/bin/gzip','-t']])
++    pipeline([gpg(password,True,BACKUP_ROOT/'database.sql.gz.gpg'),['/usr/bin/gzip','-t']])
+     runtime=ROOT/'restore-runtime';custody(runtime,True,True)
+     if any(runtime.iterdir()):raise Stop('EMPTY_PRIVATE_RESTORE_RUNTIME_REQUIRED')
+     mount=[x.split()for x in Path('/proc/self/mountinfo').read_text().splitlines()]
+@@ -345,7 +362,7 @@
+         if len(identity)!=4 or Path(identity[0]).resolve()!=data.resolve() or identity[1]!=str(socket) or identity[2]!='1' or identity[3]!='OFF':raise Stop('RESTORE_INSTANCE_IDENTITY_MISMATCH')
+         identity_verified=True
+         command(client(socket)+["--execute=CREATE DATABASE oro_live_v2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"])
+-        pipeline([gpg(password,True,ROOT/'database.sql.gz.gpg'),['/usr/bin/gzip','-dc'],client(socket)+['--database='+DATABASE]])
++        pipeline([gpg(password,True,BACKUP_ROOT/'database.sql.gz.gpg'),['/usr/bin/gzip','-dc'],client(socket)+['--database='+DATABASE]])
+         if schema(socket)!=record['details']['schema_sha256']:raise Stop('RESTORED_SCHEMA_FINGERPRINT_MISMATCH')
+         counts={}
+         for table in TABLES:
+@@ -358,7 +375,7 @@
+         server.wait(timeout=20);closed=server.returncode==0
+         if not closed or socket.exists():raise Stop('PRIVATE_RESTORE_DATABASE_CLOSURE_UNCONFIRMED')
+         # File archive is checked as an archive; never extracted over production.
+-        pipeline([gpg(password,True,ROOT/'application.tar.gz.gpg'),['/usr/bin/tar','-tzf','-']])
++        pipeline([gpg(password,True,BACKUP_ROOT/'application.tar.gz.gpg'),['/usr/bin/tar','-tzf','-']])
+         return {'database_restore_verified':True,'schema_fingerprint_matches':True,'restored_row_counts':counts,
+             'counts_compared_to_current_live_writes':False,'table_integrity_checks':len(checks),'private_mysqladmin_exit_code':0,
+             'private_database_stopped':True,'plaintext_restore_location':'PRIVATE_UNIT_TMPFS_ONLY',
+@@ -377,7 +394,7 @@
+             except subprocess.TimeoutExpired:pass
+ 
+ def properties(mode):
+-    if mode not in('backup','restore'):raise Stop('RECOVERY_MODE_REQUIRED')
++    if mode!='restore':raise Stop('SUPPLEMENTAL_RESTORE_ONLY_MODE_REQUIRED')
+     cpu=min(os.sched_getaffinity(0))
+     result=['Type=exec','User=root','Group=root','CPUQuota=100%','CPUAffinity='+str(cpu),'MemoryMax=2G','MemorySwapMax=0',
+         'MemoryAccounting=yes','TasksMax=96','UMask=0077','Nice=10','IOWeight=10','RuntimeMaxSec=1000','TimeoutStopSec=30',
+@@ -388,10 +405,11 @@
+     if mode=='restore':
+         result+=['TemporaryFileSystem='+str(ROOT/'restore-runtime')+':rw,size=1280M,mode=0700',
+             'InaccessiblePaths=-/run/user -/var/lib/mysql -/run/mysqld -/var/run/mysqld /etc/oroconnect /var/www/oroconnect',
+-            'BindReadOnlyPaths='+' '.join(str(ROOT/n)for n in('database.sql.gz.gpg','application.tar.gz.gpg','BACKUP-RESULT.json','BACKUP-CLOSURE.json','worker.py'))]
++            'BindReadOnlyPaths='+' '.join([str(BACKUP_ROOT/n)for n in('database.sql.gz.gpg','application.tar.gz.gpg','BACKUP-RESULT.json','BACKUP-CLOSURE.json','RESTORE-RESULT.json','RESTORE-CLOSURE.json','worker.py')]+[str(ROOT/'worker.py')])]
+     return result
+ 
+ def launch(mode):
++    if mode!='restore':raise Stop('SUPPLEMENTAL_RESTORE_ONLY_MODE_REQUIRED')
+     before=preflight();custody(ROOT,True,True)
+     custody(ROOT/'gnupg',True,True)
+     runtime=custody(ROOT/'restore-runtime',True,True)
+@@ -402,7 +420,7 @@
+     for name in(mode.upper()+'-LAUNCH.json',mode.upper()+'-ATTEMPT.json',mode.upper()+'-RESULT.json',mode.upper()+'-CLOSURE.json'):
+         if os.path.lexists(ROOT/name):raise Stop('PREVIOUS_ATTEMPT_PRESENT_NO_RETRY')
+     if mode=='restore':receipt()
+-    unit='oroconnect-official-recovery-'+mode+'-20261208-r3.service'
++    unit='oroconnect-official-recovery-'+mode+'-20261208-r3-restore-s1.service'
+     if unit_state(unit).get('LoadState')!='not-found':raise Stop('EXCLUSIVE_RECOVERY_UNIT_REQUIRED')
+     argv=['/usr/bin/systemd-run','--quiet','--pty','--wait','--collect','--expand-environment=no','--unit='+unit]
+     for prop in properties(mode):argv+=['--property='+prop]
+@@ -424,14 +442,14 @@
+         'production_generations_unchanged':generations,'private_restore_runtime_empty_after_unit':runtime_empty,
+         'backup_artifacts_preserved':True,'production_restore_executed':False,'deployment_executed':False,'automatic_retry':False}
+     saved(mode.upper()+'-CLOSURE.json',summary);print(json.dumps(summary),flush=True)
+-    if complete:print('OFFICIAL_'+mode.upper()+'_CLOSED_PRODUCTION_UNCHANGED_NOT_DEPLOYED',flush=True)
++    if complete:print('SUPPLEMENTAL_'+mode.upper()+'_CLOSED_ORIGINAL_BACKUP_AND_PRODUCTION_PRESERVED',flush=True)
+     return 0 if complete else 1
+ 
+ def main():
+     if sys.argv[1:]==['--check-only']:
+         preflight();print('PRODUCTION_RECOVERY_PREFLIGHT_PASS_NO_BACKUP_NO_ATTEMPT');return 0
+-    if sys.argv[1:]in(['--launch-backup'],['--launch-restore']):return launch(sys.argv[1].removeprefix('--launch-'))
+-    if len(sys.argv)!=2 or sys.argv[1]not in('backup','restore'):raise Stop('RECOVERY_MODE_REQUIRED')
++    if sys.argv[1:]==['--launch-restore']:return launch('restore')
++    if sys.argv[1:]!=['restore']:raise Stop('SUPPLEMENTAL_RESTORE_ONLY_MODE_REQUIRED')
+     mode=sys.argv[1];phase='ADMISSION';password=None;monitor=None;details={};status='FAIL_PRESERVE_NO_RETRY';reason=None;agent_allowed=False
+     try:
+         if sys.platform!='linux' or os.geteuid()!=0 or os.uname().nodename.split('.')[0]!=HOST:raise Stop('EXPECTED_ADMINISTRATOR_HOST_REQUIRED')
+@@ -446,7 +464,7 @@
+         signal.signal(signal.SIGTERM,stopped)
+         saved(mode.upper()+'-ATTEMPT.json',{'mode':mode,'database':DATABASE,'invocation_id':invocation,'automatic_retry':False,'source_sha256':sha(__file__)})
+         with Monitor(mode) as monitor:
+-            if mode=='backup':phase='SYNTHETIC_GPG_PREFLIGHT';crypto_preflight()
++            phase='SYNTHETIC_GPG_PREFLIGHT';crypto_preflight()
+             phase='HIDDEN_INPUT';password=phrase(mode=='backup')
+             phase='BACKUP'if mode=='backup'else'RAM_ONLY_RESTORATION'
+             details=backup(password)if mode=='backup'else restore(password)

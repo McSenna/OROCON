@@ -1,0 +1,111 @@
+CURRENT FEATURE13 INTEGRATION -- 2026-12-06
+FINAL-INTEGRATION-RESULTS.txt / FINAL-ORIGINAL-13-CLOSURE.csv are the current scoped
+integration results. FINAL-CONFIGURATION-CHECKLIST.txt consolidates remaining inputs;
+FINAL-INTEGRATION-MIGRATIONS.txt and FINAL-MIGRATION-ORDER.json supersede historical
+ledger/fresh-versus-old-schema notes. Original nine D02/D04 decisions unchanged.
+Physical cash uses existing internal cashier; no external ledger/gateway required.
+OroBot grounded generation is now source implemented; historical extractive-only
+descriptions are superseded. Native/HTTP/build/device/genuine acceptance remains
+NOT TESTED. No RAM polling, service, production or upload operation authorized.
+See FINAL-EAS-READINESS.txt; one existing project, no implicit setting/build approval.
+Production NO-GO; genuine automatic registration remains mandatory and unaccepted.
+
+HISTORICAL CONTEXT FOLLOWS (use current files above for current instructions):
+
+CURRENT 2026-12-03 ADDENDUM: consolidated-release exists and fails closed on the
+UNAPPROVED pin. Official package/version>10/real signer required; no debug-signing
+fallback. EAS remote credentials are restored before Gradle per the official
+Android build process; Gradle verifies the preserved certificate. No cloud call
+or credentials export was performed. Current scope includes reviewed native host
+changes and mobile changes; older scope is retained in the1526 archive. Do not
+upload until authenticated distribution, auth/quota, exact source pin, credentials
+and consolidated build operation receive approval. No production APK replacement.
+
+NO UPLOAD / BUILD / SETTINGS / DEPLOYMENT APPROVAL IS IMPLIED
+
+REGISTRATION FOLLOW-UP 2026-12-03: current source/scope differs from old checkpoint.
+Read REGISTRATION-COMPLETION.txt and REGISTRATION-CONFIGURATION.txt FIRST.
+Old pins/test counts/auth/quota observations below do not approve this handoff.
+EAS identity refresh failed before identity with ENOMEM; current auth/quota unknown.
+Default profile is still synthetic loopback. Genuine endpoint/build and final
+official release admission have separate unresolved gates. No automatic build.
+
+One existing Expo account/project only:
+ianjames123 / oroconnect-mobile
+611892ec-c705-455a-99dd-8983f07c95ae
+Separate-project proposal cancelled; no new project/account was created.
+
+Local source upload root (NOT the repository root):
+C:\xampp\htdocs\oroconnect\development\defense2\unified\mobile
+MOBILE-UPLOAD-SCOPE.json and .easignore enumerate exact allowed leaves. Tests,
+backend, databases, logs, private keys, credentials, original APK, evidence,
+node_modules and private caches are excluded. The reviewed Android native host
+and changed local native module are included. Recheck hashes/archive membership
+before approving upload; a source inventory is not a real cloud archive audit.
+
+PROPOSED COMMAND ONLY -- separate approval and fresh checks required
+PowerShell, in the exact mobile directory above:
+
+Set-Location -LiteralPath 'C:\xampp\htdocs\oroconnect\development\defense2\unified\mobile'
+if ((Get-Location).Path -ne 'C:\xampp\htdocs\oroconnect\development\defense2\unified\mobile') { throw 'STOP: wrong source root' }
+& 'C:\Program Files\nodejs\node.exe' '..\tools\check-upload.cjs'
+if ($LASTEXITCODE -ne 0) { throw 'STOP: source/scope check failed' }
+$env:EAS_NO_VCS = '1'
+$env:EAS_PROJECT_ROOT = (Get-Location).Path
+$env:EXPO_NO_DOTENV = '1'
+$env:EXPO_NO_TELEMETRY = '1'
+$env:EAS_NO_UPDATE_CHECK = '1'
+$env:OROCONNECT_KYC_DEVELOPMENT_BUILD = '1'
+$env:EAS_BUILD_PROFILE = 'module01b-development'
+& 'C:\Program Files\nodejs\node.exe' 'C:\Users\USER\AppData\Local\npm-cache\_npx\6bc7bae5c2059953\node_modules\eas-cli\bin\run' build --platform android --profile module01b-development --non-interactive --freeze-credentials
+$oroUnifiedBuildExit = $LASTEXITCODE
+Write-Output "UNIFIED_EAS_BUILD_EXIT_CODE=$oroUnifiedBuildExit"
+
+Not executed. Do not run against an old source approval. Profile requires a new
+unified source/manifest approval. Free quota/auth/project identity must be freshly
+verified; no payment/overage/credential setup may be accepted automatically. Stop
+on any error/unexpected prompt; do not retry automatically. No publish/update/
+auto-submit command, no signing replacement, no production profile is supplied.
+
+This produces a DEBUG DEVELOPMENT CLIENT APK when native assembly succeeds,
+not an AAB and not the final official standalone release. It uses
+com.oroconnect.mobile.kycdev to preserve the installed official APK. It needs the
+reviewed Metro/development backend arrangement for tests. Offline .hbc export
+is neither an installable APK nor evidence of native compilation/device behavior.
+The current app/profile is intentionally development-admitted/synthetic-only.
+The eventual official package/signing and release-mode UI/native admission need
+a separately reviewed genuine/release handoff after the missing policy gates;
+do not claim the current __DEV__ path is an accepted official production build.
+
+Existing project unauthenticated internal-build access is ON. It is project-wide:
+disabling it would require authorized Expo login for existing internal APK download
+links, including previously shared ones. It does not uninstall/modify installed
+APKs, their data, DNS or API. No setting changed. Obtain separate owner approval
+and verify intended tester access before uploading an unfinished sensitive build.
+Do not revive the cancelled separate-project proposal to evade this decision.
+
+OWNER / INSTITUTIONAL INPUT (not automatically approved)
+1. Confirm exact nine D02/D04 items in the preserved OWNER-DECISIONS.txt; layout
+   testing is an observation gate, not a checkbox. Controller/DPO/records/legal
+   and identity/eligibility authorities must approve their responsibilities.
+2. Approve the document fee/waiver schedule and historical cutover, staff
+   capabilities, signatory rules, payment/receipt/refund process, trusted ledger
+   integration, official format, and assistant content/provider/metrics definitions.
+3. Institution-approved genuine AWS/OTP/backend/participant/trial/budget and secure
+   key management; accepted authenticity/eligibility/fraud resolver and calibration.
+   A private PHP factory/hash or client Boolean alone establishes none of these.
+4. Genuine development server composition and release-mode build admission remain
+   engineering/independent-review gates, using existing accepted KYC/approval code.
+   Current UnifiedDevelopment deliberately refuses production/provider dispatch;
+   changing a lab JSON flag cannot enable a genuine production trial.
+5. Native MariaDB migration/concurrency checks need at least512MiB AVAILABLE RAM.
+   Observed430MiB after export; no test database was initialized or started. Owner
+   may manually close nonessential apps/tabs; do not stop XAMPP/SSH/services or
+   lower the memory/identity guards. No old lab or failed native attempt is reused.
+6. Once prerequisites are accepted, separately authorize ONE new consolidated
+   disposable integration/device session; use CONSOLIDATED-ACCEPTANCE.txt.
+7. Only after genuine automatic approval and all modules pass: independently
+   review and authorize one coordinated official backend/admin/schema/APK release.
+
+No real biometric data, AWS calls, OTP delivery or production activation is
+authorized by these instructions. No production/firewall/DNS operation is included.

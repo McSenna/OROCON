@@ -1,0 +1,242 @@
+OROCONNECT V16 - EXACT REGISTRATION GATES AND ENABLEMENT ACTIONS
+2026-12-11, Asia/Manila. Source audit and preserved actual acceptance evidence.
+No production deployment, activation, new APK, real email or SMS performed.
+
+1. WHAT IS ACTUALLY KNOWN ABOUT THE CURRENT BLOCK
+The public GET /api/index.php/register/basic-capabilities most recently returned
+HTTP503. The last successful protected configuration read reported:
+ release_scope = core-services-kyc-disabled
+ public_registration_authorized = false
+ real_id_processing_authorized = false
+ basic registration artifact references = absent
+Source: docs/verification/active-production-policy-owner-read-20261211-r2.json.
+The later ordinary SSH source-metadata probe was unsuccessful. Do not interpret
+it as a fresh private configuration read. Individual basic environment variables
+were NOT separately read from production, so their exact current values are not
+asserted here. The reported core scope/absent approved artifacts already suffice
+to explain the restriction; a missing undocumented Expo toggle is not required.
+
+2. REQUEST / DISPLAY PATH
+mobile/src/features/module01aIntegration/BasicRegistrationEntry.tsx:14-21
+requests the basic-capabilities endpoint. It mounts the restored form only after
+success=true and parseBasicRegistrationCapabilities accepts the response.
+The release parser requires:
+ schema=oroconnect.basic-registration.v1; mode=ocr-assisted-manual;
+ synthetic_only=false; a nonempty version and accepted_id_types;
+ registration,email_otp,masterlist_matching,identity_document_capture,
+ tesseract_ocr,manual_review capabilities all true;
+ selfie_required=false; facial_comparison_required=false;
+ automatic_identity_approval=false.
+No magic PIN, query parameter, administrator checkbox or reinstall opens this.
+
+backend/unified-router.php:20-24 rejects the entire register route family while
+CoreReleasePolicy::active is true, returning KYC_POLICY_APPROVAL_REQUIRED.
+CoreReleasePolicy::validate explicitly requires all identity authority flags
+false for that core scope. Flipping one to true while retaining the core scope
+would invalidate that release; it is not a supported activation method.
+
+When the admitted basic scope is selected, integration/router.php:60-64 calls
+basicRuntime(), assertBoundary(actual DB), and capabilities()->publicView().
+Therefore even the availability GET verifies actual private/runtime composition.
+A missing database/storage/OCR/Gmail binding can return503 before any form opens.
+
+3. EXACT SERVER CONFIGURATION CONTRACT - AFTER APPROVAL, NOT VALUES TO PASTE NOW
+Both protected configuration and its approved release record must select:
+ release_scope = basic-ocr-manual-registration
+ environment = official-release (the file on disk)
+ production_enabled = true
+ provider_dispatch_enabled = true
+ mail_transport = smtp
+ public_registration_authorized = true
+ real_id_processing_authorized = true
+ biometric_processing_authorized = false
+ automatic_account_activation_authorized = false
+ backend_sapi = apache2handler for the observed existing Apache host
+ backend_port = 443
+The basic provider flag is needed for genuine Gmail. It does not authorize SMS.
+The internal loader normalizes the accepted config to genuine-development and
+production_enabled=false only inside its existing composition. Do not set an
+unapproved file to that internal form to evade official-release validation.
+
+Preserve the actual existing DB connection/account, private roots, uploads,
+encryption keys, review key, session/cookie/security settings and Gmail credentials.
+The basic validator pins127.0.0.1:3306 / oro_live_v2 / oro_live_svc and a digest of
+DB/private-directory identity. The native DB check verifies actual schema/port/
+datadir/account, foreign-key/check constraints and strict SQL mode. These are
+existing deployment bindings, not proof that an applicant is a resident.
+
+4. EXACT TRUSTED ENVIRONMENT / APACHE VARIABLES
+OROCONNECT_UNIFIED_CONFIG
+ Protected on-server JSON configuration file path. Never a public upload/path.
+OROCONNECT_UNIFIED_CONFIG_SHA256
+ SHA256 of that exact file; must match custody-checked bytes.
+OROCONNECT_BASIC_REGISTRATION_EXECUTION_ENABLED
+ Must be1 for the basic private loader. Otherwise BASIC_PRODUCTION_RUNTIME_DISABLED.
+OROCONNECT_BASIC_REGISTRATION_APPROVAL_SHA256
+ Must equal configuration.official_release.sha256 and the protected release file.
+OROCONNECT_BASIC_VHOST
+ Trusted Apache server variable, not HTTP header. Exact value is
+ SHA256('oroconnect-basic-registration:' + release-file SHA256 + ':oro_live_v2').
+Actual host/server_name must be oroconnect.tech, HTTPS on, port443, approved SAPI,
+valid remote address, no conflicting local/staging/acceptance or forwarded flags.
+
+OROCONNECT_RELEASE_EXECUTION_ENABLED / OROCONNECT_RELEASE_APPROVAL_SHA256
+are the older shared/core/enhanced loader variables. In the reviewed code,
+RegistrationReleaseAdmission::normalize/verify selects the independent basic
+private loader BEFORE calling the older read(). They are not additional basic
+registration switches. Preserve their old reviewed values for rollback; do not
+claim changing them alone can activate basic registration.
+
+OROCONNECT_MODULE01A_PROFILE, OROCONNECT_STAGING_PROFILE and
+OROCONNECT_LINUX_ACCEPTANCE_PROFILE must NOT be used as production shortcuts.
+No TextBee execution flag, worker or key change is part of this activation.
+
+5. PRIVATE ARTIFACTS AND VALIDATION / ERROR MAP
+BasicRegistrationPrivatePolicy::inspect/fromServer requires five exact artifacts:
+ basic: capability values, reviewer IDs, accepted ID types, validity, OTP quotas.
+ notices: approved upload_ocr and registration_submission purposes/body/hash.
+ profiles: exact ID editions/layouts/sides/OCR labels/date formats/quality evidence.
+ retention: durations/triggers/deletion authority for drafts, ID documents, OCR,
+ revisions, decisions, consents, audit and backups; storage/key custody references.
+ masterlist: authoritative existing source, unique manual matching and duplicates,
+ no automatic Masterlist creation, no-match/ambiguous reconciliation without activation.
+Each has version, approver/reference and exact content binding. Files must be
+outside the public root, non-symlink, custody checked and match their hashes.
+
+Main validator failures and what they mean:
+ BASIC_OFFICIAL_SCOPE_REQUIRED: wrong file/release environment or scope.
+ BASIC_OFFICIAL_TRANSPORT_REQUIRED: production/provider/SMTP settings disagree.
+ BASIC_INSTITUTIONAL_ACTIVATION_REQUIRED: public/ID permissions not admitted.
+ BASIC_ENHANCED_OR_AUTOMATIC_ACTIVATION_FORBIDDEN: biometric/auto activation enabled.
+ BASIC_RELEASE_APPROVAL_RECORD_REQUIRED: absent approver/reference/version.
+ BASIC_RELEASE_VALIDITY_REQUIRED: not yet effective or expired release.
+ BASIC_INSTITUTIONAL_RECORD_REQUIRED: missing approved institutional reference.
+ BASIC_RELEASE_ACCEPTANCE_REQUIRED: missing real QA/native/retention/rollback receipt.
+ BASIC_PRIVATE_ARTIFACT_SET_REQUIRED: absent/extra policy artifact references.
+ BASIC_ARTIFACT_BINDING_CHANGED: content differs from release-bound artifact hash.
+ BASIC_VERSIONED_CONSENT_REQUIRED: incomplete purpose/notice/version/body binding.
+ BASIC_APPROVED_DOCUMENT_PROFILE_REQUIRED: ID layout/profile/side validation absent.
+ BASIC_DOCUMENT_PROFILE_SELECTION_CHANGED: accepted types do not match profiles.
+ BASIC_RETENTION_RULE_REQUIRED / BASIC_ENCRYPTION_CUSTODY_REQUIRED: incomplete retention/custody.
+ BASIC_MASTERLIST_AUTHORITY_REQUIRED: missing matching/custodian/duplicate safeguards.
+ BASIC_SERVER_PIN_REQUIRED / BASIC_SERVER_APPROVAL_CHANGED: server/private pins differ.
+ BASIC_SOURCE_MANIFEST_CHANGED / BASIC_RUNTIME_SOURCE_NOT_PINNED: source mismatch.
+ BASIC_NATIVE_SERVER_ADMISSION_REQUIRED: HTTP/SAPI/origin/vhost/route binding failed.
+ BASIC_NATIVE_DATABASE_REQUIRED / UNIFIED_LIVE_DATABASE_IDENTITY_MISMATCH: actual DB mismatch.
+ BASIC_ACTIVE_STORAGE_BINDING_REQUIRED: upload root is not the preserved private tree.
+ BASIC_PRIVATE_IDENTITY_KEY_BINDING_REQUIRED / BASIC_PRIVATE_IDENTITY_KEY_CHANGED: encryption key binding invalid.
+ BASIC_NATIVE_TESSERACT_BINDING_REQUIRED: missing/changed OCR executable.
+ BASIC_APPROVED_GMAIL_BINDING_REQUIRED / BASIC_PRIVATE_SMTP_PIN_CHANGED: SMTP/secret binding invalid.
+ BASIC_APPROVED_EMAIL_LIMITS_REQUIRED / BASIC_MAIL_QUOTA_POLICY_REQUIRED: no valid bounded delivery quotas.
+
+6. SECURITY REQUIREMENTS VS APPROVAL RECORDS VS RELEASE-GOVERNANCE CHOICES
+Security/correctness requirements to retain:
+ - actual HTTPS, authenticated session/CSRF on writes, ownership and revision binding;
+ - protected/private evidence, consent purpose binding, encryption/key custody;
+ - genuine OCR provenance with applicant corrections, not fabricated ID approval;
+ - genuine bound OTP, expiry/single use/rate limits, no fallback captured production mail;
+ - actual Masterlist/duplicate/ambiguous handling, transactional pending submission;
+ - explicit staff reviewer/role/status checks and manual activation, access audit;
+ - preserve existing accounts/data and safe error handling.
+
+Institutional decisions to obtain from the responsible controller/custodians:
+eligible residents, accepted IDs/processing permission, real notices, retention,
+evidence/key access, named reviewers and decision rules, authoritative Masterlist
+rules. Reuse the existing authorized Gmail sender/custody; do not request a new
+password or repeat proven Inbox delivery simply to produce another receipt.
+Supply any genuinely missing OTP operating limits/delivery-quota decisions.
+
+Project release-governance/deployment constraints:
+the exact scope names, five-artifact packaging, 11 separate institutional reference
+keys, approver/version/digests, expiry, exact package/signer/DB/source pins and
+all-accepted release receipt bits are checks imposed by this implementation.
+Android, Expo, Tesseract and Gmail do not intrinsically require those named forms
+or flags to render a registration form. These are not asserted here to be legal
+requirements. They implement the project's chosen authorized-release process;
+changing them is a reviewed application/policy change, not proof of approval.
+Blocking Account presentation before processing admission is also a current UI
+policy choice; v16 contains the form and can reveal it after valid admission.
+
+IMPORTANT RELEASE-SEQUENCING BLOCKER
+accepted.physical_basic_registration must currently be true BEFORE public basic
+admission. Local substituted-widget tests cannot fill that bit. A genuine closed
+native acceptance execution path and evidence must be completed before opening
+public registration; that sequence is not resolved by signing a policy form.
+If the permitted existing test execution cannot meet it, a narrow backend
+acceptance/admission change needs separate review. Do not invent a PASS, remove
+security checks, silently create a parallel architecture or rebuild v16 for this.
+
+7. GMAIL OTP AND OPTIONAL FACE
+Original Account -> ID/OCR -> optional Face/manual -> Review is already compiled
+in signed v16. Confirming current details/evidence in Review precedes request and
+verification of Gmail OTP. Editing bound details invalidates old confirmation.
+Existing OTP limits: code lifetime600seconds,5 attempts,60second resend cooldown,
+verified window1800seconds; additional IP/email limiter and approved delivery
+quota apply. Delivery quota keys: per_hour, per_utc_day, per_recipient_per_hour,
+total_per_release. Approval of different OTP timings would require an explicit
+code/config review; there is no hidden environment variable changing constants.
+
+Basic's registration/email_otp/masterlist_matching/identity_document_capture/
+tesseract_ocr/manual_review capabilities must be true once admitted.
+enhanced_facial_comparison remains false in this basic production scope. The
+separate enhanced implementation is retained, but neither selfie nor face score
+is required to submit the manual-review application. Manual staff activation
+never treats OTP/OCR/face output alone as identity approval.
+
+Preserve notifications.email_enabled, its protected configuration reference and
+the existing approved release.email_delivery_authorized grant for normal admin
+OTP/email. Basic registration has its own smtp/secret-file binding too. Do not
+replace a complete existing private configuration or release with a partial draft
+and accidentally discard those mail/session/service grants.
+
+8. EXISTING STAFF COMPATIBILITY - CONFIRMED DEFECT FIXED LOCALLY
+OfficialStaffCompatibility previously recognized only an admitted core scope.
+Moving to basic scope would silently remove the existing exact id1/unverified
+compatibility mapping for appointment/admin service paths. The local fix accepts
+admitted core OR basic only behind the SAME actual private-release verification.
+Basic policy accepts only absent/empty or the existing exact preservation map.
+It does not rewrite an account, grant financial authority or allow identity review.
+Basic reviewers still need an explicitly assigned existing administrator account
+with verification_status=verified. An existing legacy-compatible administrator
+does not automatically become a registration reviewer. Choose authorized verified
+reviewers/provision them through the approved staff process; do not silently
+change existing account status to satisfy the check.
+
+Reproduction preserved;5 affected suites PASS. Two runtime files change; the other
+664 deployment payload members and signed v16 remain unchanged. Latest backend:
+releases/official-coordinated-deployment-20261211-r4.
+Latest inactive activation binding:
+releases/registration-activation-v16-20261211-r3.
+
+9. EXACT REMAINING ACTIONS / OWNERS
+A. Controller/custodians: complete the six consolidated decision groups or locate
+   their existing approved sources. No secrets/IDs/OTPs are requested in chat.
+B. Release operator: stage the reviewed corrected backend/admin under authorized
+   staging conditions. Preserve R11, existing source/routing, DB/account/session,
+   upload/key/Gmail configuration and document/SMS capability state.
+C. Operator + assigned reviewers: merge approved five artifacts/release record
+   into a protected copy of existing config, compute actual digests/vhost marker,
+   preserve mail grants and staff mapping; verify exact native schema/runtime.
+D. Owner/operator: approve and complete the closed native acceptance path; never
+   set pending QA bits true merely to bypass their prerequisite.
+E. Operator: obtain current encrypted-backup/isolated-restore and writer-closure
+   receipts, then one exact coordinated deployment/activation authorization.
+F. Native tester/admin: exercise actual four-step Android capture/OCR/Review Gmail
+   OTP/submission, pending/rejected denial, authorized approval/rejection/correction,
+   Masterlist linking/activation and fresh login/session. Preserve existing records.
+G. Public opening and APK publication only after actual required acceptance and
+   authorization. TextBee remains postponed throughout this work.
+
+10. WHAT HAS ALREADY PASSED AND IS NOT BEING REPEATED
+18 actual isolated restored-form/client/PHP/Tesseract/MariaDB/admin checks: Review
+OTP capture, pending persistence, encrypted evidence/admin view, Masterlist match,
+manual activation and fresh login. Separate prior genuine Gmail Inbox acceptance
+is retained. Native widgets were substituted in that18-check test; it is not a
+native Android result. The owner's fresh8-check current localhost case confirms
+the existing fixture/activation/admin OTP/access/login/session remain operational.
+Eight release-mode gate checks show signed-v16-identical source reveals the
+original form after the admitted response. No new APK is indicated by those checks.
+New code changed only production staff-scope compatibility; affected production
+policy/SQLite tests and the revised deployment payload checks were run. The
+unchanged isolated registration business path and prior genuine mail evidence
+remain accepted at their documented scopes, not relabeled native production PASS.

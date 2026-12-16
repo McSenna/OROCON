@@ -1,0 +1,1 @@
+{"platforms":["android"],"coreFeatures":["compose"],"android":{"modules":["expo.modules.oroconnectkyc.OroConnectKycModule"]}}

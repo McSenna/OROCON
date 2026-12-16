@@ -1,0 +1,131 @@
+CURRENT UNIFIED RELEASE UPDATE - 2026-12-11
+Separate defense routing/build expansion has been withdrawn. Existing official API,
+database,accounts,package and signer remain the final target. No defense resources
+were deployed. Useful runtime/SMS/UI/PDF/history improvements are preserved.
+One official signed build is authorized and unused;activation of real registration
+and issuance remains subject to institutional approval,not fictional test policies.
+Current plan: UNIFIED-RELEASE-RETURN-20261211.txt.
+One decision list: OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt.
+The dated details below are preserved acceptance history.
+
+TEXTBEE AND RESIDENT HISTORY FOLLOW-UP - 2026-12-11
+
+Owner private key storage,authentication,existing Redmi binding and Free-plan
+verification PASS. Binding pin and sanitized evidence are in
+verification/textbee-integration-20261211/followup/OWNER-READONLY-EVIDENCE.json.
+No credential storage repetition,key generation/revocation or new device is needed.
+The owner has since changed the Redmi to the same new integration key. Different
+valid keys in one account were compatible;the provider scopes device lookup to
+account ownership. The approved owner-session tool used the stored credential
+without displaying it;no key was regenerated,revoked or stored again.
+
+The original 10-minute heartbeat observation was too strict to infer offline
+status from a default30-minute reporting interval. Added interval-aware health
+checks. Owner's later actual GET reported30-minute interval,7-minute age;manual
+phone Device health passed. A subsequent real preflight found a genuinely stale
+heartbeat:328.2minutes using provider time. Windows was about442seconds ahead;
+the controlled tool now evaluates freshness using the HTTPS provider Date.
+That first preflight stopped after one GET and zero POSTs. The owner then sent
+a manual heartbeat and explicitly directed continuation of the unused SMS test.
+Original attempts,diagnostic markers and the zero-POST stop remain preserved.
+The earlier missing legacy OroConnect message remains separately unconfirmed.
+
+IMPLEMENTED LOCAL SOURCE
+Three existing service outboxes now pass their committed delivery identity into
+the sender. Added a disabled-by-default private TextBee server composition using
+POST /api/v1/gateway/send-sms,deviceId in JSON and stable Idempotency-Key. It
+requires an expiring reviewed private scope/source/key/database policy. Its
+failure returns no sender,so service processing can remain queued. Existing
+Gmail OTP and in-app paths remain independent. The old unrestricted legacy
+sender is not made available to unified service callbacks.
+
+Private durable file reservations are persisted and fsynced before POST. Same-key
+replays never send again,including timeouts,unknown responses,or restarts. A
+changed payload is refused. The one shared binding ledger serializes scopes and
+checks fresh Free usage,UTC day and provider period boundaries. All reservations
+are conservatively charged in addition to provider usage;this can stop sending
+early but never reclaims an uncertain send. Other account traffic still consumes
+provider quota;the provider remains the final account-wide limit authority.
+Provider acceptance/batch ID is retained as pending,never called delivered.
+
+Added transactional SMS outbox entries for current document updates and manual
+registration approval,plus a post-commit staff dispatcher. No worker or route was
+automatically enabled. Appointment,complaint and pickup existing business logic
+was preserved. No migration is required for this audit-backed supplemental outbox.
+Actual Linux/private server composition,cURL transport,account-wide concurrency
+and production service dispatch remain NOT TESTED. The separate controlled
+PowerShell HTTP path now has actual provider and physical delivery acceptance.
+Before activation,the private policy must bind current source,actual private key,
+ledger key/storage,scope grants,expiry,account/database and actual quota limits.
+
+CONTROLLED TEST
+Prepared one fixed-message/one-recipient private plan;no number is in this
+repository. Sending tool requires the exact separately confirmed plan digest and
+explicit one-SMS switch,refuses a saved attempt,checks device/fresh heartbeat and
+Free quota,then allows one POST with a stable provider idempotency key. Receipt
+mode can read only its exact accepted batch,once. No generic message history,
+recipient override,automatic retry or production operation exists in that tool.
+Exactly one POST was accepted in the separately directed zero-POST continuation.
+The exact batch receipt reports delivered,and the owner physically confirmed
+receipt of reference ORO-SMS-TEST-20261211-01 on the designated phone ending5838.
+Physical controlled SMS delivery is PASS. No repeat send or further generic
+test SMS is required. Evidence:verification/textbee-integration-20261211/
+live-acceptance-r1/RESULT.json. The success marker printed an empty LASTEXITCODE
+field because PowerShell left it unset;the provider result and process exit0
+were successful. It was not treated as a reason to resend.
+
+CONFIRMED LOCAL DISPATCH CORRECTION
+A native-clock test reproduced a fresh quota response being rejected if its GET
+crossed a second boundary. The ledger now refreshes evaluation time after GET.
+Explicit fixture clocks and stale/future rejection remain. Native clock3,
+durable ledger33,committed handoff25 and supplemental outbox16 affected checks
+pass with no sockets or real messages. Prior failed reproduction is preserved
+under verification/textbee-integration-20261211/clock-r1. Old document SMS entries are also refused when a later status-history version
+exists,even if status text matches again. The stale-version reproduction and
+16-check corrected outbox test are preserved under stale-version-r1.
+Service-specific server composition is still held;controlled delivery is not production-worker proof.
+
+RESIDENT SERVICE HISTORY
+Preserved existing actual local MariaDB/count/compiled-browser acceptance.
+Added exact-ID links to existing full appointment/complaint/document workflows.
+Missing IDs never open another record. Document queue supports a validated bound
+request_id predicate. Seven actual SQLite exact-query checks and42 mounted React
+checks across five affected files pass. New actual compiled local browser and
+MariaDB acceptance opens four full records across all three services at1440/390
+with zero render exceptions or browser writes. Eight fictional-only screenshots
+are saved;three narrow service dialogs were visually inspected. Complaint C-
+references now match the established workflow;legacy CMP- searches still work.
+47 updated resident domain and306 existing record checks pass. Production is
+unchanged. The localhost handoff failure is preserved;atomic supervisor status
+publication fixed it before compilation and the same database/accounts resumed.
+
+RELEASE HOLDS
+Basic production registration is now conditionally wired in source through
+configuration/security/router/parser/reviewer/evidence/mail/login. Actual approved
+native HTTP/DB/SMTP composition and institutional admission remain held. The new manual-approval SMS enqueue
+is supplementary and does not confer institutional authority. Existing genuine
+local Tesseract/Gmail/manual activation evidence is preserved,not a new native
+production-runtime pass. Approved document requirements,fees/free decisions,
+eligibility/template/control-number/signatory policies and staff grants are
+still required. No values were invented. Physical paper and signed basic mobile
+registration remain pending. TextBee delivery cannot authorize those policies.
+
+Accepted v14,original package/signer,frozen v15 and production R11 remain intact.
+No EAS submission,production deployment,public registration enablement,website
+APK replacement or production SMS activation was performed. Exactly one
+separately authorized controlled live SMS was sent and physically received.
+LOCAL-RESULT.json preserves earlier offline checks;the newer live-acceptance-r1
+and clock-r1 evidence supersede its delivery and affected-source status.
+This is held review source,not a
+complete deployment-ready or production-accepted release.
+
+FINAL POST-COMMIT SOURCE INTEGRATION - 2026-12-11
+CommittedServiceSmsDispatch connects document creation/current status updates and
+verified manual activation after transaction commit. Only the authenticated owner
+can dispatch that owner's fixed document-submission notification;other scopes
+require verified staff. No request can supply a body,recipient,transport orscope.
+Five scopes pass45 handoff checks with an inert provider plus33 durable-ledger,
+3 clock and16 supplemental-outbox checks.22 affected backend suites pass overall.
+Source integration is not production-native cURL/private dispatcher acceptance.
+No active SMS worker,live service message or new send authorization is implied.
+Current final review: FINAL-INTEGRATION-RELEASE-READINESS-20261211.txt.

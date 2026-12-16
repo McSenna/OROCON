@@ -1,0 +1,29 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli')exit(78);
+$base=dirname(__DIR__,2);$dest=$base.'/releases/localhost-fixes-20261213';
+if(!is_dir($dest))mkdir($dest,0700,true);
+$zip=new ZipArchive();$archive=$dest.'/OROCONNECT-PRODUCTION-SOURCE-CANDIDATE.zip';
+if($zip->open($archive,ZipArchive::CREATE|ZipArchive::OVERWRITE)!==true)throw new RuntimeException('Cannot create candidate archive.');
+$manifest=[];$exclude=['node_modules','vendor','.git','.gradle','.cxx','build','dist','uploads','.build-private','.codex-tmp','.expo','.idea','releases','tests','staging','synthetic','bin'];
+$extensions=['php','sql','js','jsx','cjs','mjs','ts','tsx','json','lock','png','jpg','jpeg','svg','webp','ttf','otf','pdf','css','html','xml','kt','java','gradle','properties','pro','txt','md','cpp','h','c','mm','m','swift','cmake','jar'];
+foreach(['backend','frontend','mobile']as $component){
+ $iterator=new RecursiveIteratorIterator(new RecursiveCallbackFilterIterator(new RecursiveDirectoryIterator($base.'/'.$component,FilesystemIterator::SKIP_DOTS),static fn($f)=>!$f->isLink()&&(!$f->isDir()||!in_array($f->getFilename(),$exclude,true))));
+ foreach($iterator as $file){if(!$file->isFile())continue;$rel=str_replace('\\','/',substr($file->getPathname(),strlen($base)+1));$name=$file->getFilename();
+  if(!in_array(strtolower($file->getExtension()),$extensions,true)&&!in_array($name,['.htaccess','.npmrc','gradlew','gradlew.bat'],true))continue;
+  if(str_starts_with($name,'.env')||preg_match('/(?:\.local\.(?:php|json)$|\.private(?:\.|$)|\.key$|keystore|\.jks$|local\.properties$|pending\.conf)/i',$name))continue;
+  if($name==='.npmrc'&&preg_match('/(?:_auth|token)\s*=/i',file_get_contents($file->getPathname())))throw new RuntimeException('Private npm authentication must not enter a candidate.');
+  if(str_ends_with($rel,'.sql')&&$rel!=='backend/migrations/20261213_document_pdf_review.sql')continue;
+  if(str_starts_with($rel,'backend/migrations/')&&!in_array($name,['20261213_document_pdf_review.sql','DocumentPdfSchema.php'],true))continue;
+  if(preg_match('~backend/(?:\.codex|capstone_|func_test|e2e_test|test-email|test-sms)|mobile/cloud-staging|frontend/(?:defense|offline|vitest)~',$rel))continue;
+  $zip->addFile($file->getPathname(),$rel);$manifest[$rel]=['sha256'=>hash_file('sha256',$file->getPathname()),'bytes'=>$file->getSize()];
+ }
+}
+$readme="OROCONNECT SOURCE CANDIDATE - NOT DEPLOYED\n\nThis archive freezes the corrected current unified source for a later coordinated release.\nIt is not a production activation grant and contains no local SQL data, private configuration,\ncredentials, signing material, installed dependencies, APK, local compiled web bundle or OTPs.\n\nRelease procedure:\n1. Compare against the actual current release and back up production files/database privately.\n2. Install the committed Composer/npm lockfiles in a separate staging directory.\n3. Review/apply backend/migrations/20261213_document_pdf_review.sql if those tables are absent.\n   It is additive; do not import the localhost demonstration SQL into production.\n4. Use the existing reviewed official-release configuration/renderer and real approved policies.\n   Leave localhost_demo absent. Preserve real staff/fee/identity authorization and SMS postponement.\n5. Build the administrator frontend with the existing official-release profile and approved release\n   digest, then verify its API origin. The localhost dist is deliberately excluded.\n6. Run focused authentication, ownership, document, payment and rollback smoke checks in staging.\n7. Obtain later deployment authorization, then switch backend and frontend together.\n8. Preserve the previous release for rollback. Do not drop retained PDF tables on rollback.\n9. Native mobile physical-device acceptance and any later build remain separate; no EAS job\n   or APK publication is performed by this package.\n\nKnown acceptance limits: real Gmail dispatch, native Android camera/gallery and phone firewall\nreachability, real issuer ID layouts and genuine AI provider generation were not tested here.\nDemonstration OCR uses labeled synthetic cards and private local OTP capture.\n\nThe existing HybridRegistrationAutoApproval production policy stays pinned and default-denied.\nThe new local synthetic adapter cannot activate production registration or biometrics.\n";
+$zip->addFromString('DEPLOYMENT.txt',$readme);$zip->addFromString('SHA256-MANIFEST.json',json_encode($manifest,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));
+if(!$zip->close())throw new RuntimeException('Candidate archive incomplete.');
+ksort($manifest);file_put_contents($dest.'/SHA256-MANIFEST.json',json_encode($manifest,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));file_put_contents($dest.'/DEPLOYMENT.txt',$readme);
+$check=new ZipArchive();if($check->open($archive,ZipArchive::CHECKCONS)!==true)throw new RuntimeException('Candidate ZIP validation failed.');
+foreach(['backend/config/database.php','backend/helpers/credential_version.php','backend/services/BasicRegistrationProductionPolicy.php','backend/services/BasicRegistrationManualReview.php','frontend/src/api/axios.js','mobile/App.tsx','mobile/src/features/module01aIntegration/client.ts']as $required)if(!isset($manifest[$required]))throw new RuntimeException('Candidate missing required source: '.$required);
+foreach($manifest as $name=>$pin){$bytes=$check->getFromName($name);if(!is_string($bytes)||hash('sha256',$bytes)!==$pin['sha256'])throw new RuntimeException('Candidate file integrity failed.');}$check->close();
+$report=['status'=>'PASS','archive'=>basename($archive),'sha256'=>hash_file('sha256',$archive),'bytes'=>filesize($archive),'source_files'=>count($manifest),'production_deployed'=>false,'local_data_included'=>false,'dependencies_included'=>false];file_put_contents($dest.'/PACKAGE-VERIFICATION.json',json_encode($report,JSON_THROW_ON_ERROR|JSON_PRETTY_PRINT));echo json_encode($report),PHP_EOL;

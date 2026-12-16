@@ -1,0 +1,120 @@
+OROCONNECT - ORIGINAL REGISTRATION RESTORATION / COORDINATED RELEASE
+2026-12-11, Asia/Manila. Existing official application architecture.
+
+The original Create Account presentation is restored in maintained mobile source.
+It reuses the preserved Mayon banner, barangay logo, navy/blue/gold theme, Account
+Setup fields/icons/cards, suffix picker, password visibility controls and the
+Account / ID / Face / Review progress indicator. Small-screen and larger-text
+layouts retain readable controls. It is not a claim of pixel-identical Android
+rendering: the browser preview substitutes native widgets and needs phone review.
+
+The user's selected sequence is Account -> ID capture/OCR -> optional Face/manual
+verification -> Review -> evidence-bound Gmail OTP -> pending administrator review.
+The old mandatory-selfie and legacy POST /register handlers were not restored.
+The improved intake client, immutable OCR provenance, explicit correction reasons,
+separate notices/consents, owned capture files, sealed review, OTP expiry/single use,
+Masterlist/duplicate safeguards, encryption and manual activation remain in place.
+An actual manual pending receipt is required before a status-login action appears.
+Review edits invalidate the displayed confirmation/email proof. Backgrounding
+clears sensitive memory; a bounded native picker handoff remains separate.
+
+CONFIRMED CORRECTIONS AND EXECUTION EVIDENCE
+1. OCR cleanup could unmount the Review controller after successful extraction.
+   Reproduced on one-sided and two-sided captures, then corrected. Local image
+   deletion no longer destroys the mounted review. Live ownership still gates
+   actual uploads, and interruption still retires sensitive review state.
+2. The strict EAS source allowlist excluded the four recovered source files.
+   Reproduced before correction; added only their directory and exact files.
+   A complete archive check then identified ten existing v15 modules absent from
+   the maintained rules. Synchronized the exact deny-by-default list with all
+   240 verified v15 public members plus the four restored files. All 244 are
+   included;private/unreviewed examples remain excluded. No EAS upload occurred.
+   The initial source review r1 remains preserved as an incomplete-allowlist
+   diagnostic;the corrected source review is registration-restoration-review-r2.
+3. The successful v15 SDK post-install helper existed only in the sealed source.
+   Copied its exact reviewed bytes into maintained source with the same package
+   hook and an explicit allowlist entry. Its 25 inert regression checks passed.
+   No SDK installation or hook execution occurred; dependencies were not upgraded.
+
+Final affected mobile regression: 95 PASS, zero failures.
+TypeScript: PASS. Android Hermes export: PASS for the final JS/bundle inputs.
+After export, only the exact existing package post-install hook and source
+allowlist were retained; the final allowlist and unchanged dependencies were
+checked separately. Repeating the same Hermes bundle is unnecessary.
+Four browser previews: 320/360/390/412; images loaded, no horizontal overflow.
+The 360 preview was visually inspected and adjusted to match the screenshot's
+side-by-side branding and connected progress indicator. Native widgets substituted.
+
+Changed forms were exercised against the EXISTING isolated localhost services:
+18 actual Account/Review TypeScript-client/PHP/Tesseract/MariaDB/admin checks PASS.
+Account entry -> genuine OCR on a clearly fictional fixture -> preserved OCR
+provenance/correction -> sealed review -> one captured local OTP -> pending saved
+intake -> normal administrator OTP login -> protected evidence decryption and
+Masterlist matching -> explicit manual approval -> activation -> fresh resident
+login -> authenticated cookie session. Pending access was denied before approval.
+This test used one new fictional Masterlist row and account in the isolated DB.
+Native camera/widgets were substituted. No new real Gmail email or SMS was sent.
+Prior genuine Gmail, physical SMS, photo upload/admin viewing, v14 and appointment
+APT-00000011 mobile/database/live-admin acceptance remain preserved.
+
+PRODUCTION INVENTORY - OWNER'S READ-ONLY RESULT
+PHP CLI 8.3.6; required listed CLI extensions present; Tesseract 5.3.4 present.
+Existing parent keys/engines are compatible with the three-table additive PDF
+plan. No PDF DDL was executed, no resident rows were read, no database writes,
+configuration changes, service restarts, OCR, SMS or model calls occurred.
+R11 vhost pins and core service generations match. Native Apache registration/
+SMS composition is NOT accepted by this CLI/schema inventory.
+
+INSTALLED V15 AND WHY BACKEND CONFIGURATION ALONE IS INSUFFICIENT
+The signed v15 APK, original package/certificate and frozen source are preserved.
+Owner confirms physical installation/application operation; the screenshot proves
+the restricted registration presentation renders. Do not infer complete v15
+registration or every individual feature from that general confirmation.
+The original RegisterScreen is present in v15 source, but compiled Register
+navigation replaces it with the capture-first RegistrationIntake. Backend flags
+cannot replace that compiled navigation/layout. The confirmed cleanup defect is
+also mobile JavaScript. A separately reviewed APK with a version code above 15
+is needed to deliver this restoration. No additional build is currently authorized
+or started. Native networking/OkHttp, Gradle packaging, CameraX/MLKit and package
+dependency versions are preserved; no native dependency change is needed for
+this presentation correction. The existing successful SDK hook is retained.
+
+PRODUCTION REGISTRATION ADMISSION AND REMAINING DECISIONS
+The public capability request returned HTTP 503; it did not admit basic capture.
+The last protected read shows core-services-kyc-disabled, registration/real-ID
+authorization false, no approved basic artifacts and no document policies/fees.
+Apache routes /api to R11; current SSH cannot read the protected backend source.
+No warning was hidden and no capability/approval flag was forged.
+Production admission requires the reviewed basic backend, pinned source/config,
+approved notices/document profiles/Masterlist rules/retention/reviewer/key custody,
+genuine Gmail binding, native HTTPS/evidence/database acceptance and the reviewed
+release/vhost binding. Real identity processing remains disabled until approved.
+Facial processing remains optional and separately restricted.
+
+ONE institutional decision list: OFFICIAL-RELEASE-ACTIVATION-DECISIONS.txt.
+It identifies the controller/authorized barangay approver, privacy/evidence/key
+custodians, Masterlist custodian, document/financial officials and SMS operator
+decisions. Existing approvals remain unavailable; no repeated policy request is
+being made. Fictional localhost policies are not production authorization.
+
+COORDINATED RELEASE REQUIREMENTS STILL OPEN
+- Restored mobile UI/capture/Review acceptance on Android; no new APK built yet.
+- Approved native registration and private SMS service/worker runtime acceptance.
+  The physically received controlled SMS is accepted; no extra live send is made.
+- Approved registration and per-document requirements/fees or explicit FREE status,
+  original template/signatory/control-number/issuance and pickup decisions.
+- Actual release-window backups and isolated restore verification; reviewed
+  additive migrations, private runtime/source pins, worker schedule/quota controls.
+- One final production deployment/APK-publication authorization after acceptance.
+
+Held website/backend review: releases/final-runtime-integration-20261211-r3.
+It has not been deployed. Its sealed manifest remains unchanged. The restored
+mobile review supplements this existing coordinated plan; it is not a separate
+application, domain, API, backend or database. Deployment rollback preserves new
+records/PDF artifacts/tables; no automatic DROP or live database restore.
+The website download remains unchanged. Production R11 and all records remain.
+
+Evidence: verification/original-registration-restoration-current-20261211.json
+HTTP: verification/restored-registration-http-20261211-r1.json
+Native inventory: verification/production-native-schema-owner-read-20261211.json
+Phone evidence: verification/v15-owner-physical-acceptance-20261211.json

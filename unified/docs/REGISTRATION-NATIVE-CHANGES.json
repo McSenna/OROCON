@@ -1,0 +1,25 @@
+{
+  "status": "SOURCE_REVIEWED_NOT_COMPILED",
+  "reason": "Official release admission/signing; default development preserved",
+  "sha256": {
+    "android/app/build.gradle": "39e5e506c7c64759249b6815f874d682100087f51bb0ead6012840d5003a9d00",
+    "android/app/src/main/AndroidManifest.xml": "5cdfc1b2375dc8ee6cb1e6e0e7e8c0ca8a6a7fdc0037bb7b678f0308a523420f"
+  },
+  "gesture_handoff": {
+    "status": "SOURCE_REVIEWED_NOT_ANDROID_COMPILED",
+    "ml_kit": "16.1.7 bundled",
+    "camerax": "1.4.2",
+    "amplify_liveness": "1.13.0",
+    "local_gestures_trusted_PAD": false,
+    "physical_device": "NOT TESTED",
+    "source_sha256": {
+      "mobile/modules/oroconnect-kyc/android/build.gradle": "9fdfecb72640534c4e9b2a4f761cfe73afebb52d428893340e8276771f50d9fc",
+      "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/GestureCamera.kt": "0ec47aa22b0fbc0262ad1dd73d7ff412d5525e3948331a5f1f36490a3ef0f59d",
+      "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/GestureSequence.java": "6197cc04de9dce5cca004e02a656f1327d9f1699b3faf485183f4954001e1a9f",
+      "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/KycCaptureActivity.kt": "dabc0c5c413fe4ee8a9fa74a092da323a4d0a90eef5cc0e3b29c6978a609ab31",
+      "mobile/modules/oroconnect-kyc/android/src/main/java/expo/modules/oroconnectkyc/OroConnectKycModule.kt": "fa1842221021e7b1a282e28bd04c11a4da521947e56839496b49127a2d67b1ee"
+    },
+    "upload_scope_files": 218,
+    "expo_project_unchanged": true
+  }
+}
