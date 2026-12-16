@@ -20,6 +20,7 @@ import {
   sendViaBrevo,
   type BrevoConfig,
 } from "./mail/brevoTransport.ts";
+import { smtpOutcome } from "./mail/smtpOutcome.ts";
 import type { DeliveryOutcome, MailMessage } from "./mail/types.ts";
 
 export type { DeliveryOutcome, MailMessage, MailBody } from "./mail/types.ts";
@@ -75,11 +76,7 @@ async function sendViaSmtp(message: MailMessage): Promise<DeliveryOutcome> {
       html: message.html,
     });
 
-    // The provider accepted the envelope but named no recipient as accepted.
-    if (info.accepted?.length === 0) {
-      return { state: "rejected", providerResponse: `rejected: ${info.rejected?.join(", ") || "unknown"}` };
-    }
-    return { state: "accepted", providerResponse: info.response ?? "accepted" };
+    return smtpOutcome(info);
   } catch (err) {
     const error = err as { code?: string; responseCode?: number; message: string };
     // A 5xx SMTP reply is a definite refusal. A timeout or dropped connection

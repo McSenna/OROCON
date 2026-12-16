@@ -25,8 +25,12 @@ export default defineConfig({
         // Mail transport. "brevo" uses Brevo's transactional HTTP API, which
         // works here where outbound SMTP does not.
         MAIL_PROVIDER: process.env.MAIL_PROVIDER ?? "brevo",
-        // Envelope sender. Brevo refuses an address it has not verified.
-        MAIL_FROM: process.env.MAIL_FROM ?? "OroConnect <no-reply@oroconnect.local>",
+        // Envelope sender. Required for the same reason as the key: the
+        // fallback address is a .local name that Brevo always refuses, so a
+        // deploy without this would fail every send at runtime, silently.
+        MAIL_FROM: { value: process.env.MAIL_FROM, required: true },
+        MAIL_REPLY_TO: process.env.MAIL_REPLY_TO ?? "",
+        MAIL_TIMEOUT_MS: process.env.MAIL_TIMEOUT_MS ?? "10000",
         // Brevo transactional API key. Required: a deployment that cannot send
         // mail cannot deliver a one-time code, so it must fail at deploy time
         // rather than at the first resident who tries to register.

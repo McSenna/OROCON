@@ -6,7 +6,7 @@
  * first request that happens to need it.
  */
 
-import { resolveMailProvider } from "./mailProvider.ts";
+import { resolveMailProvider, resolveMailTimeoutMs } from "./mailProvider.ts";
 
 function required(name: string): string {
   const value = process.env[name]?.trim();
@@ -107,7 +107,7 @@ export const env = {
     /** Brevo rejects any sender address or domain it has not verified. */
     from: optional("MAIL_FROM", "OroConnect <no-reply@oroconnect.local>"),
     replyTo: optional("MAIL_REPLY_TO"),
-    timeoutMs: integer("MAIL_TIMEOUT_MS", 10_000),
+    timeoutMs: resolveMailTimeoutMs(optional("MAIL_TIMEOUT_MS"), 10_000),
   },
 
   /** Resident-facing scheduling timezone. Never change without owner approval. */

@@ -45,6 +45,17 @@ function truncate(value: string): string {
   return `${value.slice(0, MAX_PROVIDER_RESPONSE - 1)}…`;
 }
 
+/**
+ * Removes the API key from provider text.
+ *
+ * Brevo does not echo keys back today, but its error body is third-party text
+ * and the provider response is persisted to the notification ledger. Stripping
+ * the key is a line; auditing every future Brevo error shape is not.
+ */
+function redact(value: string, secret: string): string {
+  return secret ? value.replaceAll(secret, "[redacted]") : value;
+}
+
 async function readBody(response: Response): Promise<BrevoResponseBody | null> {
   try {
     return (await response.json()) as BrevoResponseBody;
@@ -114,10 +125,15 @@ export async function sendViaBrevo(
   }
 
   const detail = [body?.code, body?.message].filter(Boolean).join(": ");
-  const summary = `brevo ${response.status}${detail ? `: ${detail}` : ""}`;
+  const summary = truncate(redact(`brevo ${response.status}${detail ? `: ${detail}` : ""}`, config.apiKey));
+
+  // Log every refusal. The OTP flows do not write a notification_logs row, so
+  // without this line a resident who never receives a code leaves an operator
+  // no evidence anywhere that Brevo turned the message down.
+  console.error(`[mail] brevo did not accept the message: ${summary}`);
 
   if (response.status >= 500) {
-    return { state: "unknown", providerResponse: truncate(summary) };
+    return { state: "unknown", providerResponse: summary };
   }
-  return { state: "rejected", providerResponse: truncate(summary) };
+  return { state: "rejected", providerResponse: summary };
 }

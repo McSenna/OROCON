@@ -107,3 +107,53 @@ test("surrounding whitespace and quotes are stripped from the name", () => {
     email: "no-reply@oroconnect.ph",
   });
 });
+
+// -- Observability and secret hygiene -----------------------------------------
+
+/** Captures console.error for the duration of one call. */
+async function capturingErrors<T>(fn: () => Promise<T>): Promise<{ result: T; logs: string[] }> {
+  const logs: string[] = [];
+  const original = console.error;
+  console.error = (...args: unknown[]) => { logs.push(args.map(String).join(" ")); };
+  try {
+    return { result: await fn(), logs };
+  } finally {
+    console.error = original;
+  }
+}
+
+test("a rejection is logged, so a silent refusal leaves evidence", async () => {
+  const { result, logs } = await capturingErrors(() =>
+    sendViaBrevo(message, config, stub(400, { code: "invalid_parameter", message: "unverified sender" }) as typeof fetch),
+  );
+  assert.equal(result.state, "rejected");
+  assert.equal(logs.length, 1, "exactly one line");
+  assert.match(logs[0] ?? "", /400/);
+});
+
+test("a 5xx unknown is logged too", async () => {
+  const { result, logs } = await capturingErrors(() =>
+    sendViaBrevo(message, config, stub(503, { code: "unavailable" }) as typeof fetch),
+  );
+  assert.equal(result.state, "unknown");
+  assert.equal(logs.length, 1);
+});
+
+test("an accepted send logs nothing", async () => {
+  const { logs } = await capturingErrors(() =>
+    sendViaBrevo(message, config, stub(201, { messageId: "<m>" }) as typeof fetch),
+  );
+  assert.deepEqual(logs, []);
+});
+
+test("a key echoed back by the provider is redacted, not stored", async () => {
+  const { result, logs } = await capturingErrors(() =>
+    sendViaBrevo(message, config, stub(401, {
+      code: "unauthorized",
+      message: "Key not found: xkeysib-SECRET-VALUE",
+    }) as typeof fetch),
+  );
+  assert.equal(result.state, "rejected");
+  assert.ok(!result.providerResponse.includes("xkeysib-SECRET-VALUE"), "not in the ledger value");
+  assert.ok(!logs.join(" ").includes("xkeysib-SECRET-VALUE"), "not in the log line");
+});
