@@ -10,6 +10,8 @@ const titles = {
   '/dashboard': { title: 'Dashboard', subtitle: 'Overview of barangay service activity' },
   '/documents': { title: 'Document Requests', subtitle: 'Resident document processing queue' },
   '/document-types': { title: 'Document Types', subtitle: 'Manage available document services' },
+  '/document-pricing': { title: 'Document Pricing', subtitle: 'Set and manage official document fees' },
+  '/payments': { title: 'Payments', subtitle: 'Payment status and receipt recording for document requests' },
   '/residents': { title: 'Residents', subtitle: 'Registered residents and verification' },
   '/appointments': { title: 'Appointments', subtitle: 'Resident appointment requests' },
   '/appointment-settings': { title: 'Appointment Settings', subtitle: 'Schedules, slots and availability' },

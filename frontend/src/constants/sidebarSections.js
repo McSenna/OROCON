@@ -1,4 +1,4 @@
-import { FiActivity, FiBell, FiCalendar, FiClipboard, FiClock, FiFileText, FiGrid, FiInbox, FiShield, FiUsers, FiUserCheck } from 'react-icons/fi'
+import { FiActivity, FiBell, FiCalendar, FiClipboard, FiClock, FiCreditCard, FiFileText, FiGrid, FiInbox, FiShield, FiUsers, FiUserCheck } from 'react-icons/fi'
 
 export const SIDEBAR_SECTIONS = [
   {
@@ -10,6 +10,8 @@ export const SIDEBAR_SECTIONS = [
     items: [
       { to: '/documents', label: 'Documents', icon: FiFileText },
       { to: '/document-types', label: 'Document Types', icon: FiFileText },
+      { to: '/document-pricing', label: 'Document Pricing', icon: FiCreditCard },
+      { to: '/payments', label: 'Payments', icon: FiCreditCard },
       { to: '/residents', label: 'Residents', icon: FiUsers },
       { to: '/demo-accounts', label: 'DEMO Linked Accounts', icon: FiUserCheck },
       { to: '/appointments', label: 'Appointments', icon: FiCalendar },

@@ -24,6 +24,8 @@ import VerificationQueuePage from '../pages/VerificationQueuePage.jsx'
 import ScheduledNotifications from '../pages/ScheduledNotifications.jsx'
 import ActivityLogs from '../pages/ActivityLogs.jsx'
 import DemoAccounts from '../pages/DemoAccounts.jsx'
+import DocumentPricing from '../pages/DocumentPricing.jsx'
+import Payments from '../pages/Payments.jsx'
 import LandingPage from '../pages/LandingPage.jsx'
 import DownloadPage from '../pages/DownloadPage.jsx'
 
@@ -41,6 +43,8 @@ export default function Router() {
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="documents" element={<Documents />} />
             <Route path="document-types" element={<DocumentTypes />} />
+            <Route path="document-pricing" element={<DocumentPricing />} />
+            <Route path="payments" element={<Payments />} />
             <Route path="residents" element={<Residents />} />
             <Route path="appointments" element={<Appointments />} />
             <Route path="appointment-settings" element={<AppointmentSettings />} />
