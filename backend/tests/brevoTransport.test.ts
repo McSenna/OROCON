@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sendViaBrevo, type BrevoConfig } from "../src/services/mail/brevoTransport.ts";
+import { parseSender, sendViaBrevo, type BrevoConfig } from "../src/services/mail/brevoTransport.ts";
 
 const config: BrevoConfig = {
   apiKey: "xkeysib-SECRET-VALUE",
@@ -83,4 +83,27 @@ test("the request carries the api-key header, the sender and both bodies", async
   assert.equal(body.textContent, "123456");
   assert.equal(body.htmlContent, "<b>123456</b>");
   assert.ok(!("replyTo" in body), "an empty replyTo is omitted");
+});
+
+// -- parseSender --------------------------------------------------------------
+
+test("a 'Name <addr>' sender splits into name and address", () => {
+  assert.deepEqual(parseSender("OroConnect <no-reply@oroconnect.ph>"), {
+    name: "OroConnect",
+    email: "no-reply@oroconnect.ph",
+  });
+});
+
+test("a bare address yields an empty name", () => {
+  assert.deepEqual(parseSender("no-reply@oroconnect.ph"), {
+    name: "",
+    email: "no-reply@oroconnect.ph",
+  });
+});
+
+test("surrounding whitespace and quotes are stripped from the name", () => {
+  assert.deepEqual(parseSender('  "Barangay 34 Oro Site"  <no-reply@oroconnect.ph>  '), {
+    name: "Barangay 34 Oro Site",
+    email: "no-reply@oroconnect.ph",
+  });
 });

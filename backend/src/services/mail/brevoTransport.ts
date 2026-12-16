@@ -24,6 +24,19 @@ export type BrevoConfig = {
   endpoint: string;
 };
 
+/**
+ * Splits a sender into the two fields Brevo expects.
+ *
+ * Accepts the RFC-style `Name <address>` that MAIL_FROM has always used, as
+ * well as a bare address, which yields an empty name.
+ */
+export function parseSender(from: string): { name: string; email: string } {
+  const match = /^\s*(.*?)\s*<\s*([^>]+?)\s*>\s*$/.exec(from);
+  if (!match) return { name: "", email: from.trim() };
+  const name = (match[1] ?? "").trim().replace(/^"(.*)"$/, "$1").trim();
+  return { name, email: match[2] ?? "" };
+}
+
 /** The fields this transport reads from a Brevo response, success or error. */
 type BrevoResponseBody = { messageId?: string; code?: string; message?: string };
 

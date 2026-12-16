@@ -7,16 +7,44 @@
  * stores that state so a retry can be decided deliberately instead of blindly
  * re-sending.
  *
- * The types and the message copy live in ./mail/ so they can be tested without
- * importing config/env.ts; they are re-exported here so existing callers are
- * unaffected.
+ * This module only chooses a transport. The outcome mapping lives with each
+ * transport, and the types and copy live in ./mail/ so they can be tested
+ * without importing config/env.ts; all are re-exported here so existing
+ * callers are unaffected.
  */
 import nodemailer, { type Transporter } from "nodemailer";
 import { env } from "../config/env.ts";
+import {
+  BREVO_ENDPOINT,
+  parseSender,
+  sendViaBrevo,
+  type BrevoConfig,
+} from "./mail/brevoTransport.ts";
 import type { DeliveryOutcome, MailMessage } from "./mail/types.ts";
 
 export type { DeliveryOutcome, MailMessage, MailBody } from "./mail/types.ts";
 export { otpEmail, plainEmail } from "./mail/templates.ts";
+
+// -- Brevo --------------------------------------------------------------------
+
+let brevoConfig: BrevoConfig | null = null;
+
+function getBrevoConfig(): BrevoConfig {
+  if (!brevoConfig) {
+    const sender = parseSender(env.mail.from);
+    brevoConfig = {
+      apiKey: env.mail.brevoApiKey,
+      fromEmail: sender.email,
+      fromName: sender.name,
+      replyTo: env.mail.replyTo,
+      timeoutMs: env.mail.timeoutMs,
+      endpoint: BREVO_ENDPOINT,
+    };
+  }
+  return brevoConfig;
+}
+
+// -- SMTP ---------------------------------------------------------------------
 
 let transporter: Transporter | null = null;
 
@@ -31,12 +59,7 @@ function getTransporter(): Transporter | null {
   return transporter;
 }
 
-/**
- * Sends one message. With no SMTP host configured the message is logged and
- * reported as `rejected` with an explicit reason — never as delivered, so a
- * development environment cannot produce a false delivery record.
- */
-export async function sendEmail(message: MailMessage): Promise<DeliveryOutcome> {
+async function sendViaSmtp(message: MailMessage): Promise<DeliveryOutcome> {
   const transport = getTransporter();
   if (!transport) {
     console.warn(`[mail] SMTP not configured; not sent: "${message.subject}" to ${message.to}`);
@@ -45,7 +68,7 @@ export async function sendEmail(message: MailMessage): Promise<DeliveryOutcome> 
 
   try {
     const info = await transport.sendMail({
-      from: env.smtp.from,
+      from: env.mail.from,
       to: message.to,
       subject: message.subject,
       text: message.text,
@@ -66,5 +89,26 @@ export async function sendEmail(message: MailMessage): Promise<DeliveryOutcome> 
     }
     console.error("[mail] delivery outcome unknown", error.message);
     return { state: "unknown", providerResponse: `transport_error: ${error.code ?? error.message}` };
+  }
+}
+
+// -- Dispatch -----------------------------------------------------------------
+
+/**
+ * Sends one message through the configured provider.
+ *
+ * With no provider configured the message is logged and reported as
+ * `rejected` with an explicit reason — never as delivered, so a development
+ * environment cannot produce a false delivery record.
+ */
+export async function sendEmail(message: MailMessage): Promise<DeliveryOutcome> {
+  switch (env.mail.provider) {
+    case "brevo":
+      return sendViaBrevo(message, getBrevoConfig());
+    case "smtp":
+      return sendViaSmtp(message);
+    default:
+      console.warn(`[mail] no provider configured; not sent: "${message.subject}" to ${message.to}`);
+      return { state: "rejected", providerResponse: "mail_not_configured" };
   }
 }
