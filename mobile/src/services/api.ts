@@ -1,8 +1,8 @@
 /**
- * OROCONNECT — Axios client for Core PHP (PATH_INFO URLs: …/index.php/<route>).
+ * OROCONNECT — Axios client for the Node/TypeScript API (URLs: <base>/<route>).
  *
  * Use LAN IP for real devices. Override with:
- *   EXPO_PUBLIC_API_BASE_URL=http://192.168.1.21/oroconnect/backend/index.php
+ *   EXPO_PUBLIC_API_BASE_URL=http://192.168.1.21:5000
  *
  * Endpoints must start with `/` (e.g. `/login`) so the final URL is never malformed.
  */

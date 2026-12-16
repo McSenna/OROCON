@@ -54,7 +54,7 @@
       ]
     ],
     "extra": {
-      "apiBase": "http://10.31.121.32/oroconnect/backend/index.php",
+      "apiBase": "http://10.31.121.32:5000",
       "eas": {
         "projectId": "611892ec-c705-455a-99dd-8983f07c95ae"
       }

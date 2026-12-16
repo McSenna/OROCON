@@ -1,6 +1,9 @@
-export const STAGING_API_BASE = 'https://oroconnect-staging.test:8443/index.php';
-export const CLOUD_STAGING_API_BASE = 'https://staging.oroconnect.tech/api/index.php';
-export const DEFAULT_LAN_API_BASE = 'http://10.31.121.32/oroconnect/backend/index.php';
+// The backend is the Node/TypeScript service in backend/: it serves its routes
+// directly off its own origin, with no PHP entry point in the path.
+export const STAGING_API_BASE = 'https://oroconnect-staging.test:8443';
+export const CLOUD_STAGING_API_BASE = 'https://staging.oroconnect.tech/api';
+/** LAN fallback for a physical device in development: the API's own port. */
+export const DEFAULT_LAN_API_BASE = 'http://10.31.121.32:5000';
 
 type ApiResolutionOptions = {
   stagingProfile?: string;
@@ -41,6 +44,9 @@ export function isValidApiBaseUrl(url: string, development: boolean = typeof __D
   try {
     const parsed = new URL(url);
     if (parsed.username !== '' || parsed.password !== '') return false;
+    // A base that still names a PHP entry point addresses a backend that no
+    // longer exists; fail closed rather than send requests into a 404.
+    if (/[.]php$/i.test(parsed.pathname)) return false;
     return parsed.protocol === 'https:' || (development && parsed.protocol === 'http:');
   } catch {
     return false;

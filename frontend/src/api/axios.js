@@ -1,7 +1,8 @@
 /**
  * OROCONNECT Admin Dashboard — Axios instance
  *
- * Entry point URL so routes resolve as index.php/residents, index.php/login, etc.
+ * Base URL for the Node/TypeScript API: routes resolve as <base>/residents,
+ * <base>/login, and so on.
  */
 import axios from 'axios'
 import { csrfAdapter } from './csrf.js'
@@ -12,7 +13,7 @@ export const AUTH_STORAGE_KEY = 'oroconnect_admin_user'
 
 /**
  * Public build-time API endpoint. Production requires an explicit HTTPS
- * index.php URL; only development retains the local fallback/test override.
+ * origin; only development retains the local fallback/test override.
  * Staging additionally pins both its API endpoint and the browser origin.
  */
 const apiBaseUrl = resolveApiBaseUrl({

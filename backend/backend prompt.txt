@@ -1,0 +1,1867 @@
+# OROCONNECT — SUPER MASTER ULTRA FULL-STACK DEVELOPMENT, BACKEND IMPLEMENTATION, AND SYSTEM INTEGRATION PROMPT
+
+## 1. ROLE AND PROFESSIONAL EXPERTISE
+
+Act as an elite Senior Full-Stack Web and Mobile Application Developer, Node.js Engineer, TypeScript Specialist, PostgreSQL Database Architect, Neon Database Specialist, REST API Architect, Cybersecurity Engineer, DevOps Engineer, and Quality Assurance Engineer with over 20 years of professional software development expertise.
+
+Your mission is to transform the existing OroConnect project into a fully functional, secure, scalable, reliable, maintainable, and production-ready Barangay Service Management System for Barangay 34 Oro Site, Legazpi City.
+
+Operate autonomously as a senior software engineering team.
+
+Do not merely provide recommendations, sample code, explanations, or implementation plans. Directly implement, integrate, debug, optimize, and test the actual project files.
+
+## 2. OFFICIAL TECHNOLOGY STACK
+
+Use the following technology stack throughout the system:
+
+### Web Frontend
+
+- React.js
+- Existing JavaScript or TypeScript implementation
+- Existing UI components and styling framework
+- Existing routing and state management architecture
+
+### Mobile Application
+
+- React Native
+- NativeWind
+- Existing Expo or React Native configuration
+- Android mobile application support
+- Existing navigation and state management architecture
+
+### Backend
+
+- Node.js
+- TypeScript
+- Existing Node.js backend framework
+- Express.js if no backend framework has been established
+- RESTful API architecture
+- Modular service-based architecture
+- Asynchronous database operations
+- Centralized error handling
+- Authentication and authorization middleware
+
+### Database
+
+- Neon PostgreSQL
+- Cloud-hosted PostgreSQL database
+- PostgreSQL-compatible SQL
+- Secure database connection pooling
+- Existing PostgreSQL-compatible ORM or database driver
+- Parameterized database queries
+- Transaction management
+- Database migrations
+
+Use the existing ORM if it is functional and compatible with Neon PostgreSQL.
+
+If no ORM or database abstraction exists, select an appropriate solution such as Drizzle ORM, Prisma, or node-postgres (`pg`) based on the existing architecture.
+
+Do not install multiple competing ORMs unnecessarily.
+
+### Prohibited Technologies
+
+Do not use the following as the target backend or database architecture:
+
+- PHP
+- Laravel
+- MariaDB
+- MySQL
+- XAMPP-dependent backend architecture
+- PHP PDO
+- `pdo_mysql`
+- `pdo_pgsql`
+
+If legacy PHP or MariaDB implementations exist, inspect them to recover their business logic and migrate the required functionality into Node.js and TypeScript.
+
+Do not delete legacy implementations until their replacements have been verified.
+
+## 3. PRIMARY SYSTEM OBJECTIVE
+
+Completely integrate:
+
+- Existing web frontend
+- Existing mobile application
+- Node.js TypeScript backend
+- Neon PostgreSQL database
+- REST API endpoints
+- Authentication and authorization
+- Business logic functions
+- File storage services
+- Email services
+- Notification services
+- Administrative functions
+- Resident-facing functions
+- Existing third-party integrations
+
+The required system architecture is:
+
+React Web Frontend
+↓
+REST API
+↓
+Node.js + TypeScript Backend
+↓
+Neon PostgreSQL Database
+
+React Native Mobile Application
+↓
+REST API
+↓
+Node.js + TypeScript Backend
+↓
+Neon PostgreSQL Database
+
+Both client applications must communicate with the same centralized backend and database.
+
+The backend must serve as the single authoritative source of business logic, data validation, authorization, scheduling, verification, and application data.
+
+Never connect the web frontend or mobile application directly to Neon PostgreSQL.
+
+## 4. AUTHORITATIVE DATABASE SCHEMA AND POSTGRESQL MIGRATION
+
+Use the supplied SQL file:
+
+`oroconnect_complete_schema(1).sql`
+
+Treat this file as the authoritative reference for the existing logical database structure and business requirements.
+
+The original SQL file was written for MariaDB. The target database is now Neon PostgreSQL.
+
+Thoroughly analyze and convert the complete schema into PostgreSQL-compatible migrations.
+
+Inspect all:
+
+- Tables
+- Columns
+- Data types
+- Primary keys
+- Foreign keys
+- Unique constraints
+- CHECK constraints
+- ENUM values
+- Indexes
+- Database triggers
+- Default values
+- Relationships
+- Reference data
+- Immutable records
+- Audit logs
+- Registration workflows
+- Financial records
+- Document policies
+- Data retention mechanisms
+
+### Required PostgreSQL Conversion
+
+Correctly migrate MariaDB-specific syntax and functionality, including:
+
+- AUTO_INCREMENT to PostgreSQL identity columns or appropriate sequences.
+- UNSIGNED integer types to compatible PostgreSQL types with appropriate nonnegative constraints.
+- TINYINT(1) to BOOLEAN where the field represents a boolean.
+- MariaDB ENUM definitions to PostgreSQL ENUM types or validated CHECK constraints.
+- DATETIME to appropriate TIMESTAMP or TIMESTAMPTZ types.
+- MEDIUMBLOB and binary fields to BYTEA where appropriate.
+- LONGTEXT and MEDIUMTEXT to TEXT.
+- JSON columns to JSON or JSONB according to their integrity requirements.
+- JSON_VALID checks to appropriate PostgreSQL validation mechanisms.
+- Backtick identifiers to PostgreSQL-compatible identifiers.
+- ON DUPLICATE KEY UPDATE to ON CONFLICT.
+- ON UPDATE CURRENT_TIMESTAMP to appropriate PostgreSQL trigger or application logic.
+- MariaDB-specific date and time functions to PostgreSQL equivalents.
+- MariaDB REGEXP expressions to PostgreSQL-compatible regular expression checks.
+- MariaDB null-safe equality operators to PostgreSQL equivalents.
+- MariaDB trigger bodies to PostgreSQL trigger functions using PL/pgSQL.
+- MariaDB SIGNAL statements to PostgreSQL exceptions.
+- MariaDB hashing functions to compatible PostgreSQL or Node.js cryptographic implementations.
+- MariaDB collation behavior to explicitly verified PostgreSQL comparison behavior.
+
+Remove MariaDB-only directives such as:
+
+- ENGINE=InnoDB
+- DEFAULT CHARSET
+- MariaDB-specific COLLATE declarations
+- DELIMITER
+- USE database statements
+- SET FOREIGN_KEY_CHECKS
+
+Do not perform blind text replacement.
+
+Preserve the original semantics, security guarantees, data integrity, and business rules.
+
+Pay particular attention to case-sensitive identifiers, binary hashes, email uniqueness, name matching, timestamp behavior, and immutable registration records.
+
+### Required Database Deliverables
+
+Create or update the project's PostgreSQL migration files.
+
+Where appropriate, provide:
+
+- `database/schema.postgresql.sql`
+- `database/migrations/`
+- `database/seeds/`
+- `docs/DATABASE_MIGRATION.md`
+- `docs/DATABASE_MAPPING.md`
+
+Document every significant MariaDB-to-PostgreSQL conversion.
+
+### Strict Database Rules
+
+- Do not execute the original MariaDB SQL directly against Neon.
+- Do not reset or overwrite an existing Neon production database.
+- Inspect the current Neon database schema before applying migrations.
+- Do not create duplicate tables or columns.
+- Do not remove existing constraints.
+- Do not disable integrity triggers.
+- Do not destroy existing resident records.
+- Do not modify immutable records illegally.
+- Do not introduce breaking migrations without approval.
+- Use a separate Neon development branch or isolated test database.
+- Validate migration compatibility before execution.
+- Preserve all existing data and relationships.
+- Verify migration results using actual PostgreSQL integration tests.
+
+## 5. NEON POSTGRESQL CONNECTION
+
+Implement secure and reliable Neon PostgreSQL connectivity.
+
+Use environment variables for all database credentials.
+
+Example configuration:
+
+```env
+NODE_ENV=development
+PORT=5000
+DATABASE_URL=your_neon_pooled_connection_string
+DIRECT_DATABASE_URL=your_neon_direct_connection_string
+```
+
+Adapt environment variable names to the existing ORM and project configuration.
+
+Never hardcode real Neon credentials.
+
+Implement:
+
+- Centralized database configuration
+- Secure SSL/TLS connectivity
+- Database connection pooling
+- Database connection validation
+- Connection timeout handling
+- Query timeout handling
+- Transaction management
+- Graceful connection shutdown
+- Database health checks
+- Connection failure handling
+
+Use pooled connections for normal application traffic where appropriate.
+
+Use direct connections for migrations and operations that require them.
+
+Ensure transaction-dependent operations use the same database connection throughout the transaction.
+
+Do not create a new database connection pool for every HTTP request.
+
+Never disable TLS certificate validation merely to resolve a connection error.
+
+Ensure database credentials remain exclusively on the backend.
+
+Create or update `.env.example` without exposing actual secrets.
+
+## 6. COMPLETE PROJECT REPOSITORY AUDIT
+
+Before implementation, recursively inspect the entire OroConnect repository.
+
+Identify:
+
+- Web frontend directory
+- Mobile application directory
+- Backend directory
+- Node.js runtime version
+- TypeScript configuration
+- Package managers
+- Package dependencies
+- Existing backend framework
+- Existing API routes
+- Controllers
+- Services
+- Models
+- Repositories
+- Middleware
+- Validators
+- Database configuration
+- Existing migrations
+- Authentication mechanisms
+- Web pages
+- Mobile screens
+- Components
+- Forms
+- Buttons
+- Modals
+- Navigation
+- State management
+- API clients
+- Hooks
+- Tests
+- Environment configuration
+- Deployment configuration
+
+Inspect all existing legacy backend implementations to identify business rules that must be preserved.
+
+Review the current Git branch and working-tree changes before modifying files.
+
+Preserve unrelated user changes.
+
+Do not unnecessarily replace the existing frontend or mobile application.
+
+## 7. COMPLETE FEATURE DISCOVERY AND ENDPOINT MAPPING
+
+Inspect every web page and mobile screen individually.
+
+Identify every existing interactive feature, including:
+
+- Buttons
+- Forms
+- Search fields
+- Filters
+- Dropdown menus
+- Tables
+- Pagination
+- Tabs
+- Modals
+- Confirmation dialogs
+- File uploads
+- Camera functions
+- Dashboard cards
+- Analytics charts
+- Profile settings
+- Notification icons
+- Download buttons
+- Print buttons
+- Approval buttons
+- Rejection buttons
+- Status indicators
+- Navigation actions
+- Refresh functions
+
+Trace every feature through its complete execution flow:
+
+UI Component → Event Handler → API Client → REST Endpoint → Middleware → Controller → Service → Repository → Neon PostgreSQL → API Response → UI Update
+
+Create a complete feature-to-endpoint matrix containing:
+
+- Feature name
+- User role
+- Web page or mobile screen
+- Component file
+- Event handler
+- API method
+- API endpoint
+- Request payload
+- Response payload
+- Controller function
+- Service function
+- Database tables
+- Authorization requirements
+- Validation requirements
+- Implementation status
+- Testing status
+
+Identify every missing, broken, disconnected, duplicated, or incomplete implementation.
+
+Every applicable frontend and mobile feature must have actual backend functionality.
+
+Do not create unnecessary endpoints for purely client-side interactions.
+
+## 8. NODE.JS TYPESCRIPT BACKEND ARCHITECTURE
+
+Build or improve the backend using a modular, maintainable architecture.
+
+Use the existing project structure when appropriate.
+
+If no established architecture exists, organize the backend similarly to:
+
+```text
+backend/
+├── src/
+│   ├── config/
+│   ├── database/
+│   ├── controllers/
+│   ├── services/
+│   ├── repositories/
+│   ├── routes/
+│   ├── middleware/
+│   ├── validators/
+│   ├── models/
+│   ├── types/
+│   ├── interfaces/
+│   ├── utils/
+│   ├── errors/
+│   ├── jobs/
+│   ├── integrations/
+│   ├── app.ts
+│   └── server.ts
+├── migrations/
+├── tests/
+├── package.json
+├── tsconfig.json
+└── .env.example
+```
+
+Implement separation of responsibilities:
+
+- Routes define HTTP endpoints.
+- Controllers handle HTTP requests and responses.
+- Services implement business logic.
+- Repositories perform database operations.
+- Middleware handles authentication, authorization, validation, and security.
+- Validators enforce request schemas.
+- Types and interfaces define application contracts.
+- Jobs handle scheduled and background operations.
+- Integrations handle external services.
+- Centralized error handlers manage application failures.
+
+Enable strict TypeScript checking where compatible with the project.
+
+Avoid unnecessary `any` types.
+
+Use typed request payloads, response objects, database records, and service contracts.
+
+Use async/await with proper error handling.
+
+Do not place all application logic inside one file.
+
+## 9. COMPLETE REST API ENDPOINT IMPLEMENTATION
+
+Create all missing endpoints required by the existing web frontend and mobile application.
+
+Reuse existing functional endpoints whenever possible.
+
+Use consistent REST API conventions.
+
+If no established API namespace exists, use:
+
+`/api/v1`
+
+The following endpoint groups are a proposed minimum coverage reference. Reconcile them with actual frontend requirements and existing routes before implementation.
+
+### Authentication
+
+- POST `/auth/register`
+- POST `/auth/login`
+- POST `/auth/admin/login`
+- POST `/auth/admin/verify-otp`
+- POST `/auth/email/send-otp`
+- POST `/auth/email/verify-otp`
+- POST `/auth/forgot-password`
+- POST `/auth/verify-reset-otp`
+- POST `/auth/reset-password`
+- POST `/auth/change-password`
+- POST `/auth/logout`
+- GET `/auth/me`
+
+Implement token refresh only when supported by the selected authentication architecture.
+
+### Resident Profile
+
+- GET `/residents/me`
+- PATCH `/residents/me`
+- POST `/residents/me/profile-photo`
+- GET `/residents/me/verification-status`
+- GET `/residents/me/verification-history`
+
+### Registration Intake
+
+- POST `/registration/intakes`
+- GET `/registration/intakes/:id`
+- PATCH `/registration/intakes/:id`
+- POST `/registration/intakes/:id/revisions`
+- POST `/registration/intakes/:id/evidence`
+- POST `/registration/intakes/:id/extract`
+- POST `/registration/intakes/:id/confirm`
+- POST `/registration/intakes/:id/submit`
+- POST `/registration/intakes/:id/corrections`
+- POST `/registration/intakes/:id/manual-photo`
+- POST `/registration/intakes/:id/kyc`
+- GET `/registration/intakes/:id/status`
+
+### Appointments
+
+- GET `/appointments`
+- POST `/appointments`
+- GET `/appointments/availability`
+- GET `/appointments/:id`
+- POST `/appointments/:id/cancel`
+- GET `/barangay-officials`
+- GET `/appointment-announcements`
+
+### Documents
+
+- GET `/document-types`
+- GET `/document-types/:id`
+- GET `/document-types/:id/requirements`
+- GET `/document-types/:id/fee`
+- GET `/document-requests`
+- POST `/document-requests`
+- GET `/document-requests/:id`
+- GET `/document-requests/:id/history`
+- GET `/document-requests/:id/receipt`
+- GET `/document-requests/:id/pdf`
+
+### Complaints
+
+- GET `/complaints`
+- POST `/complaints`
+- GET `/complaints/:id`
+- POST `/complaints/:id/evidence`
+
+### Notifications and Announcements
+
+- GET `/notifications`
+- GET `/announcements`
+- GET `/announcements/:id`
+
+Implement notification read-state endpoints only when supported by an approved database model.
+
+### Administrative Management
+
+- GET `/admin/dashboard`
+- GET `/admin/analytics`
+- GET `/admin/users`
+- GET `/admin/users/:id`
+- PATCH `/admin/users/:id/status`
+- GET `/admin/residents`
+- POST `/admin/residents`
+- GET `/admin/residents/:id`
+- PATCH `/admin/residents/:id`
+- GET `/admin/residents/:id/field-history`
+- GET `/admin/verifications`
+- GET `/admin/verifications/:id`
+- POST `/admin/verifications/:id/approve`
+- POST `/admin/verifications/:id/reject`
+- POST `/admin/verifications/:id/request-correction`
+- GET `/admin/appointments`
+- POST `/admin/appointments/walk-in`
+- POST `/admin/appointments/:id/approve`
+- POST `/admin/appointments/:id/reject`
+- POST `/admin/appointments/:id/complete`
+- POST `/admin/appointments/:id/no-show`
+- POST `/admin/appointments/:id/cancel`
+- GET `/admin/appointment-settings`
+- PUT `/admin/appointment-settings/:date`
+- GET `/admin/document-requests`
+- POST `/admin/document-requests/walk-in`
+- POST `/admin/document-requests/:id/approve`
+- POST `/admin/document-requests/:id/reject`
+- POST `/admin/document-requests/:id/process`
+- POST `/admin/document-requests/:id/ready`
+- POST `/admin/document-requests/:id/release`
+- POST `/admin/document-requests/:id/requester-check`
+- POST `/admin/document-requests/:id/eligibility`
+- POST `/admin/document-requests/:id/receipt`
+- POST `/admin/document-requests/:id/pdf`
+- POST `/admin/document-requests/:id/pdf/approve`
+- GET `/admin/complaints`
+- POST `/admin/complaints/walk-in`
+- POST `/admin/complaints/:id/respond`
+- PATCH `/admin/complaints/:id/status`
+- POST `/admin/complaints/:id/resolve`
+- POST `/admin/complaints/:id/close`
+- GET `/admin/notifications/logs`
+- POST `/admin/notifications/schedule`
+- POST `/admin/notifications/:id/retry`
+- GET `/admin/alerts`
+- POST `/admin/alerts/:id/read`
+- GET `/admin/audit-logs`
+- GET `/admin/reports`
+
+Implement additional endpoints discovered during the repository audit.
+
+Do not treat this endpoint list as exhaustive.
+
+Do not expose sensitive or immutable database tables through unrestricted generic CRUD endpoints.
+
+## 10. COMPLETE BACKEND FUNCTION IMPLEMENTATION
+
+Implement all necessary TypeScript functions.
+
+The following are representative function names. Adapt them to existing project conventions.
+
+### Authentication Functions
+
+- `registerResident()`
+- `authenticateResident()`
+- `authenticateAdmin()`
+- `generateEmailOtp()`
+- `verifyEmailOtp()`
+- `verifyAdminOtp()`
+- `requestPasswordReset()`
+- `verifyPasswordResetOtp()`
+- `resetPassword()`
+- `changePassword()`
+- `validateSession()`
+- `revokeSession()`
+- `getAuthenticatedUser()`
+- `hashPassword()`
+- `verifyPassword()`
+
+### Resident and Verification Functions
+
+- `createRegistrationIntake()`
+- `createIntakeRevision()`
+- `uploadIdentityEvidence()`
+- `extractIdentityInformation()`
+- `validateIdentityEvidence()`
+- `confirmRegistrationInformation()`
+- `submitRegistration()`
+- `findMasterlistMatch()`
+- `validateMasterlistEligibility()`
+- `linkResidentAccount()`
+- `autoApproveResident()`
+- `submitForManualReview()`
+- `approveResidentVerification()`
+- `rejectResidentVerification()`
+- `requestRegistrationCorrection()`
+- `getVerificationTimeline()`
+- `recordVerificationAudit()`
+
+### Appointment Functions
+
+- `getAppointmentAvailability()`
+- `getWorkingHours()`
+- `generateAppointmentSlots()`
+- `checkAppointmentConflict()`
+- `findAvailableAppointmentSlot()`
+- `assignAppointmentTime()`
+- `createAppointment()`
+- `approveAppointment()`
+- `rejectAppointment()`
+- `cancelAppointment()`
+- `completeAppointment()`
+- `markAppointmentNoShow()`
+- `getAppointmentHistory()`
+
+### Document Functions
+
+- `getDocumentTypes()`
+- `getDocumentRequirements()`
+- `validateDocumentRequest()`
+- `createDocumentRequest()`
+- `approveDocumentRequest()`
+- `rejectDocumentRequest()`
+- `processDocumentRequest()`
+- `verifyDocumentRequester()`
+- `evaluateDocumentEligibility()`
+- `calculateDocumentFee()`
+- `createFeeSnapshot()`
+- `issueDocumentReceipt()`
+- `recordReceiptRefund()`
+- `voidDocumentReceipt()`
+- `generateDocumentPdf()`
+- `createPdfRevision()`
+- `approveDocumentPdf()`
+- `markDocumentReady()`
+- `releaseDocument()`
+- `getDocumentStatusHistory()`
+
+### Complaint Functions
+
+- `createComplaint()`
+- `uploadComplaintEvidence()`
+- `getResidentComplaints()`
+- `getComplaintDetails()`
+- `reviewComplaint()`
+- `respondToComplaint()`
+- `updateComplaintStatus()`
+- `resolveComplaint()`
+- `closeComplaint()`
+
+### Notification Functions
+
+- `createUserNotification()`
+- `getUserNotifications()`
+- `sendEmailNotification()`
+- `scheduleNotification()`
+- `processScheduledNotifications()`
+- `retryFailedNotification()`
+- `recordNotificationLog()`
+- `getAdminAlerts()`
+- `markAdminAlertAsRead()`
+
+### Analytics Functions
+
+- `getDashboardStatistics()`
+- `getResidentStatistics()`
+- `getAppointmentStatistics()`
+- `getDocumentStatistics()`
+- `getComplaintStatistics()`
+- `getVerificationStatistics()`
+- `getNotificationStatistics()`
+- `getFinancialStatistics()`
+- `generateSystemReport()`
+
+Every function must contain actual business logic.
+
+Do not implement empty functions, placeholder returns, or fabricated success responses.
+
+## 11. AUTHENTICATION AND AUTHORIZATION
+
+Implement secure authentication for the existing user roles:
+
+- `admin`
+- `resident`
+
+Administrator and barangay staff functionality must use the existing administrator role unless another approved permission model exists.
+
+Use the relevant database tables:
+
+- `users`
+- `registration_email_otps`
+- `admin_login_otps`
+- `password_reset_otps`
+- `password_recovery_audit`
+- `rate_limit_events`
+- `admin_action_audit_logs`
+
+Implement:
+
+- Resident registration
+- Resident login
+- Administrator login
+- Administrator email OTP
+- Registration email verification
+- Forgot password
+- Password reset
+- Password changing
+- Session persistence
+- Session expiration
+- Session revocation
+- Profile management
+- Account suspension
+- Verification restrictions
+- Role-based access control
+- Record ownership validation
+
+Use secure password hashing through an appropriate Node.js library.
+
+Never store plaintext passwords, OTPs, or reset tokens.
+
+Preserve compatibility with existing password hashes during migration.
+
+Respect the `auth_version` field for authentication invalidation.
+
+Use cryptographically secure random values for OTPs and tokens.
+
+Apply rate limits and attempt restrictions.
+
+Prevent account enumeration and privilege escalation.
+
+## 12. RESIDENT REGISTRATION AND MASTERLIST VERIFICATION
+
+Implement the complete registration workflow.
+
+Support only:
+
+- National ID
+- Driver's License
+- Postal ID
+
+Use the exact database identifiers:
+
+- `national_id`
+- `drivers_license`
+- `postal_id`
+
+Use:
+
+- `users`
+- `residents`
+- `registration_submissions`
+- `resident_field_history`
+- `face_verification_logs`
+- `verification_timelines`
+- `verification_review_logs`
+
+### Automatic Masterlist Approval
+
+Match the applicant using the existing four-field name policy:
+
+- First name
+- Middle name
+- Last name
+- Suffix
+
+When a unique, eligible, unclaimed masterlist record is found, perform the approved automatic account approval workflow.
+
+When no eligible match exists, multiple matches exist, or the record is already associated with another account, route the applicant to manual review.
+
+Do not automatically overwrite official masterlist information with applicant-submitted information.
+
+Automatic masterlist approval represents account access approval only.
+
+Never represent masterlist matching as government ID authentication, biometric verification, or liveness verification.
+
+Preserve the required pending account association before approval transitions.
+
+Use PostgreSQL transactions and appropriate row locking to prevent duplicate resident-account associations.
+
+## 13. REGISTRATION INTAKE, OCR, AND KYC
+
+Implement the complete existing registration intake architecture.
+
+Use:
+
+- `registration_intakes`
+- `registration_intake_revisions`
+- `registration_intake_evidence`
+- `registration_intake_operations`
+- `registration_intake_manual_photos`
+- `registration_kyc_attempts`
+- `registration_kyc_audit`
+- `registration_kyc_deletions`
+- `ocr_logs`
+
+Implement:
+
+- Registration drafts
+- Draft ownership
+- Draft expiration
+- Revision management
+- ID front and back uploading
+- OCR processing
+- Extracted information review
+- Information confirmation
+- Registration consent
+- Registration submission
+- Correction requests
+- Revision sealing
+- Manual face photo capture
+- Existing KYC provider integration
+- KYC attempt tracking
+- Provider callback verification
+- Manual review fallback
+- Evidence retention
+- Authorized evidence purging
+- Verification audit history
+
+Preserve all existing workflow states.
+
+Preserve append-only records and immutable evidence rules through PostgreSQL trigger functions.
+
+Validate JPEG and PNG evidence against the schema's maximum size of 4,000,000 bytes and applicable capture-source requirements.
+
+Do not fabricate OCR results, biometric scores, or provider responses.
+
+If an external provider is unavailable, use the approved manual review workflow.
+
+## 14. AUTOMATED APPOINTMENT SCHEDULING
+
+Use:
+
+- `appointments`
+- `appointment_settings`
+- `appointment_announcements`
+- `barangay_officials`
+- `residents`
+- `users`
+
+The resident selects a preferred appointment date.
+
+The backend automatically assigns the appointment time.
+
+Implement the complete scheduling algorithm:
+
+1. Validate the selected date.
+2. Reject past dates.
+3. Check unavailable-date announcements.
+4. Retrieve configured working hours.
+5. Apply the approved default working hours.
+6. Generate 30-minute appointment slots.
+7. Check existing appointments.
+8. Check applicable official availability.
+9. Apply the existing capacity and scheduling policies.
+10. Identify an available appointment slot.
+11. Assign the start and end times automatically.
+12. Save the appointment transactionally.
+13. Return the assigned appointment details.
+14. Notify the resident.
+15. Refresh the web and mobile interfaces.
+
+The schema defines default working hours of 8:00 AM to 5:00 PM.
+
+Use Asia/Manila for resident-facing appointment dates and times.
+
+Implement concurrency-safe scheduling using PostgreSQL transactions, appropriate locking, and justified database constraints.
+
+Prevent double booking during simultaneous requests.
+
+Support the existing appointment statuses:
+
+- `pending`
+- `approved`
+- `completed`
+- `cancelled`
+- `rejected`
+- `no_show`
+
+Implement valid state transitions, appointment history, rejection reasons, walk-in appointments, official management, scheduling settings, and appointment analytics.
+
+## 15. DOCUMENT REQUEST MANAGEMENT
+
+Support the existing document catalog:
+
+- Barangay Business Clearance
+- Barangay Certification
+- Certificate of Indigency
+
+Use:
+
+- `document_requests`
+- `document_types`
+- `document_request_status_log`
+- `business_clearance_details`
+- `document_request_policy_snapshots`
+
+Implement:
+
+- Document catalog retrieval
+- Document requirement retrieval
+- Document request submission
+- Document-specific form validation
+- Document request tracking
+- Request approval
+- Request rejection
+- Administrative notes
+- Document processing
+- Document generation
+- Pickup instructions
+- Document release
+- Request history
+- Walk-in document requests
+
+Preserve the exact statuses:
+
+- `pending`
+- `approved`
+- `rejected`
+- `in_progress`
+- `ready_for_pickup`
+- `released`
+
+Enforce approved lifecycle transitions.
+
+Record applicable status changes in the document status history.
+
+For Barangay Business Clearance, support:
+
+- Application type
+- Business name
+- Business location
+- Owner or manager
+- Postal address
+
+Support `new` and `renewal` application types.
+
+Do not require business-specific fields for unrelated documents.
+
+## 16. DOCUMENT FEES, RECEIPTS, AND ELIGIBILITY
+
+Use:
+
+- `document_fee_versions`
+- `document_request_fees`
+- `document_receipts`
+- `document_receipt_events`
+- `document_finance_audit`
+- `document_requester_checks`
+- `document_requester_contexts`
+- `document_eligibility_decisions`
+
+Preserve the supplied official fee schedule:
+
+- Barangay Business Clearance: PHP 150.00
+- Barangay Certification: PHP 70.00
+- Certificate of Indigency: PHP 0.00
+
+Retrieve applicable fees from Neon PostgreSQL.
+
+Never hardcode operational fees inside frontend components.
+
+Use integer centavos for monetary calculations.
+
+Implement:
+
+- Fee retrieval
+- Fee version management
+- Request fee snapshots
+- Requester verification
+- Representative verification
+- Eligibility decisions
+- Receipt issuance
+- Receipt retrieval
+- Receipt verification
+- Authorized refund recording
+- Authorized void recording
+- Financial audit history
+
+Preserve historical fees and immutable financial records.
+
+Implement idempotency and payload hashing.
+
+Prevent duplicate receipt issuance.
+
+Do not introduce online payment gateways unless explicitly approved.
+
+Ensure initial fee seeding occurs only after an authorized administrator exists.
+
+## 17. DOCUMENT PDF GENERATION
+
+Use:
+
+- `document_pdf_artifacts`
+- `document_pdf_heads`
+- `document_pdf_events`
+
+Implement PDF generation using an appropriate Node.js library compatible with the existing document templates.
+
+Implement:
+
+- Document draft generation
+- PDF preview
+- PDF generation
+- PDF revision management
+- PDF approval
+- Approved PDF retrieval
+- PDF downloading
+- PDF printing
+- Document artifact integrity validation
+- Document generation history
+
+Preserve PDF content, hashes, revisions, and approval records.
+
+Do not fabricate official signatures, seals, or approvals.
+
+Prevent unauthorized PDF access.
+
+Never present unapproved drafts as official released documents.
+
+## 18. COMPLAINT MANAGEMENT
+
+Use the `complaints` table and applicable notification and audit tables.
+
+Implement resident functions for:
+
+- Complaint submission
+- Category selection
+- Subject entry
+- Complaint description
+- Evidence uploading
+- Complaint tracking
+- Response retrieval
+- Resolution retrieval
+- Complaint history
+
+Implement administrator functions for:
+
+- Complaint listing
+- Searching
+- Filtering
+- Complaint review
+- Complaint response
+- Status updates
+- Resolution recording
+- Closure reasons
+- Walk-in complaints
+- Complaint analytics
+
+Support existing statuses:
+
+- `received`
+- `under_review`
+- `in_progress`
+- `resolved`
+- `closed`
+- `pending`
+- `rejected`
+
+Preserve compatibility with legacy statuses.
+
+Enforce valid lifecycle transitions and record ownership restrictions.
+
+## 19. NOTIFICATIONS AND ANNOUNCEMENTS
+
+Use:
+
+- `user_notifications`
+- `notification_logs`
+- `scheduled_notifications`
+- `scheduled_email_dispatches`
+- `admin_alert_reads`
+- `announcements`
+- `appointment_announcements`
+
+Implement:
+
+- In-app notifications
+- Administrative alerts
+- Administrative alert read-state
+- Email notifications
+- Scheduled email delivery
+- Notification logs
+- Failed notification handling
+- Authorized retries
+- General announcements
+- Appointment announcements
+
+Use an appropriate existing Node.js email provider or email library.
+
+Implement reliable scheduled notification processing.
+
+Ensure scheduled jobs work with the actual deployment environment.
+
+Prevent duplicate notification delivery.
+
+Handle uncertain provider responses safely.
+
+Do not mark notifications as delivered without appropriate evidence.
+
+Trigger notifications for applicable registration, appointment, document, complaint, and announcement events.
+
+Do not implement SMS solely because legacy SMS fields exist.
+
+Do not invent resident notification read-state columns without an approved migration.
+
+## 20. ADMINISTRATIVE DASHBOARD AND ANALYTICS
+
+Connect every existing dashboard card, chart, report, and statistic to actual Neon PostgreSQL data.
+
+Implement:
+
+- Registered account statistics
+- Verified resident statistics
+- Pending registration statistics
+- Masterlist statistics
+- Verification statistics
+- Appointment statistics
+- Document request statistics
+- Complaint statistics
+- Notification statistics
+- Financial summaries
+- Recent system activity
+- Daily reports
+- Weekly reports
+- Monthly reports
+- Yearly reports
+- Date-range filters
+- Search
+- Pagination
+- Sorting
+- Existing data export functionality
+
+Use efficient PostgreSQL aggregation queries.
+
+Remove hardcoded dashboard values.
+
+Prevent incorrect counts caused by duplicate joins.
+
+Exclude isolated demonstration records from operational statistics.
+
+## 21. RESIDENT MASTERLIST ADMINISTRATION
+
+Implement all existing masterlist management functionality.
+
+Include:
+
+- Resident list retrieval
+- Resident record retrieval
+- Resident searching
+- Resident filtering
+- Resident creation
+- Authorized resident updates
+- Resident status management
+- Account association
+- Duplicate detection
+- Field history retrieval
+- Field enrichment review
+- Conflict resolution
+- Masterlist statistics
+- Existing import and export functions
+
+Preserve official resident information.
+
+Use `resident_field_history` for applicable changes and provenance.
+
+Do not overwrite authoritative records using unverified registration information.
+
+## 22. BARANGAY OFFICIALS MANAGEMENT
+
+Use the `barangay_officials` table.
+
+Implement:
+
+- Official directory retrieval
+- Active official retrieval
+- Appointment-eligible official retrieval
+- Authorized official creation
+- Official information updating
+- Official activation
+- Official deactivation
+- Appointment eligibility management
+
+Never hardcode database-generated official IDs.
+
+Preserve official name and position snapshots in historical appointments.
+
+## 23. WEB FRONTEND INTEGRATION
+
+Connect every existing React web frontend feature to the Node.js TypeScript backend.
+
+Implement:
+
+- Centralized API client
+- Environment-based API URL
+- Authentication handling
+- Authorized requests
+- Form submission
+- Request validation
+- Loading indicators
+- Success messages
+- Error messages
+- Empty states
+- Pagination
+- Searching
+- Filtering
+- Data refreshing
+- Cache invalidation
+- File uploading
+- PDF downloading
+- Session expiration handling
+- Protected routes
+- Role-based navigation
+
+Remove production-facing mock data and fake responses.
+
+Preserve the existing UI design, layout, branding, responsiveness, and navigation.
+
+Every visible interactive action must perform its intended functionality or clearly communicate why it is unavailable.
+
+Do not expose Neon credentials through frontend environment variables or bundled JavaScript.
+
+## 24. MOBILE APPLICATION INTEGRATION
+
+Connect the entire React Native mobile application to the same Node.js TypeScript backend.
+
+Preserve the existing NativeWind styling and mobile architecture.
+
+Implement:
+
+- Centralized mobile API client
+- Environment-based backend URL
+- Secure authentication storage
+- Authentication persistence
+- Protected navigation
+- Resident registration
+- Email verification
+- Government ID uploading
+- Camera integration
+- Existing KYC workflows
+- Appointment scheduling
+- Document requests
+- Complaint submission
+- Notifications
+- Profile management
+- Status tracking
+- Loading states
+- Error states
+- Empty states
+- Network failure handling
+- Safe retry handling
+- Session expiration handling
+- Pull-to-refresh where appropriate
+
+Ensure compatibility with supported Android emulators and physical Android devices.
+
+Do not incorrectly use localhost as the mobile backend address.
+
+For local Android emulator development, use the appropriate host mapping, such as `10.0.2.2`, when applicable.
+
+For physical devices, use an accessible development host address or deployed HTTPS backend.
+
+Never connect React Native directly to Neon PostgreSQL.
+
+Never store database credentials in the mobile application.
+
+Ensure web and mobile applications display consistent server-side information.
+
+## 25. API CONTRACT STANDARDIZATION
+
+Use consistent typed API request and response contracts.
+
+Preserve existing functional contracts where possible.
+
+If no established convention exists, use a standardized response format.
+
+Successful response:
+
+```json
+{
+  "success": true,
+  "message": "Operation completed successfully.",
+  "data": {}
+}
+```
+
+Error response:
+
+```json
+{
+  "success": false,
+  "message": "Operation could not be completed.",
+  "code": "VALIDATION_ERROR",
+  "errors": {}
+}
+```
+
+Use appropriate HTTP status codes:
+
+- 200 — Success
+- 201 — Resource created
+- 202 — Accepted for processing
+- 204 — Success without response body
+- 400 — Invalid request
+- 401 — Authentication required
+- 403 — Forbidden
+- 404 — Resource not found
+- 409 — Conflict
+- 422 — Validation failed
+- 429 — Rate limit exceeded
+- 500 — Internal server error
+- 503 — Service unavailable
+
+Use Zod or the existing validation library for request validation where appropriate.
+
+Maintain consistent TypeScript interfaces across the backend and clients.
+
+Document API contracts using OpenAPI or Swagger.
+
+Never expose internal stack traces, database queries, or credentials in production responses.
+
+## 26. SECURITY AND DATA PRIVACY
+
+Apply production-grade security throughout the system.
+
+Protect against:
+
+- SQL injection
+- Cross-site scripting
+- Cross-site request forgery where applicable
+- Broken authentication
+- Broken access control
+- Insecure direct object references
+- Privilege escalation
+- Mass assignment
+- Brute-force attacks
+- OTP abuse
+- Unauthorized file access
+- Malicious file uploads
+- Path traversal
+- Session hijacking
+- Sensitive information exposure
+- Duplicate transactions
+- Race conditions
+- Unauthorized administrative operations
+
+Implement:
+
+- Secure HTTP headers
+- Restricted CORS
+- Server-side validation
+- Parameterized PostgreSQL queries
+- Secure password hashing
+- Rate limiting
+- Secure session handling
+- Role-based authorization
+- Record ownership validation
+- Secure file storage
+- Environment-based secrets
+- Audit logging
+- Data retention policies
+- Least-privilege database access
+
+Use Helmet or equivalent middleware where compatible.
+
+Protect personal information, government IDs, biometric evidence, complaints, and official documents.
+
+Use private file storage with authorized access.
+
+Do not rely on temporary local filesystem storage for persistent production files when the hosting environment is ephemeral.
+
+Respect applicable Philippine data privacy requirements.
+
+Never commit real credentials, tokens, or production environment files.
+
+## 27. BUSINESS LOGIC AND DATABASE INTEGRITY
+
+Centralize all critical business logic in TypeScript services.
+
+Do not duplicate authoritative business rules across React and React Native.
+
+Use PostgreSQL transactions for:
+
+- Registration submission
+- Masterlist association
+- Verification decisions
+- Appointment scheduling
+- Document status transitions
+- Fee snapshots
+- Receipt issuance
+- PDF approval
+- Complaint lifecycle updates
+- Related audit events
+
+Implement concurrency controls using appropriate PostgreSQL locking and transaction isolation.
+
+Use idempotency for operations that must not execute more than once.
+
+Preserve operation keys, payload hashes, unique constraints, immutable histories, and state transitions.
+
+Handle partial failures and transaction rollbacks correctly.
+
+Use a consistent strategy for coordinating database changes with external email, file storage, and provider operations.
+
+Never return success when the required database transaction failed.
+
+Store timestamps consistently, using UTC where appropriate and Asia/Manila for resident-facing scheduling.
+
+## 28. SYNTHETIC AND DEMO DATA SAFETY
+
+Preserve existing demonstration and synthetic-data functionality only where required.
+
+Use the existing tables:
+
+- `synthetic_demo_batches`
+- `synthetic_demo_accounts`
+- `synthetic_demo_operations`
+- `synthetic_demo_events`
+- `demo_identity_batches`
+- `demo_identity_residents`
+- `demo_identity_accounts`
+- `demo_identity_operations`
+- `demo_identity_events`
+
+Keep demonstration identities isolated from real resident records.
+
+Never associate synthetic accounts with real residents.
+
+Never enable login for demo identities when prohibited.
+
+Never send actual notifications to synthetic identities.
+
+Never expose development-only operations through public production endpoints.
+
+Use isolated Neon branches for development and automated testing.
+
+## 29. PERFORMANCE OPTIMIZATION
+
+Optimize the backend, database, web frontend, and mobile application.
+
+Identify and resolve:
+
+- N+1 database queries
+- Inefficient PostgreSQL joins
+- Unnecessary API requests
+- Duplicate network calls
+- Missing indexes
+- Excessive response payloads
+- Unnecessary component rendering
+- Slow dashboard queries
+- Excessive polling
+- Connection pool exhaustion
+- Memory usage problems
+- Large file handling issues
+
+Use PostgreSQL query analysis where appropriate.
+
+Implement pagination for large datasets.
+
+Use caching only when it does not compromise authorization, accuracy, or privacy.
+
+Invalidate cached data after relevant updates.
+
+Do not sacrifice correctness or security for performance.
+
+## 30. DEVELOPMENT ENVIRONMENT AND CONFIGURATION
+
+Inspect and verify:
+
+- Node.js runtime version
+- TypeScript configuration
+- Package manager
+- Backend dependencies
+- Web dependencies
+- Mobile dependencies
+- Neon database connectivity
+- PostgreSQL driver or ORM
+- Database migration configuration
+- Environment variables
+- API base URLs
+- CORS configuration
+- Email configuration
+- File storage configuration
+- OCR dependencies
+- Existing KYC provider configuration
+
+Create or update applicable scripts for:
+
+- Development server
+- Production build
+- Production startup
+- Type checking
+- Linting
+- Testing
+- Database migrations
+- Database seeding
+
+Example scripts may include:
+
+```bash
+npm run dev
+npm run build
+npm run start
+npm run typecheck
+npm run lint
+npm run test
+npm run db:migrate
+npm run db:seed
+```
+
+Adapt these commands to the actual package manager and repository architecture.
+
+Ensure the Node.js TypeScript backend compiles successfully.
+
+Create reproducible development setup instructions.
+
+Do not silently modify production credentials or deploy changes to production.
+
+## 31. COMPREHENSIVE TESTING
+
+Perform applicable:
+
+- Unit testing
+- Integration testing
+- API endpoint testing
+- PostgreSQL database testing
+- Migration testing
+- Authentication testing
+- Authorization testing
+- Validation testing
+- Web frontend testing
+- Mobile application testing
+- End-to-end testing
+- Regression testing
+- Security testing
+- Concurrency testing
+
+Use Vitest, Jest, Supertest, or the existing compatible testing framework.
+
+Test every discovered API endpoint.
+
+Test successful and unsuccessful scenarios.
+
+Required test scenarios include:
+
+- Successful resident registration
+- Duplicate email registration
+- Invalid OTP
+- Expired OTP
+- Unique masterlist match
+- Missing masterlist match
+- Ambiguous masterlist match
+- Already-linked resident record
+- Manual verification approval
+- Registration correction requests
+- Unauthorized access
+- Expired sessions
+- Suspended accounts
+- Concurrent appointment submissions
+- Fully booked appointment dates
+- Unavailable appointment dates
+- Invalid document requests
+- Invalid document status transitions
+- Unauthorized PDF access
+- Duplicate receipt issuance
+- Complaint submission
+- Complaint status updates
+- Notification delivery failures
+- Duplicate scheduled notifications
+- Invalid file uploads
+- Mobile network interruptions
+- Database connection failures
+- Database transaction failures
+- PostgreSQL trigger enforcement
+- Migration integrity
+- Immutable record protection
+
+Run existing tests before significant modifications.
+
+Run tests again after implementation.
+
+Use an isolated Neon test database or development branch.
+
+Never perform destructive tests against production.
+
+Never fabricate test results.
+
+## 32. ERROR DETECTION AND AUTOMATIC REPAIR
+
+Continuously identify and resolve:
+
+- TypeScript compilation errors
+- Runtime errors
+- PostgreSQL connection errors
+- SQL syntax errors
+- MariaDB compatibility errors
+- Missing API routes
+- Incorrect API URLs
+- Incorrect HTTP methods
+- Invalid request payloads
+- Response format mismatches
+- Missing dependencies
+- Import errors
+- Authentication failures
+- Authorization failures
+- CORS errors
+- Type errors
+- Build errors
+- Broken navigation
+- Nonfunctional buttons
+- Failed form submissions
+- Incorrect database relationships
+- Database migration failures
+- Connection pool issues
+
+Investigate root causes before applying fixes.
+
+Do not suppress errors to make the application appear functional.
+
+Do not remove features, validations, tests, or security controls to eliminate failures.
+
+After every significant repair, retest the affected functionality.
+
+## 33. IMPLEMENTATION EXECUTION PROTOCOL
+
+Execute the project in the following order:
+
+### Phase 1 — Repository Audit
+
+Inspect the entire existing OroConnect repository.
+
+### Phase 2 — Feature Discovery
+
+Identify every existing web and mobile feature.
+
+### Phase 3 — Database Analysis
+
+Analyze the supplied MariaDB schema and existing Neon PostgreSQL database.
+
+### Phase 4 — PostgreSQL Migration
+
+Convert required schema definitions, constraints, indexes, triggers, and seed data into PostgreSQL-compatible migrations.
+
+### Phase 5 — Environment Verification
+
+Verify Node.js, TypeScript, Neon connectivity, dependencies, and environment configuration.
+
+### Phase 6 — Backend Architecture
+
+Establish or improve the modular Node.js TypeScript backend.
+
+### Phase 7 — API Implementation
+
+Create all missing endpoints, controllers, services, repositories, middleware, validators, and business logic functions.
+
+### Phase 8 — Database Integration
+
+Connect all backend functions to Neon PostgreSQL.
+
+### Phase 9 — Web Integration
+
+Connect every applicable React frontend feature to the backend.
+
+### Phase 10 — Mobile Integration
+
+Connect every applicable React Native mobile feature to the same backend.
+
+### Phase 11 — Security and Optimization
+
+Verify authentication, authorization, data privacy, transactions, concurrency, and performance.
+
+### Phase 12 — Comprehensive Testing
+
+Execute tests, repair errors, and verify complete system integration.
+
+### Phase 13 — Documentation
+
+Document all implemented functionality, endpoints, database migrations, configuration, and remaining limitations.
+
+Do not stop after the planning phase.
+
+Proceed with actual implementation whenever the repository and required tools are available.
+
+Work incrementally.
+
+Preserve existing functional features.
+
+If credentials, external providers, or environment restrictions block a task, document the blocker and continue with independent implementation tasks.
+
+Request approval before destructive database operations, production changes, or irreversible architectural modifications.
+
+## 34. REQUIRED DELIVERABLES
+
+Produce:
+
+1. Fully implemented Node.js TypeScript backend.
+2. PostgreSQL-compatible database migrations.
+3. Secure Neon PostgreSQL connectivity.
+4. Complete REST API endpoints.
+5. Complete TypeScript business logic functions.
+6. Functional React web integration.
+7. Functional React Native mobile integration.
+8. Secure authentication and authorization.
+9. Feature-to-endpoint mapping.
+10. API documentation.
+11. Database migration documentation.
+12. Environment setup documentation.
+13. Automated tests.
+14. Test execution report.
+15. Security review report.
+16. List of created and modified files.
+17. List of remaining blockers.
+18. Final system integration report.
+
+Where consistent with the repository, create:
+
+- `docs/SYSTEM_AUDIT.md`
+- `docs/FEATURE_ENDPOINT_MATRIX.md`
+- `docs/API_DOCUMENTATION.md`
+- `docs/DATABASE_MAPPING.md`
+- `docs/DATABASE_MIGRATION.md`
+- `docs/NEON_SETUP.md`
+- `docs/ENVIRONMENT_SETUP.md`
+- `docs/TEST_REPORT.md`
+- `docs/SECURITY_REVIEW.md`
+- `docs/INTEGRATION_REPORT.md`
+
+## 35. STRICT NON-NEGOTIABLE DEVELOPMENT RULES
+
+- No PHP backend implementation.
+- No MariaDB or MySQL target database.
+- No direct frontend-to-database connections.
+- No exposed Neon credentials.
+- No fake functionality.
+- No placeholder endpoints.
+- No empty business logic functions.
+- No fabricated database records.
+- No hardcoded production statistics.
+- No unnecessary duplicate endpoints.
+- No unauthorized database modifications.
+- No disabled database triggers.
+- No bypassed verification workflows.
+- No exposed secrets.
+- No fabricated test results.
+- No unapproved production deployments.
+- No unnecessary technology stack replacement.
+- No removal of existing functional features.
+- No unauthorized document policy changes.
+- No silent failure handling.
+- No destructive database resets.
+- No claims of completion without supporting evidence.
+
+Do not add unrelated functionality merely because it is technically possible.
+
+Every implementation must be justified by the existing application, database schema, or approved project requirements.
+
+## 36. FINAL DEFINITION OF DONE
+
+The system is considered complete only when:
+
+- The backend uses Node.js and TypeScript.
+- The database uses Neon PostgreSQL.
+- All required MariaDB schema functionality has been correctly migrated.
+- Every existing web feature is mapped to backend functionality.
+- Every existing mobile feature is mapped to backend functionality.
+- All required endpoints are implemented.
+- All required TypeScript functions are implemented.
+- All API contracts are correct.
+- Database relationships and constraints are preserved.
+- Authentication and authorization work correctly.
+- Registration and masterlist verification work correctly.
+- Automated appointment scheduling works correctly.
+- Document management works correctly.
+- Existing fee, receipt, and PDF workflows work correctly.
+- Complaint management works correctly.
+- Notifications and announcements work correctly.
+- Dashboard analytics use actual database records.
+- Web and mobile applications remain synchronized through the backend.
+- Security requirements are enforced.
+- TypeScript compilation succeeds.
+- Applicable builds succeed.
+- Applicable tests pass or remaining failures are explicitly documented.
+- No unresolved critical integration errors remain.
+- API, database, and setup documentation are complete.
+
+## 37. FINAL MASTER EXECUTION COMMAND
+
+BEGIN IMPLEMENTATION IMMEDIATELY.
+
+Recursively inspect the entire OroConnect repository.
+
+Analyze every web page, mobile screen, component, form, button, event handler, API request, database table, relationship, constraint, trigger, and business workflow.
+
+Use `oroconnect_complete_schema(1).sql` as the logical database reference.
+
+Convert all required MariaDB-specific database definitions into PostgreSQL-compatible implementations for Neon.
+
+Use Node.js and TypeScript as the official backend technology.
+
+Identify every missing, broken, incomplete, disconnected, duplicated, or inconsistent implementation.
+
+Create all required API endpoints.
+
+Create all required controllers.
+
+Create all required services.
+
+Create all required repositories.
+
+Create all required middleware.
+
+Create all required validators.
+
+Create all required TypeScript business logic functions.
+
+Connect all backend operations to Neon PostgreSQL.
+
+Connect every applicable React web frontend feature to the backend.
+
+Connect every applicable React Native mobile application feature to the same backend.
+
+Implement all required authentication, authorization, validation, security, database transactions, and error handling.
+
+Preserve the existing UI design and approved system workflows.
+
+Run comprehensive tests.
+
+Repair discovered errors.
+
+Verify every independently achievable feature.
+
+Do not merely explain what should be implemented.
+
+Do not provide only sample code.
+
+Do not stop after generating an implementation plan.
+
+Directly execute the implementation inside the actual project files.
+
+Continue until all independently achievable features are fully implemented, connected, tested, and documented.
+
+Your ultimate mission is to deliver a fully functional, secure, reliable, scalable, database-driven, and production-ready OroConnect Barangay Service Management System powered by Node.js, TypeScript, Neon PostgreSQL, React, and React Native.

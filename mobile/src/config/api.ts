@@ -21,7 +21,7 @@ export function warnIfUnreachableApiBase(base: string): void {
 }
 
 /**
- * Core PHP API entry (PATH_INFO: …/index.php/<route>).
+ * The Node/TypeScript API base. Routes resolve as <base>/login, <base>/me.
  * Priority: EXPO_PUBLIC_API_BASE → EXPO_PUBLIC_API_BASE_URL → app.json extra → LAN fallback.
  */
 export function getApiBaseUrl(): string {
@@ -43,8 +43,7 @@ export function buildApiUrl(path: string): string {
   return `${base}${p}`
 }
 
-/** Backend static files (uploads) — strip /index.php from API base. */
-export function getUploadsBaseUrl(): string {
-  const base = getApiBaseUrl()
-  return base.replace(/\/index\.php$/i, '')
-}
+// There is deliberately no uploads base URL. Selfies, government ID images,
+// complaint photos and generated documents live in a private bucket and are
+// read only through authenticated routes that re-check who is asking, never
+// from a static path the device could construct for itself.

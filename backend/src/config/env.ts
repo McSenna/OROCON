@@ -7,6 +7,7 @@
  */
 
 import { resolveMailProvider, resolveMailTimeoutMs } from "./mailProvider.ts";
+import { resolveOtpMaxRequests, resolveOtpWindowSeconds } from "./otpLimits.ts";
 
 function required(name: string): string {
   const value = process.env[name]?.trim();
@@ -108,6 +109,16 @@ export const env = {
     from: optional("MAIL_FROM", "OroConnect <no-reply@oroconnect.local>"),
     replyTo: optional("MAIL_REPLY_TO"),
     timeoutMs: resolveMailTimeoutMs(optional("MAIL_TIMEOUT_MS"), 10_000),
+  },
+
+  otp: {
+    /**
+     * Codes that may be sent per subject per window. 0 removes the throttle
+     * entirely, which is appropriate for development and is an abuse vector in
+     * production: a one-time code is mail the recipient never asked for.
+     */
+    maxRequests: resolveOtpMaxRequests(optional("OTP_MAX_REQUESTS"), 5),
+    requestWindowSeconds: resolveOtpWindowSeconds(optional("OTP_REQUEST_WINDOW_SECONDS"), 60 * 60),
   },
 
   /** Resident-facing scheduling timezone. Never change without owner approval. */

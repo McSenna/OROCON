@@ -35,7 +35,7 @@ it('opens the real existing login and preserves its two-factor submission flow',
   render(<Router />)
   fireEvent.click(screen.getByRole('link', { name: 'Admin Login', exact: true }))
   expect(screen.getByRole('heading', { name: 'OroConnect Admin' })).toBeTruthy()
-  api.post.mockResolvedValue({ data: { success: true, data: { pending_2fa: true } } })
+  api.post.mockResolvedValue({ data: { success: true, data: { otp_required: true, user_id: 1, masked_email: 's*****n@example.invalid' } } })
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'synthetic-admin@example.invalid' } })
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'Synthetic-password-not-real' } })
   fireEvent.submit(screen.getByLabelText('Email').closest('form'))

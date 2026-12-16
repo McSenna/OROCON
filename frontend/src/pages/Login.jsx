@@ -46,6 +46,7 @@ export default function Login() {
   const [error, setError] = useState('')
   const [pendingOtp, setPendingOtp] = useState(false)
   const [otp, setOtp] = useState('')
+  const [otpUserId, setOtpUserId] = useState(null)
   const [resendIn, setResendIn] = useState(0)
 
   useEffect(() => {
@@ -65,7 +66,8 @@ export default function Login() {
       })
 
       if (!data?.success || !data?.data?.user) {
-        if (data?.success && data?.data?.pending_2fa) {
+        if (data?.success && data?.data?.otp_required) {
+          setOtpUserId(data.data.user_id)
           setPendingOtp(true)
           setResendIn(60)
           return
@@ -95,7 +97,7 @@ export default function Login() {
     setLoading(true)
     setError('')
     try {
-      const { data } = await api.post('/admin/auth/verify-otp', { otp })
+      const { data } = await api.post('/admin/auth/verify-otp', { user_id: otpUserId, otp })
       if (!data?.success || !data?.data?.user) {
         setError(data?.message || 'Verification failed.')
         return
@@ -114,7 +116,7 @@ export default function Login() {
     setLoading(true)
     setError('')
     try {
-      const { data } = await api.post('/admin/auth/resend-otp')
+      const { data } = await api.post('/admin/auth/resend-otp', { user_id: otpUserId })
       if (!data?.success) {
         setError(data?.message || 'Could not resend the code.')
         return
